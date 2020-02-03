@@ -1,0 +1,68 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.40629.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Caja", "Caja\Caja.csproj", "{E739F6A6-A467-4AAD-8DCE-8AFEA492E86C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CajaWeb", "CajaWeb\CajaWeb.csproj", "{5A74A9DB-5E5D-4D01-8E0B-DCA30474CF0F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CajaComun", "CajaComun\CajaComun.csproj", "{911474C1-6899-41DC-BF54-261E2AA4DE35}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Globales", "Globales", "{DD8356D2-9B22-4DE0-A337-FD9729E8087F}"
+	ProjectSection(SolutionItems) = preProject
+		DeLujo.snk = DeLujo.snk
+		VersionInfo.cs = VersionInfo.cs
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CajaComunWin", "CajaComunWin\CajaComunWin.csproj", "{6B86A607-7298-46F4-8BF7-A8FA30EAE5B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CajaTools", "CajaTools\CajaTools.csproj", "{1C456794-128B-41D7-A349-60D08478ED62}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E739F6A6-A467-4AAD-8DCE-8AFEA492E86C}.Debug|Any CPU.ActiveCfg = Release|Any CPU
+		{E739F6A6-A467-4AAD-8DCE-8AFEA492E86C}.Debug|Any CPU.Build.0 = Release|Any CPU
+		{E739F6A6-A467-4AAD-8DCE-8AFEA492E86C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E739F6A6-A467-4AAD-8DCE-8AFEA492E86C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E739F6A6-A467-4AAD-8DCE-8AFEA492E86C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E739F6A6-A467-4AAD-8DCE-8AFEA492E86C}.Release|x86.ActiveCfg = Release|Any CPU
+		{5A74A9DB-5E5D-4D01-8E0B-DCA30474CF0F}.Debug|Any CPU.ActiveCfg = Release|Any CPU
+		{5A74A9DB-5E5D-4D01-8E0B-DCA30474CF0F}.Debug|Any CPU.Build.0 = Release|Any CPU
+		{5A74A9DB-5E5D-4D01-8E0B-DCA30474CF0F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5A74A9DB-5E5D-4D01-8E0B-DCA30474CF0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A74A9DB-5E5D-4D01-8E0B-DCA30474CF0F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A74A9DB-5E5D-4D01-8E0B-DCA30474CF0F}.Release|x86.ActiveCfg = Release|Any CPU
+		{911474C1-6899-41DC-BF54-261E2AA4DE35}.Debug|Any CPU.ActiveCfg = Release|Any CPU
+		{911474C1-6899-41DC-BF54-261E2AA4DE35}.Debug|Any CPU.Build.0 = Release|Any CPU
+		{911474C1-6899-41DC-BF54-261E2AA4DE35}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{911474C1-6899-41DC-BF54-261E2AA4DE35}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{911474C1-6899-41DC-BF54-261E2AA4DE35}.Release|Any CPU.Build.0 = Release|Any CPU
+		{911474C1-6899-41DC-BF54-261E2AA4DE35}.Release|x86.ActiveCfg = Release|Any CPU
+		{6B86A607-7298-46F4-8BF7-A8FA30EAE5B0}.Debug|Any CPU.ActiveCfg = Release|Any CPU
+		{6B86A607-7298-46F4-8BF7-A8FA30EAE5B0}.Debug|Any CPU.Build.0 = Release|Any CPU
+		{6B86A607-7298-46F4-8BF7-A8FA30EAE5B0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{6B86A607-7298-46F4-8BF7-A8FA30EAE5B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B86A607-7298-46F4-8BF7-A8FA30EAE5B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B86A607-7298-46F4-8BF7-A8FA30EAE5B0}.Release|x86.ActiveCfg = Release|Any CPU
+		{1C456794-128B-41D7-A349-60D08478ED62}.Debug|Any CPU.ActiveCfg = Release|Any CPU
+		{1C456794-128B-41D7-A349-60D08478ED62}.Debug|Any CPU.Build.0 = Release|Any CPU
+		{1C456794-128B-41D7-A349-60D08478ED62}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1C456794-128B-41D7-A349-60D08478ED62}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C456794-128B-41D7-A349-60D08478ED62}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C456794-128B-41D7-A349-60D08478ED62}.Release|x86.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(SubversionScc) = preSolution
+		Svn-Managed = True
+		Manager = AnkhSVN - Subversion Support for Visual Studio
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,132 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace CajaComun.Datos
+{
+    public partial class Producto
+    {
+        public bool EsConformado
+        {
+            get { return (Componentes != null && Componentes.Any()); }
+        }
+
+        public static void RecalculaCostoDelPadre (Producto producto)
+        {
+            foreach (var productoConformado in producto.ProductoConformador)
+            {
+                var costoAnterior = productoConformado.ProductoPadre.PrecioCosto;
+                productoConformado.ProductoPadre.PrecioCosto = productoConformado.ProductoPadre.Componentes.Sum(componente => componente.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo ? componente.ProductoPrimario.PrecioCosto * componente.Cantidad : 0);
+                if (costoAnterior != productoConformado.ProductoPadre.PrecioCosto && productoConformado.ProductoPadre.ProductoConformador.Any()) //Cambio su costo y es un componente de otros productos
+                    RecalculaCostoDelPadre(productoConformado.ProductoPadre); // llamo al mismo método recursivo
+            }
+        }
+
+        public static decimal CantidadDisponible(int productoId, int areaId, int? excluirMovimientoId = null)
+        {
+            using (var dc = new CajaDataContext())
+            {
+                var inv = dc.Inventario.FirstOrDefault(s => s.ProductoId == productoId && s.AreaId == areaId);
+                var cantInv = inv != null ? inv.Cantidad : 0;
+
+                var enValesPendientes = CantidadEnValesPendientes(dc, productoId, areaId, excluirMovimientoId);
+
+                //var prodCompuesto = ProductoArea.FirstOrDefault(s => s.AreaId == areaId);
+                //var cantCompuesto = prodCompuesto != null ? prodCompuesto.Cantidad : 0
+
+                return cantInv + enValesPendientes;
+            }
+        }
+
+        public static decimal CantidadEnValesPendientes(CajaDataContext dc, int productoId, int areaId, int? excluirMovimientoId = null)
+        {
+            var movimientosPendientes = dc.MovimientoDetalle
+                .Where(s => (excluirMovimientoId == null || s.MovimientoId != excluirMovimientoId)
+                            && (s.Movimiento.EstadoRegistro == (byte) CajaComun.EstadoRegistro.Pendiente
+                                || s.Movimiento.EstadoRegistro == (byte) CajaComun.EstadoRegistro.Modificado)
+                            && !s.Producto.NoInventariado && s.ProductoId == productoId && s.AreaId == areaId);
+
+            var cantEnMovimientosPendientes = movimientosPendientes.Any()
+                    ? movimientosPendientes.Sum(s => s.CantidadProducto * (s.Movimiento.TipoMovimiento.TipoOperacion == (byte) TipoOperacion.Entrada ? 1 : -1))
+                    : 0;
+
+            //cojo los movimientos internos al área q recibe pues es una entrada
+            //Si es un mov de doble anota se toman las salidas hacia areas internas, el area que recibe está en la cabeza del mov
+            //el área que envia esta en la cabeza y en el detalle del movimiento
+            //excluyo los movimientos de Gastos que no hacen doble anotación
+            var movimientosPendienteEntradas = dc.MovimientoDetalle
+                .Where(s => (excluirMovimientoId == null || s.MovimientoId != excluirMovimientoId)
+                            && (s.Movimiento.EstadoRegistro == (byte) CajaComun.EstadoRegistro.Pendiente
+                                || s.Movimiento.EstadoRegistro == (byte) CajaComun.EstadoRegistro.Modificado)
+                            && !s.ProductoDestino.NoInventariado
+                            && s.Movimiento.TipoMovimiento.TipoOperacion == (byte) TipoOperacion.Salida
+                            && s.Movimiento.TipoMovimiento.Nomenclador == (byte) TipoNomenclador.Area
+                            && s.Movimiento.AreaRecibe != null && s.Movimiento.AreaRecibe.EsInterna
+                            && s.Movimiento.TipoMovimiento.GrupoEstadoResultado != (byte) GrupoEstadoResultado.Gastos
+                            && s.ProductoId == productoId && s.Movimiento.RecibeId == areaId);
+
+            var cantEnMovimientosPendienteEntradas = movimientosPendienteEntradas.Any()
+                    ? movimientosPendienteEntradas.Sum(s => s.CantidadProducto)
+                    : 0;
+
+            //var movimientosFijoPendientes = dc.MovimientoDetalleFijo
+            //    .Where(s => (excluirMovimientoId == null || s.MovimientoFijoId != excluirMovimientoId)
+            //                && (s.MovimientoFijo.EstadoRegistro == (byte) CajaComun.EstadoRegistro.Pendiente
+            //                    || s.MovimientoFijo.EstadoRegistro == (byte) CajaComun.EstadoRegistro.Modificado)
+            //                && !s.Producto.NoInventariado && s.ProductoId == productoId && s.AreaId == areaId);
+
+            //var cantEnMovimientosFijoPendientes = movimientosFijoPendientes.Any()
+            //    ? movimientosFijoPendientes.Sum(s => s.CantidadProducto * (s.MovimientoFijo.TipoMovimiento.TipoOperacion == (byte) TipoOperacion.Entrada ? 1 : -1))
+            //    : 0;
+
+            return cantEnMovimientosPendientes + cantEnMovimientosPendienteEntradas /*+ cantEnMovimientosFijoPendientes*/;
+        }
+
+        public static List<ProductosParaVenta> CargarProductosParaLaVenta()
+        {
+            var dc = new CajaDataContext();
+            //using (var dc = new CajaDataContext())
+            //{
+
+                var cajaActual = AppHelper.ObtenerCajaActual();
+                var inventariados = dc.Inventario.Where(s => (s.AreaId == cajaActual.AreaId || s.Area.Comun)
+                                                        && s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
+                                                        && (cajaActual.SobreGiraInventario || s.Cantidad > 0)).OrderByDescending(s => s.Cantidad)
+                                         .Select(s => new ProductosParaVenta { Area = s.Area, AreaSolicitud = s.Area, Producto = s.Producto, Costo = s.Producto.PrecioCosto }).ToList();
+                ///////////////// OJO /////////////////
+                //var inventariados = dc.Producto.Where(s => s.ParaLaVenta)//                         .Select(s => new ProductosParaVenta { Area = Globales.NoCaja.Area, Producto = s, Costo = s.PrecioCosto}).ToList();
+                ///////////////////// OJO /////////////////
+
+                var compuestos = dc.ProductoArea.Where(s => (s.AreaId == cajaActual.AreaId || s.Area.Comun)
+                                                            && (!s.ProductoAreaCaja.Any() || s.ProductoAreaCaja.Any(c => c.CajaId == cajaActual.CajaId))
+                                                            && s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo).ToList()
+                                                     .Where(s => (cajaActual.SobreGiraInventario || s.Cantidad > 0)
+                                                                      && !inventariados.Exists(i => i.Producto.ProductoId == s.ProductoId && i.Area.AreaId == s.AreaId))
+                                                  .Select(s => new ProductosParaVenta { Area = s.Area, AreaSolicitud = s.AreaSolicitud, Producto = s.Producto, Costo = s.Costo }).ToList();
+
+                var noInventariados = dc.Producto.Where(s => s.ParaLaVenta && s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
+                                                                && s.NoInventariado && !s.ProductoArea.Any())
+                             .Select(s => new ProductosParaVenta { Area = cajaActual.Area, AreaSolicitud = cajaActual.Area, Producto = s, Costo = s.PrecioCosto }).ToList();
+
+                return inventariados.Union(compuestos).Union(noInventariados).ToList();
+            //}
+        }
+
+        /// <summary>
+        /// Devuelve si el padre de un producto esta usado en algun movimiento de un turno abierto
+        /// </summary>
+        /// <param name="dc"></param>
+        /// <param name="componenteId"></param>
+        /// <returns></returns>
+        public static bool EstaUsadoMiPadreEnturnoAbierto(CajaDataContext dc,  int componenteId)
+        {
+            foreach (var productoConformador in dc.ProductoConformador.Where(p => p.ComponenteId == componenteId))
+            {
+                return productoConformador.ProductoPadre.MovimientoDetalle.Any(s => s.Movimiento.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Activo) //verifico el producto
+                       || (productoConformador.ProductoPadre.ProductoConformador.Any() //verifico sus padres
+                            && EstaUsadoMiPadreEnturnoAbierto(dc, productoConformador.ProductoId));
+            }
+            return false;
+        }
+    }
+}

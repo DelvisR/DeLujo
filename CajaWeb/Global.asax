@@ -1,0 +1,1 @@
+<%@ Application Codebehind="Global.asax.cs" Inherits="CajaWeb.Global_asax" Language="C#" %>
