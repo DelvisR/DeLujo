@@ -11,10 +11,10 @@ namespace CajaComunWin.Controles
         public CajaPivotGridControl() : base() { }
         public CajaPivotGridControl(PivotGridViewInfoData viewInfoData) : base(viewInfoData) { }
 
-        protected override PivotGridViewInfoData CreateData()
-        {
-            return new CajaPivotGridViewInfoData(this);
-        }
+        //protected override PivotGridViewInfoData CreateData()
+        //{
+        //    return new CajaPivotGridViewInfoData(this);
+        //}
 
         public override void BeginInit()
         {
@@ -40,18 +40,18 @@ namespace CajaComunWin.Controles
         }
     }
 
-    public class CajaPivotGridViewInfoData : PivotGridViewInfoData
-    {
-        public CajaPivotGridViewInfoData() : base() { }
-        public CajaPivotGridViewInfoData(IViewInfoControl control) : base(control) { }
-        protected override PivotGridViewInfo CreateViewInfo()
-        {
-            return new CajaPivotGridViewInfo(this);
-        }
-    }
-    public class CajaPivotGridViewInfo : PivotGridViewInfo
-    {
-        public CajaPivotGridViewInfo(PivotGridViewInfoData data) : base(data) { }
-        public override bool IsPrefilterPanelVisible { get { return true; } }
-    }
+    //public class CajaPivotGridViewInfoData : PivotGridViewInfoData
+    //{
+    //    public CajaPivotGridViewInfoData() : base() { }
+    //    public CajaPivotGridViewInfoData(IViewInfoControl control) : base(control) { }
+    //    protected override PivotGridViewInfo CreateViewInfo()
+    //    {
+    //        return new CajaPivotGridViewInfo(this);
+    //    }
+    //}
+    //public class CajaPivotGridViewInfo : PivotGridViewInfo
+    //{
+    //    public CajaPivotGridViewInfo(PivotGridViewInfoData data) : base(data) { }
+    //    //public override bool IsPrefilterPanelVisible { get { return true; } }
+    //}
 }

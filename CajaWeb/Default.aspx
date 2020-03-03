@@ -338,7 +338,7 @@
                             <dx:SplitterPane Size="48">
                                 <ContentCollection>
                                     <dx:SplitterContentControl runat="server">
-                                        <dx:ASPxButton ID="AddValeASPxButton" runat="server" EnableTheming="False" EnableDefaultAppearance="False" EnableViewState="False" 
+                                        <dx:ASPxButton ID="AddValeASPxButton" runat="server" EnableTheming="False"  EnableViewState="False" 
                                             CssFilePath="Css/Appearance.css" ToolTip="Adicionar nuevo vale" AutoPostBack="False"
                                             OnClick="AddValeASPxButton_Click" UseSubmitBehavior="False">
                                             <Image>
@@ -869,7 +869,7 @@
             </dx:PopupControlContentControl>
         </ContentCollection>
     </dx:ASPxPopupControl>
-    <dx:ASPxPopupControl ID="DatosValePopup" runat="server" RenderMode="Lightweight" ClientInstanceName="datosValePopup" Modal="True" 
+    <dx:ASPxPopupControl ID="DatosValePopup" runat="server"  ClientInstanceName="datosValePopup" Modal="True" 
             HeaderText="" EnableViewState="False" EnableHotTrack="False" PopupHorizontalAlign="OutsideRight" PopupVerticalAlign="Below"
             EnableHierarchyRecreation="True" CloseAction="CloseButton" AllowDragging="True" PopupHorizontalOffset="-5" PopupVerticalOffset="-5">
             <ClientSideEvents PopUp="OnDatosValePoput" />

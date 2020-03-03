@@ -51,18 +51,12 @@ namespace Caja.Controles
     {
         public DLGridViewInfo(GridView gridView) : base(gridView) { }
 
-        public override int CalcRowHeight(Graphics graphics, int rowHandle, int min, int level, bool useCache, GridColumnsInfo columns)
+        public override int CalcRowHeight(Graphics graphics, int rowHandle, int rowVisibleIndex, int min, int level, bool useCache, GridColumnsInfo columns)
         {
-            return base.CalcRowHeight(graphics, rowHandle, MinRowHeight, level, useCache, columns);
+            return base.CalcRowHeight(graphics, rowHandle, rowVisibleIndex, MinRowHeight, level, useCache, columns);
         }
 
-        public override int MinRowHeight
-        {
-            get
-            {
-                return base.MinRowHeight - 2;
-            }
-        }
+        public override int MinRowHeight => base.MinRowHeight - 2;
     }
 
     public class DLGridViewInfoRegistrator : GridInfoRegistrator

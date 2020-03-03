@@ -29,9 +29,21 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ActivarLicencia));
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject1 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject2 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject3 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions4 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject13 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject14 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject15 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject16 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions5 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject17 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject18 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject19 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject20 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions6 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject21 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject22 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject23 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject24 = new DevExpress.Utils.SerializableAppearanceObject();
             this.label1 = new System.Windows.Forms.Label();
             this.CopyrightLabel = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
@@ -40,11 +52,11 @@
             this.label5 = new System.Windows.Forms.Label();
             this.FicheroButtonEdit = new DevExpress.XtraEditors.ButtonEdit();
             this.label4 = new System.Windows.Forms.Label();
-            this.NombreCentroLabel = new DevExpress.XtraEditors.TextEdit();
+            this.NombreCentroText = new DevExpress.XtraEditors.TextEdit();
             this.IdentificadorLabel = new DevExpress.XtraEditors.TextEdit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.FicheroButtonEdit.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NombreCentroLabel.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NombreCentroText.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.IdentificadorLabel.Properties)).BeginInit();
             this.SuspendLayout();
             // 
@@ -126,10 +138,12 @@
             this.FicheroButtonEdit.Name = "FicheroButtonEdit";
             this.FicheroButtonEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 10.5F);
             this.FicheroButtonEdit.Properties.Appearance.Options.UseFont = true;
+            editorButtonImageOptions4.Image = ((System.Drawing.Image)(resources.GetObject("editorButtonImageOptions4.Image")));
+            editorButtonImageOptions6.Image = ((System.Drawing.Image)(resources.GetObject("editorButtonImageOptions6.Image")));
             this.FicheroButtonEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, DevExpress.XtraEditors.ImageLocation.MiddleCenter, ((System.Drawing.Image)(resources.GetObject("FicheroButtonEdit.Properties.Buttons"))), new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject1, "Buscar Fichero de licencia en el disco", null, null, true),
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, false, true, false, DevExpress.XtraEditors.ImageLocation.MiddleCenter, null, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject2, "", null, null, true),
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, DevExpress.XtraEditors.ImageLocation.MiddleCenter, ((System.Drawing.Image)(resources.GetObject("FicheroButtonEdit.Properties.Buttons1"))), new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject3, "Validar fichero de licencia", null, null, true)});
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, editorButtonImageOptions4, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject13, serializableAppearanceObject14, serializableAppearanceObject15, serializableAppearanceObject16, "Buscar Fichero de licencia en el disco", null, null, DevExpress.Utils.ToolTipAnchor.Default),
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, false, true, false, editorButtonImageOptions5, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject17, serializableAppearanceObject18, serializableAppearanceObject19, serializableAppearanceObject20, "", null, null, DevExpress.Utils.ToolTipAnchor.Default),
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, editorButtonImageOptions6, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject21, serializableAppearanceObject22, serializableAppearanceObject23, serializableAppearanceObject24, "Validar fichero de licencia", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
             this.FicheroButtonEdit.Properties.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.FicheroButtonEdit_Properties_ButtonClick);
             this.FicheroButtonEdit.Size = new System.Drawing.Size(454, 38);
             this.FicheroButtonEdit.TabIndex = 8;
@@ -145,30 +159,29 @@
             this.label4.TabIndex = 9;
             this.label4.Text = "Seleccionar Licencia obtenida:";
             // 
-            // NombreCentroLabel
+            // NombreCentroText
             // 
-            this.NombreCentroLabel.EditValue = "";
-            this.NombreCentroLabel.Location = new System.Drawing.Point(163, 143);
-            this.NombreCentroLabel.Name = "NombreCentroLabel";
-            this.NombreCentroLabel.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
-            this.NombreCentroLabel.Properties.Appearance.Options.UseFont = true;
-            this.NombreCentroLabel.Properties.AutoHeight = false;
-            this.NombreCentroLabel.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            this.NombreCentroLabel.Properties.ReadOnly = true;
-            this.NombreCentroLabel.Size = new System.Drawing.Size(303, 30);
-            this.NombreCentroLabel.TabIndex = 11;
+            this.NombreCentroText.EditValue = "";
+            this.NombreCentroText.Location = new System.Drawing.Point(163, 148);
+            this.NombreCentroText.Name = "NombreCentroText";
+            this.NombreCentroText.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.NombreCentroText.Properties.Appearance.Options.UseFont = true;
+            this.NombreCentroText.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            this.NombreCentroText.Properties.MaxLength = 100;
+            this.NombreCentroText.Size = new System.Drawing.Size(303, 20);
+            this.NombreCentroText.TabIndex = 11;
             // 
             // IdentificadorLabel
             // 
             this.IdentificadorLabel.EditValue = "";
-            this.IdentificadorLabel.Location = new System.Drawing.Point(135, 167);
+            this.IdentificadorLabel.Location = new System.Drawing.Point(163, 167);
             this.IdentificadorLabel.Name = "IdentificadorLabel";
             this.IdentificadorLabel.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9F);
             this.IdentificadorLabel.Properties.Appearance.Options.UseFont = true;
             this.IdentificadorLabel.Properties.AutoHeight = false;
             this.IdentificadorLabel.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.IdentificadorLabel.Properties.ReadOnly = true;
-            this.IdentificadorLabel.Size = new System.Drawing.Size(331, 30);
+            this.IdentificadorLabel.Size = new System.Drawing.Size(303, 30);
             this.IdentificadorLabel.TabIndex = 12;
             // 
             // ActivarLicencia
@@ -177,7 +190,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(478, 335);
             this.Controls.Add(this.IdentificadorLabel);
-            this.Controls.Add(this.NombreCentroLabel);
+            this.Controls.Add(this.NombreCentroText);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.FicheroButtonEdit);
             this.Controls.Add(this.label5);
@@ -198,7 +211,7 @@
             this.Text = "Activar DᵉLujo";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.FicheroButtonEdit.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NombreCentroLabel.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NombreCentroText.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.IdentificadorLabel.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -215,7 +228,7 @@
         private System.Windows.Forms.Label label5;
         private DevExpress.XtraEditors.ButtonEdit FicheroButtonEdit;
         private System.Windows.Forms.Label label4;
-        private DevExpress.XtraEditors.TextEdit NombreCentroLabel;
+        private DevExpress.XtraEditors.TextEdit NombreCentroText;
         private DevExpress.XtraEditors.TextEdit IdentificadorLabel;
     }
 }

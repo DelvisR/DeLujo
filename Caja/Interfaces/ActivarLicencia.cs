@@ -21,11 +21,11 @@ namespace Caja.Interfaces
                 {
                     var moneda = dc.TipoMoneda.OrderBy(s => s.TipoMonedaId).FirstOrDefault() ?? new TipoMoneda { Nombre = "Peso", Abreviatura = "$", Foranea = false, FechaCreado = DateTime.Now, FechaModificado = DateTime.Now};
                     dc.TipoMoneda.InsertOnSubmit(moneda);
-                    conf = new Configuracion { NombreCentro = "Nombre del Centro", NombreRecargo = "Propina", CaminoSalva = @"C:\Salva", MovimientoVentaId = -1, TipoMoneda = moneda, FechaCreado = DateTime.Now, FechaModificado = DateTime.Now };
+                    conf = new Configuracion { NombreCentro = "<<Nombre del Centro>>", NombreRecargo = "Propina", CaminoSalva = @"C:\Salva", MovimientoVentaId = -1, TipoMoneda = moneda, FechaCreado = DateTime.Now, FechaModificado = DateTime.Now };
                     dc.Configuracion.InsertOnSubmit(conf);
                     dc.SubmitChanges();
                 }
-                NombreCentroLabel.Text = conf.NombreCentro;
+                NombreCentroText.Text = conf.NombreCentro;
                 IdentificadorLabel.Text = ManagerPcIdentifier.ServerValue();
             }
 

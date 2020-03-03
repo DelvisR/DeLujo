@@ -4,7 +4,7 @@ using System.Web.Routing;
 namespace CajaWeb {
 		public class Global_asax : System.Web.HttpApplication {
 			void Application_Start(object sender, EventArgs e) {
-				DevExpress.Web.ASPxClasses.ASPxWebControl.CallbackError += Application_Error;
+				DevExpress.Web.ASPxWebControl.CallbackError += Application_Error;
                 RouteTable.Routes.MapHubs();
 			}
 

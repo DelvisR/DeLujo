@@ -98,35 +98,35 @@ namespace Caja.Herramientas
 
         #region Otras
 
-        public static bool TieneLicencia()
-        {
-            var cadena = AppHelper.DevolverValorLicencia();
+        //public static bool TieneLicencia()
+        //{
+        //    var cadena = AppHelper.DevolverValorLicencia();
 
-            if (string.IsNullOrEmpty(cadena)) return false;
+        //    if (string.IsNullOrEmpty(cadena)) return false;
 
-            var configuraciones = cadena.Split('|'); //pcId, fecha, #Caja, seguridad, licencia
-            //var locDisco = ObtenerNoDisco();
-            var pcId = ManagerPcIdentifier.Value();
+        //    var configuraciones = cadena.Split('|'); //pcId, fecha, #Caja, seguridad, licencia
+        //    //var locDisco = ObtenerNoDisco();
+        //    var pcId = ManagerPcIdentifier.Value();
 
-            if (Encoding.UTF8.GetString(Convert.FromBase64String(configuraciones[0])) != pcId) return false;
+        //    if (Encoding.UTF8.GetString(Convert.FromBase64String(configuraciones[0])) != pcId) return false;
 
-            Globales.NoCajaPorDefecto = (byte)(configuraciones.Length > 2 && configuraciones[2] != "" ? Convert.ToByte(configuraciones[2]) : 0);
-            GlobalesComunes.ChequearSeguridad = configuraciones.Length <= 3 || configuraciones[3] == "" || Convert.ToBoolean(Convert.ToByte(configuraciones[3]));
-            GlobalesComunes.ChequearLicencia = configuraciones.Length <= 4 || configuraciones[4] == "" || Convert.ToBoolean(Convert.ToByte(configuraciones[4]));
+        //    Globales.NoCajaPorDefecto = (byte)(configuraciones.Length > 2 && configuraciones[2] != "" ? Convert.ToByte(configuraciones[2]) : 0);
+        //    GlobalesComunes.ChequearSeguridad = configuraciones.Length <= 3 || configuraciones[3] == "" || Convert.ToBoolean(Convert.ToByte(configuraciones[3]));
+        //    GlobalesComunes.ChequearLicencia = configuraciones.Length <= 4 || configuraciones[4] == "" || Convert.ToBoolean(Convert.ToByte(configuraciones[4]));
 
-            long fecha;
-            long.TryParse(configuraciones[1], out fecha);
-            var fecVencimiento = DateTime.FromBinary(fecha);
+        //    long fecha;
+        //    long.TryParse(configuraciones[1], out fecha);
+        //    var fecVencimiento = DateTime.FromBinary(fecha);
 
-            var fechaHoy = DateTime.Parse(DateTime.Now.Day + "/" + DateTime.Now.Month + "/" + DateTime.Now.Year).Date;
+        //    var fechaHoy = DateTime.Parse(DateTime.Now.Day + "/" + DateTime.Now.Month + "/" + DateTime.Now.Year).Date;
 
-            if (fechaHoy > fecVencimiento)
-            {
-                XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(),"Su Licencia Caducó. Contacte a su Distribuidor", "Información", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-            return true;
-        }
+        //    if (fechaHoy > fecVencimiento)
+        //    {
+        //        XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(),"Su Licencia Caducó. Contacte a su Distribuidor", "Información", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //        return false;
+        //    }
+        //    return true;
+        //}
 
         #endregion
 

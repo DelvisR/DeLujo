@@ -34,6 +34,7 @@ namespace Caja.Interfaces
             Telerik.WinControls.UI.GridViewComboBoxColumn gridViewComboBoxColumn1 = new Telerik.WinControls.UI.GridViewComboBoxColumn();
             Telerik.WinControls.UI.GridViewComboBoxColumn gridViewComboBoxColumn2 = new Telerik.WinControls.UI.GridViewComboBoxColumn();
             Telerik.WinControls.UI.GridViewDecimalColumn gridViewDecimalColumn1 = new Telerik.WinControls.UI.GridViewDecimalColumn();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition1 = new Telerik.WinControls.UI.TableViewDefinition();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Principal));
             this.MenugridViewTemplate = new Telerik.WinControls.UI.GridViewTemplate();
             this.CajaTitleBar = new Telerik.WinControls.UI.RadTitleBar();
@@ -46,9 +47,9 @@ namespace Caja.Interfaces
             this.CajaMenu = new Telerik.WinControls.UI.RadMenu();
             this.CajaToolTipController = new DevExpress.Utils.ToolTipController(this.components);
             this.CajaPrintingSystem = new DevExpress.XtraPrinting.PrintingSystem(this.components);
-            this.CajaPrintableComponentLink = new DevExpress.XtraPrinting.PrintableComponentLink(this.components);
             this.documentManager1 = new DevExpress.XtraBars.Docking2010.DocumentManager(this.components);
             this.CajaTabbedView = new DevExpress.XtraBars.Docking2010.Views.Tabbed.TabbedView(this.components);
+            this.CajaPrintableComponentLink = new DevExpress.XtraPrinting.PrintableComponentLink(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.MenugridViewTemplate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CajaTitleBar)).BeginInit();
             this.CajaTitleBar.SuspendLayout();
@@ -95,6 +96,7 @@ namespace Caja.Interfaces
             gridViewDecimalColumn1});
             this.MenugridViewTemplate.EnableAlternatingRowColor = true;
             this.MenugridViewTemplate.EnableGrouping = false;
+            this.MenugridViewTemplate.ViewDefinition = tableViewDefinition1;
             // 
             // CajaTitleBar
             // 
@@ -109,21 +111,12 @@ namespace Caja.Interfaces
             // 
             // 
             // 
-            this.CajaTitleBar.RootElement.AccessibleDescription = null;
-            this.CajaTitleBar.RootElement.AccessibleName = null;
-            this.CajaTitleBar.RootElement.Alignment = System.Drawing.ContentAlignment.BottomRight;
-            this.CajaTitleBar.RootElement.AngleTransform = 0F;
             this.CajaTitleBar.RootElement.ApplyShapeToControl = false;
             this.CajaTitleBar.RootElement.AutoSize = true;
             this.CajaTitleBar.RootElement.AutoSizeMode = Telerik.WinControls.RadAutoSizeMode.FitToAvailableSize;
             this.CajaTitleBar.RootElement.AutoToolTip = true;
-            this.CajaTitleBar.RootElement.FlipText = false;
-            this.CajaTitleBar.RootElement.Margin = new System.Windows.Forms.Padding(0);
             this.CajaTitleBar.RootElement.ShouldPaint = false;
             this.CajaTitleBar.RootElement.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
-            this.CajaTitleBar.RootElement.Text = null;
-            this.CajaTitleBar.RootElement.TextOrientation = System.Windows.Forms.Orientation.Horizontal;
-            this.CajaTitleBar.RootElement.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
             this.CajaTitleBar.Size = new System.Drawing.Size(1024, 54);
             this.CajaTitleBar.TabIndex = 1;
             this.CajaTitleBar.TabStop = false;
@@ -133,15 +126,20 @@ namespace Caja.Interfaces
             ((Telerik.WinControls.Primitives.BorderPrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(1))).TopColor = System.Drawing.Color.Transparent;
             ((Telerik.WinControls.Primitives.BorderPrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(1))).RightColor = System.Drawing.Color.Transparent;
             ((Telerik.WinControls.Primitives.BorderPrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(1))).BottomShadowColor = System.Drawing.Color.Transparent;
+            ((Telerik.WinControls.Primitives.BorderPrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(1))).SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.Default;
             ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(0))).ScaleSize = new System.Drawing.Size(80, 40);
-            ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(0))).Image = global::Caja.Properties.Resources.DeLujo;
+            ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(0))).Image = ((System.Drawing.Image)(resources.GetObject("resource.Image")));
             ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(0))).ImageScaling = Telerik.WinControls.Enumerations.ImageScaling.SizeToFit;
             ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(0))).AutoSize = true;
-            ((Telerik.WinControls.UI.RadImageButtonElement)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(0))).Image = global::Caja.Properties.Resources.minimizar;
+            ((Telerik.WinControls.UI.RadImageButtonElement)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(1))).Visibility = Telerik.WinControls.ElementVisibility.Visible;
+            ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(1).GetChildAt(1).GetChildAt(0))).Image = ((System.Drawing.Image)(resources.GetObject("resource.Image1")));
             ((Telerik.WinControls.UI.RadImageButtonElement)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(2))).Visibility = Telerik.WinControls.ElementVisibility.Collapsed;
-            ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(2).GetChildAt(1).GetChildAt(0))).Visibility = Telerik.WinControls.ElementVisibility.Visible;
-            ((Telerik.WinControls.Primitives.TextPrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(2))).TextWrap = true;
-            ((Telerik.WinControls.Primitives.TextPrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(2))).Font = new System.Drawing.Font("Segoe UI", 15F);
+            ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(2).GetChildAt(1).GetChildAt(0))).Visibility = Telerik.WinControls.ElementVisibility.Hidden;
+            ((Telerik.WinControls.UI.RadImageButtonElement)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(3))).Visibility = Telerik.WinControls.ElementVisibility.Collapsed;
+            ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(3).GetChildAt(1).GetChildAt(0))).Visibility = Telerik.WinControls.ElementVisibility.Hidden;
+            ((Telerik.WinControls.Primitives.TitleBarTextPrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(2))).TextWrap = true;
+            ((Telerik.WinControls.Primitives.TitleBarTextPrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(2))).LineLimit = true;
+            ((Telerik.WinControls.Primitives.TitleBarTextPrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(2))).Font = new System.Drawing.Font("Segoe UI", 15F);
             // 
             // radButtonSalir
             // 
@@ -160,6 +158,10 @@ namespace Caja.Interfaces
             this.radButtonSalir.Click += new System.EventHandler(this.radButtonSalir_Click);
             ((Telerik.WinControls.UI.RadButtonElement)(this.radButtonSalir.GetChildAt(0))).Text = "&Salir";
             ((Telerik.WinControls.Primitives.BorderPrimitive)(this.radButtonSalir.GetChildAt(0).GetChildAt(2))).Visibility = Telerik.WinControls.ElementVisibility.Hidden;
+            // 
+            // CajaEllipseShape
+            // 
+            this.CajaEllipseShape.IsRightToLeft = false;
             // 
             // CajaLabel
             // 
@@ -234,12 +236,6 @@ namespace Caja.Interfaces
             this.CajaPrintingSystem.Links.AddRange(new object[] {
             this.CajaPrintableComponentLink});
             // 
-            // CajaPrintableComponentLink
-            // 
-            this.CajaPrintableComponentLink.Margins = new System.Drawing.Printing.Margins(100, 40, 70, 60);
-            this.CajaPrintableComponentLink.PageHeaderFooter = new DevExpress.XtraPrinting.PageHeaderFooter(new DevExpress.XtraPrinting.PageHeaderArea(new string[0], new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0))), DevExpress.XtraPrinting.BrickAlignment.Near), new DevExpress.XtraPrinting.PageFooterArea(new string[0], new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))), DevExpress.XtraPrinting.BrickAlignment.Near));
-            this.CajaPrintableComponentLink.PrintingSystemBase = this.CajaPrintingSystem;
-            // 
             // documentManager1
             // 
             this.documentManager1.MdiParent = this;
@@ -253,6 +249,12 @@ namespace Caja.Interfaces
             this.CajaTabbedView.DocumentGroupProperties.ShowDocumentSelectorButton = false;
             this.CajaTabbedView.DocumentProperties.AllowDock = false;
             this.CajaTabbedView.DocumentProperties.AllowFloat = false;
+            // 
+            // CajaPrintableComponentLink
+            // 
+            this.CajaPrintableComponentLink.Margins = new System.Drawing.Printing.Margins(100, 40, 70, 60);
+            this.CajaPrintableComponentLink.PageHeaderFooter = new DevExpress.XtraPrinting.PageHeaderFooter(new DevExpress.XtraPrinting.PageHeaderArea(new string[0], new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0))), DevExpress.XtraPrinting.BrickAlignment.Near), new DevExpress.XtraPrinting.PageFooterArea(new string[0], new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))), DevExpress.XtraPrinting.BrickAlignment.Near));
+            this.CajaPrintableComponentLink.PrintingSystemBase = this.CajaPrintingSystem;
             // 
             // Principal
             // 

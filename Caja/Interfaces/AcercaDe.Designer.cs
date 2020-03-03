@@ -100,7 +100,6 @@
             this.radLabelProductName.Size = new System.Drawing.Size(100, 17);
             this.radLabelProductName.TabIndex = 19;
             this.radLabelProductName.Text = "Product Name";
-            this.radLabelProductName.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // radLabelVersion
             // 
@@ -116,7 +115,6 @@
             this.radLabelVersion.Size = new System.Drawing.Size(44, 17);
             this.radLabelVersion.TabIndex = 0;
             this.radLabelVersion.Text = "Version";
-            this.radLabelVersion.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // radLabelCopyright
             // 
@@ -132,7 +130,6 @@
             this.radLabelCopyright.Size = new System.Drawing.Size(56, 17);
             this.radLabelCopyright.TabIndex = 21;
             this.radLabelCopyright.Text = "Copyright";
-            this.radLabelCopyright.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // radLabelCompanyName
             // 
@@ -148,7 +145,6 @@
             this.radLabelCompanyName.Size = new System.Drawing.Size(87, 17);
             this.radLabelCompanyName.TabIndex = 22;
             this.radLabelCompanyName.Text = "Company Name";
-            this.radLabelCompanyName.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // okRadButton
             // 

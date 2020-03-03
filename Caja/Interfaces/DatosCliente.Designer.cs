@@ -29,12 +29,14 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition1 = new Telerik.WinControls.UI.TableViewDefinition();
             Telerik.WinControls.UI.GridViewDecimalColumn gridViewDecimalColumn1 = new Telerik.WinControls.UI.GridViewDecimalColumn();
             Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn1 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
             Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn2 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
             Telerik.WinControls.UI.GridViewDecimalColumn gridViewDecimalColumn2 = new Telerik.WinControls.UI.GridViewDecimalColumn();
             Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn3 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
             Telerik.WinControls.Data.FilterDescriptor filterDescriptor1 = new Telerik.WinControls.Data.FilterDescriptor();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition2 = new Telerik.WinControls.UI.TableViewDefinition();
             this.CancelarButton = new Telerik.WinControls.UI.RadButton();
             this.AceptarButton = new Telerik.WinControls.UI.RadButton();
             this.NotasTextBox = new Telerik.WinControls.UI.RadTextBox();
@@ -159,6 +161,10 @@
             this.NestedRadGridView.ForeColor = System.Drawing.SystemColors.ControlText;
             this.NestedRadGridView.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.NestedRadGridView.Location = new System.Drawing.Point(0, 0);
+            // 
+            // 
+            // 
+            this.NestedRadGridView.MasterTemplate.ViewDefinition = tableViewDefinition1;
             this.NestedRadGridView.Name = "NestedRadGridView";
             this.NestedRadGridView.ReadOnly = true;
             this.NestedRadGridView.ShowGroupPanel = false;
@@ -168,6 +174,7 @@
             // ClienteMultiColumnComboBox
             // 
             this.ClienteMultiColumnComboBox.AutoFilter = true;
+            this.ClienteMultiColumnComboBox.AutoSize = false;
             this.ClienteMultiColumnComboBox.AutoSizeDropDownHeight = true;
             this.ClienteMultiColumnComboBox.AutoSizeDropDownToBestFit = true;
             this.ClienteMultiColumnComboBox.DataSource = this.clienteBindingSource;
@@ -235,6 +242,7 @@
             filterDescriptor1});
             this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.ShowFilteringRow = false;
             this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.ShowRowHeaderColumn = false;
+            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.ViewDefinition = tableViewDefinition2;
             this.ClienteMultiColumnComboBox.EditorControl.Name = "NestedRadGridView";
             this.ClienteMultiColumnComboBox.EditorControl.ReadOnly = true;
             this.ClienteMultiColumnComboBox.EditorControl.RightToLeft = System.Windows.Forms.RightToLeft.No;
@@ -246,17 +254,16 @@
             this.ClienteMultiColumnComboBox.Size = new System.Drawing.Size(312, 32);
             this.ClienteMultiColumnComboBox.TabIndex = 2;
             this.ClienteMultiColumnComboBox.TabStop = false;
+            this.ClienteMultiColumnComboBox.Text = "12354";
             this.ClienteMultiColumnComboBox.ThemeName = "TelerikMetroTouch";
             this.ClienteMultiColumnComboBox.ValueMember = "ClienteSuministradorId";
             this.ClienteMultiColumnComboBox.ToolTipTextNeeded += new Telerik.WinControls.ToolTipTextNeededEventHandler(this.ClienteMultiColumnComboBox_ToolTipTextNeeded);
-            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0))).Text = "";
-            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0))).ForeColor = System.Drawing.Color.Black;
-            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0))).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
-            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0))).Font = new System.Drawing.Font("Segoe UI", 14F);
-            ((Telerik.WinControls.UI.RadTextBoxItem)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0).GetChildAt(0))).BackColor = System.Drawing.Color.White;
-            ((Telerik.WinControls.Primitives.FillPrimitive)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0).GetChildAt(1))).BackColor = System.Drawing.Color.White;
-            ((Telerik.WinControls.Primitives.BorderPrimitive)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0).GetChildAt(2))).ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(189)))), ((int)(((byte)(232)))));
-            ((Telerik.WinControls.Primitives.BorderPrimitive)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0).GetChildAt(2))).BackColor = System.Drawing.Color.White;
+            ((Telerik.WinControls.Primitives.FillPrimitive)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(0))).BackColor = System.Drawing.Color.White;
+            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(1))).Text = "12354";
+            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(1))).BackColor = System.Drawing.Color.White;
+            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(1))).Font = new System.Drawing.Font("Segoe UI", 14F);
+            ((Telerik.WinControls.UI.RadTextBoxItem)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(0))).BackColor = System.Drawing.Color.White;
+            ((Telerik.WinControls.Primitives.FillPrimitive)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(1))).BackColor = System.Drawing.Color.White;
             // 
             // clienteBindingSource
             // 
@@ -291,6 +298,7 @@
             // 
             // roundRectShape1
             // 
+            this.roundRectShape1.IsRightToLeft = false;
             this.roundRectShape1.Radius = 30;
             // 
             // radLabel4

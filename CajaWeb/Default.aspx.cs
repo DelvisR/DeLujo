@@ -7,9 +7,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using CajaComun;
 using CajaComun.Datos;
-using DevExpress.Web.ASPxCallback;
-using DevExpress.Web.ASPxClasses;
-using DevExpress.Web.ASPxGridView;
+using DevExpress.Web;
 using Telerik.Web.UI;
 
 namespace CajaWeb

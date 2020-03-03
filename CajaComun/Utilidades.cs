@@ -88,15 +88,15 @@ namespace CajaComun
             return IsWeb() ? (Caja)HttpContext.Current.Session["CajaActual"] : GlobalesComunes.CajaActual;
         }
 
-        public static bool ChequearLicencia()
-        {
-            return !IsWeb() && GlobalesComunes.ChequearLicencia;
-        }
+        //public static bool ChequearLicencia()
+        //{
+        //    return !IsWeb() && GlobalesComunes.ChequearLicencia;
+        //}
 
-        public static bool ChequearSeguridad()
-        {
-            return !IsWeb() && GlobalesComunes.ChequearSeguridad;
-        }
+        //public static bool ChequearSeguridad()
+        //{
+        //    return !IsWeb() && GlobalesComunes.ChequearSeguridad;
+        //}
 
         public static DateTime ObtenerFechaServerSql(DataContext dc = null)
         {

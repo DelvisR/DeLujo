@@ -303,13 +303,13 @@ namespace CajaComun
 
     public static class GlobalesComunes
     {
-        public static bool ChequearSeguridad { get; set; }
-        public static bool ChequearLicencia { get; set; }
+        //public static bool ChequearSeguridad { get; set; }
+        //public static bool ChequearLicencia { get; set; }
 
         public static Usuario UsuarioActual 
         {
             get { return _usuarioActual ?? new CajaDataContext().Usuario.FirstOrDefault(s=>s.UsuarioId == 0); }
-            set { _usuarioActual = value; }
+            set => _usuarioActual = value;
         }
 
         public static Turno TurnoActual { get; set; }
@@ -321,8 +321,8 @@ namespace CajaComun
 
         public static string SqlServer
         {
-            get { return String.IsNullOrEmpty(_sqlServer) ? @".\SQLEXPRESS" : _sqlServer; }
-            set { _sqlServer = value; }
+            get => string.IsNullOrEmpty(_sqlServer) ? @"." : _sqlServer;
+            set => _sqlServer = value;
         }
     }
 

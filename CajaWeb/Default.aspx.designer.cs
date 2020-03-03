@@ -73,7 +73,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxCallback.ASPxCallback CajaASPxCallback;
+        protected global::DevExpress.Web.ASPxCallback CajaASPxCallback;
         
         /// <summary>
         /// RadNotificationControl control.
@@ -100,7 +100,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxSplitter.ASPxSplitter cajaASPxSplitter;
+        protected global::DevExpress.Web.ASPxSplitter cajaASPxSplitter;
         
         /// <summary>
         /// AddValeASPxButton control.
@@ -109,7 +109,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton AddValeASPxButton;
+        protected global::DevExpress.Web.ASPxButton AddValeASPxButton;
         
         /// <summary>
         /// ValesRadTabStrip control.
@@ -136,7 +136,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxGridView.ASPxGridView VentaGridView;
+        protected global::DevExpress.Web.ASPxGridView VentaGridView;
         
         /// <summary>
         /// b7 control.
@@ -145,7 +145,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton b7;
+        protected global::DevExpress.Web.ASPxButton b7;
         
         /// <summary>
         /// b8 control.
@@ -154,7 +154,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton b8;
+        protected global::DevExpress.Web.ASPxButton b8;
         
         /// <summary>
         /// b9 control.
@@ -163,7 +163,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton b9;
+        protected global::DevExpress.Web.ASPxButton b9;
         
         /// <summary>
         /// bPLU control.
@@ -172,7 +172,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton bPLU;
+        protected global::DevExpress.Web.ASPxButton bPLU;
         
         /// <summary>
         /// b4 control.
@@ -181,7 +181,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton b4;
+        protected global::DevExpress.Web.ASPxButton b4;
         
         /// <summary>
         /// b5 control.
@@ -190,7 +190,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton b5;
+        protected global::DevExpress.Web.ASPxButton b5;
         
         /// <summary>
         /// b6 control.
@@ -199,7 +199,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton b6;
+        protected global::DevExpress.Web.ASPxButton b6;
         
         /// <summary>
         /// bMENOS control.
@@ -208,7 +208,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton bMENOS;
+        protected global::DevExpress.Web.ASPxButton bMENOS;
         
         /// <summary>
         /// bPOR control.
@@ -217,7 +217,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton bPOR;
+        protected global::DevExpress.Web.ASPxButton bPOR;
         
         /// <summary>
         /// b1 control.
@@ -226,7 +226,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton b1;
+        protected global::DevExpress.Web.ASPxButton b1;
         
         /// <summary>
         /// b2 control.
@@ -235,7 +235,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton b2;
+        protected global::DevExpress.Web.ASPxButton b2;
         
         /// <summary>
         /// b3 control.
@@ -244,7 +244,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton b3;
+        protected global::DevExpress.Web.ASPxButton b3;
         
         /// <summary>
         /// bBACKSPACE control.
@@ -253,7 +253,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton bBACKSPACE;
+        protected global::DevExpress.Web.ASPxButton bBACKSPACE;
         
         /// <summary>
         /// bCL control.
@@ -262,7 +262,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton bCL;
+        protected global::DevExpress.Web.ASPxButton bCL;
         
         /// <summary>
         /// b0 control.
@@ -271,7 +271,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton b0;
+        protected global::DevExpress.Web.ASPxButton b0;
         
         /// <summary>
         /// b00 control.
@@ -280,7 +280,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton b00;
+        protected global::DevExpress.Web.ASPxButton b00;
         
         /// <summary>
         /// bCOMA control.
@@ -289,7 +289,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton bCOMA;
+        protected global::DevExpress.Web.ASPxButton bCOMA;
         
         /// <summary>
         /// bCASH control.
@@ -298,7 +298,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton bCASH;
+        protected global::DevExpress.Web.ASPxButton bCASH;
         
         /// <summary>
         /// TotalACobrarLabel control.
@@ -307,7 +307,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel TotalACobrarLabel;
+        protected global::DevExpress.Web.ASPxLabel TotalACobrarLabel;
         
         /// <summary>
         /// ReImprimirButton control.
@@ -343,7 +343,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxSpinEdit CantidadASPxSpinEdit;
+        protected global::DevExpress.Web.ASPxSpinEdit CantidadASPxSpinEdit;
         
         /// <summary>
         /// ProductoGridLookup control.
@@ -352,7 +352,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxGridLookup.ASPxGridLookup ProductoGridLookup;
+        protected global::DevExpress.Web.ASPxGridLookup ProductoGridLookup;
         
         /// <summary>
         /// CategoriasImageSlider control.
@@ -361,7 +361,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxImageSlider.ASPxImageSlider CategoriasImageSlider;
+        protected global::DevExpress.Web.ASPxImageSlider CategoriasImageSlider;
         
         /// <summary>
         /// TileSplitterContentControl control.
@@ -370,7 +370,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxSplitter.SplitterContentControl TileSplitterContentControl;
+        protected global::DevExpress.Web.SplitterContentControl TileSplitterContentControl;
         
         /// <summary>
         /// pcCobrar control.
@@ -379,7 +379,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxPopupControl.ASPxPopupControl pcCobrar;
+        protected global::DevExpress.Web.ASPxPopupControl pcCobrar;
         
         /// <summary>
         /// lblDescuento control.
@@ -388,7 +388,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel lblDescuento;
+        protected global::DevExpress.Web.ASPxLabel lblDescuento;
         
         /// <summary>
         /// tbDescuento control.
@@ -397,7 +397,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxSpinEdit tbDescuento;
+        protected global::DevExpress.Web.ASPxSpinEdit tbDescuento;
         
         /// <summary>
         /// lblACobrar control.
@@ -406,7 +406,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel lblACobrar;
+        protected global::DevExpress.Web.ASPxLabel lblACobrar;
         
         /// <summary>
         /// tbACobrar control.
@@ -415,7 +415,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxTextBox tbACobrar;
+        protected global::DevExpress.Web.ASPxTextBox tbACobrar;
         
         /// <summary>
         /// lblConvertido control.
@@ -424,7 +424,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel lblConvertido;
+        protected global::DevExpress.Web.ASPxLabel lblConvertido;
         
         /// <summary>
         /// tbConvertido control.
@@ -433,7 +433,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxTextBox tbConvertido;
+        protected global::DevExpress.Web.ASPxTextBox tbConvertido;
         
         /// <summary>
         /// lblPagoCon control.
@@ -442,7 +442,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel lblPagoCon;
+        protected global::DevExpress.Web.ASPxLabel lblPagoCon;
         
         /// <summary>
         /// tbPagoCon control.
@@ -451,7 +451,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxSpinEdit tbPagoCon;
+        protected global::DevExpress.Web.ASPxSpinEdit tbPagoCon;
         
         /// <summary>
         /// lblCambio control.
@@ -460,7 +460,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel lblCambio;
+        protected global::DevExpress.Web.ASPxLabel lblCambio;
         
         /// <summary>
         /// tbCambio control.
@@ -469,7 +469,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxTextBox tbCambio;
+        protected global::DevExpress.Web.ASPxTextBox tbCambio;
         
         /// <summary>
         /// btCobrar control.
@@ -478,7 +478,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton btCobrar;
+        protected global::DevExpress.Web.ASPxButton btCobrar;
         
         /// <summary>
         /// btCancelar control.
@@ -487,7 +487,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton btCancelar;
+        protected global::DevExpress.Web.ASPxButton btCancelar;
         
         /// <summary>
         /// DatosValePopup control.
@@ -496,7 +496,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxPopupControl.ASPxPopupControl DatosValePopup;
+        protected global::DevExpress.Web.ASPxPopupControl DatosValePopup;
         
         /// <summary>
         /// lbTipoMov control.
@@ -505,7 +505,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel lbTipoMov;
+        protected global::DevExpress.Web.ASPxLabel lbTipoMov;
         
         /// <summary>
         /// CmbTipoMov control.
@@ -514,7 +514,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxComboBox CmbTipoMov;
+        protected global::DevExpress.Web.ASPxComboBox CmbTipoMov;
         
         /// <summary>
         /// TipoMovimientoLinqDataSource control.
@@ -532,7 +532,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel lbVale;
+        protected global::DevExpress.Web.ASPxLabel lbVale;
         
         /// <summary>
         /// tbVale control.
@@ -541,7 +541,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxTextBox tbVale;
+        protected global::DevExpress.Web.ASPxTextBox tbVale;
         
         /// <summary>
         /// lblNota control.
@@ -550,7 +550,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel lblNota;
+        protected global::DevExpress.Web.ASPxLabel lblNota;
         
         /// <summary>
         /// tbNotas control.
@@ -559,7 +559,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxMemo tbNotas;
+        protected global::DevExpress.Web.ASPxMemo tbNotas;
         
         /// <summary>
         /// btOK control.
@@ -568,7 +568,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton btOK;
+        protected global::DevExpress.Web.ASPxButton btOK;
         
         /// <summary>
         /// hfCallbackCommandName control.

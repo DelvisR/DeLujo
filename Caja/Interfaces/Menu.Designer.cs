@@ -215,7 +215,7 @@
             this.TurnoRepositoryItemLookUpEdit});
             this.MenuTreeList.Size = new System.Drawing.Size(1047, 364);
             this.MenuTreeList.TabIndex = 0;
-            this.MenuTreeList.AfterDragNode += new DevExpress.XtraTreeList.NodeEventHandler(this.MenuTreeList_AfterDragNode);
+            this.MenuTreeList.AfterDragNode += this.MenuTreeList_AfterDragNode;
             this.MenuTreeList.PopupMenuShowing += new DevExpress.XtraTreeList.PopupMenuShowingEventHandler(this.MenuTreeList_PopupMenuShowing);
             this.MenuTreeList.CellValueChanged += new DevExpress.XtraTreeList.CellValueChangedEventHandler(this.MenuTreeList_CellValueChanged);
             this.MenuTreeList.NodesReloaded += new System.EventHandler(this.MenuTreeList_NodesReloaded);

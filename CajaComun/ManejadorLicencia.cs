@@ -34,7 +34,7 @@ namespace CajaComun
             throw new Exception("El fichero de licencia está dañado o no se pudo cargar por problemas de permisos.");
         }
 
-        public static string ChequearParametrosDeLicencia(Configuracion entConfig, Serial serial)
+        public static string ChequearParametrosDeLicencia(/*Configuracion entConfig, */Serial serial)
         {
             try
             {
@@ -105,13 +105,13 @@ namespace CajaComun
                 {
                     try
                     {
-                        Logger.Error(string.Format("La licencia proporcionada es válida a partir de la fecha {0}.", serial.StartDate.ToShortDateString()));
+                        Logger.Error($"La licencia proporcionada es válida a partir de la fecha {serial.StartDate.ToShortDateString()}.");
                     }
                     catch (Exception)
                     {
                         //Problemas con Logger
                     }
-                    return string.Format("La licencia proporcionada es válida a partir de la fecha {0}.", serial.StartDate.ToShortDateString());
+                    return $"La licencia proporcionada es válida a partir de la fecha {serial.StartDate.ToShortDateString()}.";
                 }
 
                 // Chequeando si no ha expirado.
@@ -126,26 +126,26 @@ namespace CajaComun
                     {
                         try
                         {
-                            Logger.Error(string.Format("La licencia proporcionada está a menos de dos meses de expirar, solo le restan ({0}) días para entrar en el tiempo de prórroga concidere obtener una nueva.", diasFinalizar));
+                            Logger.Error($"La licencia proporcionada está a menos de dos meses de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga concidere obtener una nueva.");
                         }
                         catch (Exception)
                         {
                             //Problemas con Logger
                         }
-                        return string.Format("La licencia proporcionada está a menos de dos meses de expirar, solo le restan ({0}) días para entrar en el tiempo de prórroga concidere obtener una nueva.", diasFinalizar);
+                        return $"La licencia proporcionada está a menos de dos meses de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga concidere obtener una nueva.";
                     }
                     
                     if (diasFinalizar >= 1 && diasFinalizar < 30)
                     {
                         try
                         {
-                            Logger.Error(string.Format("La licencia proporcionada está a menos de un mes de expirar, solo le restan ({0}) días para entrar en el tiempo de prórroga concidere obtener una nueva.", diasFinalizar));
+                            Logger.Error($"La licencia proporcionada está a menos de un mes de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga concidere obtener una nueva.");
                         }
                         catch (Exception)
                         {
                             //Problemas con Logger
                         }
-                        return string.Format("La licencia proporcionada está a menos de un mes de expirar, solo le restan ({0}) días para entrar en el tiempo de prórroga concidere obtener una nueva.", diasFinalizar);
+                        return $"La licencia proporcionada está a menos de un mes de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga concidere obtener una nueva.";
                     }
 
                     var prorroga = annosValida.AddDays(serial.ExtentionDays).Date;
@@ -154,8 +154,8 @@ namespace CajaComun
 
                     // Chequeando que la licencia sea de prueba
                     var mensaje = serial.Years == 0
-                            ? string.Format("La licencia que esta utilizando es de prueba y solo le restan ({0}) días para inhabilitar el Sistema.", prorroga.Subtract(currentDate).Days)
-                            : string.Format("La licencia proporcionada ha expirado, actualmente se encuentra en su período de prórroga y solo le restan ({0}) días para inhabilitar el Sistema.", prorroga.Subtract(currentDate).Days);
+                            ? $"La licencia que esta utilizando es de prueba y solo le restan ({prorroga.Subtract(currentDate).Days}) días para inhabilitar el Sistema."
+                        : $"La licencia proporcionada ha expirado, actualmente se encuentra en su período de prórroga y solo le restan ({prorroga.Subtract(currentDate).Days}) días para inhabilitar el Sistema.";
                     try
                     {
                         Logger.Error(string.Format(mensaje, prorroga.Subtract(currentDate).Days));
@@ -186,7 +186,7 @@ namespace CajaComun
                 {
                     //Problemas con Logger
                 }
-                throw new Exception("Error tratando de chequear los datos de la licencia.");
+                throw new Exception("Error tratando de chequear los datos de la licencia.", ex);
             }
         }
 
@@ -246,25 +246,25 @@ namespace CajaComun
                         return false;
                     }
 
-                    // Obteniendo los datos de la entidad actual.
-                    var entConfig = dc.Configuracion.FirstOrDefault();
-                    if (entConfig == null)
-                    {
-                        try
-                        {
-                            Logger.Error("No existe configuración en su entidad. Contacte a su informático.");
-                        }
-                        catch (Exception)
-                        {
-                            //Problemas con Logger
-                        }
+                    //// Obteniendo los datos de la entidad actual.
+                    //var entConfig = dc.Configuracion.FirstOrDefault();
+                    //if (entConfig == null)
+                    //{
+                    //    try
+                    //    {
+                    //        Logger.Error("No existe configuración en su entidad. Contacte a su informático.");
+                    //    }
+                    //    catch (Exception)
+                    //    {
+                    //        //Problemas con Logger
+                    //    }
 
-                        throw new Exception("No existe configuración en su entidad. Contacte a su informático.");
-                    }
+                    //    throw new Exception("No existe configuración en su entidad. Contacte a su informático.");
+                    //}
 
                     try
                     {
-                        var estadoLicencia = ChequearParametrosDeLicencia(entConfig, serial);
+                        var estadoLicencia = ChequearParametrosDeLicencia(/*entConfig,*/ serial);
 
                         if (!string.IsNullOrEmpty(estadoLicencia) && !estadoLicencia.Contains("prórroga") &&
                             !estadoLicencia.Contains("prueba"))
@@ -446,25 +446,25 @@ namespace CajaComun
                         return "El fichero de licencia proporcionado está dañado o no es correcto.";
                     }
 
-                    // Obteniendo los datos de la entidad actual.
-                    var entConfig = dc.Configuracion.FirstOrDefault();
-                    if (entConfig == null)
-                    {
-                        try
-                        {
-                            Logger.Error("No existe configuración en su entidad. Contacte a su informático.");
-                        }
-                        catch (Exception)
-                        {
-                            //Problemas con Logger
-                        }
+                    //// Obteniendo los datos de la entidad actual.
+                    //var entConfig = dc.Configuracion.FirstOrDefault();
+                    //if (entConfig == null)
+                    //{
+                    //    try
+                    //    {
+                    //        Logger.Error("No existe configuración en su entidad. Contacte a su informático.");
+                    //    }
+                    //    catch (Exception)
+                    //    {
+                    //        //Problemas con Logger
+                    //    }
 
-                        return "No existe configuración en su entidad. Contacte a su informático.";
-                    }
+                    //    return "No existe configuración en su entidad. Contacte a su informático.";
+                    //}
 
                     try
                     {
-                        var estadoLicencia = ChequearParametrosDeLicencia(entConfig, serial);
+                        var estadoLicencia = ChequearParametrosDeLicencia(/*entConfig,*/ serial);
 
                         if (!string.IsNullOrEmpty(estadoLicencia) && !estadoLicencia.Contains("prórroga") && !estadoLicencia.Contains("prueba")) return estadoLicencia;
 

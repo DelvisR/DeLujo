@@ -38,8 +38,13 @@ namespace Caja.Interfaces
             Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn3 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
             Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn4 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
             Telerik.WinControls.Data.FilterDescriptor filterDescriptor1 = new Telerik.WinControls.Data.FilterDescriptor();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition1 = new Telerik.WinControls.UI.TableViewDefinition();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Venta));
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions1 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
             DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject1 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject2 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject3 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject4 = new DevExpress.Utils.SerializableAppearanceObject();
             this.breezeThemeCaja = new Telerik.WinControls.Themes.BreezeTheme();
             this.telerikMetroBlueThemeCaja = new Telerik.WinControls.Themes.TelerikMetroBlueTheme();
             this.visualStudio2012LightThemeCaja = new Telerik.WinControls.Themes.VisualStudio2012LightTheme();
@@ -168,6 +173,10 @@ namespace Caja.Interfaces
             this.radPanel4.SuspendLayout();
             this.SuspendLayout();
             // 
+            // CajaellipseShape
+            // 
+            this.CajaellipseShape.IsRightToLeft = false;
+            // 
             // CobrarLabel
             // 
             this.CobrarLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
@@ -212,6 +221,7 @@ namespace Caja.Interfaces
             // 
             // ProductoMultiColumnComboBox
             // 
+            this.ProductoMultiColumnComboBox.AutoSize = false;
             this.ProductoMultiColumnComboBox.AutoSizeDropDownHeight = true;
             this.ProductoMultiColumnComboBox.AutoSizeDropDownToBestFit = true;
             this.ProductoMultiColumnComboBox.DataSource = this.productoBindingSource;
@@ -222,7 +232,7 @@ namespace Caja.Interfaces
             this.ProductoMultiColumnComboBox.EditorControl.BackColor = System.Drawing.SystemColors.Window;
             this.ProductoMultiColumnComboBox.EditorControl.Cursor = System.Windows.Forms.Cursors.Default;
             this.ProductoMultiColumnComboBox.EditorControl.EnableTheming = false;
-            this.ProductoMultiColumnComboBox.EditorControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.ProductoMultiColumnComboBox.EditorControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
             this.ProductoMultiColumnComboBox.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText;
             this.ProductoMultiColumnComboBox.EditorControl.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.ProductoMultiColumnComboBox.EditorControl.Location = new System.Drawing.Point(0, 0);
@@ -287,13 +297,14 @@ namespace Caja.Interfaces
             filterDescriptor1});
             this.ProductoMultiColumnComboBox.EditorControl.MasterTemplate.ShowFilteringRow = false;
             this.ProductoMultiColumnComboBox.EditorControl.MasterTemplate.ShowRowHeaderColumn = false;
+            this.ProductoMultiColumnComboBox.EditorControl.MasterTemplate.ViewDefinition = tableViewDefinition1;
             this.ProductoMultiColumnComboBox.EditorControl.Name = "NestedRadGridView";
             this.ProductoMultiColumnComboBox.EditorControl.ReadOnly = true;
             this.ProductoMultiColumnComboBox.EditorControl.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.ProductoMultiColumnComboBox.EditorControl.ShowGroupPanel = false;
             this.ProductoMultiColumnComboBox.EditorControl.Size = new System.Drawing.Size(240, 150);
             this.ProductoMultiColumnComboBox.EditorControl.TabIndex = 0;
-            this.ProductoMultiColumnComboBox.Font = new System.Drawing.Font("Segoe UI", 18F);
+            this.ProductoMultiColumnComboBox.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ProductoMultiColumnComboBox.Location = new System.Drawing.Point(154, 3);
             this.ProductoMultiColumnComboBox.Name = "ProductoMultiColumnComboBox";
             this.ProductoMultiColumnComboBox.Size = new System.Drawing.Size(246, 50);
@@ -306,10 +317,9 @@ namespace Caja.Interfaces
             this.ProductoMultiColumnComboBox.ToolTipTextNeeded += new Telerik.WinControls.ToolTipTextNeededEventHandler(this.ProductoMultiColumnComboBox_ToolTipTextNeeded);
             this.ProductoMultiColumnComboBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.ProductoMultiColumnComboBox_KeyDown);
             this.ProductoMultiColumnComboBox.KeyUp += new System.Windows.Forms.KeyEventHandler(this.ProductoMultiColumnComboBox_KeyUp);
-            ((Telerik.WinControls.UI.RadMultiColumnComboBoxElement)(this.ProductoMultiColumnComboBox.GetChildAt(0))).Text = "";
-            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ProductoMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0))).Text = "";
-            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ProductoMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0))).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
-            ((Telerik.WinControls.UI.RadTextBoxItem)(this.ProductoMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0).GetChildAt(0))).Font = new System.Drawing.Font("Segoe UI", 20F);
+            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ProductoMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(1))).Text = "";
+            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ProductoMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(1))).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
+            ((Telerik.WinControls.UI.RadTextBoxElement)(this.ProductoMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(1))).Font = new System.Drawing.Font("Segoe UI", 20F);
             // 
             // productoBindingSource
             // 
@@ -342,6 +352,7 @@ namespace Caja.Interfaces
             ((Telerik.WinControls.UI.RadButtonElement)(this.CobrarButton.GetChildAt(0))).Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
             ((Telerik.WinControls.UI.RadButtonElement)(this.CobrarButton.GetChildAt(0))).Tag = "CASH";
             ((Telerik.WinControls.Primitives.TextPrimitive)(this.CobrarButton.GetChildAt(0).GetChildAt(1).GetChildAt(1))).TextWrap = false;
+            ((Telerik.WinControls.Primitives.TextPrimitive)(this.CobrarButton.GetChildAt(0).GetChildAt(1).GetChildAt(1))).LineLimit = false;
             ((Telerik.WinControls.Primitives.TextPrimitive)(this.CobrarButton.GetChildAt(0).GetChildAt(1).GetChildAt(1))).ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             ((Telerik.WinControls.Primitives.TextPrimitive)(this.CobrarButton.GetChildAt(0).GetChildAt(1).GetChildAt(1))).Alignment = System.Drawing.ContentAlignment.BottomRight;
             // 
@@ -440,6 +451,11 @@ namespace Caja.Interfaces
             -2147483648});
             this.CantidadSpinEditor.MinimumSize = new System.Drawing.Size(100, 0);
             this.CantidadSpinEditor.Name = "CantidadSpinEditor";
+            this.CantidadSpinEditor.NullableValue = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
             // 
             // 
             // 
@@ -574,10 +590,8 @@ namespace Caja.Interfaces
             // 
             // 
             // 
-            this.radButton2.RootElement.AngleTransform = 0F;
             this.radButton2.RootElement.ApplyShapeToControl = false;
             this.radButton2.RootElement.Shape = null;
-            this.radButton2.RootElement.TextOrientation = System.Windows.Forms.Orientation.Horizontal;
             this.radButton2.RootElement.ZIndex = 0;
             this.radButton2.Size = new System.Drawing.Size(75, 75);
             this.radButton2.TabIndex = 11;
@@ -747,7 +761,6 @@ namespace Caja.Interfaces
             this.ReImprimirButton.RootElement.ApplyShapeToControl = false;
             this.ReImprimirButton.RootElement.AutoToolTip = true;
             this.ReImprimirButton.RootElement.Shape = null;
-            this.ReImprimirButton.RootElement.ToolTipText = "Imprime el Último Vale Cerrado";
             this.ReImprimirButton.Size = new System.Drawing.Size(75, 75);
             this.ReImprimirButton.TabIndex = 19;
             this.ReImprimirButton.TabStop = false;
@@ -824,10 +837,6 @@ namespace Caja.Interfaces
             this.ProductosPanorama.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             this.ProductosPanorama.Location = new System.Drawing.Point(3, 102);
             this.ProductosPanorama.Name = "ProductosPanorama";
-            // 
-            // 
-            // 
-            this.ProductosPanorama.RootElement.Alignment = System.Drawing.ContentAlignment.TopLeft;
             this.ProductosPanorama.RowsCount = 3;
             this.ProductosPanorama.ScrollBarAlignment = Telerik.WinControls.UI.HorizontalScrollAlignment.Bottom;
             this.ProductosPanorama.Size = new System.Drawing.Size(522, 220);
@@ -884,20 +893,18 @@ namespace Caja.Interfaces
             this.barManager1.DockControls.Add(this.barDockControlLeft);
             this.barManager1.DockControls.Add(this.barDockControlRight);
             this.barManager1.Form = this;
-            this.barManager1.MaxItemId = 0;
             // 
             // barAndDockingController1
             // 
             this.barAndDockingController1.PaintStyleName = "Office2003";
             this.barAndDockingController1.PropertiesBar.AllowLinkLighting = false;
-            this.barAndDockingController1.PropertiesBar.DefaultGlyphSize = new System.Drawing.Size(16, 16);
-            this.barAndDockingController1.PropertiesBar.DefaultLargeGlyphSize = new System.Drawing.Size(32, 32);
             // 
             // barDockControlTop
             // 
             this.barDockControlTop.CausesValidation = false;
             this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
+            this.barDockControlTop.Manager = this.barManager1;
             this.barDockControlTop.Size = new System.Drawing.Size(1024, 0);
             // 
             // barDockControlBottom
@@ -905,6 +912,7 @@ namespace Caja.Interfaces
             this.barDockControlBottom.CausesValidation = false;
             this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.barDockControlBottom.Location = new System.Drawing.Point(0, 768);
+            this.barDockControlBottom.Manager = this.barManager1;
             this.barDockControlBottom.Size = new System.Drawing.Size(1024, 0);
             // 
             // barDockControlLeft
@@ -912,6 +920,7 @@ namespace Caja.Interfaces
             this.barDockControlLeft.CausesValidation = false;
             this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.barDockControlLeft.Location = new System.Drawing.Point(0, 0);
+            this.barDockControlLeft.Manager = this.barManager1;
             this.barDockControlLeft.Size = new System.Drawing.Size(0, 768);
             // 
             // barDockControlRight
@@ -919,6 +928,7 @@ namespace Caja.Interfaces
             this.barDockControlRight.CausesValidation = false;
             this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
             this.barDockControlRight.Location = new System.Drawing.Point(1024, 0);
+            this.barDockControlRight.Manager = this.barManager1;
             this.barDockControlRight.Size = new System.Drawing.Size(0, 768);
             // 
             // CategoriasPanorama
@@ -933,7 +943,6 @@ namespace Caja.Interfaces
             // 
             // 
             // 
-            this.CategoriasPanorama.RootElement.Alignment = System.Drawing.ContentAlignment.TopLeft;
             this.CategoriasPanorama.RootElement.ApplyShapeToControl = false;
             this.CategoriasPanorama.RootElement.FitToSizeMode = Telerik.WinControls.RadFitToSizeMode.FitToParentContent;
             this.CategoriasPanorama.RootElement.ScaleTransform = new System.Drawing.SizeF(1F, 1F);
@@ -953,7 +962,6 @@ namespace Caja.Interfaces
             this.AddValeButton.RootElement.ApplyShapeToControl = true;
             this.AddValeButton.RootElement.AutoToolTip = true;
             this.AddValeButton.RootElement.Shape = this.CajaellipseShape;
-            this.AddValeButton.RootElement.ToolTipText = "delvis";
             this.AddValeButton.Size = new System.Drawing.Size(40, 40);
             this.AddValeButton.TabIndex = 11;
             this.AddValeButton.Tag = "Agregar Nuevo Vale de Venta";
@@ -988,6 +996,7 @@ namespace Caja.Interfaces
             this.VentasPageView.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.VentasPageView.Font = new System.Drawing.Font("Segoe UI", 15F);
+            this.VentasPageView.ItemSizeMode = Telerik.WinControls.UI.PageViewItemSizeMode.Individual;
             this.VentasPageView.Location = new System.Drawing.Point(49, 0);
             this.VentasPageView.Name = "VentasPageView";
             this.VentasPageView.Size = new System.Drawing.Size(971, 46);
@@ -1017,13 +1026,17 @@ namespace Caja.Interfaces
             ((Telerik.WinControls.UI.StripViewButtonsPanel)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1))).ButtonsSize = new System.Drawing.Size(40, 40);
             ((Telerik.WinControls.UI.StripViewButtonsPanel)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1))).ButtonsSpacing = 5;
             ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(0))).ImageLayout = System.Windows.Forms.ImageLayout.Center;
+            ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(0))).ToolTipText = "Scroll Strip Left";
             ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(0))).Enabled = false;
             ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(0))).Visibility = Telerik.WinControls.ElementVisibility.Visible;
             ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(0))).Shape = this.CajaellipseShape;
+            ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(1))).ToolTipText = "Scroll Strip Right";
             ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(1))).Enabled = false;
             ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(1))).Shape = this.CajaellipseShape;
+            ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(2))).ToolTipText = "Available Pages";
             ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(2))).Enabled = false;
             ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(2))).Shape = this.CajaellipseShape;
+            ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(3))).ToolTipText = "Close Selected Page";
             ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(3))).Enabled = false;
             ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(3))).Visibility = Telerik.WinControls.ElementVisibility.Visible;
             ((Telerik.WinControls.UI.RadPageViewStripButtonElement)(this.VentasPageView.GetChildAt(0).GetChildAt(0).GetChildAt(1).GetChildAt(3))).Shape = this.CajaellipseShape;
@@ -1084,9 +1097,9 @@ namespace Caja.Interfaces
             // 
             this.SwitchDropDownButton.DropDownArrowStyle = DevExpress.XtraEditors.DropDownArrowStyle.Hide;
             this.SwitchDropDownButton.DropDownControl = this.SwitchPopupControlContainer;
-            this.SwitchDropDownButton.Image = global::Caja.Properties.Resources.SwitchOnOff;
-            this.SwitchDropDownButton.ImageIndex = 0;
-            this.SwitchDropDownButton.ImageLocation = DevExpress.XtraEditors.ImageLocation.MiddleCenter;
+            this.SwitchDropDownButton.ImageOptions.Image = global::Caja.Properties.Resources.SwitchOnOff;
+            this.SwitchDropDownButton.ImageOptions.ImageIndex = 0;
+            this.SwitchDropDownButton.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleCenter;
             this.SwitchDropDownButton.Location = new System.Drawing.Point(3, 3);
             this.SwitchDropDownButton.LookAndFeel.SkinName = "Pumpkin";
             this.SwitchDropDownButton.LookAndFeel.UseDefaultLookAndFeel = false;
@@ -1448,12 +1461,13 @@ namespace Caja.Interfaces
             this.MonedaConversionLookUpEdit.Properties.AppearanceDropDownHeader.Options.UseFont = true;
             this.MonedaConversionLookUpEdit.Properties.BestFitMode = DevExpress.XtraEditors.Controls.BestFitMode.BestFitResizePopup;
             this.MonedaConversionLookUpEdit.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            editorButtonImageOptions1.Image = global::Caja.Properties.Resources.conversion_of_currency;
             this.MonedaConversionLookUpEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, true, DevExpress.XtraEditors.ImageLocation.MiddleCenter, global::Caja.Properties.Resources.conversion_of_currency, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject1, "Seleccione el Tipo de Moneda para la Conversión", null, null, true)});
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, true, editorButtonImageOptions1, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject1, serializableAppearanceObject2, serializableAppearanceObject3, serializableAppearanceObject4, "Seleccione el Tipo de Moneda para la Conversión", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
             this.MonedaConversionLookUpEdit.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Nombre", "Nombre", 10, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near),
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Abreviatura", "Abreviatura", 10, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near),
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("IndiceConversion", "Índice", 10, DevExpress.Utils.FormatType.Numeric, "", true, DevExpress.Utils.HorzAlignment.Far)});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Nombre", "Nombre", 10, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Abreviatura", "Abreviatura", 10, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("IndiceConversion", "Índice", 10, DevExpress.Utils.FormatType.Numeric, "", true, DevExpress.Utils.HorzAlignment.Far, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.MonedaConversionLookUpEdit.Properties.DataSource = this.tipoMonedaBindingSource;
             this.MonedaConversionLookUpEdit.Properties.DisplayMember = "Abreviatura";
             this.MonedaConversionLookUpEdit.Properties.LookAndFeel.SkinName = "Springtime";
@@ -1493,8 +1507,7 @@ namespace Caja.Interfaces
     "nTime.";
             this.radOffice2007ScreenTipElement1.Name = "radOffice2007ScreenTipElement1";
             this.radOffice2007ScreenTipElement1.TemplateType = null;
-            this.radOffice2007ScreenTipElement1.TipSize = new System.Drawing.Size(210, 50);
-            this.radOffice2007ScreenTipElement1.Visibility = Telerik.WinControls.ElementVisibility.Visible;
+            this.radOffice2007ScreenTipElement1.TipSize = new System.Drawing.Size(0, 0);
             // 
             // Venta
             // 
@@ -1558,6 +1571,7 @@ namespace Caja.Interfaces
             this.ProductosPanorama.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.SwitchPopupControlContainer)).EndInit();
             this.SwitchPopupControlContainer.ResumeLayout(false);
+            this.SwitchPopupControlContainer.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ReciboCheckEdit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.PropinaCheckEdit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.barManager1)).EndInit();
@@ -1577,6 +1591,7 @@ namespace Caja.Interfaces
             ((System.ComponentModel.ISupportInitialize)(this.radPanel4)).EndInit();
             this.radPanel4.ResumeLayout(false);
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 

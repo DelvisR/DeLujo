@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
@@ -37,12 +38,15 @@ namespace Caja
                 return;
             }
            
-            #if !DEBUG 
-            //Global Exception Handler
-            Application.ThreadException += ApplicationOnThreadException;
-            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException, true);
-            AppDomain.CurrentDomain.UnhandledException += CurrentDomainOnUnhandledException;
-            #endif
+//#if !DEBUG
+            if (!Debugger.IsAttached)
+            {
+                //Global Exception Handler
+                Application.ThreadException += ApplicationOnThreadException;
+                Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException, true);
+                AppDomain.CurrentDomain.UnhandledException += CurrentDomainOnUnhandledException;
+            }
+//#endif
 
             //var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
 
@@ -52,10 +56,10 @@ namespace Caja
              // The following line provides localization for the application's user interface. 
              Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo("es");
 
-             Logger.Info(string.Format("Versión: {0}, Fecha de Versión: {1}, Fecha de Compilación: {2}", VersionHelper.Version, VersionHelper.VersionDate, VersionHelper.BuildDate));
+             Logger.Info($"Versión: {VersionHelper.Version}, Fecha de Versión: {VersionHelper.VersionDate}, Fecha de Compilación: {VersionHelper.BuildDate}");
 
-            if (Utilidades.TieneLicencia()) //Se chequea licencia de pc
-            {
+            //if (Utilidades.TieneLicencia()) //Se chequea licencia de pc
+            //{
 
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
@@ -75,7 +79,7 @@ namespace Caja
 
                 TransactionHelper.OverrideMaximumTimeout(60); // 1 horas maximo
 
-                if (GlobalesComunes.ChequearLicencia && !ManejadorLicencia.ChequearLicenciaExistente()) //chequear licencia server
+                if (/*GlobalesComunes.ChequearLicencia &&*/ !ManejadorLicencia.ChequearLicenciaExistente()) //chequear licencia server
                 {
                     var lic = new ActivarLicencia();
                     if (lic.ShowDialog() != DialogResult.OK) return;
@@ -92,7 +96,7 @@ namespace Caja
 
                 
                 Application.Run(new UsuarioPassword());
-            }
+            //}
         }
 
         public static void ApplicationOnThreadException(object sender, ThreadExceptionEventArgs e)

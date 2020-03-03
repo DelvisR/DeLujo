@@ -46,7 +46,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxPopupControl.ASPxPopupControl pcLogin;
+        protected global::DevExpress.Web.ASPxPopupControl pcLogin;
         
         /// <summary>
         /// PanelContainer control.
@@ -55,7 +55,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxPanel.ASPxPanel PanelContainer;
+        protected global::DevExpress.Web.ASPxPanel PanelContainer;
         
         /// <summary>
         /// lblUsername1 control.
@@ -64,7 +64,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel lblUsername1;
+        protected global::DevExpress.Web.ASPxLabel lblUsername1;
         
         /// <summary>
         /// tbLogin control.
@@ -73,7 +73,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxTextBox tbLogin;
+        protected global::DevExpress.Web.ASPxTextBox tbLogin;
         
         /// <summary>
         /// lblPass1 control.
@@ -82,7 +82,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel lblPass1;
+        protected global::DevExpress.Web.ASPxLabel lblPass1;
         
         /// <summary>
         /// tbPassword control.
@@ -91,7 +91,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxTextBox tbPassword;
+        protected global::DevExpress.Web.ASPxTextBox tbPassword;
         
         /// <summary>
         /// CajaLabel control.
@@ -100,7 +100,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel CajaLabel;
+        protected global::DevExpress.Web.ASPxLabel CajaLabel;
         
         /// <summary>
         /// TurnoLabel control.
@@ -109,7 +109,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxLabel TurnoLabel;
+        protected global::DevExpress.Web.ASPxLabel TurnoLabel;
         
         /// <summary>
         /// CmbCaja control.
@@ -118,7 +118,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxComboBox CmbCaja;
+        protected global::DevExpress.Web.ASPxComboBox CmbCaja;
         
         /// <summary>
         /// CmbTurno control.
@@ -127,7 +127,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxComboBox CmbTurno;
+        protected global::DevExpress.Web.ASPxComboBox CmbTurno;
         
         /// <summary>
         /// btOK control.
@@ -136,7 +136,7 @@ namespace CajaWeb {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxEditors.ASPxButton btOK;
+        protected global::DevExpress.Web.ASPxButton btOK;
         
         /// <summary>
         /// CajasLinqDataSource control.
