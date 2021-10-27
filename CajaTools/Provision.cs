@@ -23,7 +23,7 @@ namespace CajaTools
 {
     public partial class Provision : Form
     {
-        public static CajaDataContext dc = new CajaDataContext();
+        private CajaDataContext dc = new CajaDataContext();
 
         public Provision()
         {

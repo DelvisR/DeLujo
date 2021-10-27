@@ -159,7 +159,7 @@ namespace CajaComun.Datos
     #endregion
 		
 		public CajaDataContext() : 
-				base(global::CajaComun.Properties.Settings.Default.DeLujoConnectionString3, mappingSource)
+				base(global::CajaComun.Properties.Settings.Default.DeLujoConnectionString, mappingSource)
 		{
 			OnCreated();
 		}

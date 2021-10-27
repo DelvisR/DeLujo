@@ -32,38 +32,5 @@ namespace CajaComun.Properties {
                 return ((string)(this["DeLujoConnectionString"]));
             }
         }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=.\\SQLEXPRESS;Initial Catalog=DeLujo;Persist Security Info=True;User I" +
-            "D=delujo")]
-        public string DeLujoConnectionString1 {
-            get {
-                return ((string)(this["DeLujoConnectionString1"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=.;Initial Catalog=DeLujo;Persist Security Info=True;User ID=delujo;Pa" +
-            "ssword=delujo")]
-        public string DeLujoConnectionString2 {
-            get {
-                return ((string)(this["DeLujoConnectionString2"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=.;Initial Catalog=DeLujo;Integrated Security=True;Persist Security In" +
-            "fo=True")]
-        public string DeLujoConnectionString3 {
-            get {
-                return ((string)(this["DeLujoConnectionString3"]));
-            }
-        }
     }
 }

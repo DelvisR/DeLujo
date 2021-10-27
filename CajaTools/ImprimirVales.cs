@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Windows.Forms;
 using CajaComun;
+using CajaComun.Datos;
 using CajaComunWin.Herramientas;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
@@ -11,6 +12,7 @@ namespace CajaTools
     public partial class ImprimirVales : Form
     {
         private int _turnoId;
+        private CajaDataContext dc = new CajaDataContext();
 
         public ImprimirVales(int turnoId)
         {
@@ -18,14 +20,14 @@ namespace CajaTools
 
             InitializeComponent();
 
-            var impresoras = Provision.dc.Movimiento.Where(s => s.TurnoId == _turnoId && s.CajaId != null)
+            var impresoras = dc.Movimiento.Where(s => s.TurnoId == _turnoId && s.CajaId != null)
                 .Select(s => new
                 {
                     Text = s.Caja.ImpresoraVale + " (Caja: " + s.Caja.Descripcion + ")",
                     Value = s.Caja.ImpresoraVale
                 }).Distinct().ToList();
 
-            impresoras.AddRange(Provision.dc.Movimiento.Where(s => s.TurnoId == _turnoId && s.CajaId != null)
+            impresoras.AddRange(dc.Movimiento.Where(s => s.TurnoId == _turnoId && s.CajaId != null)
                 .Select(s => new
                 {
                     Text = s.AreaEnvia.NombreImpresora + " (Área: " + s.AreaEnvia.NombreArea + ")",
@@ -39,7 +41,7 @@ namespace CajaTools
                 ImpresoraLookUpEdit.EditValue = impresoras.FirstOrDefault().Value;
             }
 
-            var vales = Provision.dc.Movimiento.Where(s => s.TurnoId == _turnoId && s.CajaId != null && s.EstadoRegistro != (byte)EstadoRegistro.Pendiente)
+            var vales = dc.Movimiento.Where(s => s.TurnoId == _turnoId && s.CajaId != null && s.EstadoRegistro != (byte)EstadoRegistro.Pendiente)
                                                .OrderBy(s => s.NoVale).ToList();
 
             if (vales.Any())

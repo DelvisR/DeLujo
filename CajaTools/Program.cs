@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Threading;
 using System.Windows.Forms;
 using CajaComun;
 using CajaComunWin.Controles;
@@ -10,6 +11,7 @@ using DevExpress.UserSkins;
 using DevExpress.Skins;
 using DevExpress.LookAndFeel;
 using DevExpress.Utils;
+using DevExpress.XtraPrinting;
 using DevExpress.XtraSplashScreen;
 
 namespace CajaTools
@@ -28,6 +30,11 @@ namespace CajaTools
                 Application.ExitThread();
                 return;
             }
+
+            //Global Exception Handler
+            Application.ThreadException += ApplicationOnThreadException;
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException, true);
+            AppDomain.CurrentDomain.UnhandledException += CurrentDomainOnUnhandledException;
 
             // The following line provides localization for data formats. 
             System.Threading.Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo("es-MX");
@@ -48,6 +55,30 @@ namespace CajaTools
             TransactionHelper.OverrideMaximumTimeout(60); // 1 horas maximo
 
             Application.Run(new Provision());
+        }
+
+        public static void ApplicationOnThreadException(object sender, ThreadExceptionEventArgs e)
+        {
+            TrataException(e.Exception);
+        }
+
+        public static void CurrentDomainOnUnhandledException(object sender, UnhandledExceptionEventArgs e)
+        {
+            //if (AppDomain.CurrentDomain.FriendlyName.EndsWith("vshost.exe")) return; //not catch exceptions when debugging
+
+            TrataException(e.ExceptionObject as Exception);
+        }
+
+        private static void TrataException(Exception e)
+        {
+            try
+            {
+                Logger.Error(e);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex);
+            }
         }
     }
 }
