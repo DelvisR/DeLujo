@@ -1,890 +1,894 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="DeLujo" Class="CajaDataContext" EntityBase="LINQEntityBase" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=DeLujo;Integrated Security=True;Persist Security Info=True" SettingsObjectName="CajaComun.Properties.Settings" SettingsPropertyName="DeLujoConnectionString3" Provider="System.Data.SqlClient" />
-  <Table Name="dbo.UsuarioRol" Member="UsuarioRol">
-    <Type Name="UsuarioRol">
-      <Column Name="UsuarioRolId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="UsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="RolId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Rol_UsuarioRol" Member="Rol" ThisKey="RolId" OtherKey="RolId" Type="Rol" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Usuario_UsuarioRol" Member="Usuario" ThisKey="UsuarioId" OtherKey="UsuarioId" Type="Usuario" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Categoria" Member="Categoria">
-    <Type Name="Categoria">
-      <Column Name="CategoriaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Nombre" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
-      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Imagen" Type="System.Byte[]" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="OrdenMenu" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Categoria_Producto" Member="Producto" ThisKey="CategoriaId" OtherKey="CategoriaId" Type="Producto" />
-    </Type>
-  </Table>
-  <Table Name="dbo.ClienteSuministrador" Member="ClienteSuministrador">
-    <Type Name="ClienteSuministrador">
-      <Column Name="ClienteSuministradorId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Codigo" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="Identificacion" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="Tipo" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="CantidadAcumulada" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="ClienteSuministrador_Movimiento" Member="Movimiento" ThisKey="ClienteSuministradorId" OtherKey="EnviaId" Type="Movimiento" />
-      <Association Name="ClienteSuministrador_Movimiento1" Member="Movimiento1" ThisKey="ClienteSuministradorId" OtherKey="RecibeId" Type="Movimiento" />
-    </Type>
-  </Table>
-  <Table Name="dbo.DeclaracionEfectivo" Member="DeclaracionEfectivo">
-    <Type Name="DeclaracionEfectivo">
-      <Column Name="DeclaracionEfectivoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="MonedaBilleteMenudoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Cantidad" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="MonedaBilleteMenudo_DeclaracionEfectivo" Member="MonedaBilleteMenudo" ThisKey="MonedaBilleteMenudoId" OtherKey="MonedaBilleteMenudoId" Type="MonedaBilleteMenudo" IsForeignKey="true" />
-      <Association Name="Caja_DeclaracionEfectivo" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Turno_DeclaracionEfectivo" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.ExtraccionEfectivo" Member="ExtraccionEfectivo">
-    <Type Name="ExtraccionEfectivo">
-      <Column Name="ExtraccionEfectivoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="TipoMonedaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Valor" Type="System.Decimal" DbType="Decimal(8,2) NOT NULL" CanBeNull="false" />
-      <Column Name="Nota" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="TipoMoneda_ExtraccionEfectivo" Member="TipoMoneda" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="TipoMoneda" IsForeignKey="true" />
-      <Association Name="Caja_ExtraccionEfectivo" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Turno_ExtraccionEfectivo" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.FondoCambio" Member="FondoCambio">
-    <Type Name="FondoCambio">
-      <Column Name="FondoCambioId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="TipoMonedaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Valor" Type="System.Decimal" DbType="Decimal(8,2) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="TipoMoneda_FondoCambio" Member="TipoMoneda" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="TipoMoneda" IsForeignKey="true" />
-      <Association Name="Caja_FondoCambio" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Turno_FondoCambio" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.MonedaBilleteMenudo" Member="MonedaBilleteMenudo">
-    <Type Name="MonedaBilleteMenudo">
-      <Column Name="MonedaBilleteMenudoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="TipoMonedaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="TipoBilleteMenudoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="MonedaBilleteMenudo_DeclaracionEfectivo" Member="DeclaracionEfectivo" ThisKey="MonedaBilleteMenudoId" OtherKey="MonedaBilleteMenudoId" Type="DeclaracionEfectivo" />
-      <Association Name="TipoBilleteMenudo_MonedaBilleteMenudo" Member="TipoBilleteMenudo" ThisKey="TipoBilleteMenudoId" OtherKey="TipoBilleteMenudoId" Type="TipoBilleteMenudo" IsForeignKey="true" />
-      <Association Name="TipoMoneda_MonedaBilleteMenudo" Member="TipoMoneda" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="TipoMoneda" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Permiso" Member="Permiso">
-    <Type Name="Permiso">
-      <Column Name="PermisoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="RolId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="MenuItemId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="TipoPermiso" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Rol_Permiso" Member="Rol" ThisKey="RolId" OtherKey="RolId" Type="Rol" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="MenuItem_Permiso" Member="MenuItem" ThisKey="MenuItemId" OtherKey="MenuItemId" Type="MenuItem" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Rol" Member="Rol">
-    <Type Name="Rol">
-      <Column Name="RolId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Rol_UsuarioRol" Member="UsuarioRol" ThisKey="RolId" OtherKey="RolId" Type="UsuarioRol" />
-      <Association Name="Rol_Permiso" Member="Permiso" ThisKey="RolId" OtherKey="RolId" Type="Permiso" />
-    </Type>
-  </Table>
-  <Table Name="dbo.TipoBilleteMenudo" Member="TipoBilleteMenudo">
-    <Type Name="TipoBilleteMenudo">
-      <Column Name="TipoBilleteMenudoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Nombre" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="Abreviatura" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="Tipo" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="Valor" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="TipoBilleteMenudo_MonedaBilleteMenudo" Member="MonedaBilleteMenudo" ThisKey="TipoBilleteMenudoId" OtherKey="TipoBilleteMenudoId" Type="MonedaBilleteMenudo" />
-    </Type>
-  </Table>
-  <Table Name="dbo.TipoMoneda" Member="TipoMoneda">
-    <Type Name="TipoMoneda">
-      <Column Name="TipoMonedaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Nombre" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="Abreviatura" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="Foranea" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="IndiceConversion" Type="System.Decimal" DbType="Decimal(10,5) NOT NULL" CanBeNull="false" />
-      <Column Name="FondoCambio" Type="System.Decimal" DbType="Decimal(8,2) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="TipoMoneda_ExtraccionEfectivo" Member="ExtraccionEfectivo" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="ExtraccionEfectivo" />
-      <Association Name="TipoMoneda_FondoCambio" Member="FondoCambio1" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="FondoCambio" />
-      <Association Name="TipoMoneda_MonedaBilleteMenudo" Member="MonedaBilleteMenudo" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="MonedaBilleteMenudo" />
-      <Association Name="TipoMoneda_Configuracion" Member="Configuracion" ThisKey="TipoMonedaId" OtherKey="MonedaBaseId" Type="Configuracion" />
-    </Type>
-  </Table>
-  <Table Name="dbo.UnidadMedida" Member="UnidadMedida">
-    <Type Name="UnidadMedida">
-      <Column Name="UnidadMedidaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Nombre" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="Abreviatura" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="UnidadMedida_ProductoConformador" Member="ProductoConformador" ThisKey="UnidadMedidaId" OtherKey="UnidadMedidaId" Type="ProductoConformador" />
-      <Association Name="UnidadMedida_Producto" Member="Producto" ThisKey="UnidadMedidaId" OtherKey="UnidadMedidaId" Type="Producto" />
-    </Type>
-  </Table>
-  <Table Name="dbo.ProductoConformador" Member="ProductoConformador">
-    <Type Name="ProductoConformador">
-      <Column Name="ProductoConformadorId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ComponenteId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="UnidadMedidaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="UnidadMedida_ProductoConformador" Member="UnidadMedida" ThisKey="UnidadMedidaId" OtherKey="UnidadMedidaId" Type="UnidadMedida" IsForeignKey="true" />
-      <Association Name="Producto_ProductoConformador" Member="ProductoPrimario" ThisKey="ComponenteId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
-      <Association Name="Producto_ProductoConformador1" Member="ProductoPadre" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Inventario" Member="Inventario">
-    <Type Name="Inventario">
-      <Column Name="InventarioId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CantidadInicial" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="CantidadRebajada" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Producto_Inventario" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Area_Inventario" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.MenuItem" Member="MenuItem">
-    <Type Name="MenuItem">
-      <Column Name="MenuItemId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="PadreId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="NombreMenu" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="Orden" Type="System.Int16" DbType="SmallInt NOT NULL" CanBeNull="false" />
-      <Column Name="Imagen" Type="System.Byte[]" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="Pantalla" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="NecesitaCaja" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="AperturaCierre" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="Modal" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="EsInforme" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="MenuItem_Permiso" Member="Permiso" ThisKey="MenuItemId" OtherKey="MenuItemId" Type="Permiso" />
-      <Association Name="MenuItem_MenuItem" Member="MenuItemHijos" ThisKey="MenuItemId" OtherKey="PadreId" Type="MenuItem" />
-      <Association Name="MenuItem_MenuItem" Member="MenuItemPadre" ThisKey="PadreId" OtherKey="MenuItemId" Type="MenuItem" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Caja" Member="Caja">
-    <Type Name="Caja">
-      <Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="NoCaja" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="NombreVale" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
-      <Column Name="ImprimeVale" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="ValeDetallado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="ImpresoraVale" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="PorcientoPropina" Type="System.Decimal" DbType="Decimal(5,2) NOT NULL" CanBeNull="false" />
-      <Column Name="SobreGiraInventario" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="PermiteLlevar" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="ImprimirAntesDeCobrar" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="ImporteCobrarMultimonedaEnVale" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="AbrirCajonAutomatico" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Caja_DeclaracionEfectivo" Member="DeclaracionEfectivo" ThisKey="CajaId" OtherKey="CajaId" Type="DeclaracionEfectivo" />
-      <Association Name="Caja_ExtraccionEfectivo" Member="ExtraccionEfectivo" ThisKey="CajaId" OtherKey="CajaId" Type="ExtraccionEfectivo" />
-      <Association Name="Caja_FondoCambio" Member="FondoCambio" ThisKey="CajaId" OtherKey="CajaId" Type="FondoCambio" />
-      <Association Name="Caja_ProductoAreaCaja" Member="ProductoAreaCaja" ThisKey="CajaId" OtherKey="CajaId" Type="ProductoAreaCaja" />
-      <Association Name="Caja_Movimiento" Member="Movimiento" ThisKey="CajaId" OtherKey="CajaId" Type="Movimiento" />
-      <Association Name="Caja_PedidoDeMateriasPrimas" Member="PedidoDeMateriasPrimas" ThisKey="CajaId" OtherKey="CajaId" Type="PedidoDeMateriasPrimas" />
-      <Association Name="Caja_MovimientoFijo" Member="MovimientoFijo" ThisKey="CajaId" OtherKey="CajaId" Type="MovimientoFijo" />
-      <Association Name="Caja_Provision" Member="Provision" ThisKey="CajaId" OtherKey="CajaId" Type="Provision" />
-      <Association Name="Area_Caja" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.ProductoArea" Member="ProductoArea">
-    <Type Name="ProductoArea">
-      <Column Name="ProductoAreaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="AreaSolicitudId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="ProductoArea_ProductoAreaCaja" Member="ProductoAreaCaja" ThisKey="ProductoAreaId" OtherKey="ProductoAreaId" Type="ProductoAreaCaja" />
-      <Association Name="Producto_ProductoArea" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Area_ProductoArea" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Area_ProductoArea1" Member="AreaSolicitud" Storage="_Area1" ThisKey="AreaSolicitudId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.MovimientoDetalle" Member="MovimientoDetalle">
-    <Type Name="MovimientoDetalle">
-      <Column Name="MovimientoDetalleId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="MovimientoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="AreaSolicitudId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoDestinoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="PrecioCostoAnterior" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="Precio" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="CantidadProducto" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="CantidadInventario" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="CantidadEmpaque" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Producto_MovimientoDetalle" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
-      <Association Name="Producto_MovimientoDetalle1" Member="ProductoDestino" ThisKey="ProductoDestinoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
-      <Association Name="Movimiento_MovimientoDetalle" Member="Movimiento" ThisKey="MovimientoId" OtherKey="MovimientoId" Type="Movimiento" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Area_MovimientoDetalle" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-      <Association Name="Area_MovimientoDetalle1" Member="AreaSolicitud" Storage="_Area1" ThisKey="AreaSolicitudId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Producto" Member="Producto">
-    <Type Name="Producto">
-      <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="CategoriaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Codigo" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
-      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Abreviatura" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
-      <Column Name="UnidadMedidaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="PrecioVenta" Type="System.Decimal" DbType="Decimal(10,2) NOT NULL" CanBeNull="false" />
-      <Column Name="NoInventariado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="ParaLaVenta" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="MuestraTeclaCaliente" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="Imagen" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Producto_ProductoConformador" Member="ProductoConformador" ThisKey="ProductoId" OtherKey="ComponenteId" Type="ProductoConformador" />
-      <Association Name="Producto_ProductoConformador1" Member="Componentes" ThisKey="ProductoId" OtherKey="ProductoId" Type="ProductoConformador" />
-      <Association Name="Producto_Inventario" Member="Inventario" ThisKey="ProductoId" OtherKey="ProductoId" Type="Inventario" />
-      <Association Name="Producto_ProductoArea" Member="ProductoArea" ThisKey="ProductoId" OtherKey="ProductoId" Type="ProductoArea" />
-      <Association Name="Producto_MovimientoDetalle" Member="MovimientoDetalle" ThisKey="ProductoId" OtherKey="ProductoId" Type="MovimientoDetalle" />
-      <Association Name="Producto_MovimientoDetalle1" Member="MovimientoDetalleDestino" Storage="_MovimientoDetalle1" ThisKey="ProductoId" OtherKey="ProductoDestinoId" Type="MovimientoDetalle" />
-      <Association Name="Producto_ProductoProceso" Member="ProductoProceso" ThisKey="ProductoId" OtherKey="ProductoId" Type="ProductoProceso" />
-      <Association Name="Producto_ProductoProceso1" Member="ProductoProceso1" ThisKey="ProductoId" OtherKey="ProductoMermaId" Type="ProductoProceso" />
-      <Association Name="Producto_PedidoDeMateriasPrimas" Member="PedidoDeMateriasPrimas" ThisKey="ProductoId" OtherKey="ProductoId" Type="PedidoDeMateriasPrimas" />
-      <Association Name="Producto_MovimientoDetalleFijo" Member="MovimientoDetalleFijo" ThisKey="ProductoId" OtherKey="ProductoId" Type="MovimientoDetalleFijo" />
-      <Association Name="Producto_MovimientoDetalleFijo1" Member="MovimientoDetalleFijo1" ThisKey="ProductoId" OtherKey="ProductoDestinoId" Type="MovimientoDetalleFijo" />
-      <Association Name="Producto_Provision" Member="Provision" ThisKey="ProductoId" OtherKey="ProductoId" Type="Provision" />
-      <Association Name="Categoria_Producto" Member="Categoria" ThisKey="CategoriaId" OtherKey="CategoriaId" Type="Categoria" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="UnidadMedida_Producto" Member="UnidadMedida" ThisKey="UnidadMedidaId" OtherKey="UnidadMedidaId" Type="UnidadMedida" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Turno" Member="Turno">
-    <Type Name="Turno">
-      <Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="FechaInicio" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCierre" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="Cerrado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="Cajas" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Turno_DeclaracionEfectivo" Member="DeclaracionEfectivo" ThisKey="TurnoId" OtherKey="TurnoId" Type="DeclaracionEfectivo" />
-      <Association Name="Turno_ExtraccionEfectivo" Member="ExtraccionEfectivo" ThisKey="TurnoId" OtherKey="TurnoId" Type="ExtraccionEfectivo" />
-      <Association Name="Turno_FondoCambio" Member="FondoCambio" ThisKey="TurnoId" OtherKey="TurnoId" Type="FondoCambio" />
-      <Association Name="Turno_MovimientoDetalleReal" Member="MovimientoDetalleReal" ThisKey="TurnoId" OtherKey="TurnoId" Type="MovimientoDetalleReal" />
-      <Association Name="Turno_Movimiento" Member="Movimiento" ThisKey="TurnoId" OtherKey="TurnoId" Type="Movimiento" />
-      <Association Name="Turno_MovimientoFijo" Member="MovimientoFijo" ThisKey="TurnoId" OtherKey="TurnoId" Type="MovimientoFijo" />
-      <Association Name="Turno_IPV" Member="IPV" ThisKey="TurnoId" OtherKey="TurnoId" Type="IPV" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Actualizacion" Member="Actualizacion">
-    <Type Name="Actualizacion">
-      <Column Name="ActualizacionID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="NumeroActualizacion" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="NombreFicheroActualizacion" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
-      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Bitacora" Member="Bitacora">
-    <Type Name="Bitacora">
-      <Column Name="BitacoraID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Accion" Type="System.String" DbType="NVarChar(15) NOT NULL" CanBeNull="false" />
-      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.ProductoAreaCaja" Member="ProductoAreaCaja">
-    <Type Name="ProductoAreaCaja">
-      <Column Name="ProductoAreaCajaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="ProductoAreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Caja_ProductoAreaCaja" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="ProductoArea_ProductoAreaCaja" Member="ProductoArea" ThisKey="ProductoAreaId" OtherKey="ProductoAreaId" Type="ProductoArea" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.MovimientoDetalleReal" Member="MovimientoDetalleReal">
-    <Type Name="MovimientoDetalleReal">
-      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="PadreId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="TipoMovimiento" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Operacion" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
-      <Column Name="Agrupado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Turno" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="TurnoCerrado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="Caja" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="MovimientoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="NoMovimiento" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="NoVale" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
-      <Column Name="Documento" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Area" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="EnviaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Envia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="RecibeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Recibe" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="FechaMovimiento" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="Categoria" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Producto" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
-      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="UM" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="Costo" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="Precio" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="NoInventariado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="Usuario" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="MovimientoDetalleReal_MovimientoDetalleReal" Member="Hijos" ThisKey="Id" OtherKey="PadreId" Type="MovimientoDetalleReal" />
-      <Association Name="MovimientoDetalleReal_MovimientoDetalleReal" Member="Padre" Storage="_Paadre" ThisKey="PadreId" OtherKey="Id" Type="MovimientoDetalleReal" IsForeignKey="true" />
-      <Association Name="Turno_MovimientoDetalleReal" Member="Turno1" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.TipoArea" Member="TipoArea">
-    <Type Name="TipoArea">
-      <Column Name="TipoAreaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Codigo" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="TipoArea_Area" Member="Area" ThisKey="TipoAreaId" OtherKey="TipoAreaId" Type="Area" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Usuario" Member="Usuario">
-    <Type Name="Usuario">
-      <Column Name="UsuarioId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="NombreCompleto" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="NombreUsuario" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="Password" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="Direccion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="Telefono" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="Correo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="Foto" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="UsuarioCargoId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Usuario_UsuarioRol" Member="UsuarioRol" ThisKey="UsuarioId" OtherKey="UsuarioId" Type="UsuarioRol" />
-      <Association Name="Usuario_Movimiento" Member="Movimiento" ThisKey="UsuarioId" OtherKey="ModificadoPorUsuarioId" Type="Movimiento" />
-      <Association Name="Usuario_MovimientoFijo" Member="MovimientoFijo" ThisKey="UsuarioId" OtherKey="ModificadoPorUsuarioId" Type="MovimientoFijo" />
-      <Association Name="UsuarioCargo_Usuario" Member="UsuarioCargo" ThisKey="UsuarioCargoId" OtherKey="UsuarioCargoId" Type="UsuarioCargo" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Movimiento" Member="Movimiento">
-    <Type Name="Movimiento">
-      <Column Name="MovimientoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="CajaId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="TipoMovimientoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="NoMovimiento" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="NoVale" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
-      <Column Name="Documento" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="FechaMovimiento" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="EnviaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="RecibeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Notas" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Propina" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="Descuento" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoProcesoId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="true" />
-      <Column Name="Impreso" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Movimiento_MovimientoDetalle" Member="MovimientoDetalle" ThisKey="MovimientoId" OtherKey="MovimientoId" Type="MovimientoDetalle" />
-      <Association Name="Caja_Movimiento" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" />
-      <Association Name="ClienteSuministrador_Movimiento" Member="ClienteSuministradorEnvia" ThisKey="EnviaId" OtherKey="ClienteSuministradorId" Type="ClienteSuministrador" IsForeignKey="true" />
-      <Association Name="ClienteSuministrador_Movimiento1" Member="ClienteSuministradorRecibe" ThisKey="RecibeId" OtherKey="ClienteSuministradorId" Type="ClienteSuministrador" IsForeignKey="true" />
-      <Association Name="Turno_Movimiento" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="ProductoProceso_Movimiento" Member="ProductoProceso" ThisKey="ProductoProcesoId" OtherKey="ProductoProcesoId" Type="ProductoProceso" IsForeignKey="true" />
-      <Association Name="Usuario_Movimiento" Member="ModificadoPorUsuario" ThisKey="ModificadoPorUsuarioId" OtherKey="UsuarioId" Type="Usuario" IsForeignKey="true" />
-      <Association Name="Area_Movimiento" Member="AreaEnvia" Storage="_Area" ThisKey="EnviaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-      <Association Name="Area_Movimiento1" Member="AreaRecibe" Storage="_Area1" ThisKey="RecibeId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-      <Association Name="TipoMovimiento_Movimiento" Member="TipoMovimiento" ThisKey="TipoMovimientoId" OtherKey="TipoMovimientoId" Type="TipoMovimiento" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.ProductoProceso" Member="ProductoProceso">
-    <Type Name="ProductoProceso">
-      <Column Name="ProductoProcesoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoMermaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="PorcientoMerma" Type="System.Decimal" DbType="Decimal(5,2) NOT NULL" CanBeNull="false" />
-      <Column Name="PorcientoDescongelacion" Type="System.Decimal" DbType="Decimal(5,2) NOT NULL" CanBeNull="false" />
-      <Column Name="PorcientoOtros" Type="System.Decimal" DbType="Decimal(5,2) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="ProductoProceso_Movimiento" Member="Movimiento" ThisKey="ProductoProcesoId" OtherKey="ProductoProcesoId" Type="Movimiento" />
-      <Association Name="Producto_ProductoProceso" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Producto_ProductoProceso1" Member="Producto1" ThisKey="ProductoMermaId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.UsuarioCargo" Member="UsuarioCargo">
-    <Type Name="UsuarioCargo">
-      <Column Name="UsuarioCargoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Codigo" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="NombreCargo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="UsuarioCargo_Usuario" Member="Usuario" ThisKey="UsuarioCargoId" OtherKey="UsuarioCargoId" Type="Usuario" />
-      <Association Name="UsuarioCargo_Trabajadores" Member="Trabajadores" ThisKey="UsuarioCargoId" OtherKey="CargoId" Type="Trabajadores" />
-    </Type>
-  </Table>
-  <Table Name="dbo.PedidoDeMateriasPrimas" Member="PedidoDeMateriasPrimas">
-    <Type Name="PedidoDeMateriasPrimas">
-      <Column Name="PedidoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
-      <Column Name="PrecioVenta" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
-      <Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
-      <Column Name="Porciento" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
-      <Association Name="Caja_PedidoDeMateriasPrimas" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" />
-      <Association Name="Producto_PedidoDeMateriasPrimas" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.TablaSistema" Member="TablaSistema">
-    <Type Name="TablaSistema">
-      <Column Name="TablaID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Tabla" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="Campo1" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="Campo2" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="EnUso" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="TablaSistema_TablaDependencia" Member="TablaDependencia1" ThisKey="TablaID" OtherKey="TablaID" Type="TablaDependencia" />
-      <Association Name="TablaSistema_TablaDependencia1" Member="TablaDependencia" ThisKey="TablaID" OtherKey="DependenciaID" Type="TablaDependencia" />
-    </Type>
-  </Table>
-  <Table Name="dbo.TablaDependencia" Member="TablaDependencia">
-    <Type Name="TablaDependencia">
-      <Column Name="TablaDependenciaID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="TablaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="DependenciaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="TablaSistema_TablaDependencia" Member="TablaSistema" ThisKey="TablaID" OtherKey="TablaID" Type="TablaSistema" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="TablaSistema_TablaDependencia1" Member="TablaSistemaDependencia" ThisKey="DependenciaID" OtherKey="TablaID" Type="TablaSistema" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.MovimientoDetalleFijo" Member="MovimientoDetalleFijo">
-    <Type Name="MovimientoDetalleFijo">
-      <Column Name="MovimientoDetalleFijoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="MovimientoFijoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="AreaSolicitudId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoDestinoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="PrecioCostoAnterior" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="Precio" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="CantidadProducto" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="CantidadInventario" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="CantidadEmpaque" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Producto_MovimientoDetalleFijo" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
-      <Association Name="Producto_MovimientoDetalleFijo1" Member="ProductoDestino" Storage="_Producto1" ThisKey="ProductoDestinoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
-      <Association Name="MovimientoFijo_MovimientoDetalleFijo" Member="MovimientoFijo" ThisKey="MovimientoFijoId" OtherKey="MovimientoFijoId" Type="MovimientoFijo" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Area_MovimientoDetalleFijo" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-      <Association Name="Area_MovimientoDetalleFijo1" Member="Area1" ThisKey="AreaSolicitudId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.MovimientoFijo" Member="MovimientoFijo">
-    <Type Name="MovimientoFijo">
-      <Column Name="MovimientoFijoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="CajaId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="TipoMovimientoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="NoMovimiento" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="NoVale" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
-      <Column Name="Documento" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="FechaMovimiento" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="EnviaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="RecibeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Notas" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Propina" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="Descuento" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoProcesoId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="MovimientoFijo_MovimientoDetalleFijo" Member="MovimientoDetalleFijo" ThisKey="MovimientoFijoId" OtherKey="MovimientoFijoId" Type="MovimientoDetalleFijo" />
-      <Association Name="Caja_MovimientoFijo" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" />
-      <Association Name="Turno_MovimientoFijo" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Usuario_MovimientoFijo" Member="ModificadoPorUsuario" Storage="_Usuario" ThisKey="ModificadoPorUsuarioId" OtherKey="UsuarioId" Type="Usuario" IsForeignKey="true" />
-      <Association Name="Area_MovimientoFijo" Member="AreaRecibe" Storage="_Area" ThisKey="RecibeId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-      <Association Name="TipoMovimiento_MovimientoFijo" Member="TipoMovimiento" ThisKey="TipoMovimientoId" OtherKey="TipoMovimientoId" Type="TipoMovimiento" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Area" Member="Area">
-    <Type Name="Area">
-      <Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Codigo" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="NombreArea" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Abreviatura" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="NombreImpresora" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="TamanoPapel" Type="System.String" DbType="NVarChar(25)" CanBeNull="true" />
-      <Column Name="ImprimeVale" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="Comun" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="EsInterna" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="EsAlmacen" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="TipoAreaId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="ConsecutivoFactura" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
-      <Column Name="PorcientoPagar" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
-      <Column Name="PagoIngresoUtilidad" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Area_Inventario" Member="Inventario" ThisKey="AreaId" OtherKey="AreaId" Type="Inventario" />
-      <Association Name="Area_Caja" Member="Caja" ThisKey="AreaId" OtherKey="AreaId" Type="Caja" />
-      <Association Name="Area_ProductoArea" Member="ProductoArea" ThisKey="AreaId" OtherKey="AreaId" Type="ProductoArea" />
-      <Association Name="Area_ProductoArea1" Member="ProductoArea1" ThisKey="AreaId" OtherKey="AreaSolicitudId" Type="ProductoArea" />
-      <Association Name="Area_MovimientoDetalle" Member="MovimientoDetalle" ThisKey="AreaId" OtherKey="AreaId" Type="MovimientoDetalle" />
-      <Association Name="Area_MovimientoDetalle1" Member="MovimientoDetalle1" ThisKey="AreaId" OtherKey="AreaSolicitudId" Type="MovimientoDetalle" />
-      <Association Name="Area_Movimiento" Member="Movimiento" ThisKey="AreaId" OtherKey="EnviaId" Type="Movimiento" />
-      <Association Name="Area_Movimiento1" Member="Movimiento1" ThisKey="AreaId" OtherKey="RecibeId" Type="Movimiento" />
-      <Association Name="Area_MovimientoDetalleFijo" Member="MovimientoDetalleFijo" ThisKey="AreaId" OtherKey="AreaId" Type="MovimientoDetalleFijo" />
-      <Association Name="Area_MovimientoDetalleFijo1" Member="MovimientoDetalleFijo1" ThisKey="AreaId" OtherKey="AreaSolicitudId" Type="MovimientoDetalleFijo" />
-      <Association Name="Area_MovimientoFijo" Member="MovimientoFijo" ThisKey="AreaId" OtherKey="RecibeId" Type="MovimientoFijo" />
-      <Association Name="Area_Trabajadores" Member="Trabajadores" ThisKey="AreaId" OtherKey="AreaId" Type="Trabajadores" />
-      <Association Name="Area_Configuracion" Member="Configuracion" ThisKey="AreaId" OtherKey="AreaId" Type="Configuracion" />
-      <Association Name="Area_Provision" Member="Provision" ThisKey="AreaId" OtherKey="AreaId" Type="Provision" />
-      <Association Name="TipoArea_Area" Member="TipoArea" ThisKey="TipoAreaId" OtherKey="TipoAreaId" Type="TipoArea" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.TipoMovimiento" Member="TipoMovimiento">
-    <Type Name="TipoMovimiento">
-      <Column Name="TipoMovimientoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Abreviatura" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="TipoOperacion" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="IngresaEfectivo" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="AlCosto" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="Nomenclador" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="Agrupado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="EnCaja" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="Pondera" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="GrupoEstadoResultado" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="Prefijo" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
-      <Column Name="Color" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="TipoMovimiento_Movimiento" Member="Movimiento" ThisKey="TipoMovimientoId" OtherKey="TipoMovimientoId" Type="Movimiento" />
-      <Association Name="TipoMovimiento_MovimientoFijo" Member="MovimientoFijo" ThisKey="TipoMovimientoId" OtherKey="TipoMovimientoId" Type="MovimientoFijo" />
-      <Association Name="TipoMovimiento_Configuracion" Member="Configuracion" ThisKey="TipoMovimientoId" OtherKey="MovimientoVentaId" Type="Configuracion" />
-      <Association Name="TipoMovimiento_Configuracion1" Member="Configuracion1" ThisKey="TipoMovimientoId" OtherKey="TipoMovimientoProvisionId" Type="Configuracion" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Trabajadores" Member="Trabajadores">
-    <Type Name="Trabajadores">
-      <Column Name="TrabajadorId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Apellido" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="CarnetIDent" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CargoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="SalarioMin" Type="System.Decimal" DbType="Decimal(10,2) NOT NULL" CanBeNull="false" />
-      <Column Name="PagoSegun" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Area_Trabajadores" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-      <Association Name="UsuarioCargo_Trabajadores" Member="UsuarioCargo" ThisKey="CargoId" OtherKey="UsuarioCargoId" Type="UsuarioCargo" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.sys_Layout" Member="sys_Layout">
-    <Type Name="sys_Layout">
-      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Control" Type="System.Byte[]" DbType="VarBinary(50) NOT NULL" CanBeNull="false" UpdateCheck="Never" />
-      <Column Name="Name" Type="System.Byte[]" DbType="VarBinary(50) NOT NULL" CanBeNull="false" UpdateCheck="Never" />
-      <Column Name="Layout" Type="System.Byte[]" DbType="VarBinary(MAX) NOT NULL" CanBeNull="false" UpdateCheck="Never" />
-    </Type>
-  </Table>
-  <Table Name="dbo.IPV" Member="IPV">
-    <Type Name="IPV">
-      <Column Name="IpvId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Area" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="Categoria" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Codigo" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
-      <Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="Movimiento" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="UM" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Turno_IPV" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.ResumeSeguridad" Member="ResumeSeguridad">
-    <Type Name="ResumeSeguridad">
-      <Column Name="SeguridadID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Seguridad" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Configuracion" Member="Configuracion">
-    <Type Name="Configuracion">
-      <Column Name="ConfiguracionId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="AreaId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="NombreCentro" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="Lema" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="Logo" Type="System.Byte[]" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="Direccion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="Telefono" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="MonedaBaseId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="GenerarCodigoProducto" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="MovimientoVentaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="PermitirMovimientoNegativo" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="SobreGiraInventario" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="BloquearFondoCambioSiMovimiento" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="ProcesarMovimientoAlMomento" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="ModificarFechaMovimiento" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="RedondearEfectivo" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="RedondearPropina" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="RedondearOtraMoneda" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="RedondearVuelto" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="NombreRecargo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="PieVale" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="ImprimirNoValeEnTicket" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="UsarImpresoraEnServer" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="CaracteresPorRenglon" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="LogoTicket" Type="System.Byte[]" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="CaminoSalva" Type="System.String" DbType="NVarChar(300) NOT NULL" CanBeNull="false" />
-      <Column Name="CaminoExportacion" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
-      <Column Name="TiempoReposicionInventario" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="TipoMovimientoProvisionId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="EsSubMayor" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Area_Configuracion" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-      <Association Name="TipoMoneda_Configuracion" Member="TipoMoneda" ThisKey="MonedaBaseId" OtherKey="TipoMonedaId" Type="TipoMoneda" IsForeignKey="true" />
-      <Association Name="TipoMovimiento_Configuracion" Member="TipoMovimiento" ThisKey="MovimientoVentaId" OtherKey="TipoMovimientoId" Type="TipoMovimiento" IsForeignKey="true" />
-      <Association Name="TipoMovimiento_Configuracion1" Member="TipoMovimientoProvision" ThisKey="TipoMovimientoProvisionId" OtherKey="TipoMovimientoId" Type="TipoMovimiento" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Licencia" Member="Licencia">
-    <Type Name="Licencia">
-      <Column Name="LicenciaID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="PrimerDato" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="SegundoDato" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="UltimoDato" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="Dato" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Provision" Member="Provision">
-    <Type Name="Provision">
-      <Column Name="ProvisionId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="CajaId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
-      <Column Name="PrecioVenta" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
-      <Column Name="Porciento" Type="System.Decimal" DbType="Decimal(6,2) NOT NULL" CanBeNull="false" />
-      <Column Name="Ajuste" Type="System.Decimal" DbType="Decimal(15,2) NOT NULL" CanBeNull="false" />
-      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
-      <Association Name="Area_Provision" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
-      <Association Name="Caja_Provision" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" />
-      <Association Name="Producto_Provision" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
-    </Type>
-  </Table>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="DeLujo" Class="CajaDataContext" EntityBase="LINQEntityBase" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+	<Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=DeLujo;Integrated Security=True;Persist Security Info=True" SettingsObjectName="CajaComun.Properties.Settings" SettingsPropertyName="DeLujoConnectionString3" Provider="System.Data.SqlClient" />
+	<Table Name="dbo.UsuarioRol" Member="UsuarioRol">
+		<Type Name="UsuarioRol">
+			<Column Name="UsuarioRolId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="UsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="RolId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Rol_UsuarioRol" Member="Rol" ThisKey="RolId" OtherKey="RolId" Type="Rol" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="Usuario_UsuarioRol" Member="Usuario" ThisKey="UsuarioId" OtherKey="UsuarioId" Type="Usuario" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Categoria" Member="Categoria">
+		<Type Name="Categoria">
+			<Column Name="CategoriaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Nombre" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
+			<Column Name="Descripcion" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+			<Column Name="Imagen" Type="System.Byte[]" DbType="VarBinary(MAX)" CanBeNull="true" />
+			<Column Name="OrdenMenu" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Categoria_Producto" Member="Producto" ThisKey="CategoriaId" OtherKey="CategoriaId" Type="Producto" />
+		</Type>
+	</Table>
+	<Table Name="dbo.ClienteSuministrador" Member="ClienteSuministrador">
+		<Type Name="ClienteSuministrador">
+			<Column Name="ClienteSuministradorId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Codigo" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
+			<Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+			<Column Name="Identificacion" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="Tipo" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="CantidadAcumulada" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="ClienteSuministrador_Movimiento" Member="Movimiento" ThisKey="ClienteSuministradorId" OtherKey="EnviaId" Type="Movimiento" />
+			<Association Name="ClienteSuministrador_Movimiento1" Member="Movimiento1" ThisKey="ClienteSuministradorId" OtherKey="RecibeId" Type="Movimiento" />
+		</Type>
+	</Table>
+	<Table Name="dbo.DeclaracionEfectivo" Member="DeclaracionEfectivo">
+		<Type Name="DeclaracionEfectivo">
+			<Column Name="DeclaracionEfectivoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="MonedaBilleteMenudoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Cantidad" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="MonedaBilleteMenudo_DeclaracionEfectivo" Member="MonedaBilleteMenudo" ThisKey="MonedaBilleteMenudoId" OtherKey="MonedaBilleteMenudoId" Type="MonedaBilleteMenudo" IsForeignKey="true" />
+			<Association Name="Caja_DeclaracionEfectivo" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="Turno_DeclaracionEfectivo" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.ExtraccionEfectivo" Member="ExtraccionEfectivo">
+		<Type Name="ExtraccionEfectivo">
+			<Column Name="ExtraccionEfectivoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="TipoMonedaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Valor" Type="System.Decimal" DbType="Decimal(8,2) NOT NULL" CanBeNull="false" />
+			<Column Name="Nota" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="TipoMoneda_ExtraccionEfectivo" Member="TipoMoneda" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="TipoMoneda" IsForeignKey="true" />
+			<Association Name="Caja_ExtraccionEfectivo" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="Turno_ExtraccionEfectivo" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.FondoCambio" Member="FondoCambio">
+		<Type Name="FondoCambio">
+			<Column Name="FondoCambioId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="TipoMonedaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Valor" Type="System.Decimal" DbType="Decimal(8,2) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="TipoMoneda_FondoCambio" Member="TipoMoneda" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="TipoMoneda" IsForeignKey="true" />
+			<Association Name="Caja_FondoCambio" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="Turno_FondoCambio" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.MonedaBilleteMenudo" Member="MonedaBilleteMenudo">
+		<Type Name="MonedaBilleteMenudo">
+			<Column Name="MonedaBilleteMenudoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="TipoMonedaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="TipoBilleteMenudoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="MonedaBilleteMenudo_DeclaracionEfectivo" Member="DeclaracionEfectivo" ThisKey="MonedaBilleteMenudoId" OtherKey="MonedaBilleteMenudoId" Type="DeclaracionEfectivo" />
+			<Association Name="TipoBilleteMenudo_MonedaBilleteMenudo" Member="TipoBilleteMenudo" ThisKey="TipoBilleteMenudoId" OtherKey="TipoBilleteMenudoId" Type="TipoBilleteMenudo" IsForeignKey="true" />
+			<Association Name="TipoMoneda_MonedaBilleteMenudo" Member="TipoMoneda" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="TipoMoneda" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Permiso" Member="Permiso">
+		<Type Name="Permiso">
+			<Column Name="PermisoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="RolId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="MenuItemId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="TipoPermiso" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Rol_Permiso" Member="Rol" ThisKey="RolId" OtherKey="RolId" Type="Rol" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="MenuItem_Permiso" Member="MenuItem" ThisKey="MenuItemId" OtherKey="MenuItemId" Type="MenuItem" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Rol" Member="Rol">
+		<Type Name="Rol">
+			<Column Name="RolId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="Descripcion" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Rol_UsuarioRol" Member="UsuarioRol" ThisKey="RolId" OtherKey="RolId" Type="UsuarioRol" />
+			<Association Name="Rol_Permiso" Member="Permiso" ThisKey="RolId" OtherKey="RolId" Type="Permiso" />
+		</Type>
+	</Table>
+	<Table Name="dbo.TipoBilleteMenudo" Member="TipoBilleteMenudo">
+		<Type Name="TipoBilleteMenudo">
+			<Column Name="TipoBilleteMenudoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Nombre" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+			<Column Name="Abreviatura" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
+			<Column Name="Tipo" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="Valor" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="TipoBilleteMenudo_MonedaBilleteMenudo" Member="MonedaBilleteMenudo" ThisKey="TipoBilleteMenudoId" OtherKey="TipoBilleteMenudoId" Type="MonedaBilleteMenudo" />
+		</Type>
+	</Table>
+	<Table Name="dbo.TipoMoneda" Member="TipoMoneda">
+		<Type Name="TipoMoneda">
+			<Column Name="TipoMonedaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Nombre" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="Abreviatura" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
+			<Column Name="Foranea" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="IndiceConversion" Type="System.Decimal" DbType="Decimal(10,5) NOT NULL" CanBeNull="false" />
+			<Column Name="FondoCambio" Type="System.Decimal" DbType="Decimal(8,2) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="TipoMoneda_ExtraccionEfectivo" Member="ExtraccionEfectivo" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="ExtraccionEfectivo" />
+			<Association Name="TipoMoneda_FondoCambio" Member="FondoCambio1" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="FondoCambio" />
+			<Association Name="TipoMoneda_MonedaBilleteMenudo" Member="MonedaBilleteMenudo" ThisKey="TipoMonedaId" OtherKey="TipoMonedaId" Type="MonedaBilleteMenudo" />
+			<Association Name="TipoMoneda_Configuracion" Member="Configuracion" ThisKey="TipoMonedaId" OtherKey="MonedaBaseId" Type="Configuracion" />
+		</Type>
+	</Table>
+	<Table Name="dbo.UnidadMedida" Member="UnidadMedida">
+		<Type Name="UnidadMedida">
+			<Column Name="UnidadMedidaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Nombre" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="Abreviatura" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="UnidadMedida_ProductoConformador" Member="ProductoConformador" ThisKey="UnidadMedidaId" OtherKey="UnidadMedidaId" Type="ProductoConformador" />
+			<Association Name="UnidadMedida_Producto" Member="Producto" ThisKey="UnidadMedidaId" OtherKey="UnidadMedidaId" Type="Producto" />
+		</Type>
+	</Table>
+	<Table Name="dbo.ProductoConformador" Member="ProductoConformador">
+		<Type Name="ProductoConformador">
+			<Column Name="ProductoConformadorId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="ComponenteId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="UnidadMedidaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="UnidadMedida_ProductoConformador" Member="UnidadMedida" ThisKey="UnidadMedidaId" OtherKey="UnidadMedidaId" Type="UnidadMedida" IsForeignKey="true" />
+			<Association Name="Producto_ProductoConformador" Member="ProductoPrimario" ThisKey="ComponenteId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
+			<Association Name="Producto_ProductoConformador1" Member="ProductoPadre" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Inventario" Member="Inventario">
+		<Type Name="Inventario">
+			<Column Name="InventarioId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="CantidadInicial" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="CantidadRebajada" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Producto_Inventario" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="Area_Inventario" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.MenuItem" Member="MenuItem">
+		<Type Name="MenuItem">
+			<Column Name="MenuItemId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="PadreId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+			<Column Name="NombreMenu" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+			<Column Name="Descripcion" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+			<Column Name="Orden" Type="System.Int16" DbType="SmallInt NOT NULL" CanBeNull="false" />
+			<Column Name="Imagen" Type="System.Byte[]" DbType="VarBinary(MAX)" CanBeNull="true" />
+			<Column Name="Pantalla" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+			<Column Name="NecesitaCaja" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="AperturaCierre" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="Modal" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="EsInforme" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="MenuItem_Permiso" Member="Permiso" ThisKey="MenuItemId" OtherKey="MenuItemId" Type="Permiso" />
+			<Association Name="MenuItem_MenuItem" Member="MenuItemHijos" ThisKey="MenuItemId" OtherKey="PadreId" Type="MenuItem" />
+			<Association Name="MenuItem_MenuItem" Member="MenuItemPadre" ThisKey="PadreId" OtherKey="MenuItemId" Type="MenuItem" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Caja" Member="Caja">
+		<Type Name="Caja">
+			<Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="NoCaja" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="Descripcion" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="NombreVale" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+			<Column Name="ImprimeVale" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="ValeDetallado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="ImpresoraVale" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="PorcientoPropina" Type="System.Decimal" DbType="Decimal(5,2) NOT NULL" CanBeNull="false" />
+			<Column Name="SobreGiraInventario" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="PermiteLlevar" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="ImprimirAntesDeCobrar" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="ImporteCobrarMultimonedaEnVale" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="AbrirCajonAutomatico" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="InventarioDeAreasComunes" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="DecimalesEnCantidad" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Caja_DeclaracionEfectivo" Member="DeclaracionEfectivo" ThisKey="CajaId" OtherKey="CajaId" Type="DeclaracionEfectivo" />
+			<Association Name="Caja_ExtraccionEfectivo" Member="ExtraccionEfectivo" ThisKey="CajaId" OtherKey="CajaId" Type="ExtraccionEfectivo" />
+			<Association Name="Caja_FondoCambio" Member="FondoCambio" ThisKey="CajaId" OtherKey="CajaId" Type="FondoCambio" />
+			<Association Name="Caja_ProductoAreaCaja" Member="ProductoAreaCaja" ThisKey="CajaId" OtherKey="CajaId" Type="ProductoAreaCaja" />
+			<Association Name="Caja_Movimiento" Member="Movimiento" ThisKey="CajaId" OtherKey="CajaId" Type="Movimiento" />
+			<Association Name="Caja_PedidoDeMateriasPrimas" Member="PedidoDeMateriasPrimas" ThisKey="CajaId" OtherKey="CajaId" Type="PedidoDeMateriasPrimas" />
+			<Association Name="Caja_MovimientoFijo" Member="MovimientoFijo" ThisKey="CajaId" OtherKey="CajaId" Type="MovimientoFijo" />
+			<Association Name="Caja_Provision" Member="Provision" ThisKey="CajaId" OtherKey="CajaId" Type="Provision" />
+			<Association Name="Area_Caja" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.ProductoArea" Member="ProductoArea">
+		<Type Name="ProductoArea">
+			<Column Name="ProductoAreaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="AreaSolicitudId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="ProductoArea_ProductoAreaCaja" Member="ProductoAreaCaja" ThisKey="ProductoAreaId" OtherKey="ProductoAreaId" Type="ProductoAreaCaja" />
+			<Association Name="Producto_ProductoArea" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="Area_ProductoArea" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="Area_ProductoArea1" Member="AreaSolicitud" Storage="_Area1" ThisKey="AreaSolicitudId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.MovimientoDetalle" Member="MovimientoDetalle">
+		<Type Name="MovimientoDetalle">
+			<Column Name="MovimientoDetalleId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="MovimientoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="AreaSolicitudId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoDestinoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="PrecioCostoAnterior" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="Precio" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="CantidadProducto" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="CantidadInventario" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="CantidadEmpaque" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Producto_MovimientoDetalle" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
+			<Association Name="Producto_MovimientoDetalle1" Member="ProductoDestino" ThisKey="ProductoDestinoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
+			<Association Name="Movimiento_MovimientoDetalle" Member="Movimiento" ThisKey="MovimientoId" OtherKey="MovimientoId" Type="Movimiento" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="Area_MovimientoDetalle" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+			<Association Name="Area_MovimientoDetalle1" Member="AreaSolicitud" Storage="_Area1" ThisKey="AreaSolicitudId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Producto" Member="Producto">
+		<Type Name="Producto">
+			<Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="CategoriaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Codigo" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
+			<Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="Abreviatura" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
+			<Column Name="UnidadMedidaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="PrecioVenta" Type="System.Decimal" DbType="Decimal(10,2) NOT NULL" CanBeNull="false" />
+			<Column Name="NoInventariado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="ParaLaVenta" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="MuestraTeclaCaliente" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="Imagen" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Producto_ProductoConformador" Member="ProductoConformador" ThisKey="ProductoId" OtherKey="ComponenteId" Type="ProductoConformador" />
+			<Association Name="Producto_ProductoConformador1" Member="Componentes" ThisKey="ProductoId" OtherKey="ProductoId" Type="ProductoConformador" />
+			<Association Name="Producto_Inventario" Member="Inventario" ThisKey="ProductoId" OtherKey="ProductoId" Type="Inventario" />
+			<Association Name="Producto_ProductoArea" Member="ProductoArea" ThisKey="ProductoId" OtherKey="ProductoId" Type="ProductoArea" />
+			<Association Name="Producto_MovimientoDetalle" Member="MovimientoDetalle" ThisKey="ProductoId" OtherKey="ProductoId" Type="MovimientoDetalle" />
+			<Association Name="Producto_MovimientoDetalle1" Member="MovimientoDetalleDestino" Storage="_MovimientoDetalle1" ThisKey="ProductoId" OtherKey="ProductoDestinoId" Type="MovimientoDetalle" />
+			<Association Name="Producto_ProductoProceso" Member="ProductoProceso" ThisKey="ProductoId" OtherKey="ProductoId" Type="ProductoProceso" />
+			<Association Name="Producto_ProductoProceso1" Member="ProductoProceso1" ThisKey="ProductoId" OtherKey="ProductoMermaId" Type="ProductoProceso" />
+			<Association Name="Producto_PedidoDeMateriasPrimas" Member="PedidoDeMateriasPrimas" ThisKey="ProductoId" OtherKey="ProductoId" Type="PedidoDeMateriasPrimas" />
+			<Association Name="Producto_MovimientoDetalleFijo" Member="MovimientoDetalleFijo" ThisKey="ProductoId" OtherKey="ProductoId" Type="MovimientoDetalleFijo" />
+			<Association Name="Producto_MovimientoDetalleFijo1" Member="MovimientoDetalleFijo1" ThisKey="ProductoId" OtherKey="ProductoDestinoId" Type="MovimientoDetalleFijo" />
+			<Association Name="Producto_Provision" Member="Provision" ThisKey="ProductoId" OtherKey="ProductoId" Type="Provision" />
+			<Association Name="Categoria_Producto" Member="Categoria" ThisKey="CategoriaId" OtherKey="CategoriaId" Type="Categoria" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="UnidadMedida_Producto" Member="UnidadMedida" ThisKey="UnidadMedidaId" OtherKey="UnidadMedidaId" Type="UnidadMedida" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Turno" Member="Turno">
+		<Type Name="Turno">
+			<Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Descripcion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="FechaInicio" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCierre" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+			<Column Name="Cerrado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="Cajas" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Turno_DeclaracionEfectivo" Member="DeclaracionEfectivo" ThisKey="TurnoId" OtherKey="TurnoId" Type="DeclaracionEfectivo" />
+			<Association Name="Turno_ExtraccionEfectivo" Member="ExtraccionEfectivo" ThisKey="TurnoId" OtherKey="TurnoId" Type="ExtraccionEfectivo" />
+			<Association Name="Turno_FondoCambio" Member="FondoCambio" ThisKey="TurnoId" OtherKey="TurnoId" Type="FondoCambio" />
+			<Association Name="Turno_MovimientoDetalleReal" Member="MovimientoDetalleReal" ThisKey="TurnoId" OtherKey="TurnoId" Type="MovimientoDetalleReal" />
+			<Association Name="Turno_Movimiento" Member="Movimiento" ThisKey="TurnoId" OtherKey="TurnoId" Type="Movimiento" />
+			<Association Name="Turno_MovimientoFijo" Member="MovimientoFijo" ThisKey="TurnoId" OtherKey="TurnoId" Type="MovimientoFijo" />
+			<Association Name="Turno_IPV" Member="IPV" ThisKey="TurnoId" OtherKey="TurnoId" Type="IPV" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Actualizacion" Member="Actualizacion">
+		<Type Name="Actualizacion">
+			<Column Name="ActualizacionID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="NumeroActualizacion" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="NombreFicheroActualizacion" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
+			<Column Name="Descripcion" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Bitacora" Member="Bitacora">
+		<Type Name="Bitacora">
+			<Column Name="BitacoraID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Accion" Type="System.String" DbType="NVarChar(15) NOT NULL" CanBeNull="false" />
+			<Column Name="Descripcion" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.ProductoAreaCaja" Member="ProductoAreaCaja">
+		<Type Name="ProductoAreaCaja">
+			<Column Name="ProductoAreaCajaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="ProductoAreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Caja_ProductoAreaCaja" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="ProductoArea_ProductoAreaCaja" Member="ProductoArea" ThisKey="ProductoAreaId" OtherKey="ProductoAreaId" Type="ProductoArea" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.MovimientoDetalleReal" Member="MovimientoDetalleReal">
+		<Type Name="MovimientoDetalleReal">
+			<Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="PadreId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+			<Column Name="TipoMovimiento" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="Operacion" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
+			<Column Name="Agrupado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Turno" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+			<Column Name="TurnoCerrado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="Caja" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="MovimientoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="NoMovimiento" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="NoVale" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+			<Column Name="Documento" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Area" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="EnviaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Envia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="RecibeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Recibe" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="FechaMovimiento" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="Categoria" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Producto" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
+			<Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="UM" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
+			<Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="Costo" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="Precio" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="NoInventariado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="Usuario" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="MovimientoDetalleReal_MovimientoDetalleReal" Member="Hijos" ThisKey="Id" OtherKey="PadreId" Type="MovimientoDetalleReal" />
+			<Association Name="MovimientoDetalleReal_MovimientoDetalleReal" Member="Padre" Storage="_Paadre" ThisKey="PadreId" OtherKey="Id" Type="MovimientoDetalleReal" IsForeignKey="true" />
+			<Association Name="Turno_MovimientoDetalleReal" Member="Turno1" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.TipoArea" Member="TipoArea">
+		<Type Name="TipoArea">
+			<Column Name="TipoAreaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Codigo" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
+			<Column Name="Descripcion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="TipoArea_Area" Member="Area" ThisKey="TipoAreaId" OtherKey="TipoAreaId" Type="Area" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Usuario" Member="Usuario">
+		<Type Name="Usuario">
+			<Column Name="UsuarioId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="NombreCompleto" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="NombreUsuario" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="Password" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+			<Column Name="Direccion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+			<Column Name="Telefono" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="Correo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="Foto" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+			<Column Name="UsuarioCargoId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Usuario_UsuarioRol" Member="UsuarioRol" ThisKey="UsuarioId" OtherKey="UsuarioId" Type="UsuarioRol" />
+			<Association Name="Usuario_Movimiento" Member="Movimiento" ThisKey="UsuarioId" OtherKey="ModificadoPorUsuarioId" Type="Movimiento" />
+			<Association Name="Usuario_MovimientoFijo" Member="MovimientoFijo" ThisKey="UsuarioId" OtherKey="ModificadoPorUsuarioId" Type="MovimientoFijo" />
+			<Association Name="UsuarioCargo_Usuario" Member="UsuarioCargo" ThisKey="UsuarioCargoId" OtherKey="UsuarioCargoId" Type="UsuarioCargo" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Movimiento" Member="Movimiento">
+		<Type Name="Movimiento">
+			<Column Name="MovimientoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="CajaId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+			<Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="TipoMovimientoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="NoMovimiento" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="NoVale" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+			<Column Name="Documento" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="FechaMovimiento" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="EnviaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="RecibeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Notas" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+			<Column Name="Propina" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="Descuento" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoProcesoId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+			<Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="true" />
+			<Column Name="Impreso" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Movimiento_MovimientoDetalle" Member="MovimientoDetalle" ThisKey="MovimientoId" OtherKey="MovimientoId" Type="MovimientoDetalle" />
+			<Association Name="Caja_Movimiento" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" />
+			<Association Name="ClienteSuministrador_Movimiento" Member="ClienteSuministradorEnvia" ThisKey="EnviaId" OtherKey="ClienteSuministradorId" Type="ClienteSuministrador" IsForeignKey="true" />
+			<Association Name="ClienteSuministrador_Movimiento1" Member="ClienteSuministradorRecibe" ThisKey="RecibeId" OtherKey="ClienteSuministradorId" Type="ClienteSuministrador" IsForeignKey="true" />
+			<Association Name="Turno_Movimiento" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="ProductoProceso_Movimiento" Member="ProductoProceso" ThisKey="ProductoProcesoId" OtherKey="ProductoProcesoId" Type="ProductoProceso" IsForeignKey="true" />
+			<Association Name="Usuario_Movimiento" Member="ModificadoPorUsuario" ThisKey="ModificadoPorUsuarioId" OtherKey="UsuarioId" Type="Usuario" IsForeignKey="true" />
+			<Association Name="Area_Movimiento" Member="AreaEnvia" Storage="_Area" ThisKey="EnviaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+			<Association Name="Area_Movimiento1" Member="AreaRecibe" Storage="_Area1" ThisKey="RecibeId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+			<Association Name="TipoMovimiento_Movimiento" Member="TipoMovimiento" ThisKey="TipoMovimientoId" OtherKey="TipoMovimientoId" Type="TipoMovimiento" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.ProductoProceso" Member="ProductoProceso">
+		<Type Name="ProductoProceso">
+			<Column Name="ProductoProcesoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Descripcion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoMermaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="PorcientoMerma" Type="System.Decimal" DbType="Decimal(5,2) NOT NULL" CanBeNull="false" />
+			<Column Name="PorcientoDescongelacion" Type="System.Decimal" DbType="Decimal(5,2) NOT NULL" CanBeNull="false" />
+			<Column Name="PorcientoOtros" Type="System.Decimal" DbType="Decimal(5,2) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="ProductoProceso_Movimiento" Member="Movimiento" ThisKey="ProductoProcesoId" OtherKey="ProductoProcesoId" Type="Movimiento" />
+			<Association Name="Producto_ProductoProceso" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="Producto_ProductoProceso1" Member="Producto1" ThisKey="ProductoMermaId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.UsuarioCargo" Member="UsuarioCargo">
+		<Type Name="UsuarioCargo">
+			<Column Name="UsuarioCargoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Codigo" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
+			<Column Name="NombreCargo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="UsuarioCargo_Usuario" Member="Usuario" ThisKey="UsuarioCargoId" OtherKey="UsuarioCargoId" Type="Usuario" />
+			<Association Name="UsuarioCargo_Trabajadores" Member="Trabajadores" ThisKey="UsuarioCargoId" OtherKey="CargoId" Type="Trabajadores" />
+		</Type>
+	</Table>
+	<Table Name="dbo.PedidoDeMateriasPrimas" Member="PedidoDeMateriasPrimas">
+		<Type Name="PedidoDeMateriasPrimas">
+			<Column Name="PedidoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+			<Column Name="PrecioVenta" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+			<Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+			<Column Name="Porciento" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+			<Association Name="Caja_PedidoDeMateriasPrimas" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" />
+			<Association Name="Producto_PedidoDeMateriasPrimas" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.TablaSistema" Member="TablaSistema">
+		<Type Name="TablaSistema">
+			<Column Name="TablaID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Tabla" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="Descripcion" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+			<Column Name="Campo1" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+			<Column Name="Campo2" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+			<Column Name="EnUso" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="TablaSistema_TablaDependencia" Member="TablaDependencia1" ThisKey="TablaID" OtherKey="TablaID" Type="TablaDependencia" />
+			<Association Name="TablaSistema_TablaDependencia1" Member="TablaDependencia" ThisKey="TablaID" OtherKey="DependenciaID" Type="TablaDependencia" />
+		</Type>
+	</Table>
+	<Table Name="dbo.TablaDependencia" Member="TablaDependencia">
+		<Type Name="TablaDependencia">
+			<Column Name="TablaDependenciaID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="TablaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="DependenciaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="TablaSistema_TablaDependencia" Member="TablaSistema" ThisKey="TablaID" OtherKey="TablaID" Type="TablaSistema" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="TablaSistema_TablaDependencia1" Member="TablaSistemaDependencia" ThisKey="DependenciaID" OtherKey="TablaID" Type="TablaSistema" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.MovimientoDetalleFijo" Member="MovimientoDetalleFijo">
+		<Type Name="MovimientoDetalleFijo">
+			<Column Name="MovimientoDetalleFijoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="MovimientoFijoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="AreaSolicitudId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoDestinoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="PrecioCostoAnterior" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="Precio" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="CantidadProducto" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="CantidadInventario" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="CantidadEmpaque" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Producto_MovimientoDetalleFijo" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
+			<Association Name="Producto_MovimientoDetalleFijo1" Member="ProductoDestino" Storage="_Producto1" ThisKey="ProductoDestinoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
+			<Association Name="MovimientoFijo_MovimientoDetalleFijo" Member="MovimientoFijo" ThisKey="MovimientoFijoId" OtherKey="MovimientoFijoId" Type="MovimientoFijo" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="Area_MovimientoDetalleFijo" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+			<Association Name="Area_MovimientoDetalleFijo1" Member="Area1" ThisKey="AreaSolicitudId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.MovimientoFijo" Member="MovimientoFijo">
+		<Type Name="MovimientoFijo">
+			<Column Name="MovimientoFijoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="CajaId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+			<Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="TipoMovimientoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="NoMovimiento" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="NoVale" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+			<Column Name="Documento" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="FechaMovimiento" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="EnviaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="RecibeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Notas" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+			<Column Name="Propina" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="Descuento" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoProcesoId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+			<Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="MovimientoFijo_MovimientoDetalleFijo" Member="MovimientoDetalleFijo" ThisKey="MovimientoFijoId" OtherKey="MovimientoFijoId" Type="MovimientoDetalleFijo" />
+			<Association Name="Caja_MovimientoFijo" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" />
+			<Association Name="Turno_MovimientoFijo" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+			<Association Name="Usuario_MovimientoFijo" Member="ModificadoPorUsuario" Storage="_Usuario" ThisKey="ModificadoPorUsuarioId" OtherKey="UsuarioId" Type="Usuario" IsForeignKey="true" />
+			<Association Name="Area_MovimientoFijo" Member="AreaRecibe" Storage="_Area" ThisKey="RecibeId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+			<Association Name="TipoMovimiento_MovimientoFijo" Member="TipoMovimiento" ThisKey="TipoMovimientoId" OtherKey="TipoMovimientoId" Type="TipoMovimiento" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Area" Member="Area">
+		<Type Name="Area">
+			<Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Codigo" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
+			<Column Name="NombreArea" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="Abreviatura" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="NombreImpresora" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="TamanoPapel" Type="System.String" DbType="NVarChar(25)" CanBeNull="true" />
+			<Column Name="ImprimeVale" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="Comun" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="EsInterna" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="EsAlmacen" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="TipoAreaId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+			<Column Name="ConsecutivoFactura" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
+			<Column Name="PorcientoPagar" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+			<Column Name="PagoIngresoUtilidad" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Area_Inventario" Member="Inventario" ThisKey="AreaId" OtherKey="AreaId" Type="Inventario" />
+			<Association Name="Area_Caja" Member="Caja" ThisKey="AreaId" OtherKey="AreaId" Type="Caja" />
+			<Association Name="Area_ProductoArea" Member="ProductoArea" ThisKey="AreaId" OtherKey="AreaId" Type="ProductoArea" />
+			<Association Name="Area_ProductoArea1" Member="ProductoArea1" ThisKey="AreaId" OtherKey="AreaSolicitudId" Type="ProductoArea" />
+			<Association Name="Area_MovimientoDetalle" Member="MovimientoDetalle" ThisKey="AreaId" OtherKey="AreaId" Type="MovimientoDetalle" />
+			<Association Name="Area_MovimientoDetalle1" Member="MovimientoDetalle1" ThisKey="AreaId" OtherKey="AreaSolicitudId" Type="MovimientoDetalle" />
+			<Association Name="Area_Movimiento" Member="Movimiento" ThisKey="AreaId" OtherKey="EnviaId" Type="Movimiento" />
+			<Association Name="Area_Movimiento1" Member="Movimiento1" ThisKey="AreaId" OtherKey="RecibeId" Type="Movimiento" />
+			<Association Name="Area_MovimientoDetalleFijo" Member="MovimientoDetalleFijo" ThisKey="AreaId" OtherKey="AreaId" Type="MovimientoDetalleFijo" />
+			<Association Name="Area_MovimientoDetalleFijo1" Member="MovimientoDetalleFijo1" ThisKey="AreaId" OtherKey="AreaSolicitudId" Type="MovimientoDetalleFijo" />
+			<Association Name="Area_MovimientoFijo" Member="MovimientoFijo" ThisKey="AreaId" OtherKey="RecibeId" Type="MovimientoFijo" />
+			<Association Name="Area_Trabajadores" Member="Trabajadores" ThisKey="AreaId" OtherKey="AreaId" Type="Trabajadores" />
+			<Association Name="Area_Configuracion" Member="Configuracion" ThisKey="AreaId" OtherKey="AreaId" Type="Configuracion" />
+			<Association Name="Area_Provision" Member="Provision" ThisKey="AreaId" OtherKey="AreaId" Type="Provision" />
+			<Association Name="TipoArea_Area" Member="TipoArea" ThisKey="TipoAreaId" OtherKey="TipoAreaId" Type="TipoArea" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.TipoMovimiento" Member="TipoMovimiento">
+		<Type Name="TipoMovimiento">
+			<Column Name="TipoMovimientoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="Abreviatura" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="TipoOperacion" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="IngresaEfectivo" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="AlCosto" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="Nomenclador" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="Agrupado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="EnCaja" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="Pondera" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="GrupoEstadoResultado" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="Prefijo" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
+			<Column Name="Color" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="TipoMovimiento_Movimiento" Member="Movimiento" ThisKey="TipoMovimientoId" OtherKey="TipoMovimientoId" Type="Movimiento" />
+			<Association Name="TipoMovimiento_MovimientoFijo" Member="MovimientoFijo" ThisKey="TipoMovimientoId" OtherKey="TipoMovimientoId" Type="MovimientoFijo" />
+			<Association Name="TipoMovimiento_Configuracion" Member="Configuracion" ThisKey="TipoMovimientoId" OtherKey="MovimientoVentaId" Type="Configuracion" />
+			<Association Name="TipoMovimiento_Configuracion1" Member="Configuracion1" ThisKey="TipoMovimientoId" OtherKey="TipoMovimientoProvisionId" Type="Configuracion" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Trabajadores" Member="Trabajadores">
+		<Type Name="Trabajadores">
+			<Column Name="TrabajadorId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="Apellido" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="CarnetIDent" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="CargoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="SalarioMin" Type="System.Decimal" DbType="Decimal(10,2) NOT NULL" CanBeNull="false" />
+			<Column Name="PagoSegun" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Area_Trabajadores" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+			<Association Name="UsuarioCargo_Trabajadores" Member="UsuarioCargo" ThisKey="CargoId" OtherKey="UsuarioCargoId" Type="UsuarioCargo" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.sys_Layout" Member="sys_Layout">
+		<Type Name="sys_Layout">
+			<Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Control" Type="System.Byte[]" DbType="VarBinary(50) NOT NULL" CanBeNull="false" UpdateCheck="Never" />
+			<Column Name="Name" Type="System.Byte[]" DbType="VarBinary(50) NOT NULL" CanBeNull="false" UpdateCheck="Never" />
+			<Column Name="Layout" Type="System.Byte[]" DbType="VarBinary(MAX) NOT NULL" CanBeNull="false" UpdateCheck="Never" />
+		</Type>
+	</Table>
+	<Table Name="dbo.IPV" Member="IPV">
+		<Type Name="IPV">
+			<Column Name="IpvId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="TurnoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Area" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="Categoria" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="Codigo" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
+			<Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="Movimiento" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+			<Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="UM" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Turno_IPV" Member="Turno" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.ResumeSeguridad" Member="ResumeSeguridad">
+		<Type Name="ResumeSeguridad">
+			<Column Name="SeguridadID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="Seguridad" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Configuracion" Member="Configuracion">
+		<Type Name="Configuracion">
+			<Column Name="ConfiguracionId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="AreaId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+			<Column Name="NombreCentro" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+			<Column Name="Lema" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+			<Column Name="Logo" Type="System.Byte[]" DbType="VarBinary(MAX)" CanBeNull="true" />
+			<Column Name="Direccion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+			<Column Name="Telefono" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+			<Column Name="MonedaBaseId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="GenerarCodigoProducto" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="MovimientoVentaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="PermitirMovimientoNegativo" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="SobreGiraInventario" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="BloquearFondoCambioSiMovimiento" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="ProcesarMovimientoAlMomento" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="ModificarFechaMovimiento" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="RedondearEfectivo" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="RedondearPropina" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="RedondearOtraMoneda" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="RedondearVuelto" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="NombreRecargo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+			<Column Name="PieVale" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+			<Column Name="ImprimirNoValeEnTicket" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="UsarImpresoraEnServer" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="CaracteresPorRenglon" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="LogoTicket" Type="System.Byte[]" DbType="VarBinary(MAX)" CanBeNull="true" />
+			<Column Name="CaminoSalva" Type="System.String" DbType="NVarChar(300) NOT NULL" CanBeNull="false" />
+			<Column Name="CaminoExportacion" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+			<Column Name="TiempoReposicionInventario" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="TipoMovimientoProvisionId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+			<Column Name="EsSubMayor" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="ConsecutivoMovimientoPendiente" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Area_Configuracion" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+			<Association Name="TipoMoneda_Configuracion" Member="TipoMoneda" ThisKey="MonedaBaseId" OtherKey="TipoMonedaId" Type="TipoMoneda" IsForeignKey="true" />
+			<Association Name="TipoMovimiento_Configuracion" Member="TipoMovimiento" ThisKey="MovimientoVentaId" OtherKey="TipoMovimientoId" Type="TipoMovimiento" IsForeignKey="true" />
+			<Association Name="TipoMovimiento_Configuracion1" Member="TipoMovimientoProvision" ThisKey="TipoMovimientoProvisionId" OtherKey="TipoMovimientoId" Type="TipoMovimiento" IsForeignKey="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Licencia" Member="Licencia">
+		<Type Name="Licencia">
+			<Column Name="LicenciaID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+			<Column Name="PrimerDato" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+			<Column Name="SegundoDato" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+			<Column Name="UltimoDato" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+			<Column Name="Dato" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+		</Type>
+	</Table>
+	<Table Name="dbo.Provision" Member="Provision">
+		<Type Name="Provision">
+			<Column Name="ProvisionId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+			<Column Name="CajaId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+			<Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Cantidad" Type="System.Decimal" DbType="Decimal(15,5) NOT NULL" CanBeNull="false" />
+			<Column Name="PrecioVenta" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="PrecioCosto" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+			<Column Name="Porciento" Type="System.Decimal" DbType="Decimal(6,2) NOT NULL" CanBeNull="false" />
+			<Column Name="Ajuste" Type="System.Decimal" DbType="Decimal(15,2) NOT NULL" CanBeNull="false" />
+			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+			<Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+			<Association Name="Area_Provision" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+			<Association Name="Caja_Provision" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" />
+			<Association Name="Producto_Provision" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
+		</Type>
+	</Table>
 </Database>

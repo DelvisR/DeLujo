@@ -65,6 +65,7 @@ namespace Caja.Interfaces
             view.SetFocusedRowCellValue("NoCaja", ultimaCaja + 1);
             view.SetFocusedRowCellValue("AreaId", AreaRepositoryItemLookUpEdit.GetDataSourceValue("AreaId", 0));
             view.SetFocusedRowCellValue("PorcientoPropina", 0);
+            view.SetFocusedRowCellValue("InventarioDeAreasComunes", true);
             view.SetFocusedRowCellValue("EstadoRegistro", 1);
         }
 

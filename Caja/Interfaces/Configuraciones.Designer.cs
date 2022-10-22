@@ -46,6 +46,7 @@
             this.repositoryItemSpinEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit();
             this.repositoryItemSpinEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit();
             this.repositoryItemTextEdit300 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.repositoryItemSpinEdit3 = new DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit();
             this.Centro = new DevExpress.XtraVerticalGrid.Rows.CategoryRow();
             this.rowNombreCentro = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowLema = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
@@ -71,6 +72,7 @@
             this.rowProcesarMovimientoAlMomento = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowSobreGirarInventario = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowModificarFechaMovimiento = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
+            this.rowConsecutivoMovimientoPendiente = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.Otras = new DevExpress.XtraVerticalGrid.Rows.CategoryRow();
             this.rowMonedaBase = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowGenerarCodigo = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
@@ -94,6 +96,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEdit1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEdit2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit300)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEdit3)).BeginInit();
             this.SuspendLayout();
             // 
             // ConfiguracionVGridControl
@@ -153,14 +156,19 @@
             this.ConfiguracionVGridControl.Appearance.RowHeaderPanel.Options.UseForeColor = true;
             this.ConfiguracionVGridControl.Appearance.VertLine.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(216)))), ((int)(((byte)(209)))), ((int)(((byte)(170)))));
             this.ConfiguracionVGridControl.Appearance.VertLine.Options.UseBackColor = true;
-            this.ConfiguracionVGridControl.Cursor = System.Windows.Forms.Cursors.SizeNS;
+            this.ConfiguracionVGridControl.BandsInterval = 3;
+            this.ConfiguracionVGridControl.Cursor = System.Windows.Forms.Cursors.Default;
             this.ConfiguracionVGridControl.DataSource = this.configuracionBindingSource;
             this.ConfiguracionVGridControl.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ConfiguracionVGridControl.LayoutStyle = DevExpress.XtraVerticalGrid.LayoutViewStyle.BandsView;
             this.ConfiguracionVGridControl.Location = new System.Drawing.Point(0, 0);
+            this.ConfiguracionVGridControl.Margin = new System.Windows.Forms.Padding(4);
             this.ConfiguracionVGridControl.Name = "ConfiguracionVGridControl";
             this.ConfiguracionVGridControl.OptionsBehavior.UseEnterAsTab = true;
             this.ConfiguracionVGridControl.OptionsView.AutoScaleBands = true;
+            this.ConfiguracionVGridControl.OptionsView.FixedLineWidth = 3;
+            this.ConfiguracionVGridControl.OptionsView.MinRowAutoHeight = 12;
+            this.ConfiguracionVGridControl.RecordWidth = 89;
             this.ConfiguracionVGridControl.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.NombreCentrorepositoryItemTextEdit,
             this.Len200repositoryItemTextEdit,
@@ -172,7 +180,9 @@
             this.RedondeoRepositoryItemLookUpEdit,
             this.repositoryItemSpinEdit1,
             this.repositoryItemSpinEdit2,
-            this.repositoryItemTextEdit300});
+            this.repositoryItemTextEdit300,
+            this.repositoryItemSpinEdit3});
+            this.ConfiguracionVGridControl.RowHeaderWidth = 111;
             this.ConfiguracionVGridControl.Rows.AddRange(new DevExpress.XtraVerticalGrid.Rows.BaseRow[] {
             this.Centro,
             this.Vale,
@@ -180,7 +190,7 @@
             this.Movimientos,
             this.Otras});
             this.ConfiguracionVGridControl.ScrollVisibility = DevExpress.XtraVerticalGrid.ScrollVisibility.Never;
-            this.ConfiguracionVGridControl.Size = new System.Drawing.Size(1071, 557);
+            this.ConfiguracionVGridControl.Size = new System.Drawing.Size(1428, 686);
             this.ConfiguracionVGridControl.TabIndex = 4;
             this.ConfiguracionVGridControl.RecordUpdated += new DevExpress.XtraVerticalGrid.Events.RecordObjectEventHandler(this.ConfiguracionVGridControl_RecordUpdated);
             this.ConfiguracionVGridControl.ValidatingEditor += new DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventHandler(this.ConfiguracionVGridControl_ValidatingEditor);
@@ -222,8 +232,8 @@
             this.repositoryItemLookUpEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.repositoryItemLookUpEdit1.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Nombre", "Nombre", 100, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near),
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Abreviatura", "Abreviatura", 30, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Center)});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Nombre", "Nombre", 100, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Abreviatura", "Abreviatura", 30, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Center, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.repositoryItemLookUpEdit1.DataSource = this.TipoMonedaBindingSource;
             this.repositoryItemLookUpEdit1.DisplayMember = "Nombre";
             this.repositoryItemLookUpEdit1.Name = "repositoryItemLookUpEdit1";
@@ -243,7 +253,7 @@
             this.TipoMovimientoLookUpEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.TipoMovimientoLookUpEdit.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Nombre", "Nombre", 100, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near)});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Nombre", "Nombre", 100, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.TipoMovimientoLookUpEdit.DataSource = this.tipoMovimientoBindingSource;
             this.TipoMovimientoLookUpEdit.DisplayMember = "Nombre";
             this.TipoMovimientoLookUpEdit.Name = "TipoMovimientoLookUpEdit";
@@ -284,7 +294,7 @@
             this.repositoryItemSpinEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton()});
             this.repositoryItemSpinEdit1.IsFloatValue = false;
-            this.repositoryItemSpinEdit1.Mask.EditMask = "N00";
+            this.repositoryItemSpinEdit1.MaskSettings.Set("mask", "N00");
             this.repositoryItemSpinEdit1.MaxValue = new decimal(new int[] {
             250,
             0,
@@ -304,7 +314,7 @@
             this.repositoryItemSpinEdit2.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.repositoryItemSpinEdit2.IsFloatValue = false;
-            this.repositoryItemSpinEdit2.Mask.EditMask = "N00";
+            this.repositoryItemSpinEdit2.MaskSettings.Set("mask", "N00");
             this.repositoryItemSpinEdit2.MaxLength = 2;
             this.repositoryItemSpinEdit2.MaxValue = new decimal(new int[] {
             80,
@@ -324,6 +334,27 @@
             this.repositoryItemTextEdit300.MaxLength = 300;
             this.repositoryItemTextEdit300.Name = "repositoryItemTextEdit300";
             // 
+            // repositoryItemSpinEdit3
+            // 
+            this.repositoryItemSpinEdit3.AutoHeight = false;
+            this.repositoryItemSpinEdit3.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton()});
+            this.repositoryItemSpinEdit3.IsFloatValue = false;
+            this.repositoryItemSpinEdit3.MaskSettings.Set("mask", "N00");
+            this.repositoryItemSpinEdit3.MaxLength = 6;
+            this.repositoryItemSpinEdit3.MaxValue = new decimal(new int[] {
+            990000,
+            0,
+            0,
+            0});
+            this.repositoryItemSpinEdit3.MinValue = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.repositoryItemSpinEdit3.Name = "repositoryItemSpinEdit3";
+            this.repositoryItemSpinEdit3.SpinStyle = DevExpress.XtraEditors.Controls.SpinStyles.Horizontal;
+            // 
             // Centro
             // 
             this.Centro.ChildRows.AddRange(new DevExpress.XtraVerticalGrid.Rows.BaseRow[] {
@@ -332,13 +363,13 @@
             this.rowLogo,
             this.rowDireccion,
             this.rowTelefono});
-            this.Centro.Height = 21;
+            this.Centro.Height = 26;
             this.Centro.Name = "Centro";
             this.Centro.Properties.Caption = "Sobre el Centro o Local";
             // 
             // rowNombreCentro
             // 
-            this.rowNombreCentro.Height = 20;
+            this.rowNombreCentro.Height = 25;
             this.rowNombreCentro.Name = "rowNombreCentro";
             this.rowNombreCentro.Properties.Caption = "Nombre Centro";
             this.rowNombreCentro.Properties.FieldName = "NombreCentro";
@@ -347,7 +378,7 @@
             // 
             // rowLema
             // 
-            this.rowLema.Height = 20;
+            this.rowLema.Height = 25;
             this.rowLema.Name = "rowLema";
             this.rowLema.Properties.Caption = "Lema";
             this.rowLema.Properties.FieldName = "Lema";
@@ -356,7 +387,7 @@
             // 
             // rowLogo
             // 
-            this.rowLogo.Height = 100;
+            this.rowLogo.Height = 123;
             this.rowLogo.Name = "rowLogo";
             this.rowLogo.Properties.Caption = "Logo";
             this.rowLogo.Properties.FieldName = "Logo";
@@ -365,17 +396,16 @@
             // 
             // rowDireccion
             // 
-            this.rowDireccion.Height = 20;
+            this.rowDireccion.Height = 25;
             this.rowDireccion.Name = "rowDireccion";
             this.rowDireccion.Properties.Caption = "Dirección";
             this.rowDireccion.Properties.FieldName = "Direccion";
-            this.rowDireccion.Properties.ImageIndex = 2;
             this.rowDireccion.Properties.RowEdit = this.Len200repositoryItemTextEdit;
             this.rowDireccion.Properties.ToolTip = "Dirección del Centro";
             // 
             // rowTelefono
             // 
-            this.rowTelefono.Height = 20;
+            this.rowTelefono.Height = 25;
             this.rowTelefono.Name = "rowTelefono";
             this.rowTelefono.Properties.Caption = "Teléfono";
             this.rowTelefono.Properties.FieldName = "Telefono";
@@ -445,7 +475,7 @@
             // 
             // rowLogoTicket
             // 
-            this.rowLogoTicket.Height = 100;
+            this.rowLogoTicket.Height = 123;
             this.rowLogoTicket.Name = "rowLogoTicket";
             this.rowLogoTicket.Properties.Caption = "Logo del Ticket de impresión";
             this.rowLogoTicket.Properties.FieldName = "LogoTicket";
@@ -501,8 +531,9 @@
             this.rowCambioFondo,
             this.rowProcesarMovimientoAlMomento,
             this.rowSobreGirarInventario,
-            this.rowModificarFechaMovimiento});
-            this.Movimientos.Height = 23;
+            this.rowModificarFechaMovimiento,
+            this.rowConsecutivoMovimientoPendiente});
+            this.Movimientos.Height = 28;
             this.Movimientos.Name = "Movimientos";
             this.Movimientos.Properties.Caption = "Movimientos";
             // 
@@ -544,6 +575,17 @@
             this.rowModificarFechaMovimiento.Properties.ToolTip = "Si se permite modificar la fecha del movimiento o se fija a la fecha de inicio de" +
     "l turno";
             // 
+            // rowConsecutivoMovimientoPendiente
+            // 
+            this.rowConsecutivoMovimientoPendiente.AppearanceCell.Options.UseTextOptions = true;
+            this.rowConsecutivoMovimientoPendiente.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.rowConsecutivoMovimientoPendiente.Height = 25;
+            this.rowConsecutivoMovimientoPendiente.Name = "rowConsecutivoMovimientoPendiente";
+            this.rowConsecutivoMovimientoPendiente.Properties.Caption = "Consecutivo del Movimiento Pendiente";
+            this.rowConsecutivoMovimientoPendiente.Properties.FieldName = "ConsecutivoMovimientoPendiente";
+            this.rowConsecutivoMovimientoPendiente.Properties.RowEdit = this.repositoryItemSpinEdit3;
+            this.rowConsecutivoMovimientoPendiente.Properties.ToolTip = "Consecutivo actual de los movimientos pendientes";
+            // 
             // Otras
             // 
             this.Otras.ChildRows.AddRange(new DevExpress.XtraVerticalGrid.Rows.BaseRow[] {
@@ -573,9 +615,9 @@
             // 
             // rowTiempoReposicionInventario
             // 
-            this.rowTiempoReposicionInventario.Appearance.Options.UseTextOptions = true;
-            this.rowTiempoReposicionInventario.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.rowTiempoReposicionInventario.Height = 20;
+            this.rowTiempoReposicionInventario.AppearanceCell.Options.UseTextOptions = true;
+            this.rowTiempoReposicionInventario.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.rowTiempoReposicionInventario.Height = 25;
             this.rowTiempoReposicionInventario.Name = "rowTiempoReposicionInventario";
             this.rowTiempoReposicionInventario.Properties.Caption = "Tiempo de Reposición de Inventario (días)";
             this.rowTiempoReposicionInventario.Properties.FieldName = "TiempoReposicionInventario";
@@ -610,10 +652,11 @@
             // 
             // Configuraciones
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1071, 557);
+            this.ClientSize = new System.Drawing.Size(1428, 686);
             this.Controls.Add(this.ConfiguracionVGridControl);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "Configuraciones";
@@ -635,6 +678,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEdit1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEdit2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit300)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEdit3)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -689,5 +733,7 @@
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowMovimientoProvision;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowCaminoExporta;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowCaminoSalva;
+        private DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit repositoryItemSpinEdit3;
+        private DevExpress.XtraVerticalGrid.Rows.EditorRow rowConsecutivoMovimientoPendiente;
     }
 }

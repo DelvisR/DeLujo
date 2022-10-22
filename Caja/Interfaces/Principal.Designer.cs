@@ -47,9 +47,9 @@ namespace Caja.Interfaces
             this.CajaMenu = new Telerik.WinControls.UI.RadMenu();
             this.CajaToolTipController = new DevExpress.Utils.ToolTipController(this.components);
             this.CajaPrintingSystem = new DevExpress.XtraPrinting.PrintingSystem(this.components);
+            this.CajaPrintableComponentLink = new DevExpress.XtraPrinting.PrintableComponentLink(this.components);
             this.documentManager1 = new DevExpress.XtraBars.Docking2010.DocumentManager(this.components);
             this.CajaTabbedView = new DevExpress.XtraBars.Docking2010.Views.Tabbed.TabbedView(this.components);
-            this.CajaPrintableComponentLink = new DevExpress.XtraPrinting.PrintableComponentLink(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.MenugridViewTemplate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CajaTitleBar)).BeginInit();
             this.CajaTitleBar.SuspendLayout();
@@ -131,10 +131,6 @@ namespace Caja.Interfaces
             ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(0))).Image = ((System.Drawing.Image)(resources.GetObject("resource.Image")));
             ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(0))).ImageScaling = Telerik.WinControls.Enumerations.ImageScaling.SizeToFit;
             ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(0))).AutoSize = true;
-            ((Telerik.WinControls.UI.RadImageButtonElement)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(1))).Visibility = Telerik.WinControls.ElementVisibility.Visible;
-            ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(1).GetChildAt(1).GetChildAt(0))).Image = ((System.Drawing.Image)(resources.GetObject("resource.Image1")));
-            ((Telerik.WinControls.UI.RadImageButtonElement)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(2))).Visibility = Telerik.WinControls.ElementVisibility.Collapsed;
-            ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(2).GetChildAt(1).GetChildAt(0))).Visibility = Telerik.WinControls.ElementVisibility.Hidden;
             ((Telerik.WinControls.UI.RadImageButtonElement)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(3))).Visibility = Telerik.WinControls.ElementVisibility.Collapsed;
             ((Telerik.WinControls.Primitives.ImagePrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(3).GetChildAt(1).GetChildAt(0))).Visibility = Telerik.WinControls.ElementVisibility.Hidden;
             ((Telerik.WinControls.Primitives.TitleBarTextPrimitive)(this.CajaTitleBar.GetChildAt(0).GetChildAt(2).GetChildAt(2))).TextWrap = true;
@@ -158,10 +154,6 @@ namespace Caja.Interfaces
             this.radButtonSalir.Click += new System.EventHandler(this.radButtonSalir_Click);
             ((Telerik.WinControls.UI.RadButtonElement)(this.radButtonSalir.GetChildAt(0))).Text = "&Salir";
             ((Telerik.WinControls.Primitives.BorderPrimitive)(this.radButtonSalir.GetChildAt(0).GetChildAt(2))).Visibility = Telerik.WinControls.ElementVisibility.Hidden;
-            // 
-            // CajaEllipseShape
-            // 
-            this.CajaEllipseShape.IsRightToLeft = false;
             // 
             // CajaLabel
             // 
@@ -236,6 +228,12 @@ namespace Caja.Interfaces
             this.CajaPrintingSystem.Links.AddRange(new object[] {
             this.CajaPrintableComponentLink});
             // 
+            // CajaPrintableComponentLink
+            // 
+            this.CajaPrintableComponentLink.Margins = new System.Drawing.Printing.Margins(100, 40, 70, 60);
+            this.CajaPrintableComponentLink.PageHeaderFooter = new DevExpress.XtraPrinting.PageHeaderFooter(new DevExpress.XtraPrinting.PageHeaderArea(new string[0], new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0))), DevExpress.XtraPrinting.BrickAlignment.Near), new DevExpress.XtraPrinting.PageFooterArea(new string[0], new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))), DevExpress.XtraPrinting.BrickAlignment.Near));
+            this.CajaPrintableComponentLink.PrintingSystemBase = this.CajaPrintingSystem;
+            // 
             // documentManager1
             // 
             this.documentManager1.MdiParent = this;
@@ -249,12 +247,6 @@ namespace Caja.Interfaces
             this.CajaTabbedView.DocumentGroupProperties.ShowDocumentSelectorButton = false;
             this.CajaTabbedView.DocumentProperties.AllowDock = false;
             this.CajaTabbedView.DocumentProperties.AllowFloat = false;
-            // 
-            // CajaPrintableComponentLink
-            // 
-            this.CajaPrintableComponentLink.Margins = new System.Drawing.Printing.Margins(100, 40, 70, 60);
-            this.CajaPrintableComponentLink.PageHeaderFooter = new DevExpress.XtraPrinting.PageHeaderFooter(new DevExpress.XtraPrinting.PageHeaderArea(new string[0], new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0))), DevExpress.XtraPrinting.BrickAlignment.Near), new DevExpress.XtraPrinting.PageFooterArea(new string[0], new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0))), DevExpress.XtraPrinting.BrickAlignment.Near));
-            this.CajaPrintableComponentLink.PrintingSystemBase = this.CajaPrintingSystem;
             // 
             // Principal
             // 
@@ -273,6 +265,7 @@ namespace Caja.Interfaces
             this.IsMdiContainer = true;
             this.KeyPreview = true;
             this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "Principal";
             this.Text = "Punto de Venta";
             this.ThemeName = "VisualStudio2012Light";

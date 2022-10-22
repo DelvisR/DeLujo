@@ -6,493 +6,517 @@ using System.Linq.Dynamic;
 using System.Threading.Tasks;
 
 namespace CajaComun.Datos
+{
+    public partial class Movimiento
     {
-        public partial class Movimiento
+        //Estos métodos limpian el objeto de la Relación para que no de el Error
+        //ForeignKeyReferenceAlreadyHasValueException
+        public void LimpiarAreaEnviaRecibe()
         {
-            //Estos métodos limpian el objeto de la Relación para que no de el Error
-            //ForeignKeyReferenceAlreadyHasValueException
-            public void LimpiarAreaEnviaRecibe()
-            {
-                _Area = default(EntityRef<Area>);
-                _Area1 = default(EntityRef<Area>);
-            }
+            _Area = default(EntityRef<Area>);
+            _Area1 = default(EntityRef<Area>);
+        }
 
-            public void LimpiarClienteSuministradorEnviaRecibe()
-            {
-                _ClienteSuministradorEnvia = default(EntityRef<ClienteSuministrador>);
-                _ClienteSuministradorRecibe = default(EntityRef<ClienteSuministrador>);
-            }
+        public void LimpiarClienteSuministradorEnviaRecibe()
+        {
+            _ClienteSuministradorEnvia = default(EntityRef<ClienteSuministrador>);
+            _ClienteSuministradorRecibe = default(EntityRef<ClienteSuministrador>);
+        }
 
 
-            //public override void BeforeSubmit(CajaDataContext dc, System.Data.Linq.ChangeAction action)
+        //public override void BeforeSubmit(CajaDataContext dc, System.Data.Linq.ChangeAction action)
+        //{
+        //    if (action == ChangeAction.Update && dc.Movimiento.GetOriginalEntityState(this).EstadoRegistro != EstadoRegistro
+        //                                      && EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo)
+        //    {
+        //        NoMovimiento = GenerarNumeroMovimiento(TipoMovimientoId, false);
+        //    }
+        //}
+
+        partial void OnValidate(ChangeAction action)
+        {
+            //using (var dc = new CajaDataContext())
             //{
-            //    if (action == ChangeAction.Update && dc.Movimiento.GetOriginalEntityState(this).EstadoRegistro != EstadoRegistro
-            //                                      && EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo)
-            //    {
-            //        NoMovimiento = GenerarNumeroMovimiento(TipoMovimientoId, false);
-            //    }
+            //     if (dc.Movimiento.Any())
+            //     {
+            //         var movimientoCajero = dc.Movimiento.Where(w => w.ModificadoPorUsuarioId == Globales.UsuarioActual.UsuarioId);
+            //         if (movimientoCajero.Any() && movimientoCajero.Max(m => m.FechaModificado) > AppHelper.ObtenerFechaServerSql(dc))
+            //             throw new CajaException("La fecha y hora de la máquina están alterada o no coinciden con la fecha de los movientos");
+
+            //     }
             //}
 
-            partial void OnValidate(ChangeAction action)
+            if (action == ChangeAction.Insert)
             {
-                //using (var dc = new CajaDataContext())
-                //{
-                //     if (dc.Movimiento.Any())
-                //     {
-                //         var movimientoCajero = dc.Movimiento.Where(w => w.ModificadoPorUsuarioId == Globales.UsuarioActual.UsuarioId);
-                //         if (movimientoCajero.Any() && movimientoCajero.Max(m => m.FechaModificado) > AppHelper.ObtenerFechaServerSql(dc))
-                //             throw new CajaException("La fecha y hora de la máquina están alterada o no coinciden con la fecha de los movientos");
-                         
-                //     }
-                //}
+                if (string.IsNullOrEmpty(NoMovimiento))
+                    GenerarNumeroMovimientoPendiente();
 
-                if (action == ChangeAction.Insert)
-                {
-                    if (String.IsNullOrEmpty(NoMovimiento))
-                        GenerarNumeroMovimientoPendiente();
+                if (CajaId != null && string.IsNullOrEmpty(NoVale))
+                    GenerarNumeroVale(CajaId);
 
-                    if (CajaId != null && String.IsNullOrEmpty(NoVale))
-                        GenerarNumeroVale(CajaId);
-
-                    if (Cantidad == null) Cantidad = 0;
-                }
-
+                if (Cantidad == null) Cantidad = 0;
             }
 
-            void GenerarNumeroVale(int? cajaId)
+        }
+
+        void GenerarNumeroVale(int? cajaId)
+        {
+            var dc = this.GetContext() as CajaDataContext;
+
+            var ultVale = dc.Movimiento.Where(s => s.CajaId == cajaId).Max(s => s.NoVale);
+
+            var nv = "C" + dc.Caja.FirstOrDefault(s => s.CajaId == cajaId).NoCaja.ToString("00")
+                     + (ultVale == null ? 1 : Int32.Parse(ultVale.Substring(3, 7)) + 1).ToString().PadLeft(7, '0');
+
+            NoVale = nv;
+        }
+
+        public static Movimiento CrearNuevoMovimientoVenta(CajaDataContext dc)
+        {
+            var cajaActual = AppHelper.ObtenerCajaActual();
+            var turnoActual = AppHelper.ObtenerTurnoActual();
+            var usuarioActual = AppHelper.ObtenerUsuarioActual();
+
+            var vales = dc.Movimiento.Where(s => s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Pendiente && s.TipoMovimiento.EnCaja
+                                        && s.CajaId == cajaActual.CajaId
+                                        && s.TurnoId == turnoActual.TurnoId
+                                        && (usuarioActual.UsuarioId == 0 || s.CreadoPorUsuarioId == usuarioActual.UsuarioId))
+                                        .OrderBy(s => s.Documento).ToList();
+
+            var nroVale = vales.Count + 1;
+
+            var nombreVale = (!String.IsNullOrEmpty(cajaActual.NombreVale) ? cajaActual.NombreVale : "Vale") + " ";
+
+            while (vales.Exists(v => v.Documento == (nombreVale + nroVale)))
             {
-                var dc = this.GetContext() as CajaDataContext;
-
-                var ultVale = dc.Movimiento.Where(s => s.CajaId == cajaId).Max(s => s.NoVale);
-
-                var nv = "C" + dc.Caja.FirstOrDefault(s => s.CajaId == cajaId).NoCaja.ToString("00")
-                         + (ultVale == null ? 1 : Int32.Parse(ultVale.Substring(3, 7)) + 1).ToString().PadLeft(7, '0');
-
-                NoVale = nv;
+                nroVale++;
             }
 
-            public static Movimiento CrearNuevoMovimientoVenta(CajaDataContext dc)
+            return new Movimiento
             {
-                var cajaActual = AppHelper.ObtenerCajaActual();
-                var turnoActual = AppHelper.ObtenerTurnoActual();
-                var usuarioActual = AppHelper.ObtenerUsuarioActual();
+                Documento = nombreVale + nroVale,
+                TurnoId = turnoActual.TurnoId,
+                CajaId = cajaActual.CajaId,
+                TipoMovimientoId = dc.Configuracion.FirstOrDefault().MovimientoVentaId,
+                EnviaId = cajaActual.AreaId,
+                FechaMovimiento = DateHelper.ObtenerFechaTurnoHoraActual(dc, turnoActual),
+                Cantidad = 0,
+                EstadoRegistro = (byte)CajaComun.EstadoRegistro.Pendiente
+            };
+        }
 
-                var vales = dc.Movimiento.Where(s => s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Pendiente && s.TipoMovimiento.EnCaja
-                                            && s.CajaId == cajaActual.CajaId
-                                            && s.TurnoId == turnoActual.TurnoId
-                                            && (usuarioActual.UsuarioId == 0 || s.CreadoPorUsuarioId == usuarioActual.UsuarioId))
-                                            .OrderBy(s => s.Documento).ToList();
+        public static Movimiento ObtenerUltimoMovimientoVenta(CajaDataContext dc)
+        {
+            var cajaActual = AppHelper.ObtenerCajaActual();
+            var turnoActual = AppHelper.ObtenerTurnoActual();
 
-                var nroVale = vales.Count + 1;
+            return dc.Movimiento.Where(s => (s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo || s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado)
+                                                    && s.TipoMovimiento.EnCaja
+                                                    && s.CajaId == cajaActual.CajaId
+                                                    && s.TurnoId == turnoActual.TurnoId)
+                                    .OrderByDescending(s => s.FechaModificado).FirstOrDefault();
+        }
 
-                var nombreVale = (!String.IsNullOrEmpty(cajaActual.NombreVale) ? cajaActual.NombreVale : "Vale") + " ";
+        public static (int,string) ObtenerUltimoMovimientoPendiente(CajaDataContext dc)
+        {
+            var turno = AppHelper.ObtenerTurnoActual();
+            var fecha = turno != null ? turno.FechaInicio : AppHelper.ObtenerFechaServerSql(dc);
+            var subEncabezado = "P" + fecha.ToString("yy");
 
-                while (vales.Exists(v => v.Documento == (nombreVale + nroVale)))
-                {
-                    nroVale++;
-                }
+            var prenumero = dc.Movimiento.Where(w => w.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Activo 
+                                                && w.NoMovimiento.Substring(1, 3) == subEncabezado)
+                              .Max(m => m.NoMovimiento.Substring(4, 6));
 
-                return new Movimiento
-                {
-                    Documento = nombreVale + nroVale,
-                    TurnoId = turnoActual.TurnoId,
-                    CajaId = cajaActual.CajaId,
-                    TipoMovimientoId = dc.Configuracion.FirstOrDefault().MovimientoVentaId,
-                    EnviaId = cajaActual.AreaId,
-                    FechaMovimiento = DateHelper.ObtenerFechaTurnoHoraActual(dc, turnoActual),
-                    Cantidad = 0,
-                    EstadoRegistro = (byte)CajaComun.EstadoRegistro.Pendiente
-                };
+            if (prenumero != null)
+                return (int.Parse(prenumero), subEncabezado);
+
+            return (0, subEncabezado);
+        }
+        /// <summary>
+        /// Generar el número del movimiento Pendiente
+        /// </summary>
+        /// <returns></returns>
+        private void GenerarNumeroMovimientoPendiente()
+        {
+            var dc = this.GetContext() as CajaDataContext;
+
+            var operacion = Enumerado.StringValue("CajaComun.TipoOperacion", this.TipoMovimiento.TipoOperacion.ToString());
+
+            var (prenumero, subEncabezado) = ObtenerUltimoMovimientoPendiente(dc);
+
+            var encabezado = operacion.Substring(0, 1) + subEncabezado;
+
+            var consecutivoConfig = Configuracion.ObtenerConsecutivoMovimientoPendiente();
+
+            var consecutivo = Math.Max(prenumero, consecutivoConfig) + 1;
+
+            var numeroFinal = encabezado + consecutivo.ToString().PadLeft(6, '0');
+
+            this.NoMovimiento = numeroFinal;
+        }
+
+        /// <summary>
+        /// Generar Número mov fijo
+        /// </summary>
+        /// <param name="dc"></param>
+        /// <param name="movimientos"></param>
+        /// <returns></returns>
+        void EstablecesNoMovimiento(CajaDataContext dc, IEnumerable<Movimiento> movimientos)
+        {
+            var operacion = Enumerado.StringValue("CajaComun.TipoOperacion", this.TipoMovimiento.TipoOperacion.ToString());
+            var turno = AppHelper.ObtenerTurnoActual();
+            var fecha = turno != null ? turno.FechaInicio : AppHelper.ObtenerFechaServerSql(dc);
+            var encabezado = operacion.Substring(0, 1) + fecha.ToString("yy");
+            string numeroFinal;
+            var prenumero = movimientos.Where(w => w.NoMovimiento.Substring(0, 3) == encabezado).Max(m => m.NoMovimiento);
+            if (prenumero == null)
+            {
+                numeroFinal = encabezado + "000001";
             }
-
-            public static Movimiento ObtenerUltimoMovimientoVenta(CajaDataContext dc)
+            else
             {
-                var cajaActual = AppHelper.ObtenerCajaActual();
-                var turnoActual = AppHelper.ObtenerTurnoActual();
-
-                return dc.Movimiento.Where(s => (s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo || s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado)
-                                                        && s.TipoMovimiento.EnCaja
-                                                        && s.CajaId == cajaActual.CajaId
-                                                        && s.TurnoId == turnoActual.TurnoId)
-                                        .OrderByDescending(s => s.FechaModificado).FirstOrDefault();
+                var numeroCadena = (Int32.Parse(prenumero.Substring(3, 6)) + 1).ToString();
+                numeroFinal = encabezado + numeroCadena.PadLeft(6, '0');
             }
+            this.NoMovimiento = numeroFinal;
+        }
 
-            /// <summary>
-            /// Generar el número del movimiento Pendiente
-            /// </summary>
-            /// <returns></returns>
-            private void GenerarNumeroMovimientoPendiente()
+        /// <summary>
+        /// Permite definir según el tipo de movimiento y el campo EnvíaId o RecibeId si se refiere a un área o no
+        /// </summary>
+        /// <param name="tipoMovimiento"></param>
+        /// <param name="campo"></param>
+        /// <returns></returns>
+        public static bool EsArea(TipoMovimiento tipoMovimiento, string campo)
+        {
+            if ((campo == "RecibeId" && tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada) ||
+                (campo == "EnviaId" && tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida))
+                return true;
+
+            return tipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area;
+        }
+
+        /// <summary>
+        /// Permite definir según el tipo de movimiento y el campo EnvíaId o RecibeId si se refiere a un Suministrador o no
+        /// </summary>
+        /// <param name="tipoMovimiento"></param>
+        /// <param name="campo"></param>
+        /// <returns></returns>
+        public static bool EsEntidad(TipoMovimiento tipoMovimiento, string campo)
+        {
+            if (tipoMovimiento.Nomenclador == (byte)TipoNomenclador.Suministrador
+                && ((campo == "RecibeId" && tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida) ||
+                    (campo == "EnviaId" && tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada)))
+                return true;
+
+            return false;
+        }
+
+        //Procesa los detalles buscando sus componentes de forma recursiva y el área al que pertenece
+        //private static void ProcesarDetalles(CajaDataContext dc, Movimiento movimiento, Action<CajaDataContext, int, int, decimal, byte, bool, decimal> method)
+        private static void ProcesarDetalles(CajaDataContext dc, Movimiento movimiento, List<Inventario> inventarios, List<Producto> productos, Action<CajaDataContext, List<Inventario>, List<Producto>, int, int, decimal, byte, bool, decimal> method)
+        {
+            foreach (var md in movimiento.MovimientoDetalle.Where(p => !p.Producto.NoInventariado))
             {
-                var dc = this.GetContext() as CajaDataContext;
-
-                var operacion = Enumerado.StringValue("CajaComun.TipoOperacion", this.TipoMovimiento.TipoOperacion.ToString());
-                var turno = AppHelper.ObtenerTurnoActual();
-                var fecha = turno != null ? turno.FechaInicio : AppHelper.ObtenerFechaServerSql(dc);
-                var encabezado = operacion.Substring(0, 1) + "P" + fecha.ToString("yy");
-                string numeroFinal;
-                var prenumero = dc.Movimiento.Where(w => w.NoMovimiento.Substring(0, 4) == encabezado).Max(m => m.NoMovimiento);
-                if (prenumero == null)
-                {
-                    numeroFinal = encabezado + "000001";
-                }
+                if (md.Producto.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo) && dc.ProductoArea.Any(s => s.ProductoId == md.ProductoId && s.AreaId == md.AreaId)) //Si es un producto conformado en dicha área
+                    foreach (var componente in md.Producto.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo && !s.ProductoPrimario.NoInventariado).ObtenerComponentes(dc, md.Area))
+                        method(dc, inventarios, productos, md.AreaId, componente.Key.ProductoId, componente.Value * md.CantidadProducto, movimiento.TipoMovimiento.TipoOperacion, movimiento.TipoMovimiento.Pondera, md.PrecioCosto);
                 else
-                {
-                    var numeroCadena = (int.Parse(prenumero.Substring(4, 6)) + 1).ToString();
-                    numeroFinal = encabezado + numeroCadena.PadLeft(6, '0');
-                }
-                this.NoMovimiento = numeroFinal;
-            }
+                    method(dc, inventarios, productos, md.AreaId, md.ProductoId, md.CantidadProducto, movimiento.TipoMovimiento.TipoOperacion, movimiento.TipoMovimiento.Pondera, md.PrecioCosto);
 
-            /// <summary>
-            /// Generar Número mov fijo
-            /// </summary>
-            /// <param name="dc"></param>
-            /// <param name="movimientos"></param>
-            /// <returns></returns>
-            void EstablecesNoMovimiento(CajaDataContext dc, IEnumerable<Movimiento> movimientos)
-            {
-                var operacion = Enumerado.StringValue("CajaComun.TipoOperacion", this.TipoMovimiento.TipoOperacion.ToString());
-                var turno = AppHelper.ObtenerTurnoActual();
-                var fecha = turno != null ? turno.FechaInicio : AppHelper.ObtenerFechaServerSql(dc);
-                var encabezado = operacion.Substring(0, 1) + fecha.ToString("yy");
-                string numeroFinal;
-                var prenumero = movimientos.Where(w => w.NoMovimiento.Substring(0, 3) == encabezado).Max(m => m.NoMovimiento);
-                if (prenumero == null)
-                {
-                    numeroFinal = encabezado + "000001";
-                }
-                else
-                {
-                    var numeroCadena = (Int32.Parse(prenumero.Substring(3, 6)) + 1).ToString();
-                    numeroFinal = encabezado + numeroCadena.PadLeft(6, '0');
-                }
-                this.NoMovimiento = numeroFinal;
-            }
-
-            /// <summary>
-            /// Permite definir según el tipo de movimiento y el campo EnvíaId o RecibeId si se refiere a un área o no
-            /// </summary>
-            /// <param name="tipoMovimiento"></param>
-            /// <param name="campo"></param>
-            /// <returns></returns>
-            public static bool EsArea(TipoMovimiento tipoMovimiento, string campo)
-            {
-                if ((campo == "RecibeId" && tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada) ||
-                    (campo == "EnviaId" && tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida))
-                    return true;
-
-                return tipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area;
-            }
-
-            /// <summary>
-            /// Permite definir según el tipo de movimiento y el campo EnvíaId o RecibeId si se refiere a un Suministrador o no
-            /// </summary>
-            /// <param name="tipoMovimiento"></param>
-            /// <param name="campo"></param>
-            /// <returns></returns>
-            public static bool EsEntidad(TipoMovimiento tipoMovimiento, string campo)
-            {
-                if (tipoMovimiento.Nomenclador == (byte)TipoNomenclador.Suministrador
-                    && ((campo == "RecibeId" && tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida) ||
-                        (campo == "EnviaId" && tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada)))
-                    return true;
-
-                return false;
-            }
-
-            //Procesa los detalles buscando sus componentes de forma recursiva y el área al que pertenece
-            //private static void ProcesarDetalles(CajaDataContext dc, Movimiento movimiento, Action<CajaDataContext, int, int, decimal, byte, bool, decimal> method)
-            private static void ProcesarDetalles(CajaDataContext dc, Movimiento movimiento, List<Inventario> inventarios, List<Producto> productos, Action<CajaDataContext, List<Inventario>, List<Producto>, int, int, decimal, byte, bool, decimal> method)
-            {
-                foreach (var md in movimiento.MovimientoDetalle.Where(p=> !p.Producto.NoInventariado))
-                {
-                    if (md.Producto.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo) && dc.ProductoArea.Any(s => s.ProductoId == md.ProductoId && s.AreaId == md.AreaId)) //Si es un producto conformado en dicha área
-                        foreach (var componente in md.Producto.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo && !s.ProductoPrimario.NoInventariado).ObtenerComponentes(dc, md.Area))
-                            method(dc, inventarios, productos, md.AreaId, componente.Key.ProductoId, componente.Value * md.CantidadProducto, movimiento.TipoMovimiento.TipoOperacion, movimiento.TipoMovimiento.Pondera, md.PrecioCosto);
+                //Si es una doble anotación la proceso en el area recibe como una entrada
+                //Lima: le agregué q el tipo de movimiento no fuera de gastos para q no hiciera entrada en el área q recibe
+                //Ahora le agregué q si es no inventariado no lo entre
+                if (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida
+                                                && md.Movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
+                                                && md.Movimiento.AreaRecibe != null && md.Movimiento.AreaRecibe.EsInterna
+                                                && md.Movimiento.TipoMovimiento.GrupoEstadoResultado != (byte)GrupoEstadoResultado.Gastos
+                                                && !md.Producto.NoInventariado)
+                    if (md.ProductoDestino.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo) && dc.ProductoArea.Any(s => s.ProductoId == md.ProductoDestinoId && s.AreaId == md.Movimiento.RecibeId)) //Si es un producto conformado en dicha área
+                        foreach (var componente in md.ProductoDestino.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo && !s.ProductoPrimario.NoInventariado).ObtenerComponentes(dc, md.Movimiento.AreaRecibe))
+                            method(dc, inventarios, productos, md.Movimiento.RecibeId, componente.Key.ProductoId, componente.Value * md.CantidadProducto
+                                , (byte)TipoOperacion.Entrada, false, 0);
                     else
-                        method(dc, inventarios, productos, md.AreaId, md.ProductoId, md.CantidadProducto, movimiento.TipoMovimiento.TipoOperacion, movimiento.TipoMovimiento.Pondera, md.PrecioCosto);
+                        method(dc, inventarios, productos, md.Movimiento.RecibeId, md.ProductoDestinoId, md.CantidadProducto
+                                , (byte)TipoOperacion.Entrada, false
+                                , md.Movimiento.TipoMovimientoId == -1 ? md.ProductoDestino.PrecioCosto : md.PrecioCosto); //Si es conversión uso Costo del producto destino, 
+                                                                                                                           //sino el costo del movimiento.
+            }
+        }
 
-                    //Si es una doble anotación la proceso en el area recibe como una entrada
-                    //Lima: le agregué q el tipo de movimiento no fuera de gastos para q no hiciera entrada en el área q recibe
-                    //Ahora le agregué q si es no inventariado no lo entre
-                    if (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida
-                                                    && md.Movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
-                                                    && md.Movimiento.AreaRecibe != null && md.Movimiento.AreaRecibe.EsInterna 
-                                                    && md.Movimiento.TipoMovimiento.GrupoEstadoResultado!=(byte)GrupoEstadoResultado.Gastos
-                                                    && !md.Producto.NoInventariado)
-                        if (md.ProductoDestino.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo) && dc.ProductoArea.Any(s => s.ProductoId == md.ProductoDestinoId && s.AreaId == md.Movimiento.RecibeId )) //Si es un producto conformado en dicha área
-                            foreach (var componente in md.ProductoDestino.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo && !s.ProductoPrimario.NoInventariado).ObtenerComponentes(dc, md.Movimiento.AreaRecibe))
-                                method(dc, inventarios, productos, md.Movimiento.RecibeId, componente.Key.ProductoId, componente.Value * md.CantidadProducto
-                                    , (byte)TipoOperacion.Entrada, false, 0);
-                        else
-                            method(dc, inventarios, productos, md.Movimiento.RecibeId, md.ProductoDestinoId, md.CantidadProducto
-                                    , (byte)TipoOperacion.Entrada, false
-                                    , md.Movimiento.TipoMovimientoId == -1 ?  md.ProductoDestino.PrecioCosto : md.PrecioCosto); //Si es conversión uso Costo del producto destino, 
-                                                                                                                                //sino el costo del movimiento.
-                }
+        /// <summary>
+        /// Realiza el Procesamiento de todos los Movimientos cuyo estado es Modificado.
+        /// </summary>
+        public static void HacerEfectivoMovimientos(int turnoId, CajaDataContext cdc = null, params int[] movimientos)
+        {
+            var dc = cdc ?? new CajaDataContext();
+
+            var inventarios = dc.Inventario.ToList();
+            var productos = dc.Producto.ToList();
+            var movs = dc.Movimiento.ToList();
+            var usuarios = dc.Usuario.Select(s => new KeyValuePair<int, string>(s.UsuarioId, s.NombreUsuario)).ToList();
+
+            var movimientosAConfirmar = dc.Movimiento.Where(s => s.TurnoId == turnoId && s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado
+                                                                && (movimientos.Length == 0 || movimientos.Contains(s.MovimientoId)))
+                                                    .OrderBy(s => s.FechaModificado).ToList();
+
+            var ultimoAConfirmar = int.Parse(movimientosAConfirmar.Max(s => s.NoMovimiento.Substring(4, 6)));
+
+            foreach (var movimiento in movimientosAConfirmar)
+            {
+                ProcesarDetalles(dc, movimiento, inventarios, productos, Inventario.ProcesarProductoInventario);
+
+                if (movimiento.NoVale == null)
+                    movimiento.NoVale = movimiento.NoMovimiento;
+
+                //movimiento.NoMovimiento = GenerarNumeroMovimiento(movimiento, false);
+                movimiento.EstablecesNoMovimiento(dc, movs);
+
+                CrearMovimientosDetallesReales(dc, usuarios, turnoId, movimiento.MovimientoId);
+
+                movimiento.EstadoRegistro = (byte)CajaComun.EstadoRegistro.Activo;
             }
 
-            /// <summary>
-            /// Realiza el Procesamiento de todos los Movimientos cuyo estado es Modificado.
-            /// </summary>
-            public static void HacerEfectivoMovimientos(int turnoId, CajaDataContext cdc = null, params int[] movimientos )
+            var config = dc.Configuracion.FirstOrDefault();
+                        
+            var (ultimoPendiente, subEncab) = ObtenerUltimoMovimientoPendiente(dc);
+            config.ConsecutivoMovimientoPendiente = Math.Max(ultimoAConfirmar, ultimoPendiente);
+
+            dc.SubmitChanges(TipoSubmit.CamposControlyBitacora);
+
+            if (cdc == null) //si no pasaron ningun DataContext
+                ((IDisposable)dc).Dispose();
+        }
+
+        /// <summary>
+        /// Actualiza las Cantidades Rebajadas por el Cierre de un turno
+        /// </summary>
+        public static void ActualizarCantidadesRebajadasEnInventario(int turnoId)
+        {
+            using (var dc = new CajaDataContext())
             {
-                var dc = cdc ?? new CajaDataContext();
-                
                 var inventarios = dc.Inventario.ToList();
-                var productos = dc.Producto.ToList();
-                var movs = dc.Movimiento.ToList();
-                var usuarios = dc.Usuario.Select(s => new KeyValuePair<int, string>(s.UsuarioId, s.NombreUsuario)).ToList();
+                var productos = new List<Producto>();
+                foreach (var movimiento in dc.Movimiento.Where(s => s.TurnoId == turnoId
+                                                                && s.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Pendiente
+                                                                && s.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Borrado))
+                    ProcesarDetalles(dc, movimiento, inventarios, productos, Inventario.ActualizarCantidadesRebajadasInventario);
 
-                foreach (var movimiento in dc.Movimiento.Where(s => s.TurnoId == turnoId && s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado
-                                                                    && (movimientos.Length == 0 || movimientos.Contains(s.MovimientoId)))
-                                                        .OrderBy(s => s.FechaModificado).ToList())
-                {
-                    ProcesarDetalles(dc, movimiento, inventarios, productos, Inventario.ProcesarProductoInventario);
-
-                    //movimiento.NoMovimiento = GenerarNumeroMovimiento(movimiento, false);
-                    movimiento.EstablecesNoMovimiento(dc, movs);
-
-                    CrearMovimientosDetallesReales(dc, usuarios, turnoId, movimiento.MovimientoId);
-
-                    movimiento.EstadoRegistro = (byte)CajaComun.EstadoRegistro.Activo;
-                }
-
-                dc.SubmitChanges(TipoSubmit.CamposControlyBitacora);
-                
-                if (cdc == null) //si no pasaron ningun DataContext
-                    ((IDisposable)dc).Dispose();
+                dc.SubmitChanges(TipoSubmit.SinBitacora);
+                DataHelper.EscribirBitacora(OperacionesDatos.Modificar, "Se actualizaron las Cantidades Procesadas del Inventario en el cierre del turno Id: " + turnoId);
             }
+        }
 
-            /// <summary>
-            /// Actualiza las Cantidades Rebajadas por el Cierre de un turno
-            /// </summary>
-            public static void ActualizarCantidadesRebajadasEnInventario(int turnoId)
+        private static void CrearMovimientosDetallesReales(CajaDataContext dc, List<KeyValuePair<int, string>> usuarios, int turnoId, params int[] filtroMovimientos)
+        {
+            var movimientos = new List<MovimientoDetalleReal>();
+
+            foreach (var md in dc.MovimientoDetalle.Where(m => m.Movimiento.TurnoId == turnoId && (filtroMovimientos.Length == 0 || filtroMovimientos.Contains(m.MovimientoId)))
+                .GroupBy(g => new { g.Movimiento, g.Area, g.Producto, g.ProductoDestino, g.PrecioCosto, g.Precio })
+                .Select(s => new { s.Key.Movimiento, s.Key.Area, s.Key.Producto, s.Key.ProductoDestino, s.Key.PrecioCosto, s.Key.Precio, Cantidad = s.Sum(g => g.CantidadProducto) }))
             {
-                using (var dc = new CajaDataContext())
-                {
-                    var inventarios = dc.Inventario.ToList();
-                    var productos = new List<Producto>();
-                    foreach (var movimiento in dc.Movimiento.Where(s => s.TurnoId == turnoId 
-                                                                    && s.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Pendiente
-                                                                    && s.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Borrado))
-                        ProcesarDetalles(dc, movimiento, inventarios, productos, Inventario.ActualizarCantidadesRebajadasInventario);
+                AgregarMovimientoArbol(dc, md.Movimiento, md.Area, md.Producto, usuarios, ref movimientos, md.PrecioCosto, md.Precio, md.Cantidad, true);
 
-                    dc.SubmitChanges(TipoSubmit.SinBitacora);
-                    DataHelper.EscribirBitacora(OperacionesDatos.Modificar, "Se actualizaron las Cantidades Procesadas del Inventario en el cierre del turno Id: " + turnoId);
-                }
+                //Agrego las Salidas que hacen doble anotación como entrada en el área Recibe
+                if (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida
+                                                    && md.Movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
+                                                    && md.Movimiento.AreaRecibe != null && md.Movimiento.AreaRecibe.EsInterna
+                                                    && md.Movimiento.TipoMovimiento.GrupoEstadoResultado != (byte)GrupoEstadoResultado.Gastos)
+                    AgregarMovimientoArbol(dc, md.Movimiento, md.Movimiento.AreaRecibe, md.ProductoDestino, usuarios, ref movimientos
+                        , md.Movimiento.TipoMovimientoId != -1 ? md.PrecioCosto : md.ProductoDestino.PrecioCosto, md.Precio, md.Cantidad, true, true);
+                //Se tiene en cuenta que si el movimiento de Salida es conversión cojo el costo del producto destino, sino el costo del movimiento.
             }
+        }
 
-            private static void CrearMovimientosDetallesReales(CajaDataContext dc, List<KeyValuePair<int, string>> usuarios, int turnoId, params int[] filtroMovimientos)
+        /// <summary>
+        /// Obtiene el origen de datos de los movimientos detallados incluyendo el producto compuesto y sus componentes
+        /// </summary>
+        /// <param name="fechaInicio">Fecha inicial</param>
+        /// <param name="fechaFinal">Fecha Final</param>
+        /// <param name="usuarios">Lista de Usuarios del Sistema</param>
+        /// <param name="movimientos">Lista de Salida con los movimientos</param>
+        /// <param name="incluirTodosLosMovimientos">¿Incluir los Movimientos Pendientes y Borrados?</param>
+        /// <returns></returns>
+        public static void ObtenerMovimientosArbol(DateTime fechaInicio, DateTime fechaFinal, List<KeyValuePair<int, string>> usuarios, ref List<MovimientoDetalleReal> movimientos, bool incluirTodosLosMovimientos = false)
+        {
+            //var movimientos = new List<MovimientoDetalleReal>();
+
+            using (var dc = new CajaDataContext())
             {
-                var movimientos = new List<MovimientoDetalleReal>();
-
-                foreach (var md in dc.MovimientoDetalle.Where(m => m.Movimiento.TurnoId == turnoId && (filtroMovimientos.Length == 0 || filtroMovimientos.Contains(m.MovimientoId)))
+                //Proceso los Movimientos de turnos NO cerrados y que cumplen el rango de fecha
+                foreach (var md in dc.MovimientoDetalle.Where(m => m.Movimiento.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Activo
+                                                                && (incluirTodosLosMovimientos || m.Movimiento.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado)
+                                                                && m.Movimiento.FechaModificado >= fechaInicio && m.Movimiento.FechaModificado <= fechaFinal)
                     .GroupBy(g => new { g.Movimiento, g.Area, g.Producto, g.ProductoDestino, g.PrecioCosto, g.Precio })
                     .Select(s => new { s.Key.Movimiento, s.Key.Area, s.Key.Producto, s.Key.ProductoDestino, s.Key.PrecioCosto, s.Key.Precio, Cantidad = s.Sum(g => g.CantidadProducto) }))
                 {
-                    AgregarMovimientoArbol(dc, md.Movimiento, md.Area, md.Producto, usuarios, ref movimientos, md.PrecioCosto, md.Precio, md.Cantidad, true);
+                    AgregarMovimientoArbol(dc, md.Movimiento, md.Area, md.Producto, usuarios, ref movimientos, md.PrecioCosto, md.Precio, md.Cantidad);
 
                     //Agrego las Salidas que hacen doble anotación como entrada en el área Recibe
                     if (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida
                                                         && md.Movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
                                                         && md.Movimiento.AreaRecibe != null && md.Movimiento.AreaRecibe.EsInterna
                                                         && md.Movimiento.TipoMovimiento.GrupoEstadoResultado != (byte)GrupoEstadoResultado.Gastos)
-                        AgregarMovimientoArbol(dc, md.Movimiento, md.Movimiento.AreaRecibe, md.ProductoDestino, usuarios, ref movimientos
-                            , md.Movimiento.TipoMovimientoId != -1 ? md.PrecioCosto : md.ProductoDestino.PrecioCosto, md.Precio, md.Cantidad, true, true);
-                    //Se tiene en cuenta que si el movimiento de Salida es conversión cojo el costo del producto destino, sino el costo del movimiento.
+                        AgregarMovimientoArbol(dc, md.Movimiento, md.Movimiento.AreaRecibe, md.ProductoDestino, usuarios, ref movimientos, md.PrecioCosto, md.Precio, md.Cantidad, false, true);
                 }
             }
 
-            /// <summary>
-            /// Obtiene el origen de datos de los movimientos detallados incluyendo el producto compuesto y sus componentes
-            /// </summary>
-            /// <param name="fechaInicio">Fecha inicial</param>
-            /// <param name="fechaFinal">Fecha Final</param>
-            /// <param name="usuarios">Lista de Usuarios del Sistema</param>
-            /// <param name="movimientos">Lista de Salida con los movimientos</param>
-            /// <param name="incluirTodosLosMovimientos">¿Incluir los Movimientos Pendientes y Borrados?</param>
-            /// <returns></returns>
-            public static void ObtenerMovimientosArbol(DateTime fechaInicio, DateTime fechaFinal, List<KeyValuePair<int, string>> usuarios, ref List<MovimientoDetalleReal> movimientos, bool incluirTodosLosMovimientos = false)
+            //return movimientos;
+        }
+
+        //private static void AgregarMovimientoArbol(CajaDataContext dc, Movimiento movimiento, Area area, Producto producto, ref List<MovimientoDetalleReal> movimientos, decimal costo, decimal precio, decimal cantidad, bool salvarEnBD = false, bool esDobleAnotacion = false, int padreId = -1)
+        //{
+        //    //Creamos el padre del producto
+        //    var id = movimientos.Any() ? movimientos.Max(s => s.Id) + 1 : 1;
+
+        //    var mov = new MovimientoDetalleReal
+        //               {
+        //                   Id = id,
+        //                   PadreId = padreId,
+        //                   TipoMovimiento = movimiento.TipoMovimiento.Abreviatura,
+        //                   Operacion = movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida && !esDobleAnotacion ? "Salida" : "Entrada",
+        //                   Turno = movimiento.Turno == null ? string.Empty : movimiento.Turno.Descripcion + " (" + String.Format("{0:dd/MM/yyyy h:mm t}", movimiento.Turno.FechaInicio) + ")",
+        //                   Caja = movimiento.Caja == null ? null : movimiento.Caja.NoCaja + " - " + movimiento.Caja.Descripcion,
+        //                   MovimientoId = movimiento.MovimientoId,
+        //                   NoMovimiento = movimiento.NoMovimiento,
+        //                   NoVale = movimiento.NoVale,
+        //                   AreaId = area.AreaId,
+        //                   EnviaId = movimiento.EnviaId,
+        //                   Envia = ObtenerEnvia(movimiento, area.Abreviatura),
+        //                   RecibeId = movimiento.RecibeId,
+        //                   Recibe = ObtenerRecibe(movimiento, area.Abreviatura),
+        //                   FechaMovimiento = movimiento.FechaModificado,
+        //                   Categoria = producto.Categoria.Nombre,
+        //                   ProductoId = producto.ProductoId,
+        //                   Producto = producto.Codigo,
+        //                   Nombre = producto.Nombre,
+        //                   UM = producto.UnidadMedida.Abreviatura,
+        //                   Cantidad = cantidad,
+        //                   Costo = costo,
+        //                   Precio = precio,
+        //                   Usuario = movimiento.ModificadoPorUsuario.NombreUsuario,
+        //                   EstadoRegistro = movimiento.EstadoRegistro
+        //               };
+
+        //    if (salvarEnBD)
+        //    {
+        //        dc.MovimientoDetalleReal.InsertOnSubmit(mov);
+        //        dc.SubmitChanges();
+        //        id = mov.Id;
+        //    }
+        //    else
+        //        movimientos.Add(mov);
+
+        //    //Verificamos si es Compuesto para agregar sus componentes como hijos del anterior
+        //    if (producto.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)EstadoNomenclador.Activo) && dc.ProductoArea.Any(s => s.ProductoId == producto.ProductoId && s.AreaId == area.AreaId))
+        //    {
+        //        foreach (var componente in producto.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)EstadoNomenclador.Activo))
+        //            AgregarMovimientoArbol(dc, movimiento, area, componente.ProductoPrimario, ref movimientos, componente.ProductoPrimario.PrecioCosto, 0, componente.Cantidad * cantidad, salvarEnBD, esDobleAnotacion, id);
+        //    }
+        //}
+
+        public static void AgregarMovimientoArbol(CajaDataContext dc, Movimiento movimiento, Area area, Producto producto, List<KeyValuePair<int, string>> usuarios, ref List<MovimientoDetalleReal> movimientos, decimal costo, decimal precio, decimal cantidad, bool salvarEnBD = false, bool esDobleAnotacion = false, MovimientoDetalleReal padre = null)
+        {
+            //Creamos el padre del producto
+            var id = movimientos.Any() ? movimientos.Max(s => s.Id) + 1 : 1;
+
+            var newPadre = new MovimientoDetalleReal
             {
-                //var movimientos = new List<MovimientoDetalleReal>();
+                Id = id,
+                Padre = padre,
+                PadreId = padre == null ? (int?)null : padre.Id,
+                TipoMovimiento = movimiento.TipoMovimiento.Abreviatura,
+                Agrupado = movimiento.TipoMovimiento.Agrupado,
+                Operacion = movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida && !esDobleAnotacion ? "Salida" : "Entrada",
+                TurnoId = movimiento.TurnoId,
+                Turno = movimiento.Turno == null ? String.Empty : movimiento.Turno.Descripcion + " (" + String.Format("{0:dd/MM/yyyy h:mm t}", movimiento.Turno.FechaInicio) + ")",
+                TurnoCerrado = movimiento.Turno != null && movimiento.Turno.Cerrado,
+                Caja = movimiento.Caja == null ? null : movimiento.Caja.NoCaja + " - " + movimiento.Caja.Descripcion,
+                MovimientoId = movimiento.MovimientoId,
+                NoMovimiento = movimiento.NoMovimiento,
+                NoVale = movimiento.NoVale,
+                Documento = movimiento.Documento,
+                AreaId = area.AreaId,
+                Area = area.Abreviatura,
+                EnviaId = movimiento.EnviaId,
+                Envia = ObtenerEnvia(movimiento, area.Abreviatura),
+                RecibeId = movimiento.RecibeId,
+                Recibe = ObtenerRecibe(movimiento, area.Abreviatura),
+                FechaMovimiento = movimiento.FechaMovimiento,
+                Categoria = producto.Categoria.Nombre,
+                ProductoId = producto.ProductoId,
+                Producto = producto.Codigo,
+                Nombre = producto.Nombre,
+                UM = producto.UnidadMedida.Abreviatura,
+                Cantidad = cantidad,
+                Costo = costo,
+                Precio = precio,
+                NoInventariado = producto.NoInventariado,
+                Usuario = usuarios.FirstOrDefault(s => s.Key == movimiento.ModificadoPorUsuarioId).Value,
+                EstadoRegistro = salvarEnBD ? (byte)CajaComun.EstadoRegistro.Activo : movimiento.EstadoRegistro
+            };
 
-                using (var dc = new CajaDataContext())
-                {                    
-                    //Proceso los Movimientos de turnos NO cerrados y que cumplen el rango de fecha
-                    foreach (var md in dc.MovimientoDetalle.Where(m=>m.Movimiento.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Activo
-                                                                    && (incluirTodosLosMovimientos || m.Movimiento.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado)
-                                                                    && m.Movimiento.FechaModificado >= fechaInicio && m.Movimiento.FechaModificado <= fechaFinal)
-                        .GroupBy(g => new { g.Movimiento, g.Area, g.Producto, g.ProductoDestino, g.PrecioCosto, g.Precio })
-                        .Select(s => new { s.Key.Movimiento, s.Key.Area, s.Key.Producto, s.Key.ProductoDestino, s.Key.PrecioCosto, s.Key.Precio, Cantidad = s.Sum(g => g.CantidadProducto) }))
-                    {
-                        AgregarMovimientoArbol(dc, md.Movimiento, md.Area, md.Producto, usuarios, ref movimientos, md.PrecioCosto, md.Precio, md.Cantidad);
-
-                        //Agrego las Salidas que hacen doble anotación como entrada en el área Recibe
-                        if (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida 
-                                                            && md.Movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
-                                                            && md.Movimiento.AreaRecibe !=null && md.Movimiento.AreaRecibe.EsInterna
-                                                            && md.Movimiento.TipoMovimiento.GrupoEstadoResultado != (byte)GrupoEstadoResultado.Gastos)
-                            AgregarMovimientoArbol(dc, md.Movimiento, md.Movimiento.AreaRecibe, md.ProductoDestino, usuarios, ref movimientos, md.PrecioCosto, md.Precio, md.Cantidad, false, true);
-                    }
-                }
-
-                //return movimientos;
+            if (salvarEnBD)
+            {
+                dc.MovimientoDetalleReal.InsertOnSubmit(newPadre);
+                //dc.SubmitChanges();
+                //id = newPadre.Id;
             }
+            else
+                movimientos.Add(newPadre);
 
-            //private static void AgregarMovimientoArbol(CajaDataContext dc, Movimiento movimiento, Area area, Producto producto, ref List<MovimientoDetalleReal> movimientos, decimal costo, decimal precio, decimal cantidad, bool salvarEnBD = false, bool esDobleAnotacion = false, int padreId = -1)
-            //{
-            //    //Creamos el padre del producto
-            //    var id = movimientos.Any() ? movimientos.Max(s => s.Id) + 1 : 1;
-
-            //    var mov = new MovimientoDetalleReal
-            //               {
-            //                   Id = id,
-            //                   PadreId = padreId,
-            //                   TipoMovimiento = movimiento.TipoMovimiento.Abreviatura,
-            //                   Operacion = movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida && !esDobleAnotacion ? "Salida" : "Entrada",
-            //                   Turno = movimiento.Turno == null ? string.Empty : movimiento.Turno.Descripcion + " (" + String.Format("{0:dd/MM/yyyy h:mm t}", movimiento.Turno.FechaInicio) + ")",
-            //                   Caja = movimiento.Caja == null ? null : movimiento.Caja.NoCaja + " - " + movimiento.Caja.Descripcion,
-            //                   MovimientoId = movimiento.MovimientoId,
-            //                   NoMovimiento = movimiento.NoMovimiento,
-            //                   NoVale = movimiento.NoVale,
-            //                   AreaId = area.AreaId,
-            //                   EnviaId = movimiento.EnviaId,
-            //                   Envia = ObtenerEnvia(movimiento, area.Abreviatura),
-            //                   RecibeId = movimiento.RecibeId,
-            //                   Recibe = ObtenerRecibe(movimiento, area.Abreviatura),
-            //                   FechaMovimiento = movimiento.FechaModificado,
-            //                   Categoria = producto.Categoria.Nombre,
-            //                   ProductoId = producto.ProductoId,
-            //                   Producto = producto.Codigo,
-            //                   Nombre = producto.Nombre,
-            //                   UM = producto.UnidadMedida.Abreviatura,
-            //                   Cantidad = cantidad,
-            //                   Costo = costo,
-            //                   Precio = precio,
-            //                   Usuario = movimiento.ModificadoPorUsuario.NombreUsuario,
-            //                   EstadoRegistro = movimiento.EstadoRegistro
-            //               };
-
-            //    if (salvarEnBD)
-            //    {
-            //        dc.MovimientoDetalleReal.InsertOnSubmit(mov);
-            //        dc.SubmitChanges();
-            //        id = mov.Id;
-            //    }
-            //    else
-            //        movimientos.Add(mov);
-                
-            //    //Verificamos si es Compuesto para agregar sus componentes como hijos del anterior
-            //    if (producto.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)EstadoNomenclador.Activo) && dc.ProductoArea.Any(s => s.ProductoId == producto.ProductoId && s.AreaId == area.AreaId))
-            //    {
-            //        foreach (var componente in producto.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)EstadoNomenclador.Activo))
-            //            AgregarMovimientoArbol(dc, movimiento, area, componente.ProductoPrimario, ref movimientos, componente.ProductoPrimario.PrecioCosto, 0, componente.Cantidad * cantidad, salvarEnBD, esDobleAnotacion, id);
-            //    }
-            //}
-             
-            public static void AgregarMovimientoArbol(CajaDataContext dc, Movimiento movimiento, Area area, Producto producto, List<KeyValuePair<int, string>> usuarios, ref List<MovimientoDetalleReal> movimientos, decimal costo, decimal precio, decimal cantidad, bool salvarEnBD = false, bool esDobleAnotacion = false, MovimientoDetalleReal padre = null)
+            //Verificamos si es Inventariado y es Compuesto para agregar sus componentes como hijos del anterior
+            if (!producto.NoInventariado && producto.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo) && dc.ProductoArea.Any(s => s.ProductoId == producto.ProductoId && s.AreaId == area.AreaId))
             {
-                //Creamos el padre del producto
-                var id = movimientos.Any() ? movimientos.Max(s => s.Id) + 1 : 1;
-
-                var newPadre = new MovimientoDetalleReal
-                {
-                    Id = id,
-                    Padre = padre,
-                    PadreId = padre == null ? (int?) null : padre.Id,
-                    TipoMovimiento = movimiento.TipoMovimiento.Abreviatura,
-                    Agrupado = movimiento.TipoMovimiento.Agrupado,
-                    Operacion = movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida && !esDobleAnotacion ? "Salida" : "Entrada",
-                    TurnoId = movimiento.TurnoId,
-                    Turno = movimiento.Turno == null ? String.Empty : movimiento.Turno.Descripcion + " (" + String.Format("{0:dd/MM/yyyy h:mm t}", movimiento.Turno.FechaInicio) + ")",
-                    TurnoCerrado = movimiento.Turno != null && movimiento.Turno.Cerrado,
-                    Caja = movimiento.Caja == null ? null : movimiento.Caja.NoCaja + " - " + movimiento.Caja.Descripcion,
-                    MovimientoId = movimiento.MovimientoId,
-                    NoMovimiento = movimiento.NoMovimiento,
-                    NoVale = movimiento.NoVale,
-                    Documento = movimiento.Documento,
-                    AreaId = area.AreaId,
-                    Area = area.Abreviatura,
-                    EnviaId = movimiento.EnviaId,
-                    Envia = ObtenerEnvia(movimiento, area.Abreviatura),
-                    RecibeId = movimiento.RecibeId,
-                    Recibe = ObtenerRecibe(movimiento, area.Abreviatura),
-                    FechaMovimiento = movimiento.FechaMovimiento,
-                    Categoria = producto.Categoria.Nombre,
-                    ProductoId = producto.ProductoId,
-                    Producto = producto.Codigo,
-                    Nombre = producto.Nombre,
-                    UM = producto.UnidadMedida.Abreviatura,
-                    Cantidad = cantidad,
-                    Costo = costo,
-                    Precio = precio,
-                    NoInventariado = producto.NoInventariado,
-                    Usuario = usuarios.FirstOrDefault(s => s.Key == movimiento.ModificadoPorUsuarioId).Value,
-                    EstadoRegistro = salvarEnBD ? (byte)CajaComun.EstadoRegistro.Activo : movimiento.EstadoRegistro
-                };
-
-                if (salvarEnBD)
-                {
-                    dc.MovimientoDetalleReal.InsertOnSubmit(newPadre);
-                    //dc.SubmitChanges();
-                    //id = newPadre.Id;
-                }
-                else
-                    movimientos.Add(newPadre);
-
-                //Verificamos si es Inventariado y es Compuesto para agregar sus componentes como hijos del anterior
-                if (!producto.NoInventariado && producto.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo) && dc.ProductoArea.Any(s => s.ProductoId == producto.ProductoId && s.AreaId == area.AreaId))
-                {
-                    foreach (var componente in producto.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo))
-                        AgregarMovimientoArbol(dc, movimiento, area, componente.ProductoPrimario, usuarios, ref movimientos, componente.ProductoPrimario.PrecioCosto, 0, componente.Cantidad * cantidad, salvarEnBD, esDobleAnotacion, newPadre);
-                }
-            }
-
-            public static string ObtenerEnvia(Movimiento movimiento, string area)
-            {
-                switch (movimiento.TipoMovimiento.TipoOperacion)
-                {
-                    case (byte)TipoOperacion.Entrada:
-                        return movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Ninguno
-                                    ? String.Empty
-                                    : movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
-                                          ? movimiento.AreaEnvia == null ? String.Empty : movimiento.AreaEnvia.Abreviatura
-                                          : movimiento.ClienteSuministradorEnvia == null ? String.Empty : movimiento.ClienteSuministradorEnvia.Nombre;
-                    case (byte)TipoOperacion.Salida:
-                        //envia = movimiento.AreaEnvia == null ? null : movimiento.AreaEnvia.Abreviatura;
-                        return area;
-                }
-                return String.Empty;
-            }
-
-            public static string ObtenerRecibe(Movimiento movimiento, string area)
-            {
-                switch (movimiento.TipoMovimiento.TipoOperacion)
-                {
-                    case (byte)TipoOperacion.Entrada:
-                        //recibe = movimiento.AreaRecibe == null ? null : movimiento.AreaRecibe.Abreviatura;break;
-                        return area;
-                    case (byte)TipoOperacion.Salida:
-                        return movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Ninguno
-                                     ? String.Empty
-                                     : movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
-                                           ? movimiento.AreaRecibe == null ? String.Empty : movimiento.AreaRecibe.Abreviatura
-                                          : movimiento.ClienteSuministradorRecibe == null ? String.Empty : movimiento.ClienteSuministradorRecibe.Nombre;
-                }
-                return String.Empty;
-            }
-
-            public static void CerrarTurnoEnMovimientosDetallesReales(CajaDataContext dc, int turnoId)
-            {
-                foreach (var movR in dc.MovimientoDetalleReal.Where(s=>s.TurnoId== turnoId))
-                    movR.TurnoCerrado = true;
-
-                dc.SubmitChanges(TipoSubmit.SinBitacora);
-                DataHelper.EscribirBitacora(OperacionesDatos.Modificar, "Se cerró el Turno en los Movimientos Reales. Turno Id: " + turnoId);
-
+                foreach (var componente in producto.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo))
+                    AgregarMovimientoArbol(dc, movimiento, area, componente.ProductoPrimario, usuarios, ref movimientos, componente.ProductoPrimario.PrecioCosto, 0, componente.Cantidad * cantidad, salvarEnBD, esDobleAnotacion, newPadre);
             }
         }
 
-        
+        public static string ObtenerEnvia(Movimiento movimiento, string area)
+        {
+            switch (movimiento.TipoMovimiento.TipoOperacion)
+            {
+                case (byte)TipoOperacion.Entrada:
+                    return movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Ninguno
+                                ? String.Empty
+                                : movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
+                                      ? movimiento.AreaEnvia == null ? String.Empty : movimiento.AreaEnvia.Abreviatura
+                                      : movimiento.ClienteSuministradorEnvia == null ? String.Empty : movimiento.ClienteSuministradorEnvia.Nombre;
+                case (byte)TipoOperacion.Salida:
+                    //envia = movimiento.AreaEnvia == null ? null : movimiento.AreaEnvia.Abreviatura;
+                    return area;
+            }
+            return String.Empty;
+        }
+
+        public static string ObtenerRecibe(Movimiento movimiento, string area)
+        {
+            switch (movimiento.TipoMovimiento.TipoOperacion)
+            {
+                case (byte)TipoOperacion.Entrada:
+                    //recibe = movimiento.AreaRecibe == null ? null : movimiento.AreaRecibe.Abreviatura;break;
+                    return area;
+                case (byte)TipoOperacion.Salida:
+                    return movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Ninguno
+                                 ? String.Empty
+                                 : movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
+                                       ? movimiento.AreaRecibe == null ? String.Empty : movimiento.AreaRecibe.Abreviatura
+                                      : movimiento.ClienteSuministradorRecibe == null ? String.Empty : movimiento.ClienteSuministradorRecibe.Nombre;
+            }
+            return String.Empty;
+        }
+
+        public static void CerrarTurnoEnMovimientosDetallesReales(CajaDataContext dc, int turnoId)
+        {
+            foreach (var movR in dc.MovimientoDetalleReal.Where(s => s.TurnoId == turnoId))
+                movR.TurnoCerrado = true;
+
+            dc.SubmitChanges(TipoSubmit.SinBitacora);
+            DataHelper.EscribirBitacora(OperacionesDatos.Modificar, "Se cerró el Turno en los Movimientos Reales. Turno Id: " + turnoId);
+
+        }
     }
+
+
+}

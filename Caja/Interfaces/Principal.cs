@@ -216,6 +216,12 @@ namespace Caja.Interfaces
         {
             InitializeComponent();
 
+            RadButtonElement b = new RadImageButtonElement();
+            b.ShowBorder = false;
+            b.Image = Resources.Minimizar;
+            b.Click += B_Click;
+            CajaTitleBar.TitleBarElement.SystemButtons.Children.Insert(0, b);
+
             //Globales.Turno = dc.Turno.FirstOrDefault(t => !t.Cerrado);
 
             CreaMenu();
@@ -224,6 +230,11 @@ namespace Caja.Interfaces
             DesktopAlertManager.Instance.SetActiveScreen(Screen.FromControl(this));
 
             ThemeResolutionService.LoadPackageResource("Caja.Resources.CajaDesktopAlertThemeDesert.tssp");
+        }
+
+        private void B_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
         }
 
         private void Principal_Load(object sender, EventArgs e)

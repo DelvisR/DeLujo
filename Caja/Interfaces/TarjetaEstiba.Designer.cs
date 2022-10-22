@@ -103,6 +103,7 @@ namespace Caja.Interfaces
             this.colSalida = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colInvFinal = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colUsuario = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colEnviaRecibe = new DevExpress.XtraGrid.Columns.GridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.radPanel4)).BeginInit();
             this.radPanel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.FiltrarButton)).BeginInit();
@@ -183,10 +184,10 @@ namespace Caja.Interfaces
             this.ProductosearchLookUpEdit.Properties.DataSource = this.InventarioBindingSource;
             this.ProductosearchLookUpEdit.Properties.DisplayMember = "Producto.Nombre";
             this.ProductosearchLookUpEdit.Properties.NullText = "";
+            this.ProductosearchLookUpEdit.Properties.PopupView = this.searchLookUpEdit1View;
             this.ProductosearchLookUpEdit.Properties.ShowClearButton = false;
             this.ProductosearchLookUpEdit.Properties.ShowFooter = false;
             this.ProductosearchLookUpEdit.Properties.ValueMember = "InventarioId";
-            this.ProductosearchLookUpEdit.Properties.View = this.searchLookUpEdit1View;
             this.ProductosearchLookUpEdit.Size = new System.Drawing.Size(374, 26);
             this.ProductosearchLookUpEdit.TabIndex = 0;
             this.ProductosearchLookUpEdit.EditValueChanged += new System.EventHandler(this.ProductosearchLookUpEdit_EditValueChanged);
@@ -213,6 +214,7 @@ namespace Caja.Interfaces
             this.colArea,
             this.colCodigo,
             this.colNombre});
+            this.searchLookUpEdit1View.DetailHeight = 437;
             this.searchLookUpEdit1View.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
             this.searchLookUpEdit1View.Name = "searchLookUpEdit1View";
             this.searchLookUpEdit1View.OptionsSelection.EnableAppearanceFocusedCell = false;
@@ -279,6 +281,7 @@ namespace Caja.Interfaces
             // 
             this.radLabel4.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.radLabel4.Location = new System.Drawing.Point(739, 6);
+
             this.radLabel4.Name = "radLabel4";
             this.radLabel4.Size = new System.Drawing.Size(52, 25);
             this.radLabel4.TabIndex = 20;
@@ -294,7 +297,7 @@ namespace Caja.Interfaces
             this.FHastaradDateTimePicker.Size = new System.Drawing.Size(200, 27);
             this.FHastaradDateTimePicker.TabIndex = 3;
             this.FHastaradDateTimePicker.TabStop = false;
-            this.FHastaradDateTimePicker.Text = "17/05/2013 12:06 a. m.";
+            this.FHastaradDateTimePicker.Text = "17/05/2013 12:06 a. m.";
             this.FHastaradDateTimePicker.Value = new System.DateTime(2013, 5, 17, 0, 6, 30, 727);
             // 
             // FDesderadDateTimePicker
@@ -307,7 +310,7 @@ namespace Caja.Interfaces
             this.FDesderadDateTimePicker.Size = new System.Drawing.Size(200, 27);
             this.FDesderadDateTimePicker.TabIndex = 2;
             this.FDesderadDateTimePicker.TabStop = false;
-            this.FDesderadDateTimePicker.Text = "17/05/2013 12:06 a. m.";
+            this.FDesderadDateTimePicker.Text = "17/05/2013 12:06 a. m.";
             this.FDesderadDateTimePicker.Value = new System.DateTime(2013, 5, 17, 0, 6, 30, 727);
             // 
             // TipoMovimientoItemLookUpEdit
@@ -359,11 +362,11 @@ namespace Caja.Interfaces
             this.EnviaItemSearchLookUpEdit.DisplayMember = "Value";
             this.EnviaItemSearchLookUpEdit.Name = "EnviaItemSearchLookUpEdit";
             this.EnviaItemSearchLookUpEdit.NullText = "";
+            this.EnviaItemSearchLookUpEdit.PopupView = this.EnviaGridView;
             this.EnviaItemSearchLookUpEdit.ShowClearButton = false;
             this.EnviaItemSearchLookUpEdit.ShowFooter = false;
             this.EnviaItemSearchLookUpEdit.ValidateOnEnterKey = true;
             this.EnviaItemSearchLookUpEdit.ValueMember = "Key";
-            this.EnviaItemSearchLookUpEdit.View = this.EnviaGridView;
             // 
             // EnviaGridView
             // 
@@ -396,12 +399,12 @@ namespace Caja.Interfaces
             this.RecibeItemSearchLookUpEdit1.DisplayMember = "Value";
             this.RecibeItemSearchLookUpEdit1.Name = "RecibeItemSearchLookUpEdit1";
             this.RecibeItemSearchLookUpEdit1.NullText = "";
+            this.RecibeItemSearchLookUpEdit1.PopupView = this.RecibegridView;
             this.RecibeItemSearchLookUpEdit1.ShowAddNewButton = true;
             this.RecibeItemSearchLookUpEdit1.ShowClearButton = false;
             this.RecibeItemSearchLookUpEdit1.ShowFooter = false;
             this.RecibeItemSearchLookUpEdit1.ValidateOnEnterKey = true;
             this.RecibeItemSearchLookUpEdit1.ValueMember = "Key";
-            this.RecibeItemSearchLookUpEdit1.View = this.RecibegridView;
             // 
             // RecibegridView
             // 
@@ -438,9 +441,9 @@ namespace Caja.Interfaces
             this.ProductoItemSearchLookUpEdit.DisplayMember = "Codigo";
             this.ProductoItemSearchLookUpEdit.Name = "ProductoItemSearchLookUpEdit";
             this.ProductoItemSearchLookUpEdit.NullText = "";
+            this.ProductoItemSearchLookUpEdit.PopupView = this.Producto;
             this.ProductoItemSearchLookUpEdit.ShowFooter = false;
             this.ProductoItemSearchLookUpEdit.ValueMember = "ProductoId";
-            this.ProductoItemSearchLookUpEdit.View = this.Producto;
             // 
             // Producto
             // 
@@ -552,9 +555,9 @@ namespace Caja.Interfaces
             this.repositoryItemSearchLookUpEdit1.DisplayMember = "Codigo";
             this.repositoryItemSearchLookUpEdit1.Name = "repositoryItemSearchLookUpEdit1";
             this.repositoryItemSearchLookUpEdit1.NullText = "";
+            this.repositoryItemSearchLookUpEdit1.PopupView = this.ProductogridView;
             this.repositoryItemSearchLookUpEdit1.ShowClearButton = false;
             this.repositoryItemSearchLookUpEdit1.ValueMember = "ProductoId";
-            this.repositoryItemSearchLookUpEdit1.View = this.ProductogridView;
             // 
             // ProductogridView
             // 
@@ -617,10 +620,10 @@ namespace Caja.Interfaces
             this.ProductoItemGridLookUpEdit.ImmediatePopup = true;
             this.ProductoItemGridLookUpEdit.Name = "ProductoItemGridLookUpEdit";
             this.ProductoItemGridLookUpEdit.NullText = "";
+            this.ProductoItemGridLookUpEdit.PopupView = this.ProductoGridLookUpEdit1View;
             this.ProductoItemGridLookUpEdit.ShowDropDown = DevExpress.XtraEditors.Controls.ShowDropDown.Never;
             this.ProductoItemGridLookUpEdit.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard;
             this.ProductoItemGridLookUpEdit.ValueMember = "ProductoId";
-            this.ProductoItemGridLookUpEdit.View = this.ProductoGridLookUpEdit1View;
             // 
             // ProductoGridLookUpEdit1View
             // 
@@ -757,6 +760,7 @@ namespace Caja.Interfaces
             this.colPrecio.DisplayFormat.FormatString = " {0:c2}";
             this.colPrecio.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colPrecio.FieldName = "Precio";
+
             this.colPrecio.Name = "colPrecio";
             this.colPrecio.OptionsColumn.AllowEdit = false;
             this.colPrecio.OptionsColumn.AllowFocus = false;
@@ -1037,6 +1041,7 @@ namespace Caja.Interfaces
             this.colEntrada,
             this.colSalida,
             this.colInvFinal,
+            this.colEnviaRecibe,
             this.colUsuario});
             this.TarEstibaGridView.GridControl = this.TarjetaGridControl;
             this.TarEstibaGridView.Name = "TarEstibaGridView";
@@ -1179,10 +1184,21 @@ namespace Caja.Interfaces
             // 
             this.colUsuario.Caption = "Usuario";
             this.colUsuario.FieldName = "Usuario";
+
             this.colUsuario.Name = "colUsuario";
             this.colUsuario.Visible = true;
-            this.colUsuario.VisibleIndex = 8;
+            this.colUsuario.VisibleIndex = 9;
             this.colUsuario.Width = 119;
+            // 
+            // colEnviaRecibe
+            // 
+            this.colEnviaRecibe.Caption = "Envía/Recibe";
+            this.colEnviaRecibe.FieldName = "EnviaRecibe";
+            this.colEnviaRecibe.MinWidth = 25;
+            this.colEnviaRecibe.Name = "colEnviaRecibe";
+            this.colEnviaRecibe.Visible = true;
+            this.colEnviaRecibe.VisibleIndex = 8;
+            this.colEnviaRecibe.Width = 100;
             // 
             // TarjetaEstiba
             // 
@@ -1307,5 +1323,6 @@ namespace Caja.Interfaces
         private DevExpress.XtraGrid.Columns.GridColumn colCosto;
         private DevExpress.XtraEditors.Repository.RepositoryItemHyperLinkEdit repositoryItemHyperLinkEdit1;
         private DevExpress.XtraGrid.Columns.GridColumn colMovimientoID;
-        }
+        private DevExpress.XtraGrid.Columns.GridColumn colEnviaRecibe;
+    }
     }

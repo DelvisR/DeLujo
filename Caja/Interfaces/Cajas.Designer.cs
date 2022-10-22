@@ -54,6 +54,10 @@ namespace Caja.Interfaces
             this.gridPermiteLlevar = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colImprimirAntesDeCobrar = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colImporteCobrarMultimonedaEnVale = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colDecimalesEnCantidad = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.DecimalesSpinEdit = new DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit();
+            this.colInventarioDeAreasComunes = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colAbrirCajonAutomatico = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colEstadoRegistro = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemLookUpEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
@@ -64,7 +68,6 @@ namespace Caja.Interfaces
             this.DesactivarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.colAbrirCajonAutomatico = new DevExpress.XtraGrid.Columns.GridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.CajasBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoEstadobindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CajasGridControl)).BeginInit();
@@ -76,6 +79,7 @@ namespace Caja.Interfaces
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ImpresoraRepositoryItemComboBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PropinaRepositoryItemSpinEdit)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DecimalesSpinEdit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).BeginInit();
             this.layoutControl1.SuspendLayout();
@@ -97,10 +101,13 @@ namespace Caja.Interfaces
             | System.Windows.Forms.AnchorStyles.Right)));
             this.CajasGridControl.DataSource = this.CajasBindingSource;
             this.CajasGridControl.DContext = null;
+            this.CajasGridControl.EmbeddedNavigator.Margin = new System.Windows.Forms.Padding(4);
             this.CajasGridControl.Location = new System.Drawing.Point(12, 12);
             this.CajasGridControl.MainView = this.CajasGridView;
-            this.CajasGridControl.MaximumSize = new System.Drawing.Size(0, 350);
+            this.CajasGridControl.Margin = new System.Windows.Forms.Padding(4);
+            this.CajasGridControl.MaximumSize = new System.Drawing.Size(0, 431);
             this.CajasGridControl.MostrarBotonEliminarEnViews = "CajasGridView";
+            this.CajasGridControl.MostrarBotonImprimirEnViews = null;
             this.CajasGridControl.Name = "CajasGridControl";
             this.CajasGridControl.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemTextEdit1,
@@ -109,9 +116,10 @@ namespace Caja.Interfaces
             this.repositoryItemSpinEdit1,
             this.ImpresoraRepositoryItemComboBox,
             this.AreaRepositoryItemLookUpEdit,
-            this.PropinaRepositoryItemSpinEdit});
+            this.PropinaRepositoryItemSpinEdit,
+            this.DecimalesSpinEdit});
             this.CajasGridControl.ShowOnlyPredefinedDetails = true;
-            this.CajasGridControl.Size = new System.Drawing.Size(1281, 350);
+            this.CajasGridControl.Size = new System.Drawing.Size(1716, 431);
             this.CajasGridControl.TabIndex = 1;
             this.CajasGridControl.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.CajasGridView});
@@ -250,7 +258,7 @@ namespace Caja.Interfaces
             this.CajasGridView.Appearance.TopNewRow.Options.UseFont = true;
             this.CajasGridView.Appearance.VertLine.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(162)))), ((int)(((byte)(194)))), ((int)(((byte)(102)))));
             this.CajasGridView.Appearance.VertLine.Options.UseBackColor = true;
-            this.CajasGridView.ColumnPanelRowHeight = 50;
+            this.CajasGridView.ColumnPanelRowHeight = 62;
             this.CajasGridView.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
             this.colNoCaja,
             this.colDescripcion,
@@ -264,8 +272,11 @@ namespace Caja.Interfaces
             this.gridPermiteLlevar,
             this.colImprimirAntesDeCobrar,
             this.colImporteCobrarMultimonedaEnVale,
+            this.colDecimalesEnCantidad,
+            this.colInventarioDeAreasComunes,
             this.colAbrirCajonAutomatico,
             this.colEstadoRegistro});
+            this.CajasGridView.DetailHeight = 431;
             this.CajasGridView.GridControl = this.CajasGridControl;
             this.CajasGridView.Name = "CajasGridView";
             this.CajasGridView.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.False;
@@ -293,12 +304,13 @@ namespace Caja.Interfaces
             this.colNoCaja.Caption = "No Caja";
             this.colNoCaja.ColumnEdit = this.repositoryItemSpinEdit1;
             this.colNoCaja.FieldName = "NoCaja";
+            this.colNoCaja.MinWidth = 27;
             this.colNoCaja.Name = "colNoCaja";
             this.colNoCaja.OptionsColumn.FixedWidth = true;
             this.colNoCaja.ToolTip = "No. de la Caja";
             this.colNoCaja.Visible = true;
             this.colNoCaja.VisibleIndex = 0;
-            this.colNoCaja.Width = 100;
+            this.colNoCaja.Width = 133;
             // 
             // repositoryItemSpinEdit1
             // 
@@ -326,11 +338,12 @@ namespace Caja.Interfaces
             this.colDescripcion.Caption = "Descripción";
             this.colDescripcion.ColumnEdit = this.repositoryItemTextEdit1;
             this.colDescripcion.FieldName = "Descripcion";
+            this.colDescripcion.MinWidth = 27;
             this.colDescripcion.Name = "colDescripcion";
             this.colDescripcion.ToolTip = "Pequeña Descripción del Nombre de la Caja";
             this.colDescripcion.Visible = true;
             this.colDescripcion.VisibleIndex = 1;
-            this.colDescripcion.Width = 187;
+            this.colDescripcion.Width = 249;
             // 
             // repositoryItemTextEdit1
             // 
@@ -344,11 +357,12 @@ namespace Caja.Interfaces
             this.colArea.Caption = "Área Ppal";
             this.colArea.ColumnEdit = this.AreaRepositoryItemLookUpEdit;
             this.colArea.FieldName = "AreaId";
+            this.colArea.MinWidth = 27;
             this.colArea.Name = "colArea";
             this.colArea.ToolTip = "Área Principal a la que está asignada dicha caja";
             this.colArea.Visible = true;
             this.colArea.VisibleIndex = 2;
-            this.colArea.Width = 137;
+            this.colArea.Width = 183;
             // 
             // AreaRepositoryItemLookUpEdit
             // 
@@ -357,7 +371,7 @@ namespace Caja.Interfaces
             this.AreaRepositoryItemLookUpEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.AreaRepositoryItemLookUpEdit.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("NombreArea", "Nombre Area", 73, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near)});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("NombreArea", "Nombre Area", 97, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.AreaRepositoryItemLookUpEdit.DataSource = this.areaBindingSource;
             this.AreaRepositoryItemLookUpEdit.DisplayMember = "NombreArea";
             this.AreaRepositoryItemLookUpEdit.Name = "AreaRepositoryItemLookUpEdit";
@@ -375,13 +389,14 @@ namespace Caja.Interfaces
             this.colNombreVale.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.colNombreVale.ColumnEdit = this.repositoryItemTextEdit2;
             this.colNombreVale.FieldName = "NombreVale";
-            this.colNombreVale.MaxWidth = 250;
+            this.colNombreVale.MaxWidth = 333;
+            this.colNombreVale.MinWidth = 27;
             this.colNombreVale.Name = "colNombreVale";
             this.colNombreVale.ToolTip = "Cómo se identifica el Vale de Venta al crearse. Ej Mesa (Mesa 1, Mesa 2), Vale (V" +
     "ale 1, Vale 2, etc)";
             this.colNombreVale.Visible = true;
             this.colNombreVale.VisibleIndex = 3;
-            this.colNombreVale.Width = 110;
+            this.colNombreVale.Width = 147;
             // 
             // repositoryItemTextEdit2
             // 
@@ -395,12 +410,13 @@ namespace Caja.Interfaces
             this.colImprimeVale.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.colImprimeVale.Caption = "Imprime Vale";
             this.colImprimeVale.FieldName = "ImprimeVale";
+            this.colImprimeVale.MinWidth = 27;
             this.colImprimeVale.Name = "colImprimeVale";
             this.colImprimeVale.OptionsColumn.FixedWidth = true;
             this.colImprimeVale.ToolTip = "Si por Defecto en esta Caja se imprime el Vale que se le da al cliente";
             this.colImprimeVale.Visible = true;
             this.colImprimeVale.VisibleIndex = 4;
-            this.colImprimeVale.Width = 88;
+            this.colImprimeVale.Width = 117;
             // 
             // colValeDetallado
             // 
@@ -409,12 +425,13 @@ namespace Caja.Interfaces
             this.colValeDetallado.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.colValeDetallado.Caption = "Vale Detallado";
             this.colValeDetallado.FieldName = "ValeDetallado";
+            this.colValeDetallado.MinWidth = 27;
             this.colValeDetallado.Name = "colValeDetallado";
             this.colValeDetallado.OptionsColumn.FixedWidth = true;
             this.colValeDetallado.ToolTip = "Si desea detallar todas las operaciones que se van haciendo en el vale de venta";
             this.colValeDetallado.Visible = true;
             this.colValeDetallado.VisibleIndex = 5;
-            this.colValeDetallado.Width = 97;
+            this.colValeDetallado.Width = 129;
             // 
             // colImpresoraVale
             // 
@@ -423,11 +440,12 @@ namespace Caja.Interfaces
             this.colImpresoraVale.Caption = "Impresora Vale";
             this.colImpresoraVale.ColumnEdit = this.ImpresoraRepositoryItemComboBox;
             this.colImpresoraVale.FieldName = "ImpresoraVale";
+            this.colImpresoraVale.MinWidth = 27;
             this.colImpresoraVale.Name = "colImpresoraVale";
             this.colImpresoraVale.ToolTip = "Cúal es la impresora predeterminada para imprimir el Vale de Venta";
             this.colImpresoraVale.Visible = true;
             this.colImpresoraVale.VisibleIndex = 6;
-            this.colImpresoraVale.Width = 149;
+            this.colImpresoraVale.Width = 199;
             // 
             // ImpresoraRepositoryItemComboBox
             // 
@@ -445,11 +463,12 @@ namespace Caja.Interfaces
             this.colPorcientoPropina.Caption = "% Propina";
             this.colPorcientoPropina.ColumnEdit = this.PropinaRepositoryItemSpinEdit;
             this.colPorcientoPropina.FieldName = "PorcientoPropina";
+            this.colPorcientoPropina.MinWidth = 27;
             this.colPorcientoPropina.Name = "colPorcientoPropina";
             this.colPorcientoPropina.ToolTip = "Porciento de Propina que se le aplica al vale de venta";
             this.colPorcientoPropina.Visible = true;
             this.colPorcientoPropina.VisibleIndex = 7;
-            this.colPorcientoPropina.Width = 105;
+            this.colPorcientoPropina.Width = 140;
             // 
             // PropinaRepositoryItemSpinEdit
             // 
@@ -469,11 +488,12 @@ namespace Caja.Interfaces
             this.colSobreGiraInventario.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colSobreGiraInventario.Caption = "Sobregiro";
             this.colSobreGiraInventario.FieldName = "SobreGiraInventario";
+            this.colSobreGiraInventario.MinWidth = 27;
             this.colSobreGiraInventario.Name = "colSobreGiraInventario";
             this.colSobreGiraInventario.ToolTip = "¿Se permite vender más productos que los existentes?";
             this.colSobreGiraInventario.Visible = true;
             this.colSobreGiraInventario.VisibleIndex = 8;
-            this.colSobreGiraInventario.Width = 97;
+            this.colSobreGiraInventario.Width = 129;
             // 
             // gridPermiteLlevar
             // 
@@ -481,11 +501,12 @@ namespace Caja.Interfaces
             this.gridPermiteLlevar.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.gridPermiteLlevar.Caption = "Llevar";
             this.gridPermiteLlevar.FieldName = "PermiteLlevar";
+            this.gridPermiteLlevar.MinWidth = 27;
             this.gridPermiteLlevar.Name = "gridPermiteLlevar";
             this.gridPermiteLlevar.ToolTip = "Se permite especificar las Cantidades a llevar por el cliente";
             this.gridPermiteLlevar.Visible = true;
             this.gridPermiteLlevar.VisibleIndex = 9;
-            this.gridPermiteLlevar.Width = 69;
+            this.gridPermiteLlevar.Width = 92;
             // 
             // colImprimirAntesDeCobrar
             // 
@@ -494,13 +515,14 @@ namespace Caja.Interfaces
             this.colImprimirAntesDeCobrar.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.colImprimirAntesDeCobrar.Caption = "Imprimir Cobrar";
             this.colImprimirAntesDeCobrar.FieldName = "ImprimirAntesDeCobrar";
+            this.colImprimirAntesDeCobrar.MinWidth = 27;
             this.colImprimirAntesDeCobrar.Name = "colImprimirAntesDeCobrar";
             this.colImprimirAntesDeCobrar.OptionsColumn.FixedWidth = true;
             this.colImprimirAntesDeCobrar.ToolTip = "Si desea limitar que se impriman todas las solicitudes de mercancías antes de Per" +
     "mitir Cobrar";
             this.colImprimirAntesDeCobrar.Visible = true;
             this.colImprimirAntesDeCobrar.VisibleIndex = 10;
-            this.colImprimirAntesDeCobrar.Width = 92;
+            this.colImprimirAntesDeCobrar.Width = 123;
             // 
             // colImporteCobrarMultimonedaEnVale
             // 
@@ -509,24 +531,94 @@ namespace Caja.Interfaces
             this.colImporteCobrarMultimonedaEnVale.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.colImporteCobrarMultimonedaEnVale.Caption = "Multimoneda En Vale";
             this.colImporteCobrarMultimonedaEnVale.FieldName = "ImporteCobrarMultimonedaEnVale";
+            this.colImporteCobrarMultimonedaEnVale.MinWidth = 27;
             this.colImporteCobrarMultimonedaEnVale.Name = "colImporteCobrarMultimonedaEnVale";
             this.colImporteCobrarMultimonedaEnVale.OptionsColumn.FixedWidth = true;
             this.colImporteCobrarMultimonedaEnVale.ToolTip = "Permite Imprimir el Importe Convertido a Otra Moneda en el Vale del Cliente";
             this.colImporteCobrarMultimonedaEnVale.Visible = true;
             this.colImporteCobrarMultimonedaEnVale.VisibleIndex = 11;
-            this.colImporteCobrarMultimonedaEnVale.Width = 127;
+            this.colImporteCobrarMultimonedaEnVale.Width = 169;
+            // 
+            // colDecimalesEnCantidad
+            // 
+            this.colDecimalesEnCantidad.AppearanceCell.Options.UseTextOptions = true;
+            this.colDecimalesEnCantidad.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colDecimalesEnCantidad.AppearanceHeader.Options.UseTextOptions = true;
+            this.colDecimalesEnCantidad.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colDecimalesEnCantidad.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.colDecimalesEnCantidad.Caption = "Decimales en Cantidad";
+            this.colDecimalesEnCantidad.ColumnEdit = this.DecimalesSpinEdit;
+            this.colDecimalesEnCantidad.FieldName = "DecimalesEnCantidad";
+            this.colDecimalesEnCantidad.MinWidth = 25;
+            this.colDecimalesEnCantidad.Name = "colDecimalesEnCantidad";
+            this.colDecimalesEnCantidad.OptionsColumn.FixedWidth = true;
+            this.colDecimalesEnCantidad.ToolTip = "Lugares decimales que maneja esta caja en la cantidad del producto solicitado";
+            this.colDecimalesEnCantidad.Visible = true;
+            this.colDecimalesEnCantidad.VisibleIndex = 12;
+            this.colDecimalesEnCantidad.Width = 150;
+            // 
+            // DecimalesSpinEdit
+            // 
+            this.DecimalesSpinEdit.AutoHeight = false;
+            this.DecimalesSpinEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.DecimalesSpinEdit.IsFloatValue = false;
+            this.DecimalesSpinEdit.MaskSettings.Set("mask", "N00");
+            this.DecimalesSpinEdit.MaxLength = 1;
+            this.DecimalesSpinEdit.MaxValue = new decimal(new int[] {
+            5,
+            0,
+            0,
+            0});
+            this.DecimalesSpinEdit.Name = "DecimalesSpinEdit";
+            // 
+            // colInventarioDeAreasComunes
+            // 
+            this.colInventarioDeAreasComunes.AppearanceCell.Options.UseTextOptions = true;
+            this.colInventarioDeAreasComunes.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colInventarioDeAreasComunes.AppearanceHeader.Options.UseTextOptions = true;
+            this.colInventarioDeAreasComunes.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colInventarioDeAreasComunes.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.colInventarioDeAreasComunes.Caption = "Áreas Comunes";
+            this.colInventarioDeAreasComunes.FieldName = "InventarioDeAreasComunes";
+            this.colInventarioDeAreasComunes.MinWidth = 25;
+            this.colInventarioDeAreasComunes.Name = "colInventarioDeAreasComunes";
+            this.colInventarioDeAreasComunes.OptionsColumn.FixedWidth = true;
+            this.colInventarioDeAreasComunes.ToolTip = "Si va a tener en cuenta los inventarios de las áreas comunes a la hora de realiza" +
+    "r movimientos";
+            this.colInventarioDeAreasComunes.Visible = true;
+            this.colInventarioDeAreasComunes.VisibleIndex = 13;
+            this.colInventarioDeAreasComunes.Width = 125;
+            // 
+            // colAbrirCajonAutomatico
+            // 
+            this.colAbrirCajonAutomatico.AppearanceCell.Options.UseTextOptions = true;
+            this.colAbrirCajonAutomatico.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colAbrirCajonAutomatico.AppearanceHeader.Options.UseTextOptions = true;
+            this.colAbrirCajonAutomatico.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colAbrirCajonAutomatico.Caption = "Cajón";
+            this.colAbrirCajonAutomatico.FieldName = "AbrirCajonAutomatico";
+            this.colAbrirCajonAutomatico.MinWidth = 27;
+            this.colAbrirCajonAutomatico.Name = "colAbrirCajonAutomatico";
+            this.colAbrirCajonAutomatico.OptionsColumn.FixedWidth = true;
+            this.colAbrirCajonAutomatico.ToolTip = "Abre de Forma Automática el Cajón del Dinero al Cobrar o Realizar la Declaración " +
+    "de Efectivo";
+            this.colAbrirCajonAutomatico.Visible = true;
+            this.colAbrirCajonAutomatico.VisibleIndex = 14;
+            this.colAbrirCajonAutomatico.Width = 85;
             // 
             // colEstadoRegistro
             // 
             this.colEstadoRegistro.Caption = "Estado";
             this.colEstadoRegistro.ColumnEdit = this.repositoryItemLookUpEdit1;
             this.colEstadoRegistro.FieldName = "EstadoRegistro";
+            this.colEstadoRegistro.MinWidth = 27;
             this.colEstadoRegistro.Name = "colEstadoRegistro";
             this.colEstadoRegistro.OptionsColumn.FixedWidth = true;
             this.colEstadoRegistro.ToolTip = "Estado de la Unidad de Medida";
             this.colEstadoRegistro.Visible = true;
-            this.colEstadoRegistro.VisibleIndex = 13;
-            this.colEstadoRegistro.Width = 72;
+            this.colEstadoRegistro.VisibleIndex = 15;
+            this.colEstadoRegistro.Width = 96;
             // 
             // repositoryItemLookUpEdit1
             // 
@@ -537,13 +629,13 @@ namespace Caja.Interfaces
             this.repositoryItemLookUpEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.repositoryItemLookUpEdit1.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor")});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor", 27, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.repositoryItemLookUpEdit1.DataSource = this.EnumeradoEstadobindingSource;
             this.repositoryItemLookUpEdit1.DisplayMember = "Value";
             this.repositoryItemLookUpEdit1.DropDownRows = 3;
             this.repositoryItemLookUpEdit1.Name = "repositoryItemLookUpEdit1";
             this.repositoryItemLookUpEdit1.NullText = "";
-            this.repositoryItemLookUpEdit1.PopupFormMinSize = new System.Drawing.Size(70, 0);
+            this.repositoryItemLookUpEdit1.PopupFormMinSize = new System.Drawing.Size(93, 0);
             this.repositoryItemLookUpEdit1.PopupSizeable = false;
             this.repositoryItemLookUpEdit1.ShowFooter = false;
             this.repositoryItemLookUpEdit1.ShowHeader = false;
@@ -554,9 +646,10 @@ namespace Caja.Interfaces
             this.layoutControl1.Controls.Add(this.CajasGridControl);
             this.layoutControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.layoutControl1.Location = new System.Drawing.Point(0, 0);
+            this.layoutControl1.Margin = new System.Windows.Forms.Padding(4);
             this.layoutControl1.Name = "layoutControl1";
             this.layoutControl1.Root = this.layoutControlGroup1;
-            this.layoutControl1.Size = new System.Drawing.Size(1305, 477);
+            this.layoutControl1.Size = new System.Drawing.Size(1740, 587);
             this.layoutControl1.TabIndex = 2;
             this.layoutControl1.Text = "layoutControl1";
             // 
@@ -567,10 +660,8 @@ namespace Caja.Interfaces
             this.layoutControlGroup1.GroupBordersVisible = false;
             this.layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] {
             this.layoutControlItem1});
-            this.layoutControlGroup1.Location = new System.Drawing.Point(0, 0);
             this.layoutControlGroup1.Name = "layoutControlGroup1";
-            this.layoutControlGroup1.Size = new System.Drawing.Size(1305, 477);
-            this.layoutControlGroup1.Text = "layoutControlGroup1";
+            this.layoutControlGroup1.Size = new System.Drawing.Size(1740, 587);
             this.layoutControlGroup1.TextVisible = false;
             // 
             // layoutControlItem1
@@ -579,22 +670,21 @@ namespace Caja.Interfaces
             this.layoutControlItem1.CustomizationFormText = "layoutControlItem1";
             this.layoutControlItem1.FillControlToClientArea = false;
             this.layoutControlItem1.Location = new System.Drawing.Point(0, 0);
-            this.layoutControlItem1.MinSize = new System.Drawing.Size(24, 24);
+            this.layoutControlItem1.MinSize = new System.Drawing.Size(32, 30);
             this.layoutControlItem1.Name = "layoutControlItem1";
-            this.layoutControlItem1.Size = new System.Drawing.Size(1285, 457);
+            this.layoutControlItem1.Size = new System.Drawing.Size(1720, 567);
             this.layoutControlItem1.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            this.layoutControlItem1.Text = "layoutControlItem1";
             this.layoutControlItem1.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem1.TextToControlDistance = 0;
             this.layoutControlItem1.TextVisible = false;
             // 
             // CajaContextMenuStrip
             // 
+            this.CajaContextMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.CajaContextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.ActivarToolStripMenuItem,
             this.DesactivarToolStripMenuItem});
             this.CajaContextMenuStrip.Name = "CajaContextMenuStrip";
-            this.CajaContextMenuStrip.Size = new System.Drawing.Size(187, 80);
+            this.CajaContextMenuStrip.Size = new System.Drawing.Size(219, 80);
             this.CajaContextMenuStrip.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.CajaContextMenuStrip_ItemClicked);
             // 
             // ActivarToolStripMenuItem
@@ -606,7 +696,7 @@ namespace Caja.Interfaces
             this.ActivarToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.ActivarToolStripMenuItem.Name = "ActivarToolStripMenuItem";
             this.ActivarToolStripMenuItem.ShortcutKeyDisplayString = "";
-            this.ActivarToolStripMenuItem.Size = new System.Drawing.Size(186, 38);
+            this.ActivarToolStripMenuItem.Size = new System.Drawing.Size(218, 38);
             this.ActivarToolStripMenuItem.Tag = "1";
             this.ActivarToolStripMenuItem.Text = "Activar";
             this.ActivarToolStripMenuItem.ToolTipText = "Activar esta Caja Registradora";
@@ -619,51 +709,38 @@ namespace Caja.Interfaces
             this.DesactivarToolStripMenuItem.Image = global::Caja.Properties.Resources.AceptarGrey;
             this.DesactivarToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.DesactivarToolStripMenuItem.Name = "DesactivarToolStripMenuItem";
-            this.DesactivarToolStripMenuItem.Size = new System.Drawing.Size(186, 38);
+            this.DesactivarToolStripMenuItem.Size = new System.Drawing.Size(218, 38);
             this.DesactivarToolStripMenuItem.Tag = "2";
             this.DesactivarToolStripMenuItem.Text = "Desactivar";
             this.DesactivarToolStripMenuItem.ToolTipText = "Desactivar esta Caja Registradora";
             // 
             // statusStrip1
             // 
+            this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripStatusLabel1});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 455);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 561);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(1305, 22);
+            this.statusStrip1.Padding = new System.Windows.Forms.Padding(1, 0, 19, 0);
+            this.statusStrip1.Size = new System.Drawing.Size(1740, 26);
             this.statusStrip1.TabIndex = 3;
             this.statusStrip1.Text = "statusStrip1";
             // 
             // toolStripStatusLabel1
             // 
             this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-            this.toolStripStatusLabel1.Size = new System.Drawing.Size(1290, 17);
+            this.toolStripStatusLabel1.Size = new System.Drawing.Size(1720, 20);
             this.toolStripStatusLabel1.Spring = true;
             this.toolStripStatusLabel1.Text = "Clic Derecho Mouse Activa/Desactiva Caja";
             // 
-            // colAbrirCajonAutomatico
-            // 
-            this.colAbrirCajonAutomatico.AppearanceCell.Options.UseTextOptions = true;
-            this.colAbrirCajonAutomatico.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.colAbrirCajonAutomatico.AppearanceHeader.Options.UseTextOptions = true;
-            this.colAbrirCajonAutomatico.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-            this.colAbrirCajonAutomatico.Caption = "Cajón";
-            this.colAbrirCajonAutomatico.FieldName = "AbrirCajonAutomatico";
-            this.colAbrirCajonAutomatico.Name = "colAbrirCajonAutomatico";
-            this.colAbrirCajonAutomatico.OptionsColumn.FixedWidth = true;
-            this.colAbrirCajonAutomatico.ToolTip = "Abre de Forma Automática el Cajón del Dinero al Cobrar o Realizar la Declaración " +
-    "de Efectivo";
-            this.colAbrirCajonAutomatico.Visible = true;
-            this.colAbrirCajonAutomatico.VisibleIndex = 12;
-            this.colAbrirCajonAutomatico.Width = 64;
-            // 
             // Cajas
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1305, 477);
+            this.ClientSize = new System.Drawing.Size(1740, 587);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.layoutControl1);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "Cajas";
@@ -681,6 +758,7 @@ namespace Caja.Interfaces
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ImpresoraRepositoryItemComboBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.PropinaRepositoryItemSpinEdit)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DecimalesSpinEdit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).EndInit();
             this.layoutControl1.ResumeLayout(false);
@@ -730,5 +808,8 @@ namespace Caja.Interfaces
         private DevExpress.XtraGrid.Columns.GridColumn colImprimirAntesDeCobrar;
         private DevExpress.XtraGrid.Columns.GridColumn colImporteCobrarMultimonedaEnVale;
         private DevExpress.XtraGrid.Columns.GridColumn colAbrirCajonAutomatico;
+        private DevExpress.XtraGrid.Columns.GridColumn colInventarioDeAreasComunes;
+        private DevExpress.XtraGrid.Columns.GridColumn colDecimalesEnCantidad;
+        private DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit DecimalesSpinEdit;
     }
 }

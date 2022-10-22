@@ -89,7 +89,7 @@ namespace CajaComun.Datos
             //{
 
                 var cajaActual = AppHelper.ObtenerCajaActual();
-                var inventariados = dc.Inventario.Where(s => (s.AreaId == cajaActual.AreaId || s.Area.Comun)
+                var inventariados = dc.Inventario.Where(s => (s.AreaId == cajaActual.AreaId || (cajaActual.InventarioDeAreasComunes && s.Area.Comun))
                                                         && s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
                                                         && (cajaActual.SobreGiraInventario || s.Cantidad > 0)).OrderByDescending(s => s.Cantidad)
                                          .Select(s => new ProductosParaVenta { Area = s.Area, AreaSolicitud = s.Area, Producto = s.Producto, Costo = s.Producto.PrecioCosto }).ToList();
@@ -97,7 +97,7 @@ namespace CajaComun.Datos
                 //var inventariados = dc.Producto.Where(s => s.ParaLaVenta)//                         .Select(s => new ProductosParaVenta { Area = Globales.NoCaja.Area, Producto = s, Costo = s.PrecioCosto}).ToList();
                 ///////////////////// OJO /////////////////
 
-                var compuestos = dc.ProductoArea.Where(s => (s.AreaId == cajaActual.AreaId || s.Area.Comun)
+                var compuestos = dc.ProductoArea.Where(s => (s.AreaId == cajaActual.AreaId || (cajaActual.InventarioDeAreasComunes && s.Area.Comun))
                                                             && (!s.ProductoAreaCaja.Any() || s.ProductoAreaCaja.Any(c => c.CajaId == cajaActual.CajaId))
                                                             && s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo).ToList()
                                                      .Where(s => (cajaActual.SobreGiraInventario || s.Cantidad > 0)

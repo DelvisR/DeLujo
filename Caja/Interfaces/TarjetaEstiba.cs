@@ -35,6 +35,7 @@ namespace Caja.Interfaces
             public decimal Entrada { get; set; }
             public decimal Salida { get; set; }
             public decimal InvFinal { get; set; }
+            public string EnviaRecibe { get; set; }
             public string Usuario { get; set; }
         }
         
@@ -90,8 +91,8 @@ namespace Caja.Interfaces
             var movimientosCerrados = dc.MovimientoDetalleReal.Where(s => s.TurnoCerrado && s.FechaMovimiento >= FDesderadDateTimePicker.Value).OrderByDescending(s => s.Id).ToList();
 
             foreach (var mov in movimientosCerrados.Where(s => s.ProductoId == inventario.ProductoId && s.AreaId == inventario.AreaId)
-                                           .GroupBy(s => new { s.Id, s.MovimientoId, s.TipoMovimiento, s.NoMovimiento, s.Usuario, s.Costo, s.Documento, s.FechaMovimiento, s.Operacion })
-                                           .Select(s => new { s.Key.Id, s.Key.MovimientoId, s.Key.TipoMovimiento, s.Key.NoMovimiento, s.Key.Usuario, s.Key.Costo, s.Key.Documento, s.Key.Operacion, s.Key.FechaMovimiento, Cantidad = s.Sum(q => q.Cantidad) }))
+                                           .GroupBy(s => new { s.Id, s.MovimientoId, s.TipoMovimiento, s.NoMovimiento, s.Usuario, s.Costo, s.Documento, s.FechaMovimiento, s.Operacion, s.Envia, s.Recibe })
+                                           .Select(s => new { s.Key.Id, s.Key.MovimientoId, s.Key.TipoMovimiento, s.Key.NoMovimiento, s.Key.Usuario, s.Key.Costo, s.Key.Documento, s.Key.Operacion, s.Key.FechaMovimiento, s.Key.Envia, s.Key.Recibe, Cantidad = s.Sum(q => q.Cantidad) }))
             {
                 var entradas = mov.Operacion == "Entrada" ? mov.Cantidad : 0;
                 var salidas = mov.Operacion == "Salida" ? mov.Cantidad : 0;
@@ -109,8 +110,9 @@ namespace Caja.Interfaces
                                       Fecha = mov.FechaMovimiento,
                                       InvFinal = cantReferencia,
                                       Entrada = entradas,
-                                      Salida = salidas
-                                  });
+                                      Salida = salidas,
+                                      EnviaRecibe = mov.Operacion == "Entrada" ? mov.Envia : mov.Recibe
+                });
 
                 cantReferencia = invInicial;
             }
@@ -130,8 +132,8 @@ namespace Caja.Interfaces
             Movimiento.ObtenerMovimientosArbol(FDesderadDateTimePicker.Value, FHastaradDateTimePicker.Value, usuarios, ref movimientosActuales);
 
             foreach (var mov in movimientosActuales.Where(s => s.ProductoId == inventario.ProductoId && s.AreaId == inventario.AreaId)
-                                           .GroupBy(s => new { s.Id, s.MovimientoId, s.TipoMovimiento, s.NoMovimiento, s.Usuario, s.Costo, s.Documento, s.FechaMovimiento, s.Operacion })
-                                           .Select(s => new { s.Key.Id, s.Key.MovimientoId, s.Key.TipoMovimiento, s.Key.NoMovimiento, s.Key.Usuario, s.Key.Costo, s.Key.Documento, s.Key.Operacion, s.Key.FechaMovimiento, Cantidad = s.Sum(q => q.Cantidad) }))
+                                           .GroupBy(s => new { s.Id, s.MovimientoId, s.TipoMovimiento, s.NoMovimiento, s.Usuario, s.Costo, s.Documento, s.FechaMovimiento, s.Operacion, s.Envia, s.Recibe })
+                                           .Select(s => new { s.Key.Id, s.Key.MovimientoId, s.Key.TipoMovimiento, s.Key.NoMovimiento, s.Key.Usuario, s.Key.Costo, s.Key.Documento, s.Key.Operacion, s.Key.FechaMovimiento, s.Key.Envia, s.Key.Recibe, Cantidad = s.Sum(q => q.Cantidad) }))
             {
                 var entradas = mov.Operacion == "Entrada" ? mov.Cantidad : 0;
                 var salidas = mov.Operacion == "Salida" ? mov.Cantidad : 0;
@@ -149,7 +151,8 @@ namespace Caja.Interfaces
                     Fecha = mov.FechaMovimiento,
                     Entrada = entradas,
                     Salida = salidas,
-                    InvFinal = invFinal
+                    InvFinal = invFinal,
+                    EnviaRecibe = mov.Operacion == "Entrada" ? mov.Envia : mov.Recibe
                 });
                 
                 cantReferencia = invFinal;

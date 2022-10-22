@@ -159,7 +159,7 @@ namespace CajaComun.Datos
     #endregion
 		
 		public CajaDataContext() : 
-				base(global::CajaComun.Properties.Settings.Default.DeLujoConnectionString, mappingSource)
+				base(global::CajaComun.Properties.Settings.Default.DeLujoConnectionString3, mappingSource)
 		{
 			OnCreated();
 		}
@@ -6402,6 +6402,10 @@ namespace CajaComun.Datos
 		
 		private bool _AbrirCajonAutomatico;
 		
+		private bool _InventarioDeAreasComunes;
+		
+		private byte _DecimalesEnCantidad;
+		
 		private byte _EstadoRegistro;
 		
 		private System.DateTime _FechaCreado;
@@ -6462,6 +6466,10 @@ namespace CajaComun.Datos
     partial void OnImporteCobrarMultimonedaEnValeChanged();
     partial void OnAbrirCajonAutomaticoChanging(bool value);
     partial void OnAbrirCajonAutomaticoChanged();
+    partial void OnInventarioDeAreasComunesChanging(bool value);
+    partial void OnInventarioDeAreasComunesChanged();
+    partial void OnDecimalesEnCantidadChanging(byte value);
+    partial void OnDecimalesEnCantidadChanged();
     partial void OnEstadoRegistroChanging(byte value);
     partial void OnEstadoRegistroChanged();
     partial void OnFechaCreadoChanging(System.DateTime value);
@@ -6769,6 +6777,46 @@ namespace CajaComun.Datos
 					this._AbrirCajonAutomatico = value;
 					this.SendPropertyChanged("AbrirCajonAutomatico");
 					this.OnAbrirCajonAutomaticoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_InventarioDeAreasComunes", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool InventarioDeAreasComunes
+		{
+			get
+			{
+				return this._InventarioDeAreasComunes;
+			}
+			set
+			{
+				if ((this._InventarioDeAreasComunes != value))
+				{
+					this.OnInventarioDeAreasComunesChanging(value);
+					this.SendPropertyChanging();
+					this._InventarioDeAreasComunes = value;
+					this.SendPropertyChanged("InventarioDeAreasComunes");
+					this.OnInventarioDeAreasComunesChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DecimalesEnCantidad", DbType="TinyInt NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public byte DecimalesEnCantidad
+		{
+			get
+			{
+				return this._DecimalesEnCantidad;
+			}
+			set
+			{
+				if ((this._DecimalesEnCantidad != value))
+				{
+					this.OnDecimalesEnCantidadChanging(value);
+					this.SendPropertyChanging();
+					this._DecimalesEnCantidad = value;
+					this.SendPropertyChanged("DecimalesEnCantidad");
+					this.OnDecimalesEnCantidadChanged();
 				}
 			}
 		}
@@ -18934,6 +18982,8 @@ namespace CajaComun.Datos
 		
 		private bool _EsSubMayor;
 		
+		private int _ConsecutivoMovimientoPendiente;
+		
 		private byte _EstadoRegistro;
 		
 		private System.DateTime _FechaCreado;
@@ -19018,6 +19068,8 @@ namespace CajaComun.Datos
     partial void OnTipoMovimientoProvisionIdChanged();
     partial void OnEsSubMayorChanging(bool value);
     partial void OnEsSubMayorChanged();
+    partial void OnConsecutivoMovimientoPendienteChanging(int value);
+    partial void OnConsecutivoMovimientoPendienteChanged();
     partial void OnEstadoRegistroChanging(byte value);
     partial void OnEstadoRegistroChanged();
     partial void OnFechaCreadoChanging(System.DateTime value);
@@ -19653,6 +19705,26 @@ namespace CajaComun.Datos
 					this._EsSubMayor = value;
 					this.SendPropertyChanged("EsSubMayor");
 					this.OnEsSubMayorChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ConsecutivoMovimientoPendiente", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public int ConsecutivoMovimientoPendiente
+		{
+			get
+			{
+				return this._ConsecutivoMovimientoPendiente;
+			}
+			set
+			{
+				if ((this._ConsecutivoMovimientoPendiente != value))
+				{
+					this.OnConsecutivoMovimientoPendienteChanging(value);
+					this.SendPropertyChanging();
+					this._ConsecutivoMovimientoPendiente = value;
+					this.SendPropertyChanged("ConsecutivoMovimientoPendiente");
+					this.OnConsecutivoMovimientoPendienteChanged();
 				}
 			}
 		}

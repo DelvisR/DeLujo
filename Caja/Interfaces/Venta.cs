@@ -139,7 +139,11 @@ namespace Caja.Interfaces
 
             ReciboCheckEdit.Checked = Globales.NoCaja.ImprimeVale;
 
-            CantidadSpinEditor.Minimum = configuracion.PermitirMovimientoNegativo ? -10000 : 1;
+            CantidadSpinEditor.Minimum = configuracion.PermitirMovimientoNegativo ? -10000M : 0.001M;
+
+            CantidadSpinEditor.DecimalPlaces = Globales.NoCaja.DecimalesEnCantidad;
+
+            //colCantidadProducto.DisplayFormat.FormatString = "{0:" + Globales.NoCaja.DecimalesEnCantidad + "}";
 
             ValeVtaGridView.Columns["CantidadEmpaque"].Visible = Globales.NoCaja.PermiteLlevar;
 
@@ -503,7 +507,7 @@ namespace Caja.Interfaces
         private void MostrarInformacionProducto()
         {
             var selected = ((GridViewDataRowInfo)ProductoMultiColumnComboBox.SelectedItem);
-            var cantidad = CantidadSpinEditor.Value == 1 ? String.Empty : "(" + CantidadSpinEditor.Value.ToString() + ") - ";
+            var cantidad = CantidadSpinEditor.Value == 1 ? string.Empty : "(" + CantidadSpinEditor.Value.ToString() + ") - ";
 
             Globales.PantallaPrincipal.MostraNotificacion("<b><color=Blue><size=20>" + selected.Cells["Nombre"].Value + "</b>", "<b><size=20>" + cantidad + selected.Cells["Codigo"].Value + "</b>", TipoNotificacion.Ninguna, 5);
         }
@@ -513,7 +517,7 @@ namespace Caja.Interfaces
             if (e.KeyCode == Keys.Multiply || e.KeyCode == Keys.Oemplus)
             {
                 decimal cantidad;
-                CantidadSpinEditor.Value = (Decimal.TryParse(ProductoMultiColumnComboBox.Text, out cantidad) &&
+                CantidadSpinEditor.Value = (decimal.TryParse(ProductoMultiColumnComboBox.Text, out cantidad) &&
                                             cantidad != 0)
                                                ? cantidad > 0
                                                      ? cantidad > CantidadSpinEditor.Maximum

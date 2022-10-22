@@ -5,7 +5,6 @@ namespace CajaWeb {
 		public class Global_asax : System.Web.HttpApplication {
 			void Application_Start(object sender, EventArgs e) {
 				DevExpress.Web.ASPxWebControl.CallbackError += Application_Error;
-                RouteTable.Routes.MapHubs();
 			}
 
 			void Application_End(object sender, EventArgs e) {
