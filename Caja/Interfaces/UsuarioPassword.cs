@@ -10,6 +10,7 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraSplashScreen;
 using Telerik.WinControls;
 using Telerik.WinControls.UI;
+using System.Configuration;
 
 namespace Caja.Interfaces
 {
@@ -20,6 +21,8 @@ namespace Caja.Interfaces
         public UsuarioPassword()
         {
             InitializeComponent();
+
+            var conf = ConfigurationManager.AppSettings["CajaPorDefecto1"];
         }
 
         private void CancelarButton_Click(object sender, EventArgs e)
@@ -39,7 +42,15 @@ namespace Caja.Interfaces
                 NoCajaRadDropDownList.Items.AddRange(dc.Caja.OrderBy(s => s.NoCaja).Select(s => new RadListDataItem(s.NoCaja + " - " + s.Descripcion, s)));
                 NoCajaRadDropDownList.Items.Insert(0, new RadListDataItem { Value = null, Text = "Ninguna" });
 
-                var caja = dc.Caja.SingleOrDefault(s => s.NoCaja == Globales.NoCajaPorDefecto);
+                var cajaporDefecto = Globales.NoCajaPorDefecto;
+
+                var confCajaPorDefecto = ConfigurationManager.AppSettings["CajaPorDefecto"];
+
+                if (confCajaPorDefecto != null)
+                    cajaporDefecto = byte.Parse(confCajaPorDefecto);
+
+
+                var caja = dc.Caja.SingleOrDefault(s => s.NoCaja == cajaporDefecto);
 
                 if (caja == null)
                     NoCajaRadDropDownList.SelectedIndex = 0;

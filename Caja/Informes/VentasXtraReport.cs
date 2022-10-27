@@ -11,12 +11,22 @@ namespace Caja.Informes
     public partial class VentasXtraReport : XtraReportBase
     {
         //private List<Ventas> ventas = new List<Ventas>();
+        CajaDataContext dc = new CajaDataContext();
 
         public VentasXtraReport()
         {
             InitializeComponent();
 
             NombreReporte = "Informe de Ventas";
+
+            var turnos = dc.Turno.OrderBy(t => t.Cerrado).ThenByDescending(s => s.FechaCierre).Select(s => new { s.TurnoId, Descripcion = (s.Descripcion + " (" + (s.Cerrado ? "Cerrado -> " + s.FechaCierre : "Abierto -> " + s.FechaInicio) + ")") }).ToList();
+            turnos.Insert(0, new { TurnoId = 0, Descripcion = "Cualquiera" });
+
+            var cajas = dc.Caja.OrderBy(s => s.NoCaja).Select(s => new { s.CajaId, Descripcion = (s.NoCaja + " - " + s.Descripcion) }).ToList();
+            cajas.Insert(0, new { CajaId = 0, Descripcion = "Todas" });
+
+            TurnoBindingSource.DataSource = turnos;
+            CajaBindingSource.DataSource = cajas;
 
             Turno.Value = Globales.Turno != null ? Globales.Turno.TurnoId : 0;
 
@@ -30,17 +40,6 @@ namespace Caja.Informes
 
         private void VentasXtraReport_DataSourceDemanded(object sender, EventArgs e)
         {
-            var dc = new CajaDataContext();
-
-            var turnos = dc.Turno.OrderBy(t=>t.Cerrado).ThenByDescending(s => s.FechaCierre).Select(s => new {s.TurnoId, Descripcion = (s.Descripcion + " (" + (s.Cerrado ? "Cerrado -> " + s.FechaCierre : "Abierto -> " + s.FechaInicio) + ")")}).ToList();
-            turnos.Insert(0, new { TurnoId = 0, Descripcion = "Cualquiera"});
-
-            var cajas = dc.Caja.OrderBy(s => s.NoCaja).Select(s => new { s.CajaId, Descripcion = (s.NoCaja + " - " + s.Descripcion) }).ToList();
-            cajas.Insert(0, new { CajaId = 0, Descripcion = "Todas" });
-
-            TurnoBindingSource.DataSource = turnos;
-            CajaBindingSource.DataSource = cajas;
-
             var encabezados = dc.Movimiento
                .Where(w => ((int)Turno.Value == 0 || (int)Turno.Value == w.TurnoId)
                            && ((int)Caja.Value == 0 || (int)Caja.Value == w.CajaId)

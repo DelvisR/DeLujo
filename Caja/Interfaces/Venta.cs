@@ -141,9 +141,20 @@ namespace Caja.Interfaces
 
             CantidadSpinEditor.Minimum = configuracion.PermitirMovimientoNegativo ? -10000M : 0.001M;
 
-            CantidadSpinEditor.DecimalPlaces = Globales.NoCaja.DecimalesEnCantidad;
+            if (Globales.NoCaja.DecimalesEnCantidad > 0)
+            {
+                CantidadSpinEditor.DecimalPlaces = Globales.NoCaja.DecimalesEnCantidad;
 
-            //colCantidadProducto.DisplayFormat.FormatString = "{0:" + Globales.NoCaja.DecimalesEnCantidad + "}";
+                var decimales = "0.".PadRight(Globales.NoCaja.DecimalesEnCantidad + 2, '0');
+
+                colCantidadProducto.DisplayFormat.FormatString = "{0:" + decimales + "}";
+
+                colCantidadEmpaque.DisplayFormat.FormatString = "{0:" + decimales + "}";
+
+                CantidadLlevarRepositoryItemSpinEdit.IsFloatValue = true;
+
+                CantidadLlevarRepositoryItemSpinEdit.Mask.EditMask = "[0-9]*([.][0-9]{0," + Globales.NoCaja.DecimalesEnCantidad + "})";
+            }
 
             ValeVtaGridView.Columns["CantidadEmpaque"].Visible = Globales.NoCaja.PermiteLlevar;
 
