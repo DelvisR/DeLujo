@@ -21,6 +21,7 @@ using Telerik.WinControls;
 using Globales = Caja.Herramientas.Globales;
 using Movimiento = CajaComun.Datos.Movimiento;
 using Producto = CajaComun.Datos.Producto;
+using DevExpress.Pdf.Interop;
 
 namespace Caja.Interfaces
 {
@@ -536,14 +537,33 @@ namespace Caja.Interfaces
         {
             if (XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(),"¿Confirma que desea Procesar los Movimientos Pendientes?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
+                int[] movimientos; 
+
                 using (new Wait(Globales.PantallaPrincipal, "Procesando Movimientos", "Por favor espere...", true))
                 { 
-                    var  movimientos = MovGridView.GetSelectedRows().Select(selectedRow => (int) MovGridView.GetRowCellValue(selectedRow, "MovimientoId")).ToArray();
+                    movimientos = MovGridView.GetSelectedRows().Select(selectedRow => (int) MovGridView.GetRowCellValue(selectedRow, "MovimientoId")).ToArray();
 
                     //var movimientos = dc.Movimiento.Where(w => !w.TipoMovimiento.EnCaja && w.TurnoId == Globales.Turno.TurnoId && w.EstadoRegistro == (byte)EstadoRegistro.Modificado).Select(s => s.MovimientoId).ToArray();
                     Movimiento.HacerEfectivoMovimientos(Globales.Turno.TurnoId, null, movimientos);
 
                     CargarMovimientos(); //refresco el gridp
+
+                    
+                }
+
+                ChequeaEImprimeFactura(movimientos);
+            }
+        }
+
+        private void ChequeaEImprimeFactura(int[] movimientos)
+        {
+            using (var _dc = new CajaDataContext())
+            {
+                foreach (var movimiento in movimientos)
+                {
+                    var mov = _dc.Movimiento.FirstOrDefault(m => m.MovimientoId == movimiento);
+                    if (mov.NoFactura != null)
+                        DevExpressHelper.ImprimirFactura(this, mov);
                 }
             }
         }

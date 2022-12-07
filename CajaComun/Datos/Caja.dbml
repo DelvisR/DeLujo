@@ -40,6 +40,7 @@
 			<Column Name="Identificacion" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
 			<Column Name="Tipo" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
 			<Column Name="CantidadAcumulada" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+			<Column Name="Direccion" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
 			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
 			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
 			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
@@ -530,6 +531,7 @@
 			<Column Name="NoMovimiento" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
 			<Column Name="NoVale" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
 			<Column Name="Documento" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="NoFactura" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
 			<Column Name="FechaMovimiento" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
 			<Column Name="EnviaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
 			<Column Name="RecibeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
@@ -743,6 +745,7 @@
 			<Column Name="Agrupado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
 			<Column Name="EnCaja" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
 			<Column Name="Pondera" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+			<Column Name="Factura" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
 			<Column Name="GrupoEstadoResultado" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
 			<Column Name="Prefijo" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
 			<Column Name="Color" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
@@ -847,6 +850,12 @@
 			<Column Name="TipoMovimientoProvisionId" Type="System.Int32" DbType="Int" CanBeNull="true" />
 			<Column Name="EsSubMayor" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
 			<Column Name="ConsecutivoMovimientoPendiente" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+			<Column Name="FacturaEncabezado" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+			<Column Name="FacturaDireccion" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+			<Column Name="FacturaCuentaBancariaNombre" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+			<Column Name="FacturaCuentaBancariaNumero" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+			<Column Name="FacturaTelefono" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+			<Column Name="FacturaNIT" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
 			<Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
 			<Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
 			<Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />

@@ -51,7 +51,7 @@ namespace CajaComun
                     }
                     return "La licencia proporcionada no ha sido pagada aún.";
                 }
-                
+
                 // Chequeando el nombre de la entidad.
                 //if (entConfig.NombreCentro.Replace(" ", "") != serial.Entity.Replace(" ", ""))
                 //{
@@ -67,7 +67,7 @@ namespace CajaComun
                 //}
 
                 // Chequeando si el token del servidor.
-                if (!serial.SToken.Select(s=>s.Replace(" ","")).Contains(ManagerPcIdentifier.ServerValue()))
+                if (!serial.SToken.Select(s => s.Replace(" ", "")).Contains(ManagerPcIdentifier.ServerValue()))
                 {
                     try
                     {
@@ -95,7 +95,7 @@ namespace CajaComun
                 }
 
                 var currentDate = DateTime.Now.Date;
-                
+
                 //TODO: Eliminar cuando termine los test unitarios
                 //Para el TestUnitario.
                 //currentDate = currentDate.AddYears(10).AddDays(94);
@@ -134,7 +134,7 @@ namespace CajaComun
                         }
                         return $"La licencia proporcionada está a menos de dos meses de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga concidere obtener una nueva.";
                     }
-                    
+
                     if (diasFinalizar >= 1 && diasFinalizar < 30)
                     {
                         try
@@ -149,7 +149,7 @@ namespace CajaComun
                     }
 
                     var prorroga = annosValida.AddDays(serial.ExtentionDays).Date;
-                    
+
                     if (currentDate <= annosValida) return null;
 
                     // Chequeando que la licencia sea de prueba
@@ -352,9 +352,11 @@ namespace CajaComun
                         return true;
                     }
 
-                    if (lastUse > currentDate)
-                        throw new Exception(
-                            "La fecha del servidor no es la correcta para utilizar la licencia proporcionada.");
+                    if (lastUse.Date > currentDate.Date)
+                    {
+                        Logger.Error($"La fecha del servidor no es la correcta para utilizar la licencia proporcionada. Fecha Actual: {currentDate.Date}, último uso: {lastUse.Date}.");
+                        throw new Exception($"La fecha del servidor no es la correcta para utilizar la licencia proporcionada. Fecha Actual: {currentDate.Date}, último uso: {lastUse.Date}.");
+                    }
 
                     try
                     {
@@ -383,7 +385,7 @@ namespace CajaComun
                 }
                 catch (Exception ex)
                 {
-                    Logger.Error(ex);                    
+                    Logger.Error(ex);
 
                     throw new Exception("Error tratando de chequear la licencia." + Environment.NewLine + ex.Message);
                 }

@@ -989,6 +989,17 @@ namespace Caja.Herramientas
             // and load the report document into it. 
             printTool.ShowRibbonPreviewDialog(owner, UserLookAndFeel.Default);
         }
+
+        public static void ImprimirFactura(IWin32Window owner, Movimiento movimiento)
+        {
+            var facturaRpt = new FacturaXtraReport(movimiento);
+
+            var printTool = new ReportPrintTool(facturaRpt);
+
+            // Invoke the Print Preview form modally,  
+            // and load the report document into it. 
+            printTool.ShowRibbonPreviewDialog(owner, UserLookAndFeel.Default);
+        }
     }
 
     #endregion

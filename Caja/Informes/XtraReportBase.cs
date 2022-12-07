@@ -3,7 +3,6 @@ using System.Linq;
 using Caja.Herramientas;
 using CajaComun;
 using CajaComun.Datos;
-using DevExpress.XtraPrinting;
 
 namespace Caja.Informes
 {

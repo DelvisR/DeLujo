@@ -236,7 +236,8 @@ namespace CajaComun
         [Description("Ninguna")]
         Ninguno = 0,
         Area,
-        Suministrador
+        Suministrador,
+        Cliente
     }
 
     public enum TipoBilleteMenudo : byte

@@ -58,6 +58,7 @@ namespace Caja.Interfaces
             this.colEstadoRegistro = new DevExpress.XtraGrid.Columns.GridColumn();
             this.EstadoRegistroItemLookUpEdit = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.ItemCheckEdit = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
+            this.colFactura = new DevExpress.XtraGrid.Columns.GridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.TiposMovimientoBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoNomencladorbindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoTipoOperacionbindingSource)).BeginInit();
@@ -96,9 +97,12 @@ namespace Caja.Interfaces
             this.TiposMovimientoGridControl.DataSource = this.TiposMovimientoBindingSource;
             this.TiposMovimientoGridControl.DContext = null;
             this.TiposMovimientoGridControl.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.TiposMovimientoGridControl.EmbeddedNavigator.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.TiposMovimientoGridControl.Location = new System.Drawing.Point(0, 0);
             this.TiposMovimientoGridControl.MainView = this.TiposMovimientoGridView;
+            this.TiposMovimientoGridControl.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.TiposMovimientoGridControl.MostrarBotonEliminarEnViews = "TiposMovimientoGridView";
+            this.TiposMovimientoGridControl.MostrarBotonImprimirEnViews = null;
             this.TiposMovimientoGridControl.Name = "TiposMovimientoGridControl";
             this.TiposMovimientoGridControl.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.TipoOperacionItemLookUpEdit,
@@ -110,7 +114,7 @@ namespace Caja.Interfaces
             this.ItemCheckEdit,
             this.GpoEstRestemLookUpEdit});
             this.TiposMovimientoGridControl.ShowOnlyPredefinedDetails = true;
-            this.TiposMovimientoGridControl.Size = new System.Drawing.Size(1020, 477);
+            this.TiposMovimientoGridControl.Size = new System.Drawing.Size(1360, 587);
             this.TiposMovimientoGridControl.TabIndex = 3;
             this.TiposMovimientoGridControl.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.TiposMovimientoGridView});
@@ -247,7 +251,7 @@ namespace Caja.Interfaces
             this.TiposMovimientoGridView.Appearance.TopNewRow.Options.UseFont = true;
             this.TiposMovimientoGridView.Appearance.VertLine.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(162)))), ((int)(((byte)(194)))), ((int)(((byte)(102)))));
             this.TiposMovimientoGridView.Appearance.VertLine.Options.UseBackColor = true;
-            this.TiposMovimientoGridView.ColumnPanelRowHeight = 45;
+            this.TiposMovimientoGridView.ColumnPanelRowHeight = 55;
             this.TiposMovimientoGridView.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
             this.colNombre,
             this.colAbreviatura,
@@ -258,9 +262,11 @@ namespace Caja.Interfaces
             this.colPondera,
             this.colEnCaja,
             this.colAgrupa,
+            this.colFactura,
             this.colGrupoEstadoResultado,
             this.colColor,
             this.colEstadoRegistro});
+            this.TiposMovimientoGridView.DetailHeight = 431;
             this.TiposMovimientoGridView.GridControl = this.TiposMovimientoGridControl;
             this.TiposMovimientoGridView.Name = "TiposMovimientoGridView";
             this.TiposMovimientoGridView.OptionsBehavior.AllowAddRows = DevExpress.Utils.DefaultBoolean.True;
@@ -288,11 +294,12 @@ namespace Caja.Interfaces
             // 
             this.colNombre.ColumnEdit = this.repositoryItemTextEdit1;
             this.colNombre.FieldName = "Nombre";
+            this.colNombre.MinWidth = 27;
             this.colNombre.Name = "colNombre";
             this.colNombre.ToolTip = "Nombre del Tipo de Movimiento";
             this.colNombre.Visible = true;
             this.colNombre.VisibleIndex = 0;
-            this.colNombre.Width = 240;
+            this.colNombre.Width = 320;
             // 
             // repositoryItemTextEdit1
             // 
@@ -304,11 +311,12 @@ namespace Caja.Interfaces
             // 
             this.colAbreviatura.ColumnEdit = this.repositoryItemTextEdit2;
             this.colAbreviatura.FieldName = "Abreviatura";
+            this.colAbreviatura.MinWidth = 27;
             this.colAbreviatura.Name = "colAbreviatura";
             this.colAbreviatura.ToolTip = "Abreviatura del Tipo de Movimiento";
             this.colAbreviatura.Visible = true;
             this.colAbreviatura.VisibleIndex = 1;
-            this.colAbreviatura.Width = 142;
+            this.colAbreviatura.Width = 189;
             // 
             // repositoryItemTextEdit2
             // 
@@ -321,12 +329,13 @@ namespace Caja.Interfaces
             this.colTipoOperacion.Caption = "Operación";
             this.colTipoOperacion.ColumnEdit = this.TipoOperacionItemLookUpEdit;
             this.colTipoOperacion.FieldName = "TipoOperacion";
+            this.colTipoOperacion.MinWidth = 27;
             this.colTipoOperacion.Name = "colTipoOperacion";
             this.colTipoOperacion.OptionsColumn.FixedWidth = true;
             this.colTipoOperacion.ToolTip = "Tipo de Operación (Entrada o Salida)";
             this.colTipoOperacion.Visible = true;
             this.colTipoOperacion.VisibleIndex = 2;
-            this.colTipoOperacion.Width = 102;
+            this.colTipoOperacion.Width = 136;
             // 
             // TipoOperacionItemLookUpEdit
             // 
@@ -338,13 +347,13 @@ namespace Caja.Interfaces
             this.TipoOperacionItemLookUpEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.TipoOperacionItemLookUpEdit.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Operación")});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Operación", 27, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.TipoOperacionItemLookUpEdit.DataSource = this.EnumeradoTipoOperacionbindingSource;
             this.TipoOperacionItemLookUpEdit.DisplayMember = "Value";
             this.TipoOperacionItemLookUpEdit.DropDownRows = 2;
             this.TipoOperacionItemLookUpEdit.Name = "TipoOperacionItemLookUpEdit";
             this.TipoOperacionItemLookUpEdit.NullText = "";
-            this.TipoOperacionItemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(95, 0);
+            this.TipoOperacionItemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(127, 0);
             this.TipoOperacionItemLookUpEdit.PopupSizeable = false;
             this.TipoOperacionItemLookUpEdit.ShowHeader = false;
             this.TipoOperacionItemLookUpEdit.ValueMember = "Key";
@@ -356,12 +365,13 @@ namespace Caja.Interfaces
             this.colIngresaEfectivo.AppearanceHeader.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.colIngresaEfectivo.Caption = "Ingresa Efectivo";
             this.colIngresaEfectivo.FieldName = "IngresaEfectivo";
+            this.colIngresaEfectivo.MinWidth = 27;
             this.colIngresaEfectivo.Name = "colIngresaEfectivo";
             this.colIngresaEfectivo.OptionsColumn.FixedWidth = true;
             this.colIngresaEfectivo.ToolTip = "Si ingresa Efectivo en Caja";
             this.colIngresaEfectivo.Visible = true;
             this.colIngresaEfectivo.VisibleIndex = 3;
-            this.colIngresaEfectivo.Width = 98;
+            this.colIngresaEfectivo.Width = 131;
             // 
             // colAlCosto
             // 
@@ -369,24 +379,26 @@ namespace Caja.Interfaces
             this.colAlCosto.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colAlCosto.Caption = "Al Costo";
             this.colAlCosto.FieldName = "AlCosto";
+            this.colAlCosto.MinWidth = 27;
             this.colAlCosto.Name = "colAlCosto";
             this.colAlCosto.OptionsColumn.FixedWidth = true;
             this.colAlCosto.UnboundExpression = "El movimiento se efectúa a Precio de Costo";
             this.colAlCosto.Visible = true;
             this.colAlCosto.VisibleIndex = 4;
-            this.colAlCosto.Width = 105;
+            this.colAlCosto.Width = 140;
             // 
             // colNomenclador
             // 
             this.colNomenclador.Caption = "Inf. Adicional";
             this.colNomenclador.ColumnEdit = this.NomencladorItemLookUpEdit;
             this.colNomenclador.FieldName = "Nomenclador";
+            this.colNomenclador.MinWidth = 27;
             this.colNomenclador.Name = "colNomenclador";
             this.colNomenclador.OptionsColumn.FixedWidth = true;
             this.colNomenclador.ToolTip = "Si se pide en el movimiento otra entidad paraa realizar el mismo";
             this.colNomenclador.Visible = true;
             this.colNomenclador.VisibleIndex = 5;
-            this.colNomenclador.Width = 129;
+            this.colNomenclador.Width = 172;
             // 
             // NomencladorItemLookUpEdit
             // 
@@ -399,13 +411,13 @@ namespace Caja.Interfaces
             this.NomencladorItemLookUpEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.NomencladorItemLookUpEdit.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor")});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor", 27, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.NomencladorItemLookUpEdit.DataSource = this.EnumeradoNomencladorbindingSource;
             this.NomencladorItemLookUpEdit.DisplayMember = "Value";
             this.NomencladorItemLookUpEdit.DropDownRows = 4;
             this.NomencladorItemLookUpEdit.Name = "NomencladorItemLookUpEdit";
             this.NomencladorItemLookUpEdit.NullText = "";
-            this.NomencladorItemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(100, 0);
+            this.NomencladorItemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(133, 0);
             this.NomencladorItemLookUpEdit.PopupSizeable = false;
             this.NomencladorItemLookUpEdit.ShowHeader = false;
             this.NomencladorItemLookUpEdit.ValueMember = "Key";
@@ -416,11 +428,12 @@ namespace Caja.Interfaces
             this.colPondera.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colPondera.Caption = "Pondera";
             this.colPondera.FieldName = "Pondera";
+            this.colPondera.MinWidth = 27;
             this.colPondera.Name = "colPondera";
             this.colPondera.ToolTip = "Definir si el Tipo de Movimiento se pondera al realizarse";
             this.colPondera.Visible = true;
             this.colPondera.VisibleIndex = 6;
-            this.colPondera.Width = 97;
+            this.colPondera.Width = 129;
             // 
             // colEnCaja
             // 
@@ -428,11 +441,12 @@ namespace Caja.Interfaces
             this.colEnCaja.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colEnCaja.Caption = "En Caja";
             this.colEnCaja.FieldName = "EnCaja";
+            this.colEnCaja.MinWidth = 27;
             this.colEnCaja.Name = "colEnCaja";
             this.colEnCaja.ToolTip = "Definir si el Tipo de Movimiento se muestra en la Caja";
             this.colEnCaja.Visible = true;
             this.colEnCaja.VisibleIndex = 7;
-            this.colEnCaja.Width = 80;
+            this.colEnCaja.Width = 107;
             // 
             // colAgrupa
             // 
@@ -440,24 +454,26 @@ namespace Caja.Interfaces
             this.colAgrupa.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colAgrupa.Caption = "Agrupa";
             this.colAgrupa.FieldName = "Agrupado";
+            this.colAgrupa.MinWidth = 27;
             this.colAgrupa.Name = "colAgrupa";
             this.colAgrupa.ToolTip = "Definir si el Tipo de Movimiento se Agrupa con los demás Tipos de Movimientos que" +
     " tienen esta condición";
             this.colAgrupa.Visible = true;
-            this.colAgrupa.VisibleIndex = 9;
-            this.colAgrupa.Width = 90;
+            this.colAgrupa.VisibleIndex = 8;
+            this.colAgrupa.Width = 120;
             // 
             // colGrupoEstadoResultado
             // 
             this.colGrupoEstadoResultado.Caption = "G. Est. Res.";
             this.colGrupoEstadoResultado.ColumnEdit = this.GpoEstRestemLookUpEdit;
             this.colGrupoEstadoResultado.FieldName = "GrupoEstadoResultado";
+            this.colGrupoEstadoResultado.MinWidth = 27;
             this.colGrupoEstadoResultado.Name = "colGrupoEstadoResultado";
             this.colGrupoEstadoResultado.OptionsColumn.FixedWidth = true;
             this.colGrupoEstadoResultado.ToolTip = "Grupo al Estado de Resultado a que pertenece el movimiento";
             this.colGrupoEstadoResultado.Visible = true;
-            this.colGrupoEstadoResultado.VisibleIndex = 10;
-            this.colGrupoEstadoResultado.Width = 109;
+            this.colGrupoEstadoResultado.VisibleIndex = 11;
+            this.colGrupoEstadoResultado.Width = 145;
             // 
             // GpoEstRestemLookUpEdit
             // 
@@ -471,13 +487,13 @@ namespace Caja.Interfaces
             this.GpoEstRestemLookUpEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.GpoEstRestemLookUpEdit.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Estado Resultado")});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Estado Resultado", 27, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.GpoEstRestemLookUpEdit.DataSource = this.EnumeradoGpoEstResbindingSource;
             this.GpoEstRestemLookUpEdit.DisplayMember = "Value";
             this.GpoEstRestemLookUpEdit.DropDownRows = 5;
             this.GpoEstRestemLookUpEdit.Name = "GpoEstRestemLookUpEdit";
             this.GpoEstRestemLookUpEdit.NullText = "";
-            this.GpoEstRestemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(80, 0);
+            this.GpoEstRestemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(107, 0);
             this.GpoEstRestemLookUpEdit.PopupSizeable = false;
             this.GpoEstRestemLookUpEdit.ValueMember = "Key";
             // 
@@ -491,11 +507,13 @@ namespace Caja.Interfaces
             this.colColor.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colColor.ColumnEdit = this.repositoryItemColorEdit1;
             this.colColor.FieldName = "Color";
+            this.colColor.MinWidth = 27;
             this.colColor.Name = "colColor";
             this.colColor.OptionsColumn.FixedWidth = true;
             this.colColor.ToolTip = "El color será usado para distinguir entre un Tipo de Movimiento y Otro";
             this.colColor.Visible = true;
-            this.colColor.VisibleIndex = 8;
+            this.colColor.VisibleIndex = 10;
+            this.colColor.Width = 100;
             // 
             // repositoryItemColorEdit1
             // 
@@ -515,12 +533,13 @@ namespace Caja.Interfaces
             this.colEstadoRegistro.Caption = "Estado";
             this.colEstadoRegistro.ColumnEdit = this.EstadoRegistroItemLookUpEdit;
             this.colEstadoRegistro.FieldName = "EstadoRegistro";
+            this.colEstadoRegistro.MinWidth = 27;
             this.colEstadoRegistro.Name = "colEstadoRegistro";
             this.colEstadoRegistro.OptionsColumn.FixedWidth = true;
             this.colEstadoRegistro.UnboundExpression = "Estado del Tipo de Movimiento";
             this.colEstadoRegistro.Visible = true;
-            this.colEstadoRegistro.VisibleIndex = 11;
-            this.colEstadoRegistro.Width = 101;
+            this.colEstadoRegistro.VisibleIndex = 12;
+            this.colEstadoRegistro.Width = 135;
             // 
             // EstadoRegistroItemLookUpEdit
             // 
@@ -531,13 +550,13 @@ namespace Caja.Interfaces
             this.EstadoRegistroItemLookUpEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.EstadoRegistroItemLookUpEdit.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor")});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor", 27, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.EstadoRegistroItemLookUpEdit.DataSource = this.EnumeradoEstadobindingSource;
             this.EstadoRegistroItemLookUpEdit.DisplayMember = "Value";
             this.EstadoRegistroItemLookUpEdit.DropDownRows = 3;
             this.EstadoRegistroItemLookUpEdit.Name = "EstadoRegistroItemLookUpEdit";
             this.EstadoRegistroItemLookUpEdit.NullText = "";
-            this.EstadoRegistroItemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(100, 0);
+            this.EstadoRegistroItemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(133, 0);
             this.EstadoRegistroItemLookUpEdit.PopupSizeable = false;
             this.EstadoRegistroItemLookUpEdit.ShowHeader = false;
             this.EstadoRegistroItemLookUpEdit.ValueMember = "Key";
@@ -551,12 +570,26 @@ namespace Caja.Interfaces
             this.ItemCheckEdit.Name = "ItemCheckEdit";
             this.ItemCheckEdit.ValueGrayed = "False";
             // 
+            // colFactura
+            // 
+            this.colFactura.AppearanceHeader.Options.UseTextOptions = true;
+            this.colFactura.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colFactura.Caption = "Factura";
+            this.colFactura.FieldName = "Factura";
+            this.colFactura.MinWidth = 27;
+            this.colFactura.Name = "colFactura";
+            this.colFactura.ToolTip = "Si el movimiento Genera e imprime factura";
+            this.colFactura.Visible = true;
+            this.colFactura.VisibleIndex = 9;
+            this.colFactura.Width = 120;
+            // 
             // TiposMovimiento
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1020, 477);
+            this.ClientSize = new System.Drawing.Size(1360, 587);
             this.Controls.Add(this.TiposMovimientoGridControl);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "TiposMovimiento";
@@ -611,5 +644,6 @@ namespace Caja.Interfaces
         private DevExpress.XtraGrid.Columns.GridColumn colGrupoEstadoResultado;
         private System.Windows.Forms.BindingSource EnumeradoGpoEstResbindingSource;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit GpoEstRestemLookUpEdit;
+        private DevExpress.XtraGrid.Columns.GridColumn colFactura;
     }
 }

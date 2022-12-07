@@ -1,7 +1,7 @@
 ﻿namespace Caja.Interfaces
-    {
+{
     partial class RptMovimientos
-        {
+    {
         /// <summary>
         /// Required designer variable.
         /// </summary>
@@ -12,13 +12,13 @@
         /// </summary>
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
-            {
+        {
             if (disposing && (components != null))
-                {
+            {
                 components.Dispose();
-                }
-            base.Dispose(disposing);
             }
+            base.Dispose(disposing);
+        }
 
         #region Windows Form Designer generated code
 
@@ -27,7 +27,7 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent()
-            {
+        {
             DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject1 = new DevExpress.Utils.SerializableAppearanceObject();
             DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject2 = new DevExpress.Utils.SerializableAppearanceObject();
             DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject3 = new DevExpress.Utils.SerializableAppearanceObject();
@@ -65,6 +65,7 @@
             this.pivotGridField2 = new DevExpress.XtraPivotGrid.PivotGridField();
             this.NotaField = new DevExpress.XtraPivotGrid.PivotGridField();
             this.fieldEstado = new DevExpress.XtraPivotGrid.PivotGridField();
+            this.FacturaGridField = new DevExpress.XtraPivotGrid.PivotGridField();
             ((System.ComponentModel.ISupportInitialize)(this.radPanel4)).BeginInit();
             this.radPanel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.MovimientoLayoutMRUEdit.Properties)).BeginInit();
@@ -218,8 +219,8 @@
             // 
             // MovimientoPivotGridControl
             // 
-            this.MovimientoPivotGridControl.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.MovimientoPivotGridControl.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.MovimientoPivotGridControl.Appearance.Cell.Font = new System.Drawing.Font("Tahoma", 10.5F);
             this.MovimientoPivotGridControl.Appearance.Cell.Options.UseFont = true;
@@ -329,6 +330,7 @@
             this.NoMovField,
             this.pivotGridFieldNoVale,
             this.DocGridField,
+            this.FacturaGridField,
             this.FechaField,
             this.fieldArea,
             this.fieldEnvia,
@@ -611,6 +613,16 @@
             this.fieldEstado.FieldName = "Estado";
             this.fieldEstado.Name = "fieldEstado";
             // 
+            // FacturaGridField
+            // 
+            this.FacturaGridField.Area = DevExpress.XtraPivotGrid.PivotArea.RowArea;
+            this.FacturaGridField.AreaIndex = 6;
+            this.FacturaGridField.Caption = "Factura";
+            this.FacturaGridField.FieldName = "NoFactura";
+            this.FacturaGridField.MinWidth = 27;
+            this.FacturaGridField.Name = "FacturaGridField";
+            this.FacturaGridField.Width = 133;
+            // 
             // RptMovimientos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -636,7 +648,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.MovimientoPivotGridControl)).EndInit();
             this.ResumeLayout(false);
 
-            }
+        }
 
         #endregion
 
@@ -673,5 +685,6 @@
         private DevExpress.XtraPivotGrid.PivotGridField fieldRecibe;
         private CajaComunWin.Controles.LayoutMRUEdit MovimientoLayoutMRUEdit;
         private DevExpress.XtraPivotGrid.PivotGridField fieldMovimientoId;
-        }
+        private DevExpress.XtraPivotGrid.PivotGridField FacturaGridField;
     }
+}

@@ -1217,6 +1217,8 @@ namespace CajaComun.Datos
 		
 		private decimal _CantidadAcumulada;
 		
+		private string _Direccion;
+		
 		private byte _EstadoRegistro;
 		
 		private System.DateTime _FechaCreado;
@@ -1249,6 +1251,8 @@ namespace CajaComun.Datos
     partial void OnTipoChanged();
     partial void OnCantidadAcumuladaChanging(decimal value);
     partial void OnCantidadAcumuladaChanged();
+    partial void OnDireccionChanging(string value);
+    partial void OnDireccionChanged();
     partial void OnEstadoRegistroChanging(byte value);
     partial void OnEstadoRegistroChanged();
     partial void OnFechaCreadoChanging(System.DateTime value);
@@ -1386,6 +1390,26 @@ namespace CajaComun.Datos
 					this._CantidadAcumulada = value;
 					this.SendPropertyChanged("CantidadAcumulada");
 					this.OnCantidadAcumuladaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Direccion", DbType="NVarChar(300)", UpdateCheck=UpdateCheck.Never)]
+		public string Direccion
+		{
+			get
+			{
+				return this._Direccion;
+			}
+			set
+			{
+				if ((this._Direccion != value))
+				{
+					this.OnDireccionChanging(value);
+					this.SendPropertyChanging();
+					this._Direccion = value;
+					this.SendPropertyChanged("Direccion");
+					this.OnDireccionChanged();
 				}
 			}
 		}
@@ -12290,6 +12314,8 @@ namespace CajaComun.Datos
 		
 		private string _Documento;
 		
+		private string _NoFactura;
+		
 		private System.DateTime _FechaMovimiento;
 		
 		private int _EnviaId;
@@ -12358,6 +12384,8 @@ namespace CajaComun.Datos
     partial void OnNoValeChanged();
     partial void OnDocumentoChanging(string value);
     partial void OnDocumentoChanged();
+    partial void OnNoFacturaChanging(string value);
+    partial void OnNoFacturaChanged();
     partial void OnFechaMovimientoChanging(System.DateTime value);
     partial void OnFechaMovimientoChanged();
     partial void OnEnviaIdChanging(int value);
@@ -12553,6 +12581,26 @@ namespace CajaComun.Datos
 					this._Documento = value;
 					this.SendPropertyChanged("Documento");
 					this.OnDocumentoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NoFactura", DbType="NVarChar(50)", UpdateCheck=UpdateCheck.Never)]
+		public string NoFactura
+		{
+			get
+			{
+				return this._NoFactura;
+			}
+			set
+			{
+				if ((this._NoFactura != value))
+				{
+					this.OnNoFacturaChanging(value);
+					this.SendPropertyChanging();
+					this._NoFactura = value;
+					this.SendPropertyChanged("NoFactura");
+					this.OnNoFacturaChanged();
 				}
 			}
 		}
@@ -17173,6 +17221,8 @@ namespace CajaComun.Datos
 		
 		private bool _Pondera;
 		
+		private bool _Factura;
+		
 		private byte _GrupoEstadoResultado;
 		
 		private string _Prefijo;
@@ -17223,6 +17273,8 @@ namespace CajaComun.Datos
     partial void OnEnCajaChanged();
     partial void OnPonderaChanging(bool value);
     partial void OnPonderaChanged();
+    partial void OnFacturaChanging(bool value);
+    partial void OnFacturaChanged();
     partial void OnGrupoEstadoResultadoChanging(byte value);
     partial void OnGrupoEstadoResultadoChanged();
     partial void OnPrefijoChanging(string value);
@@ -17448,6 +17500,26 @@ namespace CajaComun.Datos
 					this._Pondera = value;
 					this.SendPropertyChanged("Pondera");
 					this.OnPonderaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Factura", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool Factura
+		{
+			get
+			{
+				return this._Factura;
+			}
+			set
+			{
+				if ((this._Factura != value))
+				{
+					this.OnFacturaChanging(value);
+					this.SendPropertyChanging();
+					this._Factura = value;
+					this.SendPropertyChanged("Factura");
+					this.OnFacturaChanged();
 				}
 			}
 		}
@@ -18984,6 +19056,18 @@ namespace CajaComun.Datos
 		
 		private int _ConsecutivoMovimientoPendiente;
 		
+		private string _FacturaEncabezado;
+		
+		private string _FacturaDireccion;
+		
+		private string _FacturaCuentaBancariaNombre;
+		
+		private string _FacturaCuentaBancariaNumero;
+		
+		private string _FacturaTelefono;
+		
+		private string _FacturaNIT;
+		
 		private byte _EstadoRegistro;
 		
 		private System.DateTime _FechaCreado;
@@ -19070,6 +19154,18 @@ namespace CajaComun.Datos
     partial void OnEsSubMayorChanged();
     partial void OnConsecutivoMovimientoPendienteChanging(int value);
     partial void OnConsecutivoMovimientoPendienteChanged();
+    partial void OnFacturaEncabezadoChanging(string value);
+    partial void OnFacturaEncabezadoChanged();
+    partial void OnFacturaDireccionChanging(string value);
+    partial void OnFacturaDireccionChanged();
+    partial void OnFacturaCuentaBancariaNombreChanging(string value);
+    partial void OnFacturaCuentaBancariaNombreChanged();
+    partial void OnFacturaCuentaBancariaNumeroChanging(string value);
+    partial void OnFacturaCuentaBancariaNumeroChanged();
+    partial void OnFacturaTelefonoChanging(string value);
+    partial void OnFacturaTelefonoChanged();
+    partial void OnFacturaNITChanging(string value);
+    partial void OnFacturaNITChanged();
     partial void OnEstadoRegistroChanging(byte value);
     partial void OnEstadoRegistroChanged();
     partial void OnFechaCreadoChanging(System.DateTime value);
@@ -19725,6 +19821,126 @@ namespace CajaComun.Datos
 					this._ConsecutivoMovimientoPendiente = value;
 					this.SendPropertyChanged("ConsecutivoMovimientoPendiente");
 					this.OnConsecutivoMovimientoPendienteChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacturaEncabezado", DbType="NVarChar(250)", UpdateCheck=UpdateCheck.Never)]
+		public string FacturaEncabezado
+		{
+			get
+			{
+				return this._FacturaEncabezado;
+			}
+			set
+			{
+				if ((this._FacturaEncabezado != value))
+				{
+					this.OnFacturaEncabezadoChanging(value);
+					this.SendPropertyChanging();
+					this._FacturaEncabezado = value;
+					this.SendPropertyChanged("FacturaEncabezado");
+					this.OnFacturaEncabezadoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacturaDireccion", DbType="NVarChar(250)", UpdateCheck=UpdateCheck.Never)]
+		public string FacturaDireccion
+		{
+			get
+			{
+				return this._FacturaDireccion;
+			}
+			set
+			{
+				if ((this._FacturaDireccion != value))
+				{
+					this.OnFacturaDireccionChanging(value);
+					this.SendPropertyChanging();
+					this._FacturaDireccion = value;
+					this.SendPropertyChanged("FacturaDireccion");
+					this.OnFacturaDireccionChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacturaCuentaBancariaNombre", DbType="NVarChar(100)", UpdateCheck=UpdateCheck.Never)]
+		public string FacturaCuentaBancariaNombre
+		{
+			get
+			{
+				return this._FacturaCuentaBancariaNombre;
+			}
+			set
+			{
+				if ((this._FacturaCuentaBancariaNombre != value))
+				{
+					this.OnFacturaCuentaBancariaNombreChanging(value);
+					this.SendPropertyChanging();
+					this._FacturaCuentaBancariaNombre = value;
+					this.SendPropertyChanged("FacturaCuentaBancariaNombre");
+					this.OnFacturaCuentaBancariaNombreChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacturaCuentaBancariaNumero", DbType="NVarChar(50)", UpdateCheck=UpdateCheck.Never)]
+		public string FacturaCuentaBancariaNumero
+		{
+			get
+			{
+				return this._FacturaCuentaBancariaNumero;
+			}
+			set
+			{
+				if ((this._FacturaCuentaBancariaNumero != value))
+				{
+					this.OnFacturaCuentaBancariaNumeroChanging(value);
+					this.SendPropertyChanging();
+					this._FacturaCuentaBancariaNumero = value;
+					this.SendPropertyChanged("FacturaCuentaBancariaNumero");
+					this.OnFacturaCuentaBancariaNumeroChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacturaTelefono", DbType="NVarChar(10)", UpdateCheck=UpdateCheck.Never)]
+		public string FacturaTelefono
+		{
+			get
+			{
+				return this._FacturaTelefono;
+			}
+			set
+			{
+				if ((this._FacturaTelefono != value))
+				{
+					this.OnFacturaTelefonoChanging(value);
+					this.SendPropertyChanging();
+					this._FacturaTelefono = value;
+					this.SendPropertyChanged("FacturaTelefono");
+					this.OnFacturaTelefonoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacturaNIT", DbType="NVarChar(20)", UpdateCheck=UpdateCheck.Never)]
+		public string FacturaNIT
+		{
+			get
+			{
+				return this._FacturaNIT;
+			}
+			set
+			{
+				if ((this._FacturaNIT != value))
+				{
+					this.OnFacturaNITChanging(value);
+					this.SendPropertyChanging();
+					this._FacturaNIT = value;
+					this.SendPropertyChanged("FacturaNIT");
+					this.OnFacturaNITChanged();
 				}
 			}
 		}

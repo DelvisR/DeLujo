@@ -179,6 +179,26 @@ namespace CajaComun.Datos
                 numeroFinal = encabezado + numeroCadena.PadLeft(6, '0');
             }
             this.NoMovimiento = numeroFinal;
+
+            if (this.TipoMovimiento.Factura)
+                EstablecerNoFactura(movimientos, fecha.ToString("yy"));
+        }
+
+        private void EstablecerNoFactura(IEnumerable<Movimiento> movimientos, string anyo)
+        {
+            string numeroFinal;
+            string encabezado = "F" + anyo;
+            var prenumero = movimientos.Where(w => w.NoFactura != null && w.NoFactura.Substring(0, 3) == encabezado).Max(m => m.NoFactura);
+            if (prenumero == null)
+            {
+                numeroFinal = encabezado + "000001";
+            }
+            else
+            {
+                var numeroCadena = (int.Parse(prenumero.Substring(3, 6)) + 1).ToString();
+                numeroFinal = encabezado + numeroCadena.PadLeft(6, '0');
+            }
+            this.NoFactura = numeroFinal;
         }
 
         /// <summary>
@@ -260,7 +280,7 @@ namespace CajaComun.Datos
                                                                 && (movimientos.Length == 0 || movimientos.Contains(s.MovimientoId)))
                                                     .OrderBy(s => s.FechaModificado).ToList();
 
-            var ultimoAConfirmar = int.Parse(movimientosAConfirmar.Max(s => s.NoMovimiento.Substring(4, 6)));
+            var ultimoAConfirmar = int.Parse(movimientosAConfirmar.Max(s => s.NoMovimiento.Substring(4, 6)) ?? "0");
 
             foreach (var movimiento in movimientosAConfirmar)
             {
