@@ -11,7 +11,7 @@ namespace CajaComun.Datos
             get { return (Componentes != null && Componentes.Any()); }
         }
 
-        public static void RecalculaCostoDelPadre (Producto producto)
+        public static void RecalculaCostoDelPadre(Producto producto)
         {
             foreach (var productoConformado in producto.ProductoConformador)
             {
@@ -42,12 +42,12 @@ namespace CajaComun.Datos
         {
             var movimientosPendientes = dc.MovimientoDetalle
                 .Where(s => (excluirMovimientoId == null || s.MovimientoId != excluirMovimientoId)
-                            && (s.Movimiento.EstadoRegistro == (byte) CajaComun.EstadoRegistro.Pendiente
-                                || s.Movimiento.EstadoRegistro == (byte) CajaComun.EstadoRegistro.Modificado)
+                            && (s.Movimiento.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Pendiente
+                                || s.Movimiento.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado)
                             && !s.Producto.NoInventariado && s.ProductoId == productoId && s.AreaId == areaId);
 
             var cantEnMovimientosPendientes = movimientosPendientes.Any()
-                    ? movimientosPendientes.Sum(s => s.CantidadProducto * (s.Movimiento.TipoMovimiento.TipoOperacion == (byte) TipoOperacion.Entrada ? 1 : -1))
+                    ? movimientosPendientes.Sum(s => s.CantidadProducto * (s.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? 1 : -1))
                     : 0;
 
             //cojo los movimientos internos al área q recibe pues es una entrada
@@ -56,13 +56,13 @@ namespace CajaComun.Datos
             //excluyo los movimientos de Gastos que no hacen doble anotación
             var movimientosPendienteEntradas = dc.MovimientoDetalle
                 .Where(s => (excluirMovimientoId == null || s.MovimientoId != excluirMovimientoId)
-                            && (s.Movimiento.EstadoRegistro == (byte) CajaComun.EstadoRegistro.Pendiente
-                                || s.Movimiento.EstadoRegistro == (byte) CajaComun.EstadoRegistro.Modificado)
+                            && (s.Movimiento.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Pendiente
+                                || s.Movimiento.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado)
                             && !s.ProductoDestino.NoInventariado
-                            && s.Movimiento.TipoMovimiento.TipoOperacion == (byte) TipoOperacion.Salida
-                            && s.Movimiento.TipoMovimiento.Nomenclador == (byte) TipoNomenclador.Area
+                            && s.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida
+                            && s.Movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
                             && s.Movimiento.AreaRecibe != null && s.Movimiento.AreaRecibe.EsInterna
-                            && s.Movimiento.TipoMovimiento.GrupoEstadoResultado != (byte) GrupoEstadoResultado.Gastos
+                            && s.Movimiento.TipoMovimiento.GrupoEstadoResultado != (byte)GrupoEstadoResultado.Gastos
                             && s.ProductoId == productoId && s.Movimiento.RecibeId == areaId);
 
             var cantEnMovimientosPendienteEntradas = movimientosPendienteEntradas.Any()
@@ -88,28 +88,88 @@ namespace CajaComun.Datos
             //using (var dc = new CajaDataContext())
             //{
 
-                var cajaActual = AppHelper.ObtenerCajaActual();
-                var inventariados = dc.Inventario.Where(s => (s.AreaId == cajaActual.AreaId || (cajaActual.InventarioDeAreasComunes && s.Area.Comun))
-                                                        && s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
-                                                        && (cajaActual.SobreGiraInventario || s.Cantidad > 0)).OrderByDescending(s => s.Cantidad)
-                                         .Select(s => new ProductosParaVenta { Area = s.Area, AreaSolicitud = s.Area, Producto = s.Producto, Costo = s.Producto.PrecioCosto }).ToList();
-                ///////////////// OJO /////////////////
-                //var inventariados = dc.Producto.Where(s => s.ParaLaVenta)//                         .Select(s => new ProductosParaVenta { Area = Globales.NoCaja.Area, Producto = s, Costo = s.PrecioCosto}).ToList();
-                ///////////////////// OJO /////////////////
+            var cajaActual = AppHelper.ObtenerCajaActual();
+            var inventariados = dc.Inventario.Where(s => (s.AreaId == cajaActual.AreaId || (cajaActual.InventarioDeAreasComunes && s.Area.Comun))
+                                                    && s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
+                                                    && (cajaActual.SobreGiraInventario || s.Cantidad > 0)).OrderByDescending(s => s.Cantidad)
+                                     .Select(s => new ProductosParaVenta { Area = s.Area, AreaSolicitud = s.Area, Producto = s.Producto, Costo = s.Producto.PrecioCosto }).ToList();
+            ///////////////// OJO /////////////////
+            //var inventariados = dc.Producto.Where(s => s.ParaLaVenta)//                         .Select(s => new ProductosParaVenta { Area = Globales.NoCaja.Area, Producto = s, Costo = s.PrecioCosto}).ToList();
+            ///////////////////// OJO /////////////////
 
-                var compuestos = dc.ProductoArea.Where(s => (s.AreaId == cajaActual.AreaId || (cajaActual.InventarioDeAreasComunes && s.Area.Comun))
-                                                            && (!s.ProductoAreaCaja.Any() || s.ProductoAreaCaja.Any(c => c.CajaId == cajaActual.CajaId))
-                                                            && s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo).ToList()
-                                                     .Where(s => (cajaActual.SobreGiraInventario || s.Cantidad > 0)
-                                                                      && !inventariados.Exists(i => i.Producto.ProductoId == s.ProductoId && i.Area.AreaId == s.AreaId))
-                                                  .Select(s => new ProductosParaVenta { Area = s.Area, AreaSolicitud = s.AreaSolicitud, Producto = s.Producto, Costo = s.Costo }).ToList();
+            var compuestos = dc.ProductoArea.Where(s => (s.AreaId == cajaActual.AreaId || (cajaActual.InventarioDeAreasComunes && s.Area.Comun))
+                                                        && (!s.ProductoAreaCaja.Any() || s.ProductoAreaCaja.Any(c => c.CajaId == cajaActual.CajaId))
+                                                        && s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo).ToList()
+                                                 .Where(s => (cajaActual.SobreGiraInventario || s.Cantidad > 0)
+                                                                  && !inventariados.Exists(i => i.Producto.ProductoId == s.ProductoId && i.Area.AreaId == s.AreaId))
+                                              .Select(s => new ProductosParaVenta { Area = s.Area, AreaSolicitud = s.AreaSolicitud, Producto = s.Producto, Costo = s.Costo }).ToList();
 
-                var noInventariados = dc.Producto.Where(s => s.ParaLaVenta && s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
-                                                                && s.NoInventariado && !s.ProductoArea.Any())
-                             .Select(s => new ProductosParaVenta { Area = cajaActual.Area, AreaSolicitud = cajaActual.Area, Producto = s, Costo = s.PrecioCosto }).ToList();
+            var noInventariados = dc.Producto.Where(s => s.ParaLaVenta && s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
+                                                            && s.NoInventariado && !s.ProductoArea.Any())
+                         .Select(s => new ProductosParaVenta { Area = cajaActual.Area, AreaSolicitud = cajaActual.Area, Producto = s, Costo = s.PrecioCosto }).ToList();
 
-                return inventariados.Union(compuestos).Union(noInventariados).ToList();
+            return inventariados.Union(compuestos).Union(noInventariados).ToList();
             //}
+        }
+
+        public static IQueryable CargarProductosParaMovimiento(Area area, bool sobreGiraInventario, int[] productosEnVale)
+        {
+            using (var dc = new CajaDataContext())
+            {
+                var inventariados = dc.Inventario.Where(s => (s.AreaId == area.AreaId || s.Area.Comun)
+                                                    && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
+                                                    && (sobreGiraInventario || s.Cantidad > 0)).OrderByDescending(s => s.Cantidad)
+                                     .Select(s => new
+                                     {
+                                         s.AreaId,
+                                         s.Area,
+                                         AreaSolicitudId = s.AreaId,
+                                         s.ProductoId,
+                                         s.Producto.Codigo,
+                                         s.Producto.Nombre,
+                                         s.Producto.UnidadMedida,
+                                         s.Producto.PrecioCosto,
+                                         s.Producto.PrecioVenta
+                                     }).ToList();
+
+
+                var compuestos = dc.ProductoArea.Where(s => (s.AreaId == area.AreaId || s.Area.Comun)
+                                                            && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo).ToList()
+                                                     .Where(s => (sobreGiraInventario || s.Cantidad > 0)
+                                                                      && !inventariados.Exists(i => i.ProductoId == s.ProductoId && i.AreaId == s.AreaId))
+                                                  .Select(s => new
+                                                  {
+                                                      s.AreaId,
+                                                      s.Area,
+                                                      AreaSolicitudId = s.AreaSolicitudId,
+                                                      s.ProductoId,
+                                                      s.Producto.Codigo,
+                                                      s.Producto.Nombre,
+                                                      s.Producto.UnidadMedida,
+                                                      s.Producto.PrecioCosto,
+                                                      s.Producto.PrecioVenta
+                                                  }).ToList();
+
+                var noInventariados = dc.Producto.Where(s => s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
+                                                                && s.NoInventariado && !s.ProductoArea.Any())
+                             .Select(s => new
+                             {
+                                 AreaId = area.AreaId,
+                                 Area = area,
+                                 AreaSolicitudId = area.AreaId,
+                                 s.ProductoId,
+                                 s.Codigo,
+                                 s.Nombre,
+                                 s.UnidadMedida,
+                                 s.PrecioCosto,
+                                 s.PrecioVenta
+                             }).ToList();
+
+                return inventariados.Union(compuestos).Union(noInventariados)
+                    .Where(p => !productosEnVale.Contains(p.ProductoId))
+                    .OrderBy(p=> p.Codigo)
+                    .AsQueryable();
+            }
         }
 
         /// <summary>
@@ -118,7 +178,7 @@ namespace CajaComun.Datos
         /// <param name="dc"></param>
         /// <param name="componenteId"></param>
         /// <returns></returns>
-        public static bool EstaUsadoMiPadreEnturnoAbierto(CajaDataContext dc,  int componenteId)
+        public static bool EstaUsadoMiPadreEnturnoAbierto(CajaDataContext dc, int componenteId)
         {
             foreach (var productoConformador in dc.ProductoConformador.Where(p => p.ComponenteId == componenteId))
             {

@@ -22,6 +22,10 @@ namespace Caja.Informes
                 BancoxrTableCell.Text = conf.FacturaCuentaBancariaNombre;
                 BancoNroxrTableCell.Text = conf.FacturaCuentaBancariaNumero;
                 NITxrTableCell.Text = conf.FacturaNIT;
+
+                ServicioxrTable.Visible = movimiento.Propina > 0;
+                ServicioxrTableCell.Text = conf.NombreRecargo;
+                DescuentoxrTable.Visible = movimiento.Descuento > 0;
             }
         }
 

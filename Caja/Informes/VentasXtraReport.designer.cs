@@ -48,6 +48,10 @@ namespace Caja.Informes
             DevExpress.XtraReports.UI.XRSummary xrSummary14 = new DevExpress.XtraReports.UI.XRSummary();
             DevExpress.XtraReports.Parameters.DynamicListLookUpSettings dynamicListLookUpSettings1 = new DevExpress.XtraReports.Parameters.DynamicListLookUpSettings();
             DevExpress.XtraReports.Parameters.DynamicListLookUpSettings dynamicListLookUpSettings2 = new DevExpress.XtraReports.Parameters.DynamicListLookUpSettings();
+            DevExpress.XtraReports.UI.XRSummary xrSummary15 = new DevExpress.XtraReports.UI.XRSummary();
+            DevExpress.XtraReports.UI.XRSummary xrSummary16 = new DevExpress.XtraReports.UI.XRSummary();
+            DevExpress.XtraReports.UI.XRSummary xrSummary17 = new DevExpress.XtraReports.UI.XRSummary();
+            DevExpress.XtraReports.UI.XRSummary xrSummary18 = new DevExpress.XtraReports.UI.XRSummary();
             this.CajaBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.TurnoBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.MovimientoBindingSource = new System.Windows.Forms.BindingSource(this.components);
@@ -106,6 +110,17 @@ namespace Caja.Informes
             this.Turno = new DevExpress.XtraReports.Parameters.Parameter();
             this.FiltrarFecha = new DevExpress.XtraReports.Parameters.Parameter();
             this.ImporteTotal = new DevExpress.XtraReports.UI.CalculatedField();
+            this.GroupHeader1 = new DevExpress.XtraReports.UI.GroupHeaderBand();
+            this.xrLabel1 = new DevExpress.XtraReports.UI.XRLabel();
+            this.Venta_Factura = new DevExpress.XtraReports.UI.CalculatedField();
+            this.groupFooterBand1 = new DevExpress.XtraReports.UI.GroupFooterBand();
+            this.xrTable7 = new DevExpress.XtraReports.UI.XRTable();
+            this.xrTableRow7 = new DevExpress.XtraReports.UI.XRTableRow();
+            this.xrTableCell22 = new DevExpress.XtraReports.UI.XRTableCell();
+            this.xrTableCell23 = new DevExpress.XtraReports.UI.XRTableCell();
+            this.xrTableCell24 = new DevExpress.XtraReports.UI.XRTableCell();
+            this.xrTableCell25 = new DevExpress.XtraReports.UI.XRTableCell();
+            this.xrTableCell26 = new DevExpress.XtraReports.UI.XRTableCell();
             ((System.ComponentModel.ISupportInitialize)(this.CajaBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.TurnoBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.MovimientoBindingSource)).BeginInit();
@@ -115,6 +130,7 @@ namespace Caja.Informes
             ((System.ComponentModel.ISupportInitialize)(this.xrTable4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable6)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.xrTable7)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // rUsuario
@@ -141,14 +157,7 @@ namespace Caja.Informes
             // 
             // ReportHeader
             // 
-            this.ReportHeader.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
-            this.xrTable2});
-            this.ReportHeader.HeightF = 93F;
-            this.ReportHeader.Controls.SetChildIndex(this.NombreReporteRHLabel, 0);
-            this.ReportHeader.Controls.SetChildIndex(this.NombreCentroRHLabel, 0);
-            this.ReportHeader.Controls.SetChildIndex(this.LogoRHPictureBox, 0);
-            this.ReportHeader.Controls.SetChildIndex(this.RHxrLine, 0);
-            this.ReportHeader.Controls.SetChildIndex(this.xrTable2, 0);
+            this.ReportHeader.HeightF = 63.08334F;
             // 
             // PageHeader
             // 
@@ -164,6 +173,10 @@ namespace Caja.Informes
             this.xrTable5});
             this.ReportFooter.HeightF = 29.16667F;
             this.ReportFooter.Visible = true;
+            // 
+            // BottomMargin
+            // 
+            this.BottomMargin.HeightF = 27.5F;
             // 
             // NombreCentroRHLabel
             // 
@@ -412,7 +425,7 @@ namespace Caja.Informes
             | DevExpress.XtraPrinting.BorderSide.Right) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrTable2.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
-            this.xrTable2.LocationFloat = new DevExpress.Utils.PointFloat(1.625122F, 68F);
+            this.xrTable2.LocationFloat = new DevExpress.Utils.PointFloat(1.624997F, 44.16664F);
             this.xrTable2.Name = "xrTable2";
             this.xrTable2.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 2, 0, 0, 100F);
             this.xrTable2.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
@@ -610,7 +623,7 @@ namespace Caja.Informes
             this.xrTable5.Borders = ((DevExpress.XtraPrinting.BorderSide)((((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
             | DevExpress.XtraPrinting.BorderSide.Right) 
             | DevExpress.XtraPrinting.BorderSide.Bottom)));
-            this.xrTable5.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
+            this.xrTable5.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold);
             this.xrTable5.LocationFloat = new DevExpress.Utils.PointFloat(1.625061F, 0F);
             this.xrTable5.Name = "xrTable5";
             this.xrTable5.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 2, 0, 0, 100F);
@@ -797,28 +810,26 @@ namespace Caja.Informes
             // Caja
             // 
             this.Caja.Description = "Caja";
-            dynamicListLookUpSettings1.DataAdapter = null;
+            this.Caja.Name = "Caja";
+            this.Caja.Type = typeof(int);
+            this.Caja.ValueInfo = "0";
             dynamicListLookUpSettings1.DataMember = null;
             dynamicListLookUpSettings1.DataSource = this.CajaBindingSource;
             dynamicListLookUpSettings1.DisplayMember = "Descripcion";
             dynamicListLookUpSettings1.ValueMember = "CajaId";
-            this.Caja.LookUpSettings = dynamicListLookUpSettings1;
-            this.Caja.Name = "Caja";
-            this.Caja.Type = typeof(int);
-            this.Caja.ValueInfo = "0";
+            this.Caja.ValueSourceSettings = dynamicListLookUpSettings1;
             // 
             // Turno
             // 
             this.Turno.Description = "Turno";
-            dynamicListLookUpSettings2.DataAdapter = null;
+            this.Turno.Name = "Turno";
+            this.Turno.Type = typeof(int);
+            this.Turno.ValueInfo = "0";
             dynamicListLookUpSettings2.DataMember = null;
             dynamicListLookUpSettings2.DataSource = this.TurnoBindingSource;
             dynamicListLookUpSettings2.DisplayMember = "Descripcion";
             dynamicListLookUpSettings2.ValueMember = "TurnoId";
-            this.Turno.LookUpSettings = dynamicListLookUpSettings2;
-            this.Turno.Name = "Turno";
-            this.Turno.Type = typeof(int);
-            this.Turno.ValueInfo = "0";
+            this.Turno.ValueSourceSettings = dynamicListLookUpSettings2;
             // 
             // FiltrarFecha
             // 
@@ -831,6 +842,134 @@ namespace Caja.Informes
             // 
             this.ImporteTotal.Expression = "[Importe] + [Propina] - [Descuento]";
             this.ImporteTotal.Name = "ImporteTotal";
+            // 
+            // GroupHeader1
+            // 
+            this.GroupHeader1.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.xrLabel1,
+            this.xrTable2});
+            this.GroupHeader1.GroupFields.AddRange(new DevExpress.XtraReports.UI.GroupField[] {
+            new DevExpress.XtraReports.UI.GroupField("Factura", DevExpress.XtraReports.UI.XRColumnSortOrder.Ascending)});
+            this.GroupHeader1.HeightF = 69.16664F;
+            this.GroupHeader1.Level = 4;
+            this.GroupHeader1.Name = "GroupHeader1";
+            // 
+            // xrLabel1
+            // 
+            this.xrLabel1.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+            new DevExpress.XtraReports.UI.XRBinding("Text", null, "Venta_Factura")});
+            this.xrLabel1.Font = new System.Drawing.Font("Arial", 14F, System.Drawing.FontStyle.Bold);
+            this.xrLabel1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 10F);
+            this.xrLabel1.Multiline = true;
+            this.xrLabel1.Name = "xrLabel1";
+            this.xrLabel1.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+            this.xrLabel1.SizeF = new System.Drawing.SizeF(401.6667F, 23F);
+            this.xrLabel1.StylePriority.UseFont = false;
+            // 
+            // Venta_Factura
+            // 
+            this.Venta_Factura.Expression = "Iif([Factura], \'Facturas\' , \'Ventas\')";
+            this.Venta_Factura.FieldType = DevExpress.XtraReports.UI.FieldType.String;
+            this.Venta_Factura.Name = "Venta_Factura";
+            // 
+            // groupFooterBand1
+            // 
+            this.groupFooterBand1.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.xrTable7});
+            this.groupFooterBand1.HeightF = 64.83337F;
+            this.groupFooterBand1.Level = 4;
+            this.groupFooterBand1.Name = "groupFooterBand1";
+            // 
+            // xrTable7
+            // 
+            this.xrTable7.BorderColor = System.Drawing.Color.DarkGray;
+            this.xrTable7.Borders = ((DevExpress.XtraPrinting.BorderSide)((((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
+            | DevExpress.XtraPrinting.BorderSide.Right) 
+            | DevExpress.XtraPrinting.BorderSide.Bottom)));
+            this.xrTable7.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
+            this.xrTable7.LocationFloat = new DevExpress.Utils.PointFloat(1.625188F, 7F);
+            this.xrTable7.Name = "xrTable7";
+            this.xrTable7.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 2, 0, 0, 100F);
+            this.xrTable7.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
+            this.xrTableRow7});
+            this.xrTable7.SizeF = new System.Drawing.SizeF(955.9357F, 25F);
+            this.xrTable7.StylePriority.UseBorderColor = false;
+            this.xrTable7.StylePriority.UseBorders = false;
+            this.xrTable7.StylePriority.UseFont = false;
+            this.xrTable7.StylePriority.UsePadding = false;
+            this.xrTable7.StylePriority.UseTextAlignment = false;
+            this.xrTable7.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            // 
+            // xrTableRow7
+            // 
+            this.xrTableRow7.Cells.AddRange(new DevExpress.XtraReports.UI.XRTableCell[] {
+            this.xrTableCell22,
+            this.xrTableCell23,
+            this.xrTableCell24,
+            this.xrTableCell25,
+            this.xrTableCell26});
+            this.xrTableRow7.Name = "xrTableRow7";
+            this.xrTableRow7.Weight = 1D;
+            // 
+            // xrTableCell22
+            // 
+            this.xrTableCell22.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+            new DevExpress.XtraReports.UI.XRBinding("Text", null, "Venta_Factura")});
+            this.xrTableCell22.Name = "xrTableCell22";
+            this.xrTableCell22.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 2, 0, 0, 100F);
+            this.xrTableCell22.StylePriority.UsePadding = false;
+            this.xrTableCell22.StylePriority.UseTextAlignment = false;
+            this.xrTableCell22.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            this.xrTableCell22.TextFormatString = "Total {0}";
+            this.xrTableCell22.Weight = 1.3588342676356386D;
+            // 
+            // xrTableCell23
+            // 
+            this.xrTableCell23.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+            new DevExpress.XtraReports.UI.XRBinding("Text", null, "Importe")});
+            this.xrTableCell23.Name = "xrTableCell23";
+            this.xrTableCell23.StylePriority.UseTextAlignment = false;
+            xrSummary15.FormatString = "{0:#,###,##0.00}";
+            xrSummary15.Running = DevExpress.XtraReports.UI.SummaryRunning.Group;
+            this.xrTableCell23.Summary = xrSummary15;
+            this.xrTableCell23.Text = "xrTableCell7";
+            this.xrTableCell23.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            this.xrTableCell23.Weight = 0.43897409578696495D;
+            // 
+            // xrTableCell24
+            // 
+            this.xrTableCell24.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+            new DevExpress.XtraReports.UI.XRBinding("Text", null, "Propina")});
+            this.xrTableCell24.Name = "xrTableCell24";
+            xrSummary16.FormatString = "{0:#,###,##0.00}";
+            xrSummary16.Running = DevExpress.XtraReports.UI.SummaryRunning.Group;
+            this.xrTableCell24.Summary = xrSummary16;
+            this.xrTableCell24.Text = "xrTableCell9";
+            this.xrTableCell24.Weight = 0.33589527192802093D;
+            // 
+            // xrTableCell25
+            // 
+            this.xrTableCell25.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+            new DevExpress.XtraReports.UI.XRBinding("Text", null, "Descuento")});
+            this.xrTableCell25.Name = "xrTableCell25";
+            xrSummary17.FormatString = "{0:#,###,##0.00}";
+            xrSummary17.Running = DevExpress.XtraReports.UI.SummaryRunning.Group;
+            this.xrTableCell25.Summary = xrSummary17;
+            this.xrTableCell25.Text = "xrTableCell11";
+            this.xrTableCell25.Weight = 0.33896514382526222D;
+            // 
+            // xrTableCell26
+            // 
+            this.xrTableCell26.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+            new DevExpress.XtraReports.UI.XRBinding("Text", null, "ImporteTotal")});
+            this.xrTableCell26.Name = "xrTableCell26";
+            this.xrTableCell26.StylePriority.UseTextAlignment = false;
+            xrSummary18.FormatString = "{0:#,###,##0.00}";
+            xrSummary18.Running = DevExpress.XtraReports.UI.SummaryRunning.Group;
+            this.xrTableCell26.Summary = xrSummary18;
+            this.xrTableCell26.Text = "TotalLabel";
+            this.xrTableCell26.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            this.xrTableCell26.Weight = 0.46142449189471008D;
             // 
             // VentasXtraReport
             // 
@@ -845,12 +984,16 @@ namespace Caja.Informes
             this.BottomMargin,
             this.DetallesGroupHeader,
             this.AreaGroupHeader,
-            this.ProductoPrecioGroupHeader});
+            this.ProductoPrecioGroupHeader,
+            this.GroupHeader1,
+            this.groupFooterBand1});
             this.CalculatedFields.AddRange(new DevExpress.XtraReports.UI.CalculatedField[] {
             this.ProductoPrecio,
-            this.ImporteTotal});
+            this.ImporteTotal,
+            this.Venta_Factura});
             this.DataSource = this.MovimientoBindingSource;
             this.Landscape = true;
+            this.Margins = new System.Drawing.Printing.Margins(100, 40, 40, 28);
             this.PageHeight = 850;
             this.PageWidth = 1100;
             this.Parameters.AddRange(new DevExpress.XtraReports.Parameters.Parameter[] {
@@ -861,10 +1004,12 @@ namespace Caja.Informes
             this.Caja,
             this.VerCajas,
             this.VerDetalles});
-            this.Version = "14.1";
+            this.Version = "22.1";
             this.ParametersRequestBeforeShow += new System.EventHandler<DevExpress.XtraReports.Parameters.ParametersRequestEventArgs>(this.VentasXtraReport_ParametersRequestBeforeShow);
             this.DataSourceDemanded += new System.EventHandler<System.EventArgs>(this.VentasXtraReport_DataSourceDemanded);
             this.BeforePrint += new System.Drawing.Printing.PrintEventHandler(this.VentasXtraReport_BeforePrint);
+            this.Controls.SetChildIndex(this.groupFooterBand1, 0);
+            this.Controls.SetChildIndex(this.GroupHeader1, 0);
             this.Controls.SetChildIndex(this.ProductoPrecioGroupHeader, 0);
             this.Controls.SetChildIndex(this.AreaGroupHeader, 0);
             this.Controls.SetChildIndex(this.DetallesGroupHeader, 0);
@@ -885,6 +1030,7 @@ namespace Caja.Informes
             ((System.ComponentModel.ISupportInitialize)(this.xrTable4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable5)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable6)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.xrTable7)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -949,5 +1095,16 @@ namespace Caja.Informes
         public DevExpress.XtraReports.Parameters.Parameter FiltrarFecha;
         private DevExpress.XtraReports.UI.CalculatedField ImporteTotal;
         public DevExpress.XtraReports.Parameters.Parameter Caja;
+        private DevExpress.XtraReports.UI.GroupHeaderBand GroupHeader1;
+        private DevExpress.XtraReports.UI.XRLabel xrLabel1;
+        private DevExpress.XtraReports.UI.CalculatedField Venta_Factura;
+        private DevExpress.XtraReports.UI.GroupFooterBand groupFooterBand1;
+        private DevExpress.XtraReports.UI.XRTable xrTable7;
+        private DevExpress.XtraReports.UI.XRTableRow xrTableRow7;
+        private DevExpress.XtraReports.UI.XRTableCell xrTableCell22;
+        private DevExpress.XtraReports.UI.XRTableCell xrTableCell23;
+        private DevExpress.XtraReports.UI.XRTableCell xrTableCell24;
+        private DevExpress.XtraReports.UI.XRTableCell xrTableCell25;
+        private DevExpress.XtraReports.UI.XRTableCell xrTableCell26;
     }
 }

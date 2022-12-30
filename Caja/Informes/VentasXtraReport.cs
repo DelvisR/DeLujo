@@ -66,6 +66,7 @@ namespace Caja.Informes
                       select new
                       {
                           Caja = md.Movimiento.Caja != null ? md.Movimiento.Caja.NoCaja + " (" + md.Movimiento.Caja.Descripcion + ")" : "",
+                          Factura = md.Movimiento.NoFactura != null,
                           Descuento = (md.Precio * cantidad) * m.porcDescuento / 100,
                           Propina = (md.Precio * cantidad) * m.porcPropina / 100,
                           Area = md.AreaSolicitud.NombreArea,
@@ -74,10 +75,10 @@ namespace Caja.Informes
                           md.Precio,
                           Cantidad = cantidad,
                           Importe = md.Precio * cantidad
-                      }).GroupBy(s=>new{s.Caja, s.Area, s.Codigo, s.Nombre, s.Precio})
+                      }).GroupBy(s=>new{s.Factura, s.Caja, s.Area, s.Codigo, s.Nombre, s.Precio})
                       .Select(s=>new
                                      {
-                                         s.Key.Caja, s.Key.Area, s.Key.Codigo, s.Key.Nombre, Descuento = s.Sum(q=>q.Descuento),
+                                         s.Key.Factura, s.Key.Caja, s.Key.Area, s.Key.Codigo, s.Key.Nombre, Descuento = s.Sum(q=>q.Descuento),
                                          Propina = s.Sum(q=>q.Propina), s.Key.Precio, Cantidad=s.Sum(q=>q.Cantidad),
                                          Importe = s.Sum(q=>q.Importe).Redondear((byte)TipoRedondeo.InferiorCercano05)
                                      }).Where(s=>s.Cantidad!=0);

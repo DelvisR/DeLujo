@@ -123,6 +123,7 @@ namespace Caja.Herramientas
 
     public struct Ventas
     {
+        public bool Factura { get; set; }
         public string Caja { get; set; }
         public decimal Propina { get; set; }
         public decimal Descuento { get; set; }

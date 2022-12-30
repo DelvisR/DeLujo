@@ -22,15 +22,31 @@ namespace Caja.Interfaces
         {
             InitializeComponent();
         }
-        
+
         private void AceptarButton_Click(object sender, EventArgs e)
         {
+            var incluirProductos = false;
+
             if (TurnoRadDropDownList.SelectedValue != null || CompactarcheckEdit.Checked || LogcheckEdit.Checked)
             {
-                if (XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(),"¿Confirma que desea ejecutar las acciones seleccionadas?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                if (XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "¿Confirma que desea ejecutar las acciones seleccionadas?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                 {
+                    if (TurnoRadDropDownList.SelectedValue.Equals(-1))
+                    {
+                        incluirProductos = XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "¿Eliminar Productos e Inventarios?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+                    }
+
                     using (new Wait(Globales.PantallaPrincipal, "Realizando Mantenimiento", "Por favor espere...", true))
-                    { 
+                    {
+                        //Realizo Salva para por si
+                        SalvaRestaura.Salvar("Antes_Mtto_");
+
+                        if (TurnoRadDropDownList.SelectedValue.Equals(-1))
+                        {
+                            Globales.Turno = null;
+
+                            DataHelper.LimpiarTodoSistema(incluirProductos);
+                        }
                         var tablasModificadas = new List<string>();
 
                         if (TurnoRadDropDownList.SelectedValue != null)
@@ -51,7 +67,7 @@ namespace Caja.Interfaces
                                 try
                                 {
                                     SeguridadTabla.BloquearTabla(tablasModificadas.ToArray());
-                                
+
                                     var fecha = turno.FechaCierre.Value.ToString("yyyy/MM/dd HH:mm:59");
 
                                     dc.ExecuteCommand("DELETE FROM Turno WHERE (Cerrado = 1) AND (FechaCierre <= CONVERT(DATETIME, {0}, 20))", fecha); //20 es yyyy/MM/dd HH:mm:ss
@@ -94,7 +110,7 @@ namespace Caja.Interfaces
                         }
 
                         //Rectifico el campo EnUso de TablaSistema
-                        tablasModificadas = dc.TablaSistema.Where(tablaSistema => tablaSistema.EnUso != 0).Select(s=>s.Tabla).ToList();
+                        tablasModificadas = dc.TablaSistema.Where(tablaSistema => tablaSistema.EnUso != 0).Select(s => s.Tabla).ToList();
 
                         if (tablasModificadas.Any())
                         {
@@ -120,7 +136,7 @@ namespace Caja.Interfaces
                 }
             }
             else
-                XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(),"¡Nada que hacer!", "Información");
+                XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "¡Nada que hacer!", "Información");
         }
 
         private void MovimientoBorrar_Load(object sender, EventArgs e)
@@ -142,6 +158,7 @@ namespace Caja.Interfaces
             //{
             //    AceptarButton.Enabled = false;
             //}
+            TurnoRadDropDownList.Items.Add(new RadListDataItem("Inicializar TODO el Sistema desde 0 !!!!", -1));
         }
     }
 }

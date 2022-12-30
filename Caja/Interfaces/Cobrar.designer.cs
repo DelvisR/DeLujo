@@ -562,7 +562,7 @@
             this.MonedaConversionLookUpEdit.Properties.NullText = "";
             this.MonedaConversionLookUpEdit.Properties.PopupSizeable = false;
             this.MonedaConversionLookUpEdit.Properties.ShowFooter = false;
-            this.MonedaConversionLookUpEdit.Properties.ValueMember = "IndiceConversion";
+            this.MonedaConversionLookUpEdit.Properties.ValueMember = "Abreviatura";
             this.MonedaConversionLookUpEdit.Size = new System.Drawing.Size(61, 42);
             this.MonedaConversionLookUpEdit.TabIndex = 30;
             this.MonedaConversionLookUpEdit.TabStop = false;

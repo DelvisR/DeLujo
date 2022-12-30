@@ -17,5 +17,11 @@ namespace CajaComun.Datos
             _Producto = default(EntityRef<Producto>);
             _ProductoDestino = default(EntityRef<Producto>);
         }
+
+        public void LimpiarArea()
+        {
+            _Area = default(EntityRef<Area>);
+            _Area1 = default(EntityRef<Area>);
+        }
     }
 }

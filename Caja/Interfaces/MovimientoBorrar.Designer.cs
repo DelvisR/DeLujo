@@ -58,7 +58,7 @@
             // 
             this.radTitleBar1.RootElement.ApplyShapeToControl = true;
             this.radTitleBar1.RootElement.Shape = this.roundRectShapeTitle;
-            this.radTitleBar1.Size = new System.Drawing.Size(478, 23);
+            this.radTitleBar1.Size = new System.Drawing.Size(530, 23);
             this.radTitleBar1.TabIndex = 0;
             this.radTitleBar1.TabStop = false;
             this.radTitleBar1.Text = "Borrar Movimientos";
@@ -78,7 +78,7 @@
             // 
             // 
             this.radTitleBar2.RootElement.ApplyShapeToControl = true;
-            this.radTitleBar2.Size = new System.Drawing.Size(480, 35);
+            this.radTitleBar2.Size = new System.Drawing.Size(532, 35);
             this.radTitleBar2.TabIndex = 27;
             this.radTitleBar2.TabStop = false;
             this.radTitleBar2.Text = "Borrar Movimientos";
@@ -92,14 +92,15 @@
             ((Telerik.WinControls.UI.StackLayoutElement)(this.radTitleBar2.GetChildAt(0).GetChildAt(2).GetChildAt(1))).TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             ((Telerik.WinControls.UI.StackLayoutElement)(this.radTitleBar2.GetChildAt(0).GetChildAt(2).GetChildAt(1))).ForeColor = System.Drawing.Color.White;
             ((Telerik.WinControls.UI.StackLayoutElement)(this.radTitleBar2.GetChildAt(0).GetChildAt(2).GetChildAt(1))).Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            ((Telerik.WinControls.Primitives.TextPrimitive)(this.radTitleBar2.GetChildAt(0).GetChildAt(2).GetChildAt(2))).ForeColor = System.Drawing.Color.White;
-            ((Telerik.WinControls.Primitives.TextPrimitive)(this.radTitleBar2.GetChildAt(0).GetChildAt(2).GetChildAt(2))).Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            ((Telerik.WinControls.Primitives.TitleBarTextPrimitive)(this.radTitleBar2.GetChildAt(0).GetChildAt(2).GetChildAt(2))).LineLimit = false;
+            ((Telerik.WinControls.Primitives.TitleBarTextPrimitive)(this.radTitleBar2.GetChildAt(0).GetChildAt(2).GetChildAt(2))).ForeColor = System.Drawing.Color.White;
+            ((Telerik.WinControls.Primitives.TitleBarTextPrimitive)(this.radTitleBar2.GetChildAt(0).GetChildAt(2).GetChildAt(2))).Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             // 
             // AceptarButton
             // 
             this.AceptarButton.Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.AceptarButton.Image = global::Caja.Properties.Resources.CheckInv;
-            this.AceptarButton.Location = new System.Drawing.Point(346, 128);
+            this.AceptarButton.Location = new System.Drawing.Point(412, 125);
             this.AceptarButton.Name = "AceptarButton";
             // 
             // 
@@ -115,6 +116,7 @@
             ((Telerik.WinControls.UI.RadButtonElement)(this.AceptarButton.GetChildAt(0))).TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             ((Telerik.WinControls.UI.RadButtonElement)(this.AceptarButton.GetChildAt(0))).ImageAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             ((Telerik.WinControls.UI.RadButtonElement)(this.AceptarButton.GetChildAt(0))).Text = "&Ejecutar";
+            ((Telerik.WinControls.UI.RadButtonElement)(this.AceptarButton.GetChildAt(0))).Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             ((Telerik.WinControls.Primitives.BorderPrimitive)(this.AceptarButton.GetChildAt(0).GetChildAt(2))).Visibility = Telerik.WinControls.ElementVisibility.Hidden;
             // 
             // radLabel7
@@ -129,11 +131,13 @@
             // 
             // TurnoRadDropDownList
             // 
+            this.TurnoRadDropDownList.DropDownAnimationEnabled = true;
             this.TurnoRadDropDownList.DropDownSizingMode = ((Telerik.WinControls.UI.SizingMode)((Telerik.WinControls.UI.SizingMode.RightBottom | Telerik.WinControls.UI.SizingMode.UpDown)));
             this.TurnoRadDropDownList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
+            this.TurnoRadDropDownList.EnableAlternatingItemColor = true;
             this.TurnoRadDropDownList.Location = new System.Drawing.Point(178, 53);
             this.TurnoRadDropDownList.Name = "TurnoRadDropDownList";
-            this.TurnoRadDropDownList.Size = new System.Drawing.Size(276, 20);
+            this.TurnoRadDropDownList.Size = new System.Drawing.Size(342, 20);
             this.TurnoRadDropDownList.TabIndex = 0;
             this.TurnoRadDropDownList.ThemeName = "TelerikMetroTouch";
             ((Telerik.WinControls.UI.RadDropDownListElement)(this.TurnoRadDropDownList.GetChildAt(0))).DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
@@ -143,7 +147,7 @@
             // 
             this.CompactarcheckEdit.EditValue = true;
             this.CompactarcheckEdit.EnterMoveNextControl = true;
-            this.CompactarcheckEdit.Location = new System.Drawing.Point(13, 84);
+            this.CompactarcheckEdit.Location = new System.Drawing.Point(15, 104);
             this.CompactarcheckEdit.Name = "CompactarcheckEdit";
             this.CompactarcheckEdit.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.CompactarcheckEdit.Properties.Appearance.ForeColor = System.Drawing.Color.MintCream;
@@ -159,7 +163,7 @@
             // 
             this.LogcheckEdit.EditValue = true;
             this.LogcheckEdit.EnterMoveNextControl = true;
-            this.LogcheckEdit.Location = new System.Drawing.Point(13, 116);
+            this.LogcheckEdit.Location = new System.Drawing.Point(15, 136);
             this.LogcheckEdit.Name = "LogcheckEdit";
             this.LogcheckEdit.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.LogcheckEdit.Properties.Appearance.ForeColor = System.Drawing.Color.MintCream;
@@ -176,7 +180,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.SteelBlue;
-            this.ClientSize = new System.Drawing.Size(480, 193);
+            this.ClientSize = new System.Drawing.Size(532, 193);
             this.Controls.Add(this.LogcheckEdit);
             this.Controls.Add(this.CompactarcheckEdit);
             this.Controls.Add(this.TurnoRadDropDownList);

@@ -26,6 +26,7 @@ using CajaComun.Datos;
 using System.Security.Cryptography;
 using System.Transactions;
 using Microsoft.AspNet.SignalR;
+using NLog.Fluent;
 
 namespace CajaComun
 {
@@ -702,6 +703,25 @@ namespace CajaComun
             return connection;
             //return "Data Source=" + (AppHelper.ObtenerSqlServer() ?? @".\sqlexpress") + ";Initial Catalog=master;User ID=caja;Password=caja;";
             //return "Data Source=" + (AppHelper.ObtenerSqlServer() ?? @".\sqlexpress") + ";Initial Catalog=master;Persist Security Info=True;User ID=caja;Password=caja;";
+        }
+
+        public static void LimpiarTodoSistema(bool incluirProductos)
+        {
+            using (var dc = new CajaDataContext())
+            {
+                dc.ExecuteCommand("DELETE FROM Turno");
+
+                if (incluirProductos)
+                    dc.ExecuteCommand("DELETE FROM Producto");
+
+                dc.ExecuteCommand("DELETE FROM Bitacora");
+                dc.ExecuteCommand("DELETE FROM Excepcion");
+
+                dc.ExecuteCommand("UPDATE Configuracion set ConsecutivoMovimientoPendiente = 0");
+
+                //Reseteo los Identity a todas las tablas vacías
+                dc.ExecuteCommand("EXEC sp_MSForEachTable 'IF OBJECTPROPERTY(object_id(''?''), ''TableHasIdentity'') = 1 AND (SELECT COUNT(*) FROM ?) = 0 DBCC CHECKIDENT(''?'', RESEED, 0)'");
+            }
         }
     }
 

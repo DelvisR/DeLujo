@@ -249,7 +249,7 @@ namespace CajaComun
     public enum TipoOperacion : byte
     {
         Entrada = 1,
-        Salida=2,
+        Salida = 2,
     }
 
     public enum OperacionesDatos : byte
@@ -264,10 +264,10 @@ namespace CajaComun
     public enum TipoRedondeo : byte
     {
         Predeterminado,
-        Superior, 
+        Superior,
         [Description("Superior Múltiplo Cercano a 0.05")]
-        SuperiorCercano05, 
-        Inferior, 
+        SuperiorCercano05,
+        Inferior,
         [Description("Inferior Múltiplo Cercano a 0.05")]
         InferiorCercano05
     }
@@ -307,9 +307,9 @@ namespace CajaComun
         //public static bool ChequearSeguridad { get; set; }
         //public static bool ChequearLicencia { get; set; }
 
-        public static Usuario UsuarioActual 
+        public static Usuario UsuarioActual
         {
-            get { return _usuarioActual ?? new CajaDataContext().Usuario.FirstOrDefault(s=>s.UsuarioId == 0); }
+            get { return _usuarioActual ?? new CajaDataContext().Usuario.FirstOrDefault(s => s.UsuarioId == 0); }
             set => _usuarioActual = value;
         }
 

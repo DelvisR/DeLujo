@@ -23,6 +23,11 @@ namespace CajaComun.Datos
             _ClienteSuministradorRecibe = default(EntityRef<ClienteSuministrador>);
         }
 
+        public void LimpiarClienteSuministradorRecibe()
+        {
+            _ClienteSuministradorRecibe = default(EntityRef<ClienteSuministrador>);
+        }
+
 
         //public override void BeforeSubmit(CajaDataContext dc, System.Data.Linq.ChangeAction action)
         //{

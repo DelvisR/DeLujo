@@ -11,6 +11,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Caja.Controles;
+using Caja.Herramientas;
 using CajaComun;
 using CajaComun.Datos;
 using CajaComunWin.Herramientas;
@@ -75,7 +76,7 @@ namespace Caja.Interfaces
             VentasPageView.ViewElement.AllowEdit = true;
             VentasPageView.ViewElement.EditorInitialized += ViewElement_EditorInitialized;
         }
-       
+
         protected override void OnKeyPress(KeyPressEventArgs e)
         {
             var focused = FromHandle(WinApi.GetFocus());
@@ -112,7 +113,7 @@ namespace Caja.Interfaces
             //    else
             //        formState.Maximize(this);
             //}
-            
+
         }
 
         private void Venta_Load(object sender, EventArgs e)
@@ -171,7 +172,7 @@ namespace Caja.Interfaces
 
             //** Vale de Venta **//
             ((RadButtonElement)(AddValeButton.GetChildAt(0))).ToolTipText = "Agregar Nuevo Vale (Ctrl + A)";
-            
+
             //** Cantidad **//
             ((RadSpinElementUpButton)(CantidadSpinEditor.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(0))).ToolTipText = "Aumentar Cantidad";
             ((RadSpinElementDownButton)(CantidadSpinEditor.GetChildAt(0).GetChildAt(2).GetChildAt(1).GetChildAt(1))).ToolTipText = "Disminuir Cantidad";
@@ -184,7 +185,7 @@ namespace Caja.Interfaces
             VentasPageView.PageRemoving += VentasPageView_PageRemoving;
 
             dc = new CajaDataContext();
-            
+
             CargarVales();
         }
 
@@ -198,7 +199,7 @@ namespace Caja.Interfaces
                 {
                     //foreach (var movimientoDetalle in valeActual.MovimientoDetalle)
                     //    movimientoDetalle.Precio = 0;
-                    
+
                     if (ReciboCheckEdit.Checked)
                         PrintHelper.ImprimirVale(valeActual, 0);
 
@@ -208,7 +209,7 @@ namespace Caja.Interfaces
                     return;
             else
             {
-                var cobrarFrm = new Cobrar {Owner = this};
+                var cobrarFrm = new Cobrar { Owner = this };
                 procesar = (cobrarFrm.ShowDialog() == DialogResult.OK);
                 cobrarFrm.Dispose();
             }
@@ -223,19 +224,26 @@ namespace Caja.Interfaces
                 if (!Globales.NoCaja.ImprimirAntesDeCobrar) //si no se limita la impresión antes de cobrar
                     ImprimirPorArea(); //mando a imprimir los no impresos
 
-                //Si los movimientos se procesan al momento efectúo su rebaja en inventario en un hilo independiente para evitar demoras
-                if (configuracion.ProcesarMovimientoAlMomento)
-                {
-                    var turnoId = AppHelper.ObtenerTurnoActual().TurnoId;
-                    var movimientoId = valeActual.MovimientoId;
+                var turnoId = AppHelper.ObtenerTurnoActual().TurnoId;
+                var movimientoId = valeActual.MovimientoId;
 
+                //Si necesita emitir factura lo confirmo
+                if (valeActual.TipoMovimiento.Factura)
+                {
+                    Movimiento.HacerEfectivoMovimientos(turnoId, null, movimientoId);
+                    var mov = new CajaDataContext().Movimiento.FirstOrDefault(m => m.MovimientoId == valeActual.MovimientoId);
+                    DevExpressHelper.ImprimirFactura(this, mov);
+                }
+                else if (configuracion.ProcesarMovimientoAlMomento)
+                {
+                    //Si los movimientos se procesan al momento efectúo su rebaja en inventario en un hilo independiente para evitar demoras
                     Task.Factory.StartNew(() => Movimiento.HacerEfectivoMovimientos(turnoId, null, movimientoId))
                     .ContinueWith(t =>
                     {
                         ComunExceptionHelper.MostrarComunException(t.Exception.InnerException.Message);
                     }, TaskContinuationOptions.OnlyOnFaulted);
                 }
-                    //Movimiento.HacerEfectivoMovimientso(AppHelper.ObtenerTurnoActual().TurnoId, valeActual.MovimientoId);
+                //Movimiento.HacerEfectivoMovimientso(AppHelper.ObtenerTurnoActual().TurnoId, valeActual.MovimientoId);
 
                 vales.Remove(valeActual);
                 valeActual = null;
@@ -281,27 +289,27 @@ namespace Caja.Interfaces
         {
             var inventariados = dc.Inventario.Where(s => (s.AreaId == Globales.NoCaja.AreaId || s.Area.Comun)
                                                     && s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)EstadoRegistro.Activo
-                                                    && (Globales.NoCaja.SobreGiraInventario || s.Cantidad > 0)).OrderByDescending(s=>s.Cantidad)
+                                                    && (Globales.NoCaja.SobreGiraInventario || s.Cantidad > 0)).OrderByDescending(s => s.Cantidad)
                                      .Select(s => new ProductosParaVenta { Area = s.Area, AreaSolicitud = s.Area, Producto = s.Producto, Costo = s.Producto.PrecioCosto }).ToList();
             ///////////////// OJO /////////////////
             //var inventariados = dc.Producto.Where(s => s.ParaLaVenta)//                         .Select(s => new ProductosParaVenta { Area = Globales.NoCaja.Area, Producto = s, Costo = s.PrecioCosto}).ToList();
             ///////////////////// OJO /////////////////
 
             var compuestos = dc.ProductoArea.Where(s => (s.AreaId == Globales.NoCaja.AreaId || s.Area.Comun)
-                && (!s.ProductoAreaCaja.Any() || s.ProductoAreaCaja.Any(c=>c.CajaId == Globales.NoCaja.CajaId))
+                && (!s.ProductoAreaCaja.Any() || s.ProductoAreaCaja.Any(c => c.CajaId == Globales.NoCaja.CajaId))
                                                                   && s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)EstadoRegistro.Activo).ToList()
-                                                 .Where(s=>(Globales.NoCaja.SobreGiraInventario || s.Cantidad > 0)
+                                                 .Where(s => (Globales.NoCaja.SobreGiraInventario || s.Cantidad > 0)
                                                                   && !inventariados.Exists(i => i.Producto.ProductoId == s.ProductoId && i.Area.AreaId == s.AreaId))
-                                              .Select(s => new ProductosParaVenta { Area = s.Area, AreaSolicitud = s.AreaSolicitud, Producto = s.Producto, Costo = s.Costo}).ToList();
+                                              .Select(s => new ProductosParaVenta { Area = s.Area, AreaSolicitud = s.AreaSolicitud, Producto = s.Producto, Costo = s.Costo }).ToList();
 
-            var noInventariados = dc.Producto.Where(s => s.ParaLaVenta && s.EstadoRegistro == (byte)EstadoRegistro.Activo 
+            var noInventariados = dc.Producto.Where(s => s.ParaLaVenta && s.EstadoRegistro == (byte)EstadoRegistro.Activo
                                                             && s.NoInventariado)
                          .Select(s => new ProductosParaVenta { Area = Globales.NoCaja.Area, AreaSolicitud = Globales.NoCaja.Area, Producto = s, Costo = s.PrecioCosto }).ToList();
 
             productos = inventariados.Union(compuestos).Union(noInventariados).ToList();
 
             //Activo Columna de Imprimir en área si hay algun área que imprime.
-            ValeVtaGridView.Columns["EstadoRegistro"].Visible = ImprimirAreaButton.Visible = productos.Any(s => s.Area.ImprimeVale);            
+            ValeVtaGridView.Columns["EstadoRegistro"].Visible = ImprimirAreaButton.Visible = productos.Any(s => s.Area.ImprimeVale);
         }
 
         private void RefrescaProductos(bool refrescando)
@@ -310,7 +318,7 @@ namespace Caja.Interfaces
             {
                 productos = Producto.CargarProductosParaLaVenta();
 
-                ProductoMultiColumnComboBox.DataSource = productos.Select(s => new { s.Area, s.AreaSolicitud, s.Producto.ProductoId, s.Producto.Codigo, s.Producto.Nombre, s.Costo, s.Producto.PrecioVenta, Filtro = s.Producto.Codigo + s.Producto.Nombre }).OrderBy(s=>s.Codigo);
+                ProductoMultiColumnComboBox.DataSource = productos.Select(s => new { s.Area, s.AreaSolicitud, s.Producto.ProductoId, s.Producto.Codigo, s.Producto.Nombre, s.Costo, s.Producto.PrecioVenta, Filtro = s.Producto.Codigo + s.Producto.Nombre }).OrderBy(s => s.Codigo);
                 ProductoMultiColumnComboBox.MultiColumnComboBoxElement.Columns["Area"].IsVisible = productos.Select(s => s.Area.AreaId).Distinct().Count() > 1;
                 //ProductoMultiColumnComboBox.MultiColumnComboBoxElement.Columns["Inventariado"].IsVisible = productos.Select(s => s.Producto.ProductoId+s.Inventariado.ToString()).Distinct().Count() > 1;
                 ProductoMultiColumnComboBox.BestFitColumns();
@@ -484,8 +492,8 @@ namespace Caja.Interfaces
 
         //    ticket.ImprimirLote();
         //}
-        
-        
+
+
         private void ImprimirPorArea(bool cancelando = false)
         {
             PrintHelper.ImprimirPorArea(dc, valeActual, cancelando);
@@ -550,10 +558,10 @@ namespace Caja.Interfaces
             }
             ProductoMultiColumnComboBox.MultiColumnComboBoxElement.TextBoxElement.TextBoxItem.SelectionStart = string.IsNullOrEmpty(ProductoMultiColumnComboBox.Text) ? 0 : ProductoMultiColumnComboBox.Text.Length;
         }
-        
+
 
         private void ProductoMultiColumnComboBox_KeyUp(object sender, KeyEventArgs e)
-        {            
+        {
             switch (e.KeyCode)
             {
                 case Keys.Enter:
@@ -605,25 +613,25 @@ namespace Caja.Interfaces
                 var selectedProducto = ((GridViewDataRowInfo)ProductoMultiColumnComboBox.SelectedItem).DataBoundItem;
 
                 valeActual.MovimientoDetalle.Add(new MovimientoDetalle
-                                                     {
-                                                         ProductoId = (int)ProductoMultiColumnComboBox.SelectedValue,
-                                                         ProductoDestinoId = (int)ProductoMultiColumnComboBox.SelectedValue,
-                                                         Precio = valeActual.TipoMovimiento.IngresaEfectivo
+                {
+                    ProductoId = (int)ProductoMultiColumnComboBox.SelectedValue,
+                    ProductoDestinoId = (int)ProductoMultiColumnComboBox.SelectedValue,
+                    Precio = valeActual.TipoMovimiento.IngresaEfectivo
                                                                     ? valeActual.TipoMovimiento.AlCosto //Precio de Venta = Precio de Costo
                                                                         ? (decimal)selectedProducto.GetFieldValue("Costo")
                                                                         : (decimal)selectedProducto.GetFieldValue("PrecioVenta")
                                                                     : 0, // No ingresa Efectivo
-                                                         //Precio = (decimal)selectedProducto.GetFieldValue("PrecioVenta"),
-                                                         PrecioCosto = (decimal)selectedProducto.GetFieldValue("Costo"),
-                                                         PrecioCostoAnterior = (decimal)selectedProducto.GetFieldValue("Costo"),
-                                                         CantidadProducto = CantidadSpinEditor.Value,
-                                                         AreaId = (int)selectedProducto.GetFieldValue("Area.AreaId"),
-                                                         AreaSolicitudId = (int)selectedProducto.GetFieldValue("AreaSolicitud.AreaId"),
-                                                         EstadoRegistro = (bool)selectedProducto.GetFieldValue("Area.ImprimeVale")
+                                                                         //Precio = (decimal)selectedProducto.GetFieldValue("PrecioVenta"),
+                    PrecioCosto = (decimal)selectedProducto.GetFieldValue("Costo"),
+                    PrecioCostoAnterior = (decimal)selectedProducto.GetFieldValue("Costo"),
+                    CantidadProducto = CantidadSpinEditor.Value,
+                    AreaId = (int)selectedProducto.GetFieldValue("Area.AreaId"),
+                    AreaSolicitudId = (int)selectedProducto.GetFieldValue("AreaSolicitud.AreaId"),
+                    EstadoRegistro = (bool)selectedProducto.GetFieldValue("Area.ImprimeVale")
                                                                              ? (byte)EstadoRegistro.Pendiente
                                                                              : (byte)EstadoRegistro.NoVisible
 
-                                                     });
+                });
             }
 
             try
@@ -659,7 +667,7 @@ namespace Caja.Interfaces
         {
             if (MonedaConversionLookUpEdit.Visible)
             {
-                PorCobrarConvertido = (PorCobrar/(decimal) MonedaConversionLookUpEdit.EditValue).Redondear(configuracion.RedondearOtraMoneda);
+                PorCobrarConvertido = (PorCobrar / (decimal)MonedaConversionLookUpEdit.EditValue).Redondear(configuracion.RedondearOtraMoneda);
                 CobrarConvertidoLabel.Text = PorCobrarConvertido.ToString("0.00");
             }
         }
@@ -723,10 +731,10 @@ namespace Caja.Interfaces
 
             var shape = new RoundRectShape();
 
-            foreach (var categoria in productos.Where(p => p.Producto.Categoria.EstadoRegistro == (byte)EstadoRegistro.Activo 
+            foreach (var categoria in productos.Where(p => p.Producto.Categoria.EstadoRegistro == (byte)EstadoRegistro.Activo
                                                               && p.Producto.MuestraTeclaCaliente)
                                                      .Select(p => p.Producto.Categoria).Distinct()
-                                                     .OrderBy(c=>c.OrdenMenu))
+                                                     .OrderBy(c => c.OrdenMenu))
             {
                 var liveTileElement = new RadLiveTileElement
                 {
@@ -776,7 +784,7 @@ namespace Caja.Interfaces
 
             var shape = new RoundRectShape();
 
-            foreach (var producto in productos.Where(p => p.Producto.Categoria.CategoriaId == categoriaId && p.Producto.MuestraTeclaCaliente).Select(s=>s.Producto).Distinct())
+            foreach (var producto in productos.Where(p => p.Producto.Categoria.CategoriaId == categoriaId && p.Producto.MuestraTeclaCaliente).Select(s => s.Producto).Distinct())
             {
                 var liveTileElement = new RadLiveTileElement
                 {
@@ -813,7 +821,7 @@ namespace Caja.Interfaces
         #region Vales de Venta
         private void CargarVales()
         {
-            vales = dc.Movimiento.Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Pendiente && s.TipoMovimiento.EnCaja 
+            vales = dc.Movimiento.Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Pendiente && s.TipoMovimiento.EnCaja
                                             && s.CajaId == Globales.NoCaja.CajaId
                                             && s.TurnoId == Globales.Turno.TurnoId).OrderBy(s => s.Documento).ToList();
             if (!vales.Any())
@@ -862,9 +870,9 @@ namespace Caja.Interfaces
         {
             if (agregarABaseDatos)
             {
-                    dc.Movimiento.InsertOnSubmit(movimiento);
+                dc.Movimiento.InsertOnSubmit(movimiento);
 
-                    dc.SubmitChanges();
+                dc.SubmitChanges();
             }
 
             var page = new RadPageViewPage
@@ -888,10 +896,10 @@ namespace Caja.Interfaces
         void clienteButton_Click(object sender, EventArgs e)
         {
             var datosCliente = new DatosCliente
-                                   {
-                                       Owner = this,
-                                       Location = ((RadPageViewButtonElement)sender).PointToScreen(Point.Empty)
-                                   };
+            {
+                Owner = this,
+                Location = ((RadPageViewButtonElement)sender).PointToScreen(Point.Empty)
+            };
 
             var anchoPantalla = this.Width;
             if ((datosCliente.Location.X + datosCliente.Width) > anchoPantalla)
@@ -908,9 +916,9 @@ namespace Caja.Interfaces
                 if (tipoMovIdAntes != valeActual.TipoMovimientoId)
                 {
                     var movDetalles = from detalle in valeActual.MovimientoDetalle
-                        from producto in productos
-                        where detalle.ProductoId == producto.Producto.ProductoId && detalle.AreaId == producto.Area.AreaId
-                        select new {detalle, producto.Costo, producto.Producto.PrecioVenta};
+                                      from producto in productos
+                                      where detalle.ProductoId == producto.Producto.ProductoId && detalle.AreaId == producto.Area.AreaId
+                                      select new { detalle, producto.Costo, producto.Producto.PrecioVenta };
 
                     foreach (var md in movDetalles)
                     {
@@ -1011,7 +1019,7 @@ namespace Caja.Interfaces
         {
             if (args.Property == RadElement.ContainsFocusProperty)
             {
-                if (!(bool)args.NewValue && VentasPageView.ViewElement.ActiveEditor !=null)
+                if (!(bool)args.NewValue && VentasPageView.ViewElement.ActiveEditor != null)
                     if (!NombreValeCorrecto(VentasPageView.ViewElement.ActiveEditor.Value.ToString()))
                     {
                         VentasPageView.ViewElement.ActiveEditor.Value = currentValue;
@@ -1047,7 +1055,7 @@ namespace Caja.Interfaces
             var valesExistentes = vales.Where(s => s != valeActual).Select(s => s.Documento).ToArray();
 
             var valido = (nombreVale.Trim() != String.Empty && valesExistentes.All(s => s != nombreVale));
-            
+
             if (!valido)
                 Globales.PantallaPrincipal.MostraNotificacion("<size=15>  El nombre del vale no puede estar en Blanco o ya existe. Rectifíquelo.", "<size=12><color=Red>Error", TipoNotificacion.Error, 5);
 
@@ -1067,7 +1075,7 @@ namespace Caja.Interfaces
                 //CantidadLlevarRepositoryItemSpinEdit.MaxValue = (decimal)view.GetRowCellValue(view.FocusedRowHandle, view.Columns["CantidadProducto"]);
                 var editor = (SpinEdit)view.ActiveEditor;
 
-                var cantidad = (decimal) view.GetRowCellValue(view.FocusedRowHandle, view.Columns["CantidadProducto"]);
+                var cantidad = (decimal)view.GetRowCellValue(view.FocusedRowHandle, view.Columns["CantidadProducto"]);
 
                 editor.Properties.MaxValue = cantidad < 0 ? 0 : cantidad;
             }
@@ -1147,7 +1155,7 @@ namespace Caja.Interfaces
         }
 
         #endregion
-        
+
         //Cantidad
         #region Cantidad
         private void CantidadSpinEditor_ValueChanging(object sender, ValueChangingEventArgs e)
@@ -1196,7 +1204,7 @@ namespace Caja.Interfaces
 
 
 
-        
+
 
 
     }

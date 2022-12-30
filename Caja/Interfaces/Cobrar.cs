@@ -7,6 +7,7 @@ using CajaComunWin.Herramientas;
 using Globales = Caja.Herramientas.Globales;
 using Movimiento = CajaComun.Datos.Movimiento;
 using StringHelper = CajaComun.StringHelper;
+using DevExpress.XtraEditors;
 
 namespace Caja.Interfaces
 {
@@ -63,7 +64,11 @@ namespace Caja.Interfaces
 
         private void ActualizarCobrarConvertido()
         {
-            CobrarConvertidoLabel.Text = (PorCobrar / Convert.ToDecimal(MonedaConversionLookUpEdit.EditValue)).Redondear(configuracion.RedondearOtraMoneda).ToString("#,###,##0.00");
+            var moneda = MonedaConversionLookUpEdit.GetSelectedDataRow() as TipoMoneda;
+
+            var indice = moneda != null ? moneda.IndiceConversion : 1;
+
+            CobrarConvertidoLabel.Text = (PorCobrar / indice).Redondear(configuracion.RedondearOtraMoneda).ToString("#,###,##0.00");
         }
 
         private void ActualizarCobrar()
@@ -80,7 +85,20 @@ namespace Caja.Interfaces
             {
                 var dc = ((Venta)this.Owner).dc;
 
-                valeActual.RecibeId = Convert.ToInt32(ClienteMultiColumnComboBox.SelectedValue);
+                if (valeActual.TipoMovimiento.Factura && ClienteMultiColumnComboBox.SelectedValue == null)
+                {
+                    Telerik.WinControls.RadMessageBox.Show(this, "Necesita seleccionar un Ciente para este tipo de Venta.", "Error", MessageBoxButtons.OK, Telerik.WinControls.RadMessageIcon.Error);
+                    return;
+                }
+
+                if (ClienteMultiColumnComboBox.SelectedValue != null)
+                    valeActual.ClienteSuministradorRecibe = dc.ClienteSuministrador.FirstOrDefault(s => s.ClienteSuministradorId == (int)ClienteMultiColumnComboBox.SelectedValue);
+                else
+                {
+                    valeActual.LimpiarClienteSuministradorRecibe();
+                    valeActual.RecibeId = 0;
+                }
+
                 valeActual.Notas = NotasTextBox.Text;
                 valeActual.Propina = ((Venta) this.Owner).Propina;
                 valeActual.Descuento = DescuentoSpinEditor.Value;
@@ -104,8 +122,13 @@ namespace Caja.Interfaces
                 }
 
                 if (((Venta)Owner).ReciboCheckEdit.Checked)
+                {
+                    var monedaConv = MonedaConversionLookUpEdit.GetSelectedDataRow() as TipoMoneda;
+                    var indice = monedaConv != null ? monedaConv.IndiceConversion : 0;
+                    var abrevConv = monedaConv != null ? monedaConv.Abreviatura : "";
                     //((Venta)Owner).ImprimirVale(valeActual, true, PagadoSpinEditor.Value, Decimal.Parse(CambioLabel.Text), MonedaConversionLookUpEdit);
-                    PrintHelper.ImprimirVale(valeActual, ((Venta)Owner).Propina, false, true, PagadoSpinEditor.Value, Decimal.Parse(CambioLabel.Text), (decimal)MonedaConversionLookUpEdit.EditValue, MonedaConversionLookUpEdit.Text);
+                    PrintHelper.ImprimirVale(valeActual, ((Venta)Owner).Propina, false, true, PagadoSpinEditor.Value, decimal.Parse(CambioLabel.Text), indice, abrevConv);
+                }
                 
                 Close();
                 

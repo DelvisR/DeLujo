@@ -96,7 +96,7 @@
             // 
             // AceptarButton
             // 
-            this.AceptarButton.DialogResult = System.Windows.Forms.DialogResult.OK;
+            //this.AceptarButton.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.AceptarButton.Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.AceptarButton.Image = global::Caja.Properties.Resources.ok;
             this.AceptarButton.Location = new System.Drawing.Point(31, 367);

@@ -6,6 +6,7 @@ using CajaComun;
 using CajaComun.Datos;
 using DevExpress.XtraEditors.DXErrorProvider;
 using Movimiento = CajaComun.Datos.Movimiento;
+using System.Data.Linq;
 
 namespace Caja.Interfaces
 {
@@ -22,14 +23,14 @@ namespace Caja.Interfaces
 
         private void DatosCliente_Load(object sender, EventArgs e)
         {
-          valeActual = ((Venta)this.Owner).valeActual;
+            valeActual = ((Venta)this.Owner).valeActual;
 
-            dc = ((Venta) this.Owner).dc;
+            dc = ((Venta)this.Owner).dc;
 
             NombreTextBox.Text = valeActual.Documento;
 
             var valesExistentes = ((Venta)this.Owner).vales.Where(s => s != valeActual).Select(s => s.Documento).ToArray();
-            var customValidationRule = new CustomValidationRule(valesExistentes) { ErrorText = "El nombre del vale no puede estar en Blanco o ya existe. Rectifíquelo."};
+            var customValidationRule = new CustomValidationRule(valesExistentes) { ErrorText = "El nombre del vale no puede estar en Blanco o ya existe. Rectifíquelo." };
             dxValidationProvider1.SetValidationRule(NombreTextBox, customValidationRule);
 
             NotasTextBox.Text = valeActual.Notas;
@@ -55,18 +56,33 @@ namespace Caja.Interfaces
         }
 
         private void AceptarButton_Click(object sender, EventArgs e)
-        {
-            var dc = ((Venta) this.Owner).dc;
-
-            valeActual.Documento = NombreTextBox.Text;
-            valeActual.RecibeId = Convert.ToInt32(ClienteMultiColumnComboBox.SelectedValue);
-            valeActual.Notas = NotasTextBox.Text;
+        {            
+            var dc = ((Venta)this.Owner).dc;
 
             if (valeActual.TipoMovimientoId != (int)TipoMovimientoDropDownList.SelectedValue)
                 valeActual.TipoMovimiento = dc.TipoMovimiento.FirstOrDefault(s => s.TipoMovimientoId == (int)TipoMovimientoDropDownList.SelectedValue);
-            
+
+            if (valeActual.TipoMovimiento.Factura && ClienteMultiColumnComboBox.SelectedValue == null)
+            {
+                Telerik.WinControls.RadMessageBox.Show(this, "Necesita seleccionar un Ciente para este tipo de Venta.", "Error", MessageBoxButtons.OK, Telerik.WinControls.RadMessageIcon.Error);
+                return;
+            }
+
+            valeActual.Documento = NombreTextBox.Text;
+
+            if (ClienteMultiColumnComboBox.SelectedValue != null)
+                valeActual.ClienteSuministradorRecibe = dc.ClienteSuministrador.FirstOrDefault(s => s.ClienteSuministradorId == (int)ClienteMultiColumnComboBox.SelectedValue);
+            else
+            {
+                valeActual.LimpiarClienteSuministradorRecibe();
+                valeActual.RecibeId = 0; 
+            }
+
+            valeActual.Notas = NotasTextBox.Text;
+
             dc.SubmitChanges();
- 
+
+            DialogResult = DialogResult.OK;
             Close();
         }
 
@@ -92,10 +108,10 @@ namespace Caja.Interfaces
 
         public class CustomValidationRule : ValidationRule
         {
-            
+
             private string[] valueList;
 
-            public CustomValidationRule(string [] validateList)
+            public CustomValidationRule(string[] validateList)
             {
                 valueList = validateList;
             }
