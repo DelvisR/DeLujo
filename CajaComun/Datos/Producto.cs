@@ -182,7 +182,7 @@ namespace CajaComun.Datos
         {
             foreach (var productoConformador in dc.ProductoConformador.Where(p => p.ComponenteId == componenteId))
             {
-                return productoConformador.ProductoPadre.MovimientoDetalle.Any(s => s.Movimiento.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Activo) //verifico el producto
+                return productoConformador.ProductoPadre.MovimientoDetalle.Any(s => !s.Movimiento.Turno.Cerrado) //verifico el producto
                        || (productoConformador.ProductoPadre.ProductoConformador.Any() //verifico sus padres
                             && EstaUsadoMiPadreEnturnoAbierto(dc, productoConformador.ProductoId));
             }

@@ -89,7 +89,7 @@ namespace Caja.Interfaces
 
         private void CargarMovimientos()
         {
-            movimientoBindingSource.DataSource = dc.Movimiento.Where(w => !w.TipoMovimiento.EnCaja && w.TipoMovimientoId != -1 && w.TurnoId == Globales.Turno.TurnoId && w.EstadoRegistro == (byte)EstadoRegistro.Modificado);
+            movimientoBindingSource.DataSource = dc.Movimiento.Where(w => /*!w.TipoMovimiento.EnCaja &&*/ w.TipoMovimientoId != -1 && w.TurnoId == Globales.Turno.TurnoId && w.EstadoRegistro == (byte)EstadoRegistro.Modificado);
         }
 
         void movimientoBindingSource_ListChanged(object sender, ListChangedEventArgs e)

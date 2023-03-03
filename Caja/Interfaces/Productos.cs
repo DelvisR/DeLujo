@@ -435,7 +435,7 @@ namespace Caja.Interfaces
 
             //verifico que no este usado él padre o algún ancestro en un turno abierto
             var prod = view.SourceRow as Producto;
-            if (prod.MovimientoDetalle.Any(p => p.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Activo) || Producto.EstaUsadoMiPadreEnturnoAbierto(dc, prod.ProductoId))
+            if (prod.MovimientoDetalle.Any(p => !p.Movimiento.Turno.Cerrado) || Producto.EstaUsadoMiPadreEnturnoAbierto(dc, prod.ProductoId))
                 //esta usado en algún movimiento de algún turno abierto
                 //o es componente de algún producto que está usado en algún movimiento de algun turno abierto
             {
