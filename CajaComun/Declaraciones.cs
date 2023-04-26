@@ -196,11 +196,13 @@ namespace CajaComun
         NoVisible = 6
     }
 
-    public enum ExportarImportar : byte
+    public enum TipoFichero : byte
     {
-        Movimientos = 8,
-        Productos = 10,
+        Nomencladores,
+        Ventas,
+        Transferencias
     }
+
     public enum PagoSegun : byte
     {
         IngresosArea = 1,

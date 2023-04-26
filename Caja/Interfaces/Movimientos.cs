@@ -89,7 +89,7 @@ namespace Caja.Interfaces
 
         private void CargarMovimientos()
         {
-            movimientoBindingSource.DataSource = dc.Movimiento.Where(w => /*!w.TipoMovimiento.EnCaja &&*/ w.TipoMovimientoId != -1 && w.TurnoId == Globales.Turno.TurnoId && w.EstadoRegistro == (byte)EstadoRegistro.Modificado);
+            movimientoBindingSource.DataSource = dc.Movimiento.Where(w => w.CajaId == null && w.TipoMovimientoId != -1 && w.TurnoId == Globales.Turno.TurnoId && w.EstadoRegistro == (byte)EstadoRegistro.Modificado);
         }
 
         void movimientoBindingSource_ListChanged(object sender, ListChangedEventArgs e)
@@ -156,8 +156,17 @@ namespace Caja.Interfaces
 
         private void MovGridViewOnCustomUnboundColumnData(object sender, CustomColumnDataEventArgs e)
         {
-            if (e.Column.FieldName == "Borrar" && e.IsGetData && (sender as GridView).GetRowHandle(e.ListSourceRowIndex) != GridControl.NewItemRowHandle)
+            if (!e.IsGetData) return;
+
+            if (!(sender is GridView view)) return;
+
+            if (e.Column.FieldName == "Borrar" && view.GetRowHandle(e.ListSourceRowIndex) != GridControl.NewItemRowHandle)
                 e.Value = true; //Fuerzo True para borrar aunque tenga hijos porque sé que se borra en cascada en el SQL
+
+            if (e.Column.FieldName == "colTotal" && view.GetRowHandle(e.ListSourceRowIndex) != GridControl.NewItemRowHandle)
+            {
+                e.Value = ((Movimiento)e.Row).MovimientoDetalle.Sum(s => s.Precio * s.CantidadProducto);
+            }
         }
 
         private void MovGridView_InitNewRow(object sender, InitNewRowEventArgs e)

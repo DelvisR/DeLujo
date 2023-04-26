@@ -1,10 +1,5 @@
 ﻿using System;
-using System.Drawing;
-using System.Collections;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
-using Caja.Herramientas;
 using CajaComun;
 using CajaComun.Datos;
 using DevExpress.XtraReports.UI;
@@ -13,28 +8,98 @@ namespace Caja.Informes
 {
     public partial class MenuXtraReport : XtraReportBase
     {
+        readonly CajaDataContext _dc = new CajaDataContext();
+
+        private string _nombreCentro;
+
         public MenuXtraReport()
         {
+            Initialize();
+        }
+
+        public MenuXtraReport(string nombreReporte)
+        {
+            NombreReporte = nombreReporte;
+
+            Initialize();
+        }
+
+        private void Initialize()
+        {
             InitializeComponent();
+
+            AreaBindingSource.DataSource = _dc.Inventario
+                .Select(s => new { s.AreaId, Area = s.Area.Abreviatura }).Distinct()
+                .OrderBy(s => s.Area);
         }
 
         private void MenuXtraReport_DataSourceDemanded(object sender, EventArgs e)
         {
-            //|| bool.Parse(w.Producto.Componentes.ToString())
-            var dc = new CajaDataContext();
-            //Tomando en cuenta los a hay en inventario
-            var menu = dc.Inventario.Where(w => (w.Cantidad > 0) && w.Producto.ParaLaVenta).ToList();
-            //Tomando en cuenta los a hay en productos y sson para la venta
-            //var menu = dc.Producto.Where(w => w.ParaLaVenta).ToList();
-            DataSource = menu;
+            var inventarios = _dc.Inventario
+                .Where(w => w.Cantidad > 0 && w.Producto.ParaLaVenta && w.Producto.PrecioVenta > 0)
+                .Select(s => new InformePrecio
+                {
+                    CategoriaId = s.Producto.CategoriaId,
+                    Categoria = s.Producto.Categoria.Nombre.Trim(),
+                    Imagen = s.Producto.Categoria.Imagen,
+                    ProductoId = s.ProductoId,
+                    Producto = s.Producto.Nombre.Trim(),
+                    Precio = s.Producto.PrecioVenta,
+                    AreaId = s.AreaId,
+                    Area = s.Area.NombreArea.Trim()
+                }).ToList();
+
+            if ((bool)Parameters["Compuestos"].Value)
+            {
+                var compuestos = _dc.ProductoArea.Where(s => s.Producto.ParaLaVenta &&
+                                                             s.Producto.EstadoRegistro == (byte)EstadoRegistro.Activo &&
+                                                             s.Producto.PrecioVenta > 0)
+                    .Select(s => new InformePrecio
+                    {
+                        CategoriaId = s.Producto.CategoriaId,
+                        Categoria = s.Producto.Categoria.Nombre.Trim(),
+                        Imagen = s.Producto.Categoria.Imagen,
+                        ProductoId = s.ProductoId,
+                        Producto = s.Producto.Nombre.Trim(),
+                        Precio = s.Producto.PrecioVenta,
+                        AreaId = s.AreaId,
+                        Area = s.Area.NombreArea.Trim()
+                    });
+
+                inventarios.AddRange(compuestos);
+            }
+
+            var ds = inventarios.OrderBy(s => (bool)Parameters["MostrarCategorias"].Value ? s.Categoria : s.Producto);
+
+            DataSource = ds;
         }
 
-        private void CatPictureBox_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        private void MenuXtraReport_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
         {
-            var dc = new CajaDataContext();
-            var catImagen = dc.Categoria.SingleOrDefault(s => s.CategoriaId == int.Parse(CatID.Text));
-            CatPictureBox.Image = catImagen.Imagen != null ? ImagenHelper.GetImageFromBytes(catImagen.Imagen) : null;
+            PrecioPageLabel.Visible = !(bool)Parameters["MostrarCategorias"].Value;
+            Categorias.Visible = (bool)Parameters["MostrarCategorias"].Value;
         }
 
+        private void xrTableCell1_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        {
+            if (sender is XRTableCell label)
+            {
+                if (string.IsNullOrEmpty(_nombreCentro))
+                    _nombreCentro = NombreCentroPHLabel.Text;
+
+                NombreCentroPHLabel.Text = _nombreCentro + (((int[])Parameters["Area"].Value).Length == 1 ? " - " + label.Text : "");
+            }
+        }
+    }
+    public class InformePrecio
+    {
+        public int AreaId { get; set; }
+        public string Area { get; set; }
+        public int CategoriaId { get; set; }
+        public string Categoria { get; set; }
+        public byte[] Imagen { get; set; }
+        public int ProductoId { get; set; }
+        public string Producto { get; set; }
+        public decimal Precio { get; set; }
     }
 }

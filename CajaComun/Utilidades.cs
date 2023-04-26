@@ -13,20 +13,19 @@ using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO.Compression;
 using System.Web;
-using System.Web.Configuration;
 using System.Windows.Forms;
 using CajaComun.Datos;
 using System.Security.Cryptography;
 using System.Transactions;
 using Microsoft.AspNet.SignalR;
-using NLog.Fluent;
+using DevExpress.Compression;
+using ZipArchive = DevExpress.Compression.ZipArchive;
 
 namespace CajaComun
 {
@@ -34,10 +33,26 @@ namespace CajaComun
 
     public static class AppHelper
     {
-        /// <summary>
-        /// Devolver el camino de la carpeta mis documentos
-        /// </summary>
-        /// <returns></returns>
+        public static string CrearDirectorioTemporal()
+        {
+            var directorioTemporal = Path.Combine(Path.GetTempPath(), GlobalesComunes.UsuarioActual.NombreUsuario + "_" + Guid.NewGuid() + "/");
+
+            if (!Directory.Exists(directorioTemporal))
+            {
+                Directory.CreateDirectory(directorioTemporal);
+            }
+
+            return directorioTemporal;
+        }
+
+        public static void EliminarDirectorioTemporal(string directorioTemporal)
+        {
+            if (Directory.Exists(directorioTemporal))
+            {
+                Directory.Delete(directorioTemporal, true);
+            }
+        }
+
         public static string DevolverCaminoDocumentosComunes()
         {
             return Environment.GetFolderPath(Environment.SpecialFolder.CommonDocuments);
@@ -109,6 +124,73 @@ namespace CajaComun
                 return dbContext.ExecuteQuery<DateTime>("SELECT getdate()").FirstOrDefault();
             }
         }
+    }
+
+    #endregion
+
+    #region CompressHelper
+
+    public enum EncryptCompressType
+    {
+        Aes128 = 2,
+        Aes192 = 3,
+        Aes256 = 4,
+        PkZip = 1,
+        None = 0
+    }
+
+    public static class CompressHelper
+    {
+        const string zipPassword = "adGhXnWhmfxHSHpyFMmf7Wn5WlkQDr2+J8LoPwlUwkMy29H+WaqTBMrvNKxgs+vDhIdzd4MSFOafJwjXMekw8A==";
+
+        public static void ArchiveDirectorysWithPassword(string destinationPathFile, string[] pathFoldes, EncryptCompressType encryptCompressType = EncryptCompressType.Aes128)
+        {
+            using (var archive = new ZipArchive())
+            {
+                archive.EncryptionType = (EncryptionType)(int)encryptCompressType;
+                archive.Password = zipPassword;
+                foreach (var folder in pathFoldes)
+                {
+                    archive.AddDirectory(folder, "/");
+                }
+                archive.Save(destinationPathFile);
+            }
+        }
+
+        public static void ExtractZipFileWithPassword(string path, string destinationPathFile, EncryptCompressType encryptCompressType = EncryptCompressType.Aes128)
+        {
+            try
+            {
+                using (var archive = ZipArchive.Read(path, Encoding.Default, false))
+                {
+                    archive.EncryptionType = (EncryptionType)(int)encryptCompressType;
+                    archive.Password = zipPassword;
+                    archive.Extract(destinationPathFile);
+
+                }
+            }
+            catch (BadArchiveException)
+            {
+                throw new CajaException("El archivo seleccionado no es un fichero zip válido.");
+            }
+            catch (WrongPasswordException)
+            {
+                throw new CajaException("El archivo no es un fichero de importación válido.");
+            }
+            catch (FieldAccessException)
+            {
+                throw new CajaException("No tiene permisos suficientes para descomprimir el archivo.");
+            }
+            catch (FileNotFoundException)
+            {
+                throw new CajaException("El archivo que intenta extraer no se encuentra en la ruta especificada.");
+            }
+            catch (Exception ex)
+            {
+                throw new CajaException("Error tratando de descomprimir el archivo.", ex);
+            }
+        }
+
     }
 
     #endregion
@@ -727,104 +809,175 @@ namespace CajaComun
 
     #endregion
 
-    #region StringHelper
+    #region SqlHelper
 
-    public static class StringHelper
+    internal class TableDependency
     {
-        public static string PadLeft(this string source, int totalWidth, string paddingString)
+        public string Tabla { get; set; }
+        public string Depende { get; set; }
+
+    }
+
+    internal class TableTree
+    {
+        public string Table { get; set; }
+        public List<TableTree> Dependencies { get; set; } = new List<TableTree>();
+    }
+
+    public class SqlHelper
+    {
+        private static readonly CajaDataContext Dc = new CajaDataContext();
+
+        private static readonly List<TableDependency> AllDependencies = Dc
+            .ExecuteQuery<TableDependency>("SELECT DISTINCT Tabla = OBJECT_NAME(parent_object_id), Depende = OBJECT_NAME(referenced_object_id) FROM sys.foreign_keys")
+            .ToList();
+
+        public static List<string> ObtenerTablasNomencladoresEnOrden()
         {
-            var result = source;
-            for (int i = 0; i < totalWidth - source.Length; i++)
+            var tablasNomencladores = new List<KeyValuePair<int, string>>();
+
+            var nomencladores = Dc.TablaSistema.Where(ts => ts.EsNomenclador).Select(ts => ts.Tabla).ToList();
+            
+            foreach (var tableTree in nomencladores.Select(n => new TableTree { Table = n }))
             {
-                result = paddingString + result;
+                GetTableTreeDependencies(tableTree);
+
+                AddRecursiveTables(tablasNomencladores, tableTree);
             }
 
-            return result;
+            return tablasNomencladores.OrderBy(t => t.Key).GroupBy(t => t.Value)
+                .Select(t => t.Key).ToList();
         }
 
-        public static string Right(this string cadena, int cantidad)
+        private static IEnumerable<string> GetTableDependencies(string tableName)
         {
-            //return Microsoft.VisualBasic.Strings.Right(cadena, cantidad);
+            return AllDependencies.Where(s => s.Tabla == tableName)
+                .Select(s => s.Depende).Distinct().Where(r => r != tableName).ToList();
+        }
 
-            try
+        private static void GetTableTreeDependencies(TableTree tableTree)
+        {
+            var dependencies = GetTableDependencies(tableTree.Table);
+
+            tableTree.Dependencies.AddRange(dependencies.Select(d => new TableTree { Table = d }));
+
+            foreach (var d in tableTree.Dependencies)
             {
-                var i = cadena.Length - cantidad < 0 ? 0 : cadena.Length - cantidad;
-                return cadena.Substring(i, cantidad > cadena.Length ? cadena.Length : cantidad);
+                GetTableTreeDependencies(d);
             }
-            catch (Exception exception)
-            {
-
-                throw new ArgumentException(exception.Message, exception);
-            }
         }
 
-        public static string[] GetStringRows(string str)
+        private static void AddRecursiveTables(ICollection<KeyValuePair<int, string>> tablas, TableTree tableTree, int nivel = 1000)
         {
-            if (string.IsNullOrEmpty(str)) return null;
+            tablas.Add(new KeyValuePair<int, string>(nivel, tableTree.Table));
 
-            var messageRows = str.Split(new char[] { '\n' }, StringSplitOptions.None);
-            return messageRows;
-        }
-
-        public static string GetMd5Hash(string input)
-        {
-            // Create a new instance of the MD5CryptoServiceProvider object.
-            var md5Hasher = MD5.Create();
-
-            // Convert the input string to a byte array and compute the hash.
-            byte[] data = md5Hasher.ComputeHash(Encoding.Default.GetBytes(input));
-
-            // Create a new Stringbuilder to collect the bytes
-            // and create a string.
-            var sBuilder = new StringBuilder();
-
-            // Loop through each byte of the hashed data 
-            // and format each one as a hexadecimal string.
-            for (int i = 0; i < data.Length; i++)
+            foreach (var tabla in tableTree.Dependencies)
             {
-                sBuilder.Append(data[i].ToString("x2"));
-            }
-
-            // Return the hexadecimal string.
-            return sBuilder.ToString();
-        }
-
-        public static string CompressString(string text)
-        {
-            var buffer = Encoding.UTF8.GetBytes(text);
-            var ms = new MemoryStream();
-            using (var zip = new GZipStream(ms, CompressionMode.Compress, true))
-            {
-                zip.Write(buffer, 0, buffer.Length);
-            }
-            ms.Position = 0;
-            var compressed = new byte[ms.Length];
-            ms.Read(compressed, 0, compressed.Length);
-            var gzBuffer = new byte[compressed.Length + 4];
-            Buffer.BlockCopy(compressed, 0, gzBuffer, 4, compressed.Length);
-            Buffer.BlockCopy(BitConverter.GetBytes(buffer.Length), 0, gzBuffer, 0, 4);
-            return Convert.ToBase64String(gzBuffer);
-        }
-
-        public static string DeCompressString(string text)
-        {
-            var gzBuffer = Convert.FromBase64String(text);
-            using (var ms = new MemoryStream())
-            {
-                var msgLength = BitConverter.ToInt32(gzBuffer, 0);
-                ms.Write(gzBuffer, 4, gzBuffer.Length - 4);
-                var buffer = new byte[msgLength];
-                ms.Position = 0;
-                using (var zip = new GZipStream(ms, CompressionMode.Decompress))
-                {
-                    zip.Read(buffer, 0, buffer.Length);
-                }
-                return Encoding.UTF8.GetString(buffer);
+                AddRecursiveTables(tablas, tabla, nivel - 1);
             }
         }
     }
 
     #endregion
+
+    #region StringHelper
+
+    public static class StringHelper
+        {
+            public static string PadLeft(this string source, int totalWidth, string paddingString)
+            {
+                var result = source;
+                for (int i = 0; i < totalWidth - source.Length; i++)
+                {
+                    result = paddingString + result;
+                }
+
+                return result;
+            }
+
+            public static string Right(this string cadena, int cantidad)
+            {
+                //return Microsoft.VisualBasic.Strings.Right(cadena, cantidad);
+
+                try
+                {
+                    var i = cadena.Length - cantidad < 0 ? 0 : cadena.Length - cantidad;
+                    return cadena.Substring(i, cantidad > cadena.Length ? cadena.Length : cantidad);
+                }
+                catch (Exception exception)
+                {
+
+                    throw new ArgumentException(exception.Message, exception);
+                }
+            }
+
+            public static string[] GetStringRows(string str)
+            {
+                if (string.IsNullOrEmpty(str)) return null;
+
+                var messageRows = str.Split(new char[] { '\n' }, StringSplitOptions.None);
+                return messageRows;
+            }
+
+            public static string GetMd5Hash(string input)
+            {
+                // Create a new instance of the MD5CryptoServiceProvider object.
+                var md5Hasher = MD5.Create();
+
+                // Convert the input string to a byte array and compute the hash.
+                byte[] data = md5Hasher.ComputeHash(Encoding.Default.GetBytes(input));
+
+                // Create a new Stringbuilder to collect the bytes
+                // and create a string.
+                var sBuilder = new StringBuilder();
+
+                // Loop through each byte of the hashed data 
+                // and format each one as a hexadecimal string.
+                for (int i = 0; i < data.Length; i++)
+                {
+                    sBuilder.Append(data[i].ToString("x2"));
+                }
+
+                // Return the hexadecimal string.
+                return sBuilder.ToString();
+            }
+
+            public static string CompressString(string text)
+            {
+                var buffer = Encoding.UTF8.GetBytes(text);
+                var ms = new MemoryStream();
+                using (var zip = new GZipStream(ms, CompressionMode.Compress, true))
+                {
+                    zip.Write(buffer, 0, buffer.Length);
+                }
+                ms.Position = 0;
+                var compressed = new byte[ms.Length];
+                ms.Read(compressed, 0, compressed.Length);
+                var gzBuffer = new byte[compressed.Length + 4];
+                Buffer.BlockCopy(compressed, 0, gzBuffer, 4, compressed.Length);
+                Buffer.BlockCopy(BitConverter.GetBytes(buffer.Length), 0, gzBuffer, 0, 4);
+                return Convert.ToBase64String(gzBuffer);
+            }
+
+            public static string DeCompressString(string text)
+            {
+                var gzBuffer = Convert.FromBase64String(text);
+                using (var ms = new MemoryStream())
+                {
+                    var msgLength = BitConverter.ToInt32(gzBuffer, 0);
+                    ms.Write(gzBuffer, 4, gzBuffer.Length - 4);
+                    var buffer = new byte[msgLength];
+                    ms.Position = 0;
+                    using (var zip = new GZipStream(ms, CompressionMode.Decompress))
+                    {
+                        zip.Read(buffer, 0, buffer.Length);
+                    }
+                    return Encoding.UTF8.GetString(buffer);
+                }
+            }
+        }
+
+        #endregion
 
     #region NumericHelper
 

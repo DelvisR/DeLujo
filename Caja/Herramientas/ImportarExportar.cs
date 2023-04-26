@@ -3,425 +3,207 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.IO;
-using System.IO.Compression;
 using System.Linq;
-using System.Security.Cryptography;
+using System.Linq.Dynamic;
 using System.Text;
 using CajaComun;
 using CajaComun.Datos;
-//using Ionic.Utils.Zip;
 using DevExpress.Compression;
-
+using DevExpress.Entity.Model;
+using DevExpress.Utils.Extensions;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using TipoFichero = CajaComun.TipoFichero;
 
 namespace Caja.Herramientas
 {
     public class ImportarExportar
     {
-        #region SalvaNomencladores
-        public static void ExportarNomenclador(int nomenclador, string caminoExporta)
+
+        #region Comun
+        /// <summary>
+        /// Genera el ficheroZip la informacion del ficheroZip para que descargue el cliente
+        /// </summary>
+        /// <param name="directorioTemporalSalvas">Direccion del directorio temporal de salvas</param>
+        /// <param name="tipoFichero"></param>
+        /// <returns>Devuelve la informacion del ficheroZip de salva creado</returns>
+        private static FileInfo GenerarFicheroComprimidoSalvar(string directorioTemporalSalvas, TipoFichero tipoFichero)
         {
-            var dc = new CajaDataContext();
-            var tablas = dc.TablaDependencia.Where(w => w.TablaID == nomenclador).Select(s=> s.TablaSistemaDependencia.Tabla).ToList();
-            var tablaOrigen=dc.TablaDependencia.Where(w => w.TablaID == nomenclador).Select(s=> s.TablaSistema.Tabla).ToList();
-            tablas.AddRange(tablaOrigen);
-            var tablaExporta = tablas.ToArray();
-            var directorioTemporal = AppHelper.DevolverCaminoDocumentosComunes() + @"\" +GlobalesComunes.UsuarioActual.NombreUsuario  + "_" + Guid.NewGuid()+ @"\";
-            //byte[] binaryInfo;
-            string caminoFichero;
-             try
-             {
-                 var tipo = Enumerado.StringValue("CajaComun.ExportarImportar", nomenclador.ToString());
-                 caminoFichero = ObtenerFicheroSalva(tipo, directorioTemporal, tablaExporta, false);
-                 //binaryInfo = File.ReadAllBytes(caminoFichero);
-                 var ficheroExporta = tipo + "_" + DateTime.Now.ToString("dd_MM_yyyy") + ".zip";
-                 if (File.Exists(caminoExporta + @"\" + ficheroExporta))
-                 {
-                     File.Delete(caminoExporta + @"\" + ficheroExporta);
-                 }
-                 File.Copy(caminoFichero, caminoExporta + @"\" + ficheroExporta);
-            }
-             finally
-             {
-                 EliminarArchivosTemporales(directorioTemporal);
-             }
-               
-             //Response  .Clear();
-             //Response.ContentType = "application/octet-stream";
-             //Response.AddHeader("content-disposition", "attachment; filename=" + caminoFichero.Split('\\').Last());
-             //Response.BinaryWrite(binaryInfo);
-             //Response.Flush();
-             //Response.End();
+            var archivoZipInfo = directorioTemporalSalvas + tipoFichero + "_" + DateTime.Now.ToString("dd_MM_yyyy-HH_mm") + ".zip";
+
+            CompressHelper.ArchiveDirectorysWithPassword(archivoZipInfo, new[] { directorioTemporalSalvas });
+
+            return new FileInfo(archivoZipInfo);
         }
+
+        #endregion
+
+        #region SalvaNomencladores
+
+        public static void ExportarNomencladores(string caminoExporta)
+        {
+            var tablaExporta = SqlHelper.ObtenerTablasNomencladoresEnOrden();
+
+            var directorioTemporal = AppHelper.CrearDirectorioTemporal();
+
+            try
+            {
+                var ficheroComprimido = ObtenerFicheroSalva(directorioTemporal, tablaExporta, TipoFichero.Nomencladores);
+
+                if (ficheroComprimido == null) return;
+
+                var destino = Path.Combine(caminoExporta, ficheroComprimido.Name);
+
+                ficheroComprimido.CopyTo(destino, true);
+
+                DataHelper.EscribirBitacora(OperacionesDatos.Adicionar, "Se realizó una Exportación de Nomencladores");
+            }
+            finally
+            {
+                AppHelper.EliminarDirectorioTemporal(directorioTemporal);
+            }
+        }
+
         /// <summary>
         /// Exporta ficheros de nomencladores, aplicandole un algoritmo de seguridad
-        /// Autor: Jose Alexis Hndez, jaricardo@artex.cu
         /// </summary>
-        /// <param name="tipo">Tipo fichero a salvar, se usa para generar el formato del nombre del fichero</param>
-        /// <param name="directorioTemporalSalvas">La direccion del directorio de salvas temporales, se crea si no existe, se usa como area de intercambio para generar el fichero final a salvar y luego se eliminia</param>
+        /// <param name="directorioTemporalSalvas">La direccion del directorio de salvas temporales, se crea si no existe, se usa como area de intercambio para generar el ficheroZip final a salvar y luego se eliminia</param>
         /// <param name="nombresFicherosSalvar">Los nombres de las tablas de nomencladores salvar </param>
-        /// <returns>Devuelve una secuencia binaria que representa un fichero comprimido con todos los datos de los ficheros exportados</returns>
-        public static string ObtenerFicheroSalva(string  tipo, string directorioTemporalSalvas, string[] nombresFicherosSalvar, bool sistemaExternoB)
+        /// <param name="tipoFichero"></param>
+        /// <returns>Devuelve una secuencia binaria que representa un ficheroZip comprimido con todos los datos de los ficheros exportados</returns>
+        public static FileInfo ObtenerFicheroSalva(string directorioTemporalSalvas, List<string> nombresFicherosSalvar, TipoFichero tipoFichero)
         {
             if (nombresFicherosSalvar.Any(s => Globales.EstaViolada))
             {
-                return "";
+                return null;
             }
 
-            if (!Directory.Exists(directorioTemporalSalvas))
-            {
-                Directory.CreateDirectory(directorioTemporalSalvas);
-                //Directory.Delete(directorioTemporalSalvas);
-            }
-            
+            var orden = 1;
+
             foreach (var nombreFichero in nombresFicherosSalvar)
             {
-                SalvarFicheroTabla(nombreFichero, directorioTemporalSalvas, sistemaExternoB);
+                SalvarFicheroTabla(nombreFichero, directorioTemporalSalvas, orden++);
             }
-            var infoFichero = GenerarFicheroComprimidoSalvar(tipo, directorioTemporalSalvas);
 
-            DataHelper.EscribirBitacora(OperacionesDatos.Adicionar, "Realizó una Exportación de [" + tipo.ToUpper() + "]");
+            var infoFichero = GenerarFicheroComprimidoSalvar(directorioTemporalSalvas, tipoFichero);
 
-            return infoFichero.FullName;
+            return infoFichero;
         }
+
         /// <summary>
-        /// Salva un fichero con el contenido de una tabla
-        /// Autor: Jose Alexis Hndez, jaricardo@artex.cu
+        /// Salva un ficheroZip con el contenido de una tabla
         /// </summary>
         /// <param name="nombreTabla">Nombre de la tabla a salvar</param>
-        /// <param name="caminoFichero">Direccion para almacenar el fichero</param>
-        private static void SalvarFicheroTabla(String nombreTabla, string caminoFichero, bool sistemaExterno)
+        /// <param name="caminoFichero">Direccion para almacenar el ficheroZip</param>
+        /// <param name="orden">Consecutivo del orden de los ficheros</param>
+        private static void SalvarFicheroTabla(string nombreTabla, string caminoFichero, int orden)
         {
             using (var contexto = new SqlConnection(DataHelper.ObtenerCadenaConexion()))
             {
                 contexto.Open();
 
-                //using (var comandoContar = new SqlCommand("SELECT COUNT(*) FROM " + nombreTabla, contexto))
-                //{
-                    //var cantRows = (int)comandoContar.ExecuteScalar();
+                var sqlText = "SELECT * FROM " + nombreTabla;
 
-                    var sqlText = "SELECT * FROM " + nombreTabla;
-
-                    using (var comando = new SqlCommand(sqlText, contexto))
+                using (var comando = new SqlCommand(sqlText, contexto))
+                {
+                    using (var tabla = new DataTable(nombreTabla))
                     {
-                        using (var tabla = new DataTable(nombreTabla))
+                        using (var lector = comando.ExecuteReader())
                         {
-                            using (var lector = comando.ExecuteReader())
+                            tabla.Load(lector);
+
+                            tabla.TableName = nombreTabla;
+
+                            using (var datosTabla = new StringWriter())
                             {
-                                tabla.Load(lector);
-                                tabla.TableName = nombreTabla;
+                                tabla.WriteXml(datosTabla, XmlWriteMode.WriteSchema);
 
-                                using (var datosTabla = new StringWriter())
-                                {
-                                    tabla.WriteXml(datosTabla, XmlWriteMode.WriteSchema);
-                                    var datosCifrados = "";
-                                    if (!sistemaExterno)
-                                    {
-                                        datosCifrados = ComprimirTexto(datosTabla.ToString());
-                                        File.WriteAllText(caminoFichero + nombreTabla, datosCifrados, Encoding.UTF8);
-                                    }
-                                    else
-                                    {
-                                        datosCifrados = EncriptarSystemasExternos(datosTabla.ToString(), "key");
-                                        File.WriteAllText(caminoFichero + nombreTabla, datosCifrados);
-                                    }
+                                var datosCifrados = StringHelper.CompressString(datosTabla.ToString());
 
+                                var nombreFichero = $"{orden.ToString().PadLeft(4, '0')}_{nombreTabla}";
 
-                                    datosTabla.Close();
-                                    datosTabla.Flush();
-                                }
-                                lector.Close();
+                                File.WriteAllText($"{caminoFichero}{nombreFichero}", datosCifrados, Encoding.UTF8);
+
+                                datosTabla.Close();
+                                datosTabla.Flush();
                             }
+                            lector.Close();
                         }
                     }
-                //}
+                }
                 contexto.Close();
             }
         }
-        /// <summary>
-        /// Genera el fichero la informacion del fichero para que descargue el cliente
-        /// Autor: Jose Alexis Hndez, jaricardo@artex.cu
-        /// </summary>
-        /// <param name="tipo">El tipo de salva a realizar</param>
-        /// <param name="directorioTemporalSalvas">Direccion del directorio temporal de salvas</param>
-        /// <returns>Devuelve la informacion del fichero de salva creado</returns>
-        private static FileInfo GenerarFicheroComprimidoSalvar(string  tipo, string directorioTemporalSalvas)
+
+
+        #endregion SalvaNomencladores
+
+        #region RestauraNomencladores
+
+        public static string RestaurarNomencladores(string ficheroZip)
         {
-            var archivoZipInfo = directorioTemporalSalvas + tipo.ToUpper() + "_" + DateTime.Now.ToString("dd_MM_yyyy") + ".zip";
-
-            //using (var zip = new ZipFile(archivoZipInfo))
-            using (var zip = new ZipArchive())
-            {
-                //zip.AddDirectory(directorioTemporalSalvas, "");
-                zip.AddDirectory(directorioTemporalSalvas,"/");
-                //zip.TrimVolumeFromFullyQualifiedPaths = true;
-                //zip.Save();
-                zip.Save(archivoZipInfo);
-
-                var nuevoArchivoSalva = new FileInfo(archivoZipInfo);
-
-                return nuevoArchivoSalva;
-            }
-        }
-       
-        /// <summary>
-        /// Obtiene los ficheros de salva completa del SGBD
-        /// Autor: Jose Alexis Hndez, jaricardo@artex.cu
-        /// </summary>
-        /// <returns>Devulve una tabla con los datos de las salvas</returns>
-        
-        /// <summary>
-        /// Comprime texto usango GZipStream
-        /// </summary>
-        /// <param name="textoComprimir"></param>
-        /// <returns></returns>
-        public static string ComprimirTexto(string textoComprimir)
-        {
-            return Convert.ToBase64String(Compress(Encoding.UTF8.GetBytes(textoComprimir)));
-        }
-        /// <summary>
-        /// Descomprime un texto comprimido con GZipStream
-        /// </summary>
-        /// <param name="textoCompreso">Texto comprimido</param>
-        /// <returns></returns>
-        public static string DescomprimirTexto(string textoCompreso)
-        {
-            return Encoding.UTF8.GetString(Decompress(Convert.FromBase64String(textoCompreso)));
-        }
-        public static long Decompress(Stream input, Stream output)
-        {
-            // Create a buffer to transfer the data
-            var buffer = new byte[1024];
-            long totalBytes = 0;
-
-            // Get the stream that will perform the decompression
-            using (var zip = GetCompressionStream(input, CompressionMode.Decompress))
-            {
-                // Use the buffer to move data to the compression stream until complete
-                int bytesRead;
-                while ((bytesRead = zip.Read(buffer, 0, buffer.Length)) > 0)
-                {
-                    totalBytes += bytesRead;
-                    output.Write(buffer, 0, bytesRead);
-                }
-                // Close the compression stream
-                zip.Close();
-            }
-            // Returns the total number of bytes of decompressed data
-            return totalBytes;
-        }
-
-        public static byte[] Compress(byte[] data)
-        {
-            byte[] final;
-
-            // Create a stream to hold the output
-            using (MemoryStream output = new MemoryStream(), input = new MemoryStream(data))
-            {
-                // Process the compression
-                Compress(input, output);
-
-                // Get the resultant data
-                final = output.ToArray();
-
-                // Close the underlying streams
-                input.Close();
-                output.Close();
-            }
-
-            // Convert the output stream to a byte array
-            return final;
-        }
-        public static long Compress(Stream input, Stream output)
-        {
-
-            // Create a buffer to transfer the data
-
-            var buffer = new byte[1024];
-
-            long totalBytes = 0;
-
-            // Get the stream that will perform the decompression
-
-            using (var zip = GetCompressionStream(output, CompressionMode.Compress))
-            {
-
-                // Use the buffer to move data to the compression stream until complete
-
-                int bytesRead;
-
-                while ((bytesRead = input.Read(buffer, 0, buffer.Length)) > 0)
-                {
-                    totalBytes += bytesRead;
-                    zip.Write(buffer, 0, bytesRead);
-                }
-                // Close the compression stream
-                zip.Close();
-            }
-
-            // Return the total number of bytes of compressed data
-
-            return totalBytes;
-        }
-        public static byte[] Decompress(byte[] gzipData)
-        {
-            byte[] final;
-
-            // Create a stream to hold the output
-            using (MemoryStream output = new MemoryStream(), input = new MemoryStream(gzipData))
-            {
-                // Process the compression
-                Decompress(input, output);
-
-                // Get the resultant data
-                final = output.ToArray();
-
-                // Close the underlying streams
-                input.Close();
-                output.Close();
-            }
-
-            // Convert the output stream to a byte array
-            return final;
-        }
-        protected static Stream GetCompressionStream(Stream baseStream, CompressionMode mode)
-        {
-            // Create the stream variable that will perform compression/decompression
-            // Return a GZip stream
-            //if (CompressionType == "gzip")
-
-            // Return a Deflate stream
-            /*else if (CompressionType == "deflate")
-                zip = new DeflateStream(baseStream, mode, true);
-            // Otherwise, return the base stream and data will simply be filtered through
-            else
-                zip = new ZeroCompressionStream(baseStream, true);*/
-            // Return the compression stream
-
-            return new GZipStream(baseStream, mode, true);
-        }
-        public static string DesencriptarSystemasExternos(string textToDecrypt, string key)
-        {
-            RijndaelManaged rijndaelCipher = new RijndaelManaged();
-            rijndaelCipher.Mode = CipherMode.CBC;
-            rijndaelCipher.Padding = PaddingMode.PKCS7;
-
-            rijndaelCipher.KeySize = 0x80;
-            rijndaelCipher.BlockSize = 0x80;
-            byte[] encryptedData = Convert.FromBase64String(textToDecrypt);
-            byte[] pwdBytes = Encoding.UTF8.GetBytes(key);
-            byte[] keyBytes = new byte[0x10];
-            int len = pwdBytes.Length;
-            if (len > keyBytes.Length)
-            {
-                len = keyBytes.Length;
-            }
-            Array.Copy(pwdBytes, keyBytes, len);
-            rijndaelCipher.Key = keyBytes;
-            rijndaelCipher.IV = keyBytes;
-            byte[] plainText = rijndaelCipher.CreateDecryptor().TransformFinalBlock(encryptedData, 0, encryptedData.Length);
-            return Encoding.UTF8.GetString(plainText);
-        }
-
-        public static string EncriptarSystemasExternos(string textToEncrypt, string key)
-        {
-            RijndaelManaged rijndaelCipher = new RijndaelManaged();
-            rijndaelCipher.Mode = CipherMode.CBC;
-            rijndaelCipher.Padding = PaddingMode.PKCS7;
-
-            rijndaelCipher.KeySize = 0x80;
-            rijndaelCipher.BlockSize = 0x80;
-            byte[] pwdBytes = Encoding.UTF8.GetBytes(key);
-            byte[] keyBytes = new byte[0x10];
-            int len = pwdBytes.Length;
-            if (len > keyBytes.Length)
-            {
-                len = keyBytes.Length;
-            }
-            Array.Copy(pwdBytes, keyBytes, len);
-            rijndaelCipher.Key = keyBytes;
-            rijndaelCipher.IV = keyBytes;
-            ICryptoTransform transform = rijndaelCipher.CreateEncryptor();
-            byte[] plainText = Encoding.UTF8.GetBytes(textToEncrypt);
-            return Convert.ToBase64String(transform.TransformFinalBlock(plainText, 0, plainText.Length));
-        }
-        public static void EliminarArchivosTemporales(string directorioTemporalSalvas)
-        {
-            if (Directory.Exists(directorioTemporalSalvas))
-            {
-                Directory.Delete(directorioTemporalSalvas, true);
-            }
-        }
- #endregion SalvaNomencladores
-
- #region RestauraNomencladores
-
-        public static string RestaurarNomencladores(string fichero, string directorioTemporal, string caminoFichero)
-        {
-            //if (ficheros.Any())
-            //{
-            //    throw new CajaException("No se ha encontrado ningún fichero para importar.");
-            //}
-
-            //var fichero = ficheros[0];
-
-            //if (fichero.GetExtension() != ".zip")
-            //{
-            //    throw new CajaException("El tipo del fichero no es correcto.");
-            //}
-            if (Directory.Exists(directorioTemporal))
-            {
-                Directory.Delete(directorioTemporal);
-            }
-            Directory.CreateDirectory(directorioTemporal);
-            var caminoDescarga = directorioTemporal + fichero;
-            File.Copy(caminoFichero, caminoDescarga);
-            //fichero.SaveAs(caminoDescarga, true);
-
-            //var ficheroCompactado = ZipFile.Read(caminoDescarga);
-            var ficheroCompactado = ZipArchive.Read(caminoDescarga);
+            var directorioTemporal = AppHelper.CrearDirectorioTemporal();
 
             try
             {
-                //ficheroCompactado.ExtractAll(directorioTemporal, true);
-                ficheroCompactado.Extract(directorioTemporal, AllowFileOverwriteMode.Allow);
+                CompressHelper.ExtractZipFileWithPassword(ficheroZip, directorioTemporal);
+
+                var ficherosImportar = Directory.GetFiles(directorioTemporal);
+
+                if (ficherosImportar.Length == 0)
+                    throw new CajaException("El fichero seleccionado no tiene información de actualización de Nomencladores.");
+
+                using (var dc = new CajaDataContext())
+                {
+                    var nombresFichero = ficherosImportar.Select(f => f.Split('\\').Last().Split('_').Last()).ToList();
+
+                    var tablasSistema = dc.TablaSistema.Where(s => s.EsNomenclador)
+                        .ToDictionary(s => s.Tabla, s => s.Descripcion);
+
+                    if (nombresFichero.Except(tablasSistema.Select(s => s.Key)).Any())
+                    {
+                        throw new CajaException("Uno o varios nomencladores a importar no pertenecen al sistema actual o no son correctos. Imposible realizar la importación.");
+                    }
+
+                    var nomencladores = ficherosImportar.OrderBy(i => i.Split('\\').Last())
+                        .Select(ObtenerTablaFicheroNomenclador).ToList();
+
+                    var resultado = "";
+
+                    foreach (var nomenclador in nomencladores)
+                    {
+                        ImportarNomencladorABaseDatos(nomenclador, out var actualizados, out var registrados);
+
+                        if (actualizados > 0 || registrados > 0)
+                            resultado += "<b>" + tablasSistema[nomenclador.TableName] + "</b>: " + registrados + " registrado(s) y " +
+                                     actualizados + " actualizado(s)<br>";
+                    }
+
+                    DataHelper.EscribirBitacora(OperacionesDatos.Modificar, "Se realizó una Actualización de Nomencladores");
+
+                    return resultado;
+                }
             }
             finally
             {
-                //File.Delete(ficheroCompactado.Name);
-                File.Delete(ficheroCompactado.FileName);
-            }
-
-            var ficherosImportar = Directory.GetFiles(directorioTemporal);
-
-            using (var contexto = new CajaDataContext())
-            {
-                if (ficherosImportar.Any(f => contexto.TablaSistema.Count(n => n.Tabla == f.Split('\\').Last()) == 0))
-                {
-                    throw new CajaException("Uno o varios nomencladores a importar no pertenecen al sistema actual o no son correctos. Imposible realizar la importación.");
-                }
-
-                var nomencladores = ficherosImportar.Select(ObtenerTablaFicheroNomenclador).ToList();
-
-                var resultado = "";
-
-                foreach (var nomenclador in nomencladores)
-                {
-                    int actualizados;
-                    int registrados;
-
-                    var registroTabla = contexto.TablaSistema.SingleOrDefault(n => n.Tabla == nomenclador.TableName);
-                    var nombreTabla = registroTabla != null ? registroTabla.Descripcion : nomenclador.TableName;
-                    ImportarNomencladorABaseDatos(nomenclador, out actualizados, out registrados);
-                    resultado += nombreTabla + ": <b>" + registrados + " registrado(s)</b> y <b>" +
-                                 actualizados + " actualizado(s)</b><br><hr>";
-                }
-                EliminarArchivosTemporales(directorioTemporal);
-                return resultado;
+                AppHelper.EliminarDirectorioTemporal(directorioTemporal);
             }
         }
+
+
+        private static SqlDbType GetDbType(DataTable schema, string columnName)
+        {
+            foreach (DataRow col in schema.Rows)
+            {
+                if (col[0].Equals(columnName))
+                    return (SqlDbType)(int)col["ProviderType"];
+            }
+
+            return SqlDbType.NVarChar;
+        }
+
         /// <summary>
         /// Restaura los nomencladores, actualiza existentes o inserta nuevos
-        /// Autor: Jose Alexis Hndez, jaricardo@artex.cu
         /// </summary>
         private static void ImportarNomencladorABaseDatos(DataTable datos, out int actualizados, out int agregados)
         {
@@ -442,9 +224,9 @@ namespace Caja.Herramientas
                 {
                     var adapter = new SqlDataAdapter
                     {
-                        SelectCommand =new SqlCommand(CrearComandoSeleccionar(datos), conexion, transact),
-                        InsertCommand =new SqlCommand(CrearComandoInsertar(datos), conexion, transact),
-                        UpdateCommand =new SqlCommand(CrearComandoModificar(datos), conexion, transact)
+                        SelectCommand = new SqlCommand(CrearComandoSeleccionar(datos), conexion, transact),
+                        InsertCommand = new SqlCommand(CrearComandoInsertar(datos), conexion, transact),
+                        UpdateCommand = new SqlCommand(CrearComandoModificar(datos), conexion, transact)
                     };
 
                     try
@@ -455,21 +237,29 @@ namespace Caja.Herramientas
                         {
                             adapter.SelectCommand.Parameters.AddWithValue("@" + datos.Columns[0].ColumnName, row[0]);
 
+                            var reader = adapter.SelectCommand.ExecuteReader();
+
                             foreach (DataColumn column in datos.Columns)
                             {
-                                if (column.ColumnName.ToLower().Contains("insertentuseraccount") ||
-                                    column.ColumnName.ToLower().Contains("updateentuseraccount"))
+                                if (column.ColumnName.ToLower().Contains("creadoporusuarioid") || column.ColumnName.ToLower().Contains("modificadoporusuarioid"))
                                 {
                                     adapter.InsertCommand.Parameters.AddWithValue("@" + column.ColumnName, GlobalesComunes.UsuarioActual.UsuarioId);
                                     adapter.UpdateCommand.Parameters.AddWithValue("@" + column.ColumnName, GlobalesComunes.UsuarioActual.UsuarioId);
                                 }
                                 else
                                 {
-                                    adapter.InsertCommand.Parameters.AddWithValue("@" + column.ColumnName,row[column]);
-                                    adapter.UpdateCommand.Parameters.AddWithValue("@" + column.ColumnName,row[column]);
+                                    adapter.InsertCommand.Parameters.AddWithValue("@" + column.ColumnName, row[column]);
+                                    adapter.UpdateCommand.Parameters.AddWithValue("@" + column.ColumnName, row[column]);
+
+                                    if (row.IsNull(column.ColumnName))
+                                    {
+                                        var sqlDbType = GetDbType(reader.GetSchemaTable(), column.ColumnName);
+
+                                        adapter.InsertCommand.Parameters["@" + column.ColumnName].SqlDbType = sqlDbType;
+                                        adapter.UpdateCommand.Parameters["@" + column.ColumnName].SqlDbType = sqlDbType;
+                                    }
                                 }
                             }
-                            var reader = adapter.SelectCommand.ExecuteReader();
 
                             if (reader.Read())
                             {
@@ -503,6 +293,7 @@ namespace Caja.Herramientas
                 }
             }
         }
+
         public static string CrearComandoSeleccionar(DataTable table)
         {
             // Select Command
@@ -541,85 +332,6 @@ namespace Caja.Herramientas
             return insertCommand;
         }
 
-        //public static string CrearComandoInsertar(DataTable table, DataRowCollection collection, string nombreCampoPadre)
-        //{
-        //    var insertCommand = "SET IDENTITY_INSERT dbo." + table.TableName + " ON ";
-        //    insertCommand += "INSERT INTO dbo." + table.TableName + "(";
-        //    if (table.Columns.Count == 1)
-        //    {
-        //        insertCommand += table.Columns[0].ColumnName + ") ";
-        //    }
-
-        //    else
-        //    {
-        //        for (var i = 0; i < table.Columns.Count; i++)
-        //        {
-        //            if (table.Columns[i] == table.Columns[table.Columns.Count - 1])
-        //            {
-        //                insertCommand += table.Columns[i].ColumnName;
-        //            }
-        //            else
-        //            {
-        //                insertCommand += table.Columns[i].ColumnName + ", ";
-        //            }
-        //        }
-        //        insertCommand += ")";
-        //    }
-
-        //    insertCommand += "VALUES";
-        //    foreach (DataRow dataRow in collection )
-        //    {
-        //        if (dataRow == collection.  )
-        //        {
-        //            insertCommand += " (";
-        //            for (int i = 0; i < dataRow.ItemArray.Length; i++)
-        //            {
-        //                if (i == dataRow.ItemArray.Length - 1)
-        //                {
-        //                    if (table.Columns[i].ColumnName == nombreCampoPadre)
-        //                        insertCommand += "@" + nombreCampoPadre;
-        //                    else
-        //                        insertCommand += dataRow.ItemArray.GetFieldValue(table.Columns[i].ColumnName);
-        //                }
-        //                else
-        //                {
-        //                    if (table.Columns[i].ColumnName == nombreCampoPadre)
-        //                        insertCommand += "@" + nombreCampoPadre + ",";
-        //                    else
-        //                        insertCommand += dataRow.ItemArray.GetFieldValue(table.Columns[i].ColumnName) + ",";
-        //                }
-        //            }
-        //            insertCommand += ")";
-        //        }
-        //        else
-        //        {
-        //            insertCommand += " (";
-        //            for (int i = 0; i < dataRow.ItemArray.Length; i++)
-        //            {
-        //                if (i == dataRow.ItemArray.Length - 1)
-        //                {
-        //                    if (table.Columns[i].ColumnName == nombreCampoPadre)
-        //                        insertCommand += "@" + nombreCampoPadre;
-        //                    else
-        //                        insertCommand += dataRow.ItemArray.GetFieldValue(table.Columns[i].ColumnName);
-        //                }
-        //                else
-        //                {
-        //                    if (table.Columns[i].ColumnName == nombreCampoPadre)
-        //                        insertCommand += "@" + nombreCampoPadre + ",";
-        //                    else
-        //                        insertCommand += dataRow.ItemArray.GetFieldValue(table.Columns[i].ColumnName) + ",";
-        //                }
-        //            }
-        //            insertCommand += "),";
-        //        }
-        //    }
-
-        //    insertCommand += "SET IDENTITY_INSERT dbo." + table.TableName + " OFF";
-
-        //    return insertCommand;
-        //}
-
         public static string CrearComandoModificar(DataTable table)
         {
             // Update Command
@@ -641,49 +353,208 @@ namespace Caja.Herramientas
 
             return updateCommand;
         }
+
         /// <summary>
-        /// Obtiene una tabla a partir de un fichero de salvas de nomencladores
-        /// Autor: Jose Alexis Hndez, jaricardo@artex.cu
+        /// Obtiene una tabla a partir de un ficheroZip de salvas de nomencladores
         /// </summary>
-        /// <param name="caminoFichero">Direccion del fichero</param>
+        /// <param name="caminoFichero">Direccion del ficheroZip</param>
         /// <returns></returns>
         private static DataTable ObtenerTablaFicheroNomenclador(string caminoFichero)
         {
-            if (File.Exists(caminoFichero))
+            var nombreFichero = caminoFichero.Split('\\').Last().Split('_').Last();
+
+            var contenido = File.ReadAllText(caminoFichero, Encoding.UTF8);
+
+            using (var fuenteDt = new DataTable(nombreFichero))
             {
-                var nombreFichero = caminoFichero.Split('\\').Last();
-
-                var contenido = File.ReadAllText(caminoFichero, Encoding.UTF8);
-
-                using (var fuenteDt = new DataTable(nombreFichero))
+                using (var lectorDt = new StringReader(StringHelper.DeCompressString(contenido)))
                 {
-                    using (var lectorDt = new StringReader(DescomprimirTexto(contenido)))
+                    fuenteDt.ReadXml(lectorDt);
+
+                    var query = fuenteDt.Select().AsEnumerable();
+
+                    if (query.Any())
                     {
-                        fuenteDt.ReadXml(lectorDt);
-                        //var control = TransferenciaUtiles.ObtenerControles(fuenteDt.TableName)[0];
-
-                        IEnumerable<DataRow> query = fuenteDt.Select().AsEnumerable();
-
-                        if (query.Any())
+                        using (var resultadoDt = fuenteDt)
                         {
-
-                          DataTable  resultadoDt = new DataTable();
-
-                           resultadoDt = fuenteDt;
-                          resultadoDt.TableName  = nombreFichero;
-                          lectorDt.Close();
-                           return resultadoDt;
+                            resultadoDt.TableName = nombreFichero;
+                            lectorDt.Close();
+                            return resultadoDt;
                         }
-
-                        lectorDt.Close();
-                        return new DataTable(nombreFichero);
                     }
+
+                    lectorDt.Close();
+                    return new DataTable(nombreFichero);
                 }
             }
-
-            throw new CajaException("La ruta especificada del fichero no existe.");
         }
-    
+
         #endregion RestauraNomencladores
+
+        #region Ventas
+
+        public static void ExportarVentas(string caminoExporta, List<int> turnos)
+        {
+            var directorioTemporal = AppHelper.CrearDirectorioTemporal();
+
+            try
+            {
+                var ficheroComprimido = ObtenerFicheroVentas(directorioTemporal, turnos);
+
+                if (ficheroComprimido == null) return;
+
+                var destino = Path.Combine(caminoExporta, ficheroComprimido.Name);
+
+                ficheroComprimido.CopyTo(destino, true);
+
+                DataHelper.EscribirBitacora(OperacionesDatos.Adicionar, "Se realizó una Exportación de Ventas");
+            }
+            finally
+            {
+                AppHelper.EliminarDirectorioTemporal(directorioTemporal);
+            }
+        }
+
+        private static FileInfo ObtenerFicheroVentas(string directorioTemporalSalvas, List<int> turnos)
+        {
+            using (var dc = new CajaDataContext())
+            {
+                var ventas = dc.Movimiento
+                    .Where(s => turnos.Contains(s.TurnoId)
+                                && s.TipoMovimiento.IngresaEfectivo && s.TipoMovimiento.TipoOperacion == 2 /* SALIDAS */
+                                && s.EstadoRegistro != (int)EstadoRegistro.Pendiente
+                                && s.EstadoRegistro != (int)EstadoRegistro.Borrado)
+                    .GroupBy(s => new
+                    {
+                        Fecha = s.FechaMovimiento.Date,
+                        s.TipoMovimientoId,
+                        s.EnviaId
+                    })
+                    .Select(s => new VentaImportExport
+                    {
+                        Fecha = s.Key.Fecha,
+                        TipoMovimientoId = s.Key.TipoMovimientoId,
+                        Propina = s.Sum(q => q.Propina),
+                        Descuento = s.Sum(q => q.Descuento),
+                        EnviaId = s.Key.EnviaId,
+                        Detalles = s.SelectMany(q => q.MovimientoDetalle)
+                            .GroupBy(t => new { t.AreaId, t.AreaSolicitudId, t.ProductoId, t.PrecioCosto, t.Precio })
+                            .Select(i => new VentaDetalleImportExport
+                            {
+                                AreaId = i.Key.AreaId,
+                                AreaSolicitudId = i.Key.AreaSolicitudId,
+                                ProductoId = i.Key.ProductoId,
+                                PrecioCosto = i.Key.PrecioCosto,
+                                Precio = i.Key.Precio,
+                                Cantidad = i.Sum(j => j.CantidadProducto)
+                            }).ToList()
+                    });
+
+                if (!ventas.Any()) throw new CajaException("No existen ventas para exportar...!!!");
+
+                var datosCifrados = StringHelper.CompressString(JsonConvert.SerializeObject(ventas, Formatting.None,
+                    new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd HH:mm:ss.sss" }));
+
+                File.WriteAllText($"{directorioTemporalSalvas}Resumen_Ventas", datosCifrados, Encoding.UTF8);
+            }
+
+            var infoFichero = GenerarFicheroComprimidoSalvar(directorioTemporalSalvas, TipoFichero.Ventas);
+
+            return infoFichero;
+        }
+
+        //Importar Ventas
+        public static void ImportarVentas(string ficheroZip)
+        {
+            var directorioTemporal = AppHelper.CrearDirectorioTemporal();
+
+            try
+            {
+                CompressHelper.ExtractZipFileWithPassword(ficheroZip, directorioTemporal);
+
+                var ficherosImportar = Directory.GetFiles(directorioTemporal);
+
+                if (ficherosImportar.Length == 0 || !ficherosImportar[0].Contains("Resumen_Ventas"))
+                    throw new CajaException("El ficheroZip seleccionado no tiene información de ventas.");
+
+                var contenido = StringHelper.DeCompressString(File.ReadAllText(ficherosImportar[0], Encoding.UTF8));
+
+                var movimientos = JsonConvert.DeserializeObject<List<VentaImportExport>>(contenido);
+
+                Movimiento.CrearMovimientosDesdeImportacion(movimientos);
+
+                DataHelper.EscribirBitacora(OperacionesDatos.Adicionar, "Se realizó una Importación de Ventas");
+            }
+            finally
+            {
+                AppHelper.EliminarDirectorioTemporal(directorioTemporal);
+            }
+        }
+
+        #endregion
+
+        #region Exportar Ventas al Versat
+        //Lima
+        public static void ExportarVentasVersat(string dirWin, string consecutivo, List<ProductosVentas> listaProducto)
+        {
+            //Encabezado
+            var fechamovimiento = DateTime.Now;
+            dirWin += @"\B" + consecutivo + ".Fac";
+            if (File.Exists(dirWin))
+            {//Borrar el ficheroZip para crearlo de nuevo
+                File.Delete(dirWin);
+            }
+
+            var sw = new StreamWriter(dirWin);
+            // if()
+            // sw.WriteLine("CLyD.2003*");
+            sw.WriteLine("Numero=" + consecutivo);
+            sw.WriteLine("MC=Moneda Nacional");
+            sw.WriteLine("OM=Moneda Convertible");
+            sw.WriteLine("Fecha=" + fechamovimiento.ToShortDateString());
+            sw.WriteLine("Entidad=0001"); //**Entidad
+            sw.WriteLine("Concepto=001");//**Concepto
+            sw.WriteLine("Comercial=" + GlobalesComunes.UsuarioActual.NombreUsuario); // GARCIA GUERRA
+            sw.WriteLine("CtaBancoMC=40596112769003");
+            sw.WriteLine("CtaBancoOM=");
+            sw.WriteLine("Forma=EFECTIVO");
+            sw.WriteLine("Operacion=VENTAS EN EFECTIVOS"); //****Poner siempre esta operacion
+            sw.WriteLine("Observacion=venta del dia" + fechamovimiento.Day.ToString() + "/" + fechamovimiento.Month.ToString());
+            sw.WriteLine("MA=");
+            sw.WriteLine("CtoArancel=");
+            sw.WriteLine("PorcientoAra=0");
+            sw.WriteLine("Talon=001");
+            sw.WriteLine("VtaCadena=0");
+            sw.WriteLine("NomHecho=" + GlobalesComunes.UsuarioActual.NombreUsuario);
+            sw.WriteLine("CargoHecho=Especialista Comercial");
+            sw.WriteLine("CIHecho=");
+            sw.WriteLine("NomJA=");
+            sw.WriteLine("CIJA=");
+            sw.WriteLine("NomTra=");
+            sw.WriteLine("Chapa=");
+            sw.WriteLine("LicTra=");
+            sw.WriteLine("CITra=");
+            sw.WriteLine("NomCliente="); sw.WriteLine("CargoCliente=");
+            sw.WriteLine("CICliente=");
+            sw.WriteLine("[Detalle]");
+            //Lisstado de los productos de la factura |
+            //voy a convertir las cantidades a int pues esto es para tiendas solamente hay q ver para los centros culturales
+            foreach (var prod in listaProducto)
+            {
+                sw.WriteLine(prod.Area.Trim() + "|" + prod.TipoArea.Trim() + "|" + prod.CodigoProducto.Trim() + "|" + prod.Um.Trim() + "|" +
+                                Convert.ToInt32(prod.Cantidad).ToString() + "|0|0|0|0|0|" + decimal.Round(prod.PrecioVenta, 2).ToString() + "|");
+            }
+            sw.WriteLine("[PieFirma]"); sw.Close();
+            //fecha = fecha.AddMonths(int.Parse(esprueba));
+            //esprueba = "1";
+            ////string fechaCad = fecha.Day.ToString() + "/" + fecha.Month.ToString() + "/" + fecha.Year;
+            //sw.WriteLine(serial + "|" + nombreserver + "|" + fecha.ToBinary() + "|" + esprueba + "|" + nroCaja + "| Katy");
+            //sw.Close();
+        }
+
+        #endregion
+
     }
+
+
 }

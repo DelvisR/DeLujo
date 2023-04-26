@@ -22,7 +22,7 @@ namespace CajaComun.Datos
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="DeLujo")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Waka")]
 	public partial class CajaDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -117,12 +117,6 @@ namespace CajaComun.Datos
     partial void InsertUsuarioCargo(UsuarioCargo instance);
     partial void UpdateUsuarioCargo(UsuarioCargo instance);
     partial void DeleteUsuarioCargo(UsuarioCargo instance);
-    partial void InsertTablaSistema(TablaSistema instance);
-    partial void UpdateTablaSistema(TablaSistema instance);
-    partial void DeleteTablaSistema(TablaSistema instance);
-    partial void InsertTablaDependencia(TablaDependencia instance);
-    partial void UpdateTablaDependencia(TablaDependencia instance);
-    partial void DeleteTablaDependencia(TablaDependencia instance);
     partial void InsertMovimientoDetalleFijo(MovimientoDetalleFijo instance);
     partial void UpdateMovimientoDetalleFijo(MovimientoDetalleFijo instance);
     partial void DeleteMovimientoDetalleFijo(MovimientoDetalleFijo instance);
@@ -156,10 +150,13 @@ namespace CajaComun.Datos
     partial void InsertProvision(Provision instance);
     partial void UpdateProvision(Provision instance);
     partial void DeleteProvision(Provision instance);
+    partial void InsertTablaSistema(TablaSistema instance);
+    partial void UpdateTablaSistema(TablaSistema instance);
+    partial void DeleteTablaSistema(TablaSistema instance);
     #endregion
 		
 		public CajaDataContext() : 
-				base(global::CajaComun.Properties.Settings.Default.DeLujoConnectionString3, mappingSource)
+				base(global::CajaComun.Properties.Settings.Default.DeLujoConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -428,22 +425,6 @@ namespace CajaComun.Datos
 			}
 		}
 		
-		public System.Data.Linq.Table<TablaSistema> TablaSistema
-		{
-			get
-			{
-				return this.GetTable<TablaSistema>();
-			}
-		}
-		
-		public System.Data.Linq.Table<TablaDependencia> TablaDependencia
-		{
-			get
-			{
-				return this.GetTable<TablaDependencia>();
-			}
-		}
-		
 		public System.Data.Linq.Table<MovimientoDetalleFijo> MovimientoDetalleFijo
 		{
 			get
@@ -529,6 +510,14 @@ namespace CajaComun.Datos
 			get
 			{
 				return this.GetTable<Provision>();
+			}
+		}
+		
+		public System.Data.Linq.Table<TablaSistema> TablaSistema
+		{
+			get
+			{
+				return this.GetTable<TablaSistema>();
 			}
 		}
 	}
@@ -5869,6 +5858,8 @@ namespace CajaComun.Datos
 		
 		private string _Pantalla;
 		
+		private string _Parametro;
+		
 		private bool _NecesitaCaja;
 		
 		private byte _AperturaCierre;
@@ -5913,6 +5904,8 @@ namespace CajaComun.Datos
     partial void OnImagenChanged();
     partial void OnPantallaChanging(string value);
     partial void OnPantallaChanged();
+    partial void OnParametroChanging(string value);
+    partial void OnParametroChanged();
     partial void OnNecesitaCajaChanging(bool value);
     partial void OnNecesitaCajaChanged();
     partial void OnAperturaCierreChanging(byte value);
@@ -6083,6 +6076,26 @@ namespace CajaComun.Datos
 					this._Pantalla = value;
 					this.SendPropertyChanged("Pantalla");
 					this.OnPantallaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Parametro", DbType="NVarChar(250)", UpdateCheck=UpdateCheck.Never)]
+		public string Parametro
+		{
+			get
+			{
+				return this._Parametro;
+			}
+			set
+			{
+				if ((this._Parametro != value))
+				{
+					this.OnParametroChanging(value);
+					this.SendPropertyChanging();
+					this._Parametro = value;
+					this.SendPropertyChanged("Parametro");
+					this.OnParametroChanged();
 				}
 			}
 		}
@@ -14196,604 +14209,6 @@ namespace CajaComun.Datos
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TablaSistema")]
-	public partial class TablaSistema : LINQEntityBase, INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _TablaID;
-		
-		private string _Tabla;
-		
-		private string _Descripcion;
-		
-		private string _Campo1;
-		
-		private string _Campo2;
-		
-		private int _EnUso;
-		
-		private System.Data.Linq.Binary _Version;
-		
-		private EntitySet<TablaDependencia> _TablaDependencia1;
-		
-		private EntitySet<TablaDependencia> _TablaDependencia;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnTablaIDChanging(int value);
-    partial void OnTablaIDChanged();
-    partial void OnTablaChanging(string value);
-    partial void OnTablaChanged();
-    partial void OnDescripcionChanging(string value);
-    partial void OnDescripcionChanged();
-    partial void OnCampo1Changing(string value);
-    partial void OnCampo1Changed();
-    partial void OnCampo2Changing(string value);
-    partial void OnCampo2Changed();
-    partial void OnEnUsoChanging(int value);
-    partial void OnEnUsoChanged();
-    partial void OnVersionChanging(System.Data.Linq.Binary value);
-    partial void OnVersionChanged();
-    #endregion
-		
-		public TablaSistema()
-		{
-			this._TablaDependencia1 = new EntitySet<TablaDependencia>(new Action<TablaDependencia>(this.attach_TablaDependencia1), new Action<TablaDependencia>(this.detach_TablaDependencia1));
-			this._TablaDependencia = new EntitySet<TablaDependencia>(new Action<TablaDependencia>(this.attach_TablaDependencia), new Action<TablaDependencia>(this.detach_TablaDependencia));
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TablaID", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true, UpdateCheck=UpdateCheck.Never)]
-		public int TablaID
-		{
-			get
-			{
-				return this._TablaID;
-			}
-			set
-			{
-				if ((this._TablaID != value))
-				{
-					this.OnTablaIDChanging(value);
-					this.SendPropertyChanging();
-					this._TablaID = value;
-					this.SendPropertyChanged("TablaID");
-					this.OnTablaIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tabla", DbType="NVarChar(50) NOT NULL", CanBeNull=false, UpdateCheck=UpdateCheck.Never)]
-		public string Tabla
-		{
-			get
-			{
-				return this._Tabla;
-			}
-			set
-			{
-				if ((this._Tabla != value))
-				{
-					this.OnTablaChanging(value);
-					this.SendPropertyChanging();
-					this._Tabla = value;
-					this.SendPropertyChanged("Tabla");
-					this.OnTablaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Descripcion", DbType="NVarChar(100)", UpdateCheck=UpdateCheck.Never)]
-		public string Descripcion
-		{
-			get
-			{
-				return this._Descripcion;
-			}
-			set
-			{
-				if ((this._Descripcion != value))
-				{
-					this.OnDescripcionChanging(value);
-					this.SendPropertyChanging();
-					this._Descripcion = value;
-					this.SendPropertyChanged("Descripcion");
-					this.OnDescripcionChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Campo1", DbType="NVarChar(100) NOT NULL", CanBeNull=false, UpdateCheck=UpdateCheck.Never)]
-		public string Campo1
-		{
-			get
-			{
-				return this._Campo1;
-			}
-			set
-			{
-				if ((this._Campo1 != value))
-				{
-					this.OnCampo1Changing(value);
-					this.SendPropertyChanging();
-					this._Campo1 = value;
-					this.SendPropertyChanged("Campo1");
-					this.OnCampo1Changed();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Campo2", DbType="NVarChar(100) NOT NULL", CanBeNull=false, UpdateCheck=UpdateCheck.Never)]
-		public string Campo2
-		{
-			get
-			{
-				return this._Campo2;
-			}
-			set
-			{
-				if ((this._Campo2 != value))
-				{
-					this.OnCampo2Changing(value);
-					this.SendPropertyChanging();
-					this._Campo2 = value;
-					this.SendPropertyChanged("Campo2");
-					this.OnCampo2Changed();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EnUso", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public int EnUso
-		{
-			get
-			{
-				return this._EnUso;
-			}
-			set
-			{
-				if ((this._EnUso != value))
-				{
-					this.OnEnUsoChanging(value);
-					this.SendPropertyChanging();
-					this._EnUso = value;
-					this.SendPropertyChanged("EnUso");
-					this.OnEnUsoChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Version", AutoSync=AutoSync.Always, DbType="rowversion NOT NULL", CanBeNull=false, IsDbGenerated=true, IsVersion=true, UpdateCheck=UpdateCheck.Never)]
-		public System.Data.Linq.Binary Version
-		{
-			get
-			{
-				return this._Version;
-			}
-			set
-			{
-				if ((this._Version != value))
-				{
-					this.OnVersionChanging(value);
-					this.SendPropertyChanging();
-					this._Version = value;
-					this.SendPropertyChanged("Version");
-					this.OnVersionChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TablaSistema_TablaDependencia", Storage="_TablaDependencia1", ThisKey="TablaID", OtherKey="TablaID")]
-		public EntitySet<TablaDependencia> TablaDependencia1
-		{
-			get
-			{
-				return this._TablaDependencia1;
-			}
-			set
-			{
-				this._TablaDependencia1.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TablaSistema_TablaDependencia1", Storage="_TablaDependencia", ThisKey="TablaID", OtherKey="DependenciaID")]
-		public EntitySet<TablaDependencia> TablaDependencia
-		{
-			get
-			{
-				return this._TablaDependencia;
-			}
-			set
-			{
-				this._TablaDependencia.Assign(value);
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_TablaDependencia1(TablaDependencia entity)
-		{
-			this.SendPropertyChanging();
-			entity.TablaSistema = this;
-		}
-		
-		private void detach_TablaDependencia1(TablaDependencia entity)
-		{
-			this.SendPropertyChanging();
-			entity.TablaSistema = null;
-		}
-		
-		private void attach_TablaDependencia(TablaDependencia entity)
-		{
-			this.SendPropertyChanging();
-			entity.TablaSistemaDependencia = this;
-		}
-		
-		private void detach_TablaDependencia(TablaDependencia entity)
-		{
-			this.SendPropertyChanging();
-			entity.TablaSistemaDependencia = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TablaDependencia")]
-	public partial class TablaDependencia : LINQEntityBase, INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _TablaDependenciaID;
-		
-		private int _TablaID;
-		
-		private int _DependenciaID;
-		
-		private byte _EstadoRegistro;
-		
-		private System.DateTime _FechaCreado;
-		
-		private int _CreadoPorUsuarioId;
-		
-		private System.DateTime _FechaModificado;
-		
-		private int _ModificadoPorUsuarioId;
-		
-		private System.Data.Linq.Binary _Version;
-		
-		private EntityRef<TablaSistema> _TablaSistema;
-		
-		private EntityRef<TablaSistema> _TablaSistemaDependencia;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnTablaDependenciaIDChanging(int value);
-    partial void OnTablaDependenciaIDChanged();
-    partial void OnTablaIDChanging(int value);
-    partial void OnTablaIDChanged();
-    partial void OnDependenciaIDChanging(int value);
-    partial void OnDependenciaIDChanged();
-    partial void OnEstadoRegistroChanging(byte value);
-    partial void OnEstadoRegistroChanged();
-    partial void OnFechaCreadoChanging(System.DateTime value);
-    partial void OnFechaCreadoChanged();
-    partial void OnCreadoPorUsuarioIdChanging(int value);
-    partial void OnCreadoPorUsuarioIdChanged();
-    partial void OnFechaModificadoChanging(System.DateTime value);
-    partial void OnFechaModificadoChanged();
-    partial void OnModificadoPorUsuarioIdChanging(int value);
-    partial void OnModificadoPorUsuarioIdChanged();
-    partial void OnVersionChanging(System.Data.Linq.Binary value);
-    partial void OnVersionChanged();
-    #endregion
-		
-		public TablaDependencia()
-		{
-			this._TablaSistema = default(EntityRef<TablaSistema>);
-			this._TablaSistemaDependencia = default(EntityRef<TablaSistema>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TablaDependenciaID", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true, UpdateCheck=UpdateCheck.Never)]
-		public int TablaDependenciaID
-		{
-			get
-			{
-				return this._TablaDependenciaID;
-			}
-			set
-			{
-				if ((this._TablaDependenciaID != value))
-				{
-					this.OnTablaDependenciaIDChanging(value);
-					this.SendPropertyChanging();
-					this._TablaDependenciaID = value;
-					this.SendPropertyChanged("TablaDependenciaID");
-					this.OnTablaDependenciaIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TablaID", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public int TablaID
-		{
-			get
-			{
-				return this._TablaID;
-			}
-			set
-			{
-				if ((this._TablaID != value))
-				{
-					if (this._TablaSistema.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnTablaIDChanging(value);
-					this.SendPropertyChanging();
-					this._TablaID = value;
-					this.SendPropertyChanged("TablaID");
-					this.OnTablaIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DependenciaID", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public int DependenciaID
-		{
-			get
-			{
-				return this._DependenciaID;
-			}
-			set
-			{
-				if ((this._DependenciaID != value))
-				{
-					if (this._TablaSistemaDependencia.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnDependenciaIDChanging(value);
-					this.SendPropertyChanging();
-					this._DependenciaID = value;
-					this.SendPropertyChanged("DependenciaID");
-					this.OnDependenciaIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EstadoRegistro", DbType="TinyInt NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public byte EstadoRegistro
-		{
-			get
-			{
-				return this._EstadoRegistro;
-			}
-			set
-			{
-				if ((this._EstadoRegistro != value))
-				{
-					this.OnEstadoRegistroChanging(value);
-					this.SendPropertyChanging();
-					this._EstadoRegistro = value;
-					this.SendPropertyChanged("EstadoRegistro");
-					this.OnEstadoRegistroChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FechaCreado", DbType="DateTime NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public System.DateTime FechaCreado
-		{
-			get
-			{
-				return this._FechaCreado;
-			}
-			set
-			{
-				if ((this._FechaCreado != value))
-				{
-					this.OnFechaCreadoChanging(value);
-					this.SendPropertyChanging();
-					this._FechaCreado = value;
-					this.SendPropertyChanged("FechaCreado");
-					this.OnFechaCreadoChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreadoPorUsuarioId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public int CreadoPorUsuarioId
-		{
-			get
-			{
-				return this._CreadoPorUsuarioId;
-			}
-			set
-			{
-				if ((this._CreadoPorUsuarioId != value))
-				{
-					this.OnCreadoPorUsuarioIdChanging(value);
-					this.SendPropertyChanging();
-					this._CreadoPorUsuarioId = value;
-					this.SendPropertyChanged("CreadoPorUsuarioId");
-					this.OnCreadoPorUsuarioIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FechaModificado", DbType="DateTime NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public System.DateTime FechaModificado
-		{
-			get
-			{
-				return this._FechaModificado;
-			}
-			set
-			{
-				if ((this._FechaModificado != value))
-				{
-					this.OnFechaModificadoChanging(value);
-					this.SendPropertyChanging();
-					this._FechaModificado = value;
-					this.SendPropertyChanged("FechaModificado");
-					this.OnFechaModificadoChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ModificadoPorUsuarioId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public int ModificadoPorUsuarioId
-		{
-			get
-			{
-				return this._ModificadoPorUsuarioId;
-			}
-			set
-			{
-				if ((this._ModificadoPorUsuarioId != value))
-				{
-					this.OnModificadoPorUsuarioIdChanging(value);
-					this.SendPropertyChanging();
-					this._ModificadoPorUsuarioId = value;
-					this.SendPropertyChanged("ModificadoPorUsuarioId");
-					this.OnModificadoPorUsuarioIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Version", AutoSync=AutoSync.Always, DbType="rowversion NOT NULL", CanBeNull=false, IsDbGenerated=true, IsVersion=true, UpdateCheck=UpdateCheck.Never)]
-		public System.Data.Linq.Binary Version
-		{
-			get
-			{
-				return this._Version;
-			}
-			set
-			{
-				if ((this._Version != value))
-				{
-					this.OnVersionChanging(value);
-					this.SendPropertyChanging();
-					this._Version = value;
-					this.SendPropertyChanged("Version");
-					this.OnVersionChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TablaSistema_TablaDependencia", Storage="_TablaSistema", ThisKey="TablaID", OtherKey="TablaID", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
-		public TablaSistema TablaSistema
-		{
-			get
-			{
-				return this._TablaSistema.Entity;
-			}
-			set
-			{
-				TablaSistema previousValue = this._TablaSistema.Entity;
-				if (((previousValue != value) 
-							|| (this._TablaSistema.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TablaSistema.Entity = null;
-						previousValue.TablaDependencia1.Remove(this);
-					}
-					this._TablaSistema.Entity = value;
-					if ((value != null))
-					{
-						value.TablaDependencia1.Add(this);
-						this._TablaID = value.TablaID;
-					}
-					else
-					{
-						this._TablaID = default(int);
-					}
-					this.SendPropertyChanged("TablaSistema");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TablaSistema_TablaDependencia1", Storage="_TablaSistemaDependencia", ThisKey="DependenciaID", OtherKey="TablaID", IsForeignKey=true)]
-		public TablaSistema TablaSistemaDependencia
-		{
-			get
-			{
-				return this._TablaSistemaDependencia.Entity;
-			}
-			set
-			{
-				TablaSistema previousValue = this._TablaSistemaDependencia.Entity;
-				if (((previousValue != value) 
-							|| (this._TablaSistemaDependencia.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TablaSistemaDependencia.Entity = null;
-						previousValue.TablaDependencia.Remove(this);
-					}
-					this._TablaSistemaDependencia.Entity = value;
-					if ((value != null))
-					{
-						value.TablaDependencia.Add(this);
-						this._DependenciaID = value.TablaID;
-					}
-					else
-					{
-						this._DependenciaID = default(int);
-					}
-					this.SendPropertyChanged("TablaSistemaDependencia");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.MovimientoDetalleFijo")]
 	public partial class MovimientoDetalleFijo : LINQEntityBase, INotifyPropertyChanging, INotifyPropertyChanged
 	{
@@ -19046,8 +18461,6 @@ namespace CajaComun.Datos
 		
 		private string _CaminoSalva;
 		
-		private string _CaminoExportacion;
-		
 		private byte _TiempoReposicionInventario;
 		
 		private System.Nullable<int> _TipoMovimientoProvisionId;
@@ -19144,8 +18557,6 @@ namespace CajaComun.Datos
     partial void OnLogoTicketChanged();
     partial void OnCaminoSalvaChanging(string value);
     partial void OnCaminoSalvaChanged();
-    partial void OnCaminoExportacionChanging(string value);
-    partial void OnCaminoExportacionChanged();
     partial void OnTiempoReposicionInventarioChanging(byte value);
     partial void OnTiempoReposicionInventarioChanged();
     partial void OnTipoMovimientoProvisionIdChanging(System.Nullable<int> value);
@@ -19717,26 +19128,6 @@ namespace CajaComun.Datos
 					this._CaminoSalva = value;
 					this.SendPropertyChanged("CaminoSalva");
 					this.OnCaminoSalvaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CaminoExportacion", DbType="NVarChar(300)", UpdateCheck=UpdateCheck.Never)]
-		public string CaminoExportacion
-		{
-			get
-			{
-				return this._CaminoExportacion;
-			}
-			set
-			{
-				if ((this._CaminoExportacion != value))
-				{
-					this.OnCaminoExportacionChanging(value);
-					this.SendPropertyChanging();
-					this._CaminoExportacion = value;
-					this.SendPropertyChanged("CaminoExportacion");
-					this.OnCaminoExportacionChanged();
 				}
 			}
 		}
@@ -20900,6 +20291,236 @@ namespace CajaComun.Datos
 						this._ProductoId = default(int);
 					}
 					this.SendPropertyChanged("Producto");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TablaSistema")]
+	public partial class TablaSistema : LINQEntityBase, INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _TablaID;
+		
+		private string _Tabla;
+		
+		private string _Descripcion;
+		
+		private bool _EsNomenclador;
+		
+		private string _Campo1;
+		
+		private string _Campo2;
+		
+		private int _EnUso;
+		
+		private System.Data.Linq.Binary _Version;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnTablaIDChanging(int value);
+    partial void OnTablaIDChanged();
+    partial void OnTablaChanging(string value);
+    partial void OnTablaChanged();
+    partial void OnDescripcionChanging(string value);
+    partial void OnDescripcionChanged();
+    partial void OnEsNomencladorChanging(bool value);
+    partial void OnEsNomencladorChanged();
+    partial void OnCampo1Changing(string value);
+    partial void OnCampo1Changed();
+    partial void OnCampo2Changing(string value);
+    partial void OnCampo2Changed();
+    partial void OnEnUsoChanging(int value);
+    partial void OnEnUsoChanged();
+    partial void OnVersionChanging(System.Data.Linq.Binary value);
+    partial void OnVersionChanged();
+    #endregion
+		
+		public TablaSistema()
+		{
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TablaID", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true, UpdateCheck=UpdateCheck.Never)]
+		public int TablaID
+		{
+			get
+			{
+				return this._TablaID;
+			}
+			set
+			{
+				if ((this._TablaID != value))
+				{
+					this.OnTablaIDChanging(value);
+					this.SendPropertyChanging();
+					this._TablaID = value;
+					this.SendPropertyChanged("TablaID");
+					this.OnTablaIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tabla", DbType="NVarChar(50) NOT NULL", CanBeNull=false, UpdateCheck=UpdateCheck.Never)]
+		public string Tabla
+		{
+			get
+			{
+				return this._Tabla;
+			}
+			set
+			{
+				if ((this._Tabla != value))
+				{
+					this.OnTablaChanging(value);
+					this.SendPropertyChanging();
+					this._Tabla = value;
+					this.SendPropertyChanged("Tabla");
+					this.OnTablaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Descripcion", DbType="NVarChar(100)", UpdateCheck=UpdateCheck.Never)]
+		public string Descripcion
+		{
+			get
+			{
+				return this._Descripcion;
+			}
+			set
+			{
+				if ((this._Descripcion != value))
+				{
+					this.OnDescripcionChanging(value);
+					this.SendPropertyChanging();
+					this._Descripcion = value;
+					this.SendPropertyChanged("Descripcion");
+					this.OnDescripcionChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EsNomenclador", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool EsNomenclador
+		{
+			get
+			{
+				return this._EsNomenclador;
+			}
+			set
+			{
+				if ((this._EsNomenclador != value))
+				{
+					this.OnEsNomencladorChanging(value);
+					this.SendPropertyChanging();
+					this._EsNomenclador = value;
+					this.SendPropertyChanged("EsNomenclador");
+					this.OnEsNomencladorChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Campo1", DbType="NVarChar(100) NOT NULL", CanBeNull=false, UpdateCheck=UpdateCheck.Never)]
+		public string Campo1
+		{
+			get
+			{
+				return this._Campo1;
+			}
+			set
+			{
+				if ((this._Campo1 != value))
+				{
+					this.OnCampo1Changing(value);
+					this.SendPropertyChanging();
+					this._Campo1 = value;
+					this.SendPropertyChanged("Campo1");
+					this.OnCampo1Changed();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Campo2", DbType="NVarChar(100) NOT NULL", CanBeNull=false, UpdateCheck=UpdateCheck.Never)]
+		public string Campo2
+		{
+			get
+			{
+				return this._Campo2;
+			}
+			set
+			{
+				if ((this._Campo2 != value))
+				{
+					this.OnCampo2Changing(value);
+					this.SendPropertyChanging();
+					this._Campo2 = value;
+					this.SendPropertyChanged("Campo2");
+					this.OnCampo2Changed();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EnUso", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public int EnUso
+		{
+			get
+			{
+				return this._EnUso;
+			}
+			set
+			{
+				if ((this._EnUso != value))
+				{
+					this.OnEnUsoChanging(value);
+					this.SendPropertyChanging();
+					this._EnUso = value;
+					this.SendPropertyChanged("EnUso");
+					this.OnEnUsoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Version", AutoSync=AutoSync.Always, DbType="rowversion NOT NULL", CanBeNull=false, IsDbGenerated=true, IsVersion=true, UpdateCheck=UpdateCheck.Never)]
+		public System.Data.Linq.Binary Version
+		{
+			get
+			{
+				return this._Version;
+			}
+			set
+			{
+				if ((this._Version != value))
+				{
+					this.OnVersionChanging(value);
+					this.SendPropertyChanging();
+					this._Version = value;
+					this.SendPropertyChanged("Version");
+					this.OnVersionChanged();
 				}
 			}
 		}

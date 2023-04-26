@@ -207,12 +207,12 @@ namespace CajaComun
                     try
                     {
                         var dataSign =
-                            TransferUtils.GetObjectFronJsonString(CompressHelper.DeCompressString(licencia.SegundoDato))
+                            TransferUtils.GetObjectFronJsonString(StringHelper.DeCompressString(licencia.SegundoDato))
                                 .ToObject<DataSign>();
 
                         serial = TransferUtils.GetObjectFronJsonString(ManagerCrypto.CheckSignAndDecrypt(dataSign,
-                            CompressHelper.DeCompressString(licencia.UltimoDato),
-                            CompressHelper.DeCompressString(licencia.PrimerDato))).ToObject<Serial>();
+                            StringHelper.DeCompressString(licencia.UltimoDato),
+                            StringHelper.DeCompressString(licencia.PrimerDato))).ToObject<Serial>();
                     }
                     catch (Exception)
                     {
@@ -294,7 +294,7 @@ namespace CajaComun
                         try
                         {
                             licencia.Dato =
-                                CompressHelper.CompressString(TransferUtils.GetJsonStringFromObject(currentDate));
+                                StringHelper.CompressString(TransferUtils.GetJsonStringFromObject(currentDate));
                             dc.SubmitChanges(TipoSubmit.SinCamposControlNiBitacora);
                         }
                         catch (Exception ex)
@@ -316,7 +316,7 @@ namespace CajaComun
                     DateTime lastUse;
                     try
                     {
-                        lastUse = JsonConvert.DeserializeObject<DateTime>(CompressHelper.DeCompressString(licencia.Dato));
+                        lastUse = JsonConvert.DeserializeObject<DateTime>(StringHelper.DeCompressString(licencia.Dato));
                     }
                     catch (Exception ex)
                     {
@@ -333,7 +333,7 @@ namespace CajaComun
                         try
                         {
                             licencia.Dato =
-                                CompressHelper.CompressString(TransferUtils.GetJsonStringFromObject(currentDate));
+                                StringHelper.CompressString(TransferUtils.GetJsonStringFromObject(currentDate));
                             dc.SubmitChanges(TipoSubmit.SinCamposControlNiBitacora);
                         }
                         catch (Exception currentDateEx)
@@ -360,7 +360,7 @@ namespace CajaComun
 
                     try
                     {
-                        licencia.Dato = CompressHelper.CompressString(TransferUtils.GetJsonStringFromObject(currentDate));
+                        licencia.Dato = StringHelper.CompressString(TransferUtils.GetJsonStringFromObject(currentDate));
                         dc.SubmitChanges(TipoSubmit.SinCamposControlNiBitacora);
                     }
                     catch (Exception ex)
@@ -430,10 +430,10 @@ namespace CajaComun
                     Serial serial;
                     try
                     {
-                        var dataSign = TransferUtils.GetObjectFronJsonString(CompressHelper.DeCompressString(stringLicencia)).ToObject<DataSign>();
+                        var dataSign = TransferUtils.GetObjectFronJsonString(StringHelper.DeCompressString(stringLicencia)).ToObject<DataSign>();
                         serial = TransferUtils.GetObjectFronJsonString(ManagerCrypto.CheckSignAndDecrypt(dataSign,
-                                CompressHelper.DeCompressString(licencia.UltimoDato),
-                                CompressHelper.DeCompressString(licencia.PrimerDato))).ToObject<Serial>();
+                                StringHelper.DeCompressString(licencia.UltimoDato),
+                                StringHelper.DeCompressString(licencia.PrimerDato))).ToObject<Serial>();
                     }
                     catch (Exception)
                     {
@@ -504,10 +504,10 @@ namespace CajaComun
                 {
                     var licencia = dc.Licencia.FirstOrDefault();
                     if (licencia == null) return null;
-                    var dataSign = TransferUtils.GetObjectFronJsonString(CompressHelper.DeCompressString(licencia.SegundoDato)).ToObject<DataSign>();
+                    var dataSign = TransferUtils.GetObjectFronJsonString(StringHelper.DeCompressString(licencia.SegundoDato)).ToObject<DataSign>();
                     Serial serial = TransferUtils.GetObjectFronJsonString(ManagerCrypto.CheckSignAndDecrypt(dataSign,
-                            CompressHelper.DeCompressString(licencia.UltimoDato),
-                            CompressHelper.DeCompressString(licencia.PrimerDato))).ToObject<Serial>();
+                            StringHelper.DeCompressString(licencia.UltimoDato),
+                            StringHelper.DeCompressString(licencia.PrimerDato))).ToObject<Serial>();
                     return serial;
                 }
             }

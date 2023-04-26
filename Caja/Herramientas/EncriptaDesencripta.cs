@@ -404,7 +404,7 @@ namespace Caja.Herramientas
                    cmd.Connection = connection;
                    cmd.Transaction = transaction;
 
-                   cmd.CommandText = sqlConsulta.Replace("GO", "");
+                   cmd.CommandText = sqlConsulta.Replace("GO", "").Replace("go", "");
 
                    try
                    {

@@ -47,12 +47,15 @@ namespace Caja.Informes
 
         private void XtraReportBase_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
         {
-            rUsuario.Text = String.Format("Usuario: {0}", GlobalesComunes.UsuarioActual.NombreCompleto);
+            rUsuario.Text = $"Usuario: {GlobalesComunes.UsuarioActual.NombreCompleto}";
 
             rVersion.Text = Globales.Version;
 
-            NombreReportePHLabel.Text = NombreReporte;
-            NombreReporteRHLabel.Text = NombreReporte;
+            if (!string.IsNullOrEmpty(NombreReporte))
+            {
+                NombreReportePHLabel.Text = NombreReporte;
+                NombreReporteRHLabel.Text = NombreReporte;
+            }
 
             var conf = new CajaDataContext().Configuracion.FirstOrDefault();
             if (conf != null)

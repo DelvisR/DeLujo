@@ -541,7 +541,68 @@ namespace CajaComun.Datos
             DataHelper.EscribirBitacora(OperacionesDatos.Modificar, "Se cerró el Turno en los Movimientos Reales. Turno Id: " + turnoId);
 
         }
+
+        public static void CrearMovimientosDesdeImportacion(List<VentaImportExport> movimientos)
+        {
+            using (var dc = new CajaDataContext())
+            {
+                foreach (var m in movimientos)
+                {
+                    var movimiento = new Movimiento
+                    {
+                        TurnoId = AppHelper.ObtenerTurnoActual().TurnoId,
+                        TipoMovimientoId = m.TipoMovimientoId,
+                        FechaMovimiento = m.Fecha,
+                        EnviaId = m.EnviaId,
+                        Propina = m.Propina,
+                        Descuento = m.Descuento,
+                        EstadoRegistro = (byte)CajaComun.EstadoRegistro.Modificado
+                    };
+
+                    var detalles = m.Detalles.Select(d => new MovimientoDetalle
+                    {
+                        AreaId = d.AreaId,
+                        AreaSolicitudId = d.AreaSolicitudId,
+                        ProductoId = d.ProductoId,
+                        ProductoDestinoId = d.ProductoId,
+                        PrecioCosto = d.PrecioCosto,
+                        PrecioCostoAnterior = d.PrecioCosto,
+                        Precio = d.Precio,
+                        CantidadProducto = d.Cantidad,
+                        CantidadInventario = d.Cantidad
+                    });
+
+                    movimiento.MovimientoDetalle.AddRange(detalles);
+
+                    dc.Movimiento.InsertOnSubmit(movimiento);
+                }
+
+                dc.SubmitChanges();
+            }
+        }
     }
 
+    [Serializable]
+    public class VentaImportExport
+    {
+        public DateTime Fecha { get; set; }
+        public int TipoMovimientoId { get; set; }
+        public decimal Propina { get; set; }
+        public decimal Descuento { get; set; }
+        public int EnviaId { get; set; }
+
+        public List<VentaDetalleImportExport> Detalles { get; set; }
+    }
+
+    [Serializable]
+    public class VentaDetalleImportExport
+    {
+        public int AreaId { get; set; }
+        public int AreaSolicitudId { get; set; }
+        public int ProductoId { get; set; }
+        public decimal PrecioCosto { get; set; }
+        public decimal Precio { get; set; }
+        public decimal Cantidad { get; set; }
+    }
 
 }

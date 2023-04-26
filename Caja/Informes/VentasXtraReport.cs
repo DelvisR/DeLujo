@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Linq;
 using Caja.Herramientas;
+using Caja.Interfaces;
 using CajaComun;
 using CajaComun.Datos;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
+using Telerik.WinControls.VirtualKeyboard;
 
 namespace Caja.Informes
 {
@@ -49,32 +51,47 @@ namespace Caja.Informes
                .Select(s => new
                {
                    s.MovimientoId,
-                   porcPropina = s.MovimientoDetalle.Sum(md => md.Precio * md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)) != 0 ? s.Propina * 100 / s.MovimientoDetalle.Sum(md => md.Precio * md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)) : 0,
-                   porcDescuento = s.MovimientoDetalle.Sum(md => md.Precio * md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)) != 0 ? s.Descuento * 100 / s.MovimientoDetalle.Sum(md => md.Precio * md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)) : 0,
-               });
+                   Caja = s.Caja != null ? s.Caja.NoCaja + " (" + s.Caja.Descripcion + ")" : "",
+                   Factura = s.NoFactura != null,
+                   s.Propina,
+                   s.Descuento,
+                   ImporteTotal = s.MovimientoDetalle.Sum(q=> q.Precio * q.CantidadProducto)
+                   //porcPropina = s.MovimientoDetalle.Sum(md => md.Precio * md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)) != 0 ? s.Propina * 100 / s.MovimientoDetalle.Sum(md => md.Precio * md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)) : 0,
+                   //porcDescuento = s.MovimientoDetalle.Sum(md => md.Precio * md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)) != 0 ? s.Descuento * 100 / s.MovimientoDetalle.Sum(md => md.Precio * md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)) : 0,
+               }).ToList();
 
             var detalles = dc.MovimientoDetalle
                 .Where(w => ((int)Turno.Value == 0 || (int)Turno.Value == w.Movimiento.TurnoId)
                             && ((int)Caja.Value == 0 || (int)Caja.Value == w.Movimiento.CajaId)
-                            && (!(bool)FiltrarFecha.Value || (w.Movimiento.FechaModificado >= Convert.ToDateTime(FechaInicio.Value)
-                            && w.Movimiento.FechaModificado <= Convert.ToDateTime(FechaFin.Value)))
-                            && w.Movimiento.TipoMovimiento.IngresaEfectivo && w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Pendiente && w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Borrado);
+                            && (!(bool)FiltrarFecha.Value ||
+                                (w.Movimiento.FechaModificado >= Convert.ToDateTime(FechaInicio.Value)
+                                 && w.Movimiento.FechaModificado <= Convert.ToDateTime(FechaFin.Value)))
+                            && w.Movimiento.TipoMovimiento.IngresaEfectivo &&
+                            w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Pendiente &&
+                            w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Borrado)
+                .GroupBy(s => new { s.MovimientoId, s.AreaSolicitud.NombreArea, s.Producto.Codigo, s.Producto.Nombre, s.Precio })
+                .Select(s => new
+                {
+                    s.Key.MovimientoId, s.Key.NombreArea, s.Key.Codigo, s.Key.Nombre, s.Key.Precio,
+                    Cantidad = s.Sum(q => q.CantidadProducto * (q.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1))
+                }).ToList();
+
             var ventas = (from m in encabezados
-                      from md in detalles
-                      where m.MovimientoId == md.Movimiento.MovimientoId
-                          let cantidad = md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)
+                from md in detalles
+                where m.MovimientoId == md.MovimientoId
+                let porcDetalle = m.ImporteTotal == 0 ? 0 : md.Precio * md.Cantidad * 100 / m.ImporteTotal
                       select new
                       {
-                          Caja = md.Movimiento.Caja != null ? md.Movimiento.Caja.NoCaja + " (" + md.Movimiento.Caja.Descripcion + ")" : "",
-                          Factura = md.Movimiento.NoFactura != null,
-                          Descuento = (md.Precio * cantidad) * m.porcDescuento / 100,
-                          Propina = (md.Precio * cantidad) * m.porcPropina / 100,
-                          Area = md.AreaSolicitud.NombreArea,
-                          md.Producto.Codigo,
-                          md.Producto.Nombre,
+                          m.Caja,
+                          m.Factura,
+                          Descuento = m.Descuento * porcDetalle / 100,
+                          Propina = m.Propina * porcDetalle / 100,
+                          Area = md.NombreArea,
+                          md.Codigo,
+                          md.Nombre,
                           md.Precio,
-                          Cantidad = cantidad,
-                          Importe = md.Precio * cantidad
+                          md.Cantidad,
+                          Importe = md.Precio * md.Cantidad
                       }).GroupBy(s=>new{s.Factura, s.Caja, s.Area, s.Codigo, s.Nombre, s.Precio})
                       .Select(s=>new
                                      {

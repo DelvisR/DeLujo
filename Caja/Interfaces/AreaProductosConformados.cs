@@ -127,7 +127,9 @@ namespace Caja.Interfaces
             {
                 var edit = (SearchLookUpEdit)view.ActiveEditor;
 
-                var existentes = dc.ProductoArea.ToList().Select(s => s.ProductoId).Where(s => edit.EditValue == null || s != (int)edit.EditValue).ToList();
+                var existentes = dc.ProductoArea.ToList()
+                    .Where(s=> view.GetFocusedRowCellValue("AreaId") == null || s.AreaId == (int)view.GetFocusedRowCellValue("AreaId"))
+                    .Select(s => s.ProductoId).Where(s => edit.EditValue == null || s != (int)edit.EditValue).ToList();
 
                 var prods = dc.Producto.Where(p => p.EstadoRegistro == (byte)EstadoRegistro.Activo && (p.Componentes.Any() || p.NoInventariado)).ToList().Where(p => !existentes.Exists(c => c == p.ProductoId)).OrderBy(o => o.Codigo);
 

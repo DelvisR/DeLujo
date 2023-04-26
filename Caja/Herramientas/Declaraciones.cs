@@ -21,7 +21,7 @@ namespace Caja.Herramientas
 
         public static Turno Turno 
         { 
-            get { return CajaComun.GlobalesComunes.TurnoActual; }
+            get => CajaComun.GlobalesComunes.TurnoActual;
             set
             {
                 CajaComun.GlobalesComunes.TurnoActual = value;
@@ -30,8 +30,8 @@ namespace Caja.Herramientas
                 {
                     PantallaPrincipal.FechaInicioTurnoLabel.Text = value != null
                                                                        ? "Turno: " + Turno.Descripcion + " (" + Turno.FechaInicio.ToString("ddd, d MMM yyyy h:mm t") + ")"
-                                                                       : String.Empty;
-                    if (value!=null && !String.IsNullOrEmpty(value.Cajas))
+                                                                       : string.Empty;
+                    if (value!=null && !string.IsNullOrEmpty(value.Cajas))
                     {
                         var cajasIds = value.Cajas.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries).Select(n => Convert.ToInt32(n)).ToList();
                         var cajasDescripcion = new CajaDataContext().Caja.Where(s => cajasIds.Contains(s.CajaId)).Select(s => s.Descripcion).ToList().Aggregate((s, next) => s + ", " + next);
@@ -47,7 +47,7 @@ namespace Caja.Herramientas
 
         public static CajaComun.Datos.Caja NoCaja
         {
-            get { return CajaComun.GlobalesComunes.CajaActual; }
+            get => CajaComun.GlobalesComunes.CajaActual;
             set
             {
                 CajaComun.GlobalesComunes.CajaActual = value;
@@ -56,16 +56,13 @@ namespace Caja.Herramientas
                 {
                     PantallaPrincipal.CajaLabel.Text = value != null
                                                                        ? "Caja: " + NoCaja.NoCaja + " <<" + NoCaja.Descripcion + ">>"
-                                                                       : String.Empty;
+                                                                       : string.Empty;
                     PantallaPrincipal.CreaMenu();
                 }
             }
         }
 
-        public static string Version
-        {
-            get { return AssemblyAttributeAccessors.AssemblyCompany + ". Versión " + AssemblyAttributeAccessors.AssemblyVersion; }
-        }
+        public static string Version => AssemblyAttributeAccessors.AssemblyCompany + ". Versión " + AssemblyAttributeAccessors.AssemblyVersion;
 
         //public static UserLookAndFeel MsBoxLook(string skinName = "McSkin")
         //{
@@ -105,20 +102,11 @@ namespace Caja.Herramientas
             this.imagen = imagen;
         }
 
-        public byte Valor
-        {
-            get { return valor; }
-        }
+        public byte Valor => valor;
 
-        public string Texto
-        {
-            get { return texto; }
-        }
+        public string Texto => texto;
 
-        public Image Imagen
-        {
-            get { return imagen; }
-        }
+        public Image Imagen => imagen;
     }
 
     public struct Ventas

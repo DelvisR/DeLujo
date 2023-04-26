@@ -47,6 +47,8 @@
             this.repositoryItemSpinEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit();
             this.repositoryItemTextEdit300 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.repositoryItemSpinEdit3 = new DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit();
+            this.repositoryItemTextEdit100 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.repositoryItemTextEdit50 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.Centro = new DevExpress.XtraVerticalGrid.Rows.CategoryRow();
             this.rowNombreCentro = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowLema = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
@@ -78,15 +80,12 @@
             this.rowGenerarCodigo = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowTiempoReposicionInventario = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowMovimientoProvision = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
-            this.rowCaminoExporta = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowCaminoSalva = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.Factura = new DevExpress.XtraVerticalGrid.Rows.CategoryRow();
             this.rowFacturaEncabezado = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowFacturaDireccion = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowFacturaCuentaBancariaNombre = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
-            this.repositoryItemTextEdit100 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.rowFacturaCuentaBancariaNumero = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
-            this.repositoryItemTextEdit50 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.rowFacturaTelefono = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowFacturaNIT = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoTipoRedondeoBindingSource)).BeginInit();
@@ -369,6 +368,18 @@
             this.repositoryItemSpinEdit3.Name = "repositoryItemSpinEdit3";
             this.repositoryItemSpinEdit3.SpinStyle = DevExpress.XtraEditors.Controls.SpinStyles.Horizontal;
             // 
+            // repositoryItemTextEdit100
+            // 
+            this.repositoryItemTextEdit100.AutoHeight = false;
+            this.repositoryItemTextEdit100.MaxLength = 100;
+            this.repositoryItemTextEdit100.Name = "repositoryItemTextEdit100";
+            // 
+            // repositoryItemTextEdit50
+            // 
+            this.repositoryItemTextEdit50.AutoHeight = false;
+            this.repositoryItemTextEdit50.MaxLength = 50;
+            this.repositoryItemTextEdit50.Name = "repositoryItemTextEdit50";
+            // 
             // Centro
             // 
             this.Centro.ChildRows.AddRange(new DevExpress.XtraVerticalGrid.Rows.BaseRow[] {
@@ -607,7 +618,6 @@
             this.rowGenerarCodigo,
             this.rowTiempoReposicionInventario,
             this.rowMovimientoProvision,
-            this.rowCaminoExporta,
             this.rowCaminoSalva});
             this.Otras.Name = "Otras";
             this.Otras.Properties.Caption = "Otras";
@@ -646,14 +656,6 @@
             this.rowMovimientoProvision.Properties.FieldName = "TipoMovimientoProvisionId";
             this.rowMovimientoProvision.Properties.RowEdit = this.TipoMovimientoLookUpEdit;
             this.rowMovimientoProvision.Properties.ToolTip = "Tipo de Movimiento usado para autogenerar la Provisión de Mercancías";
-            // 
-            // rowCaminoExporta
-            // 
-            this.rowCaminoExporta.Name = "rowCaminoExporta";
-            this.rowCaminoExporta.Properties.Caption = "Camino para la Exportación";
-            this.rowCaminoExporta.Properties.FieldName = "CaminoExportacion";
-            this.rowCaminoExporta.Properties.RowEdit = this.repositoryItemTextEdit300;
-            this.rowCaminoExporta.Properties.ToolTip = "Camino para la Exportación de Nomencladores";
             // 
             // rowCaminoSalva
             // 
@@ -699,24 +701,12 @@
             this.rowFacturaCuentaBancariaNombre.Properties.FieldName = "FacturaCuentaBancariaNombre";
             this.rowFacturaCuentaBancariaNombre.Properties.RowEdit = this.repositoryItemTextEdit100;
             // 
-            // repositoryItemTextEdit100
-            // 
-            this.repositoryItemTextEdit100.AutoHeight = false;
-            this.repositoryItemTextEdit100.MaxLength = 100;
-            this.repositoryItemTextEdit100.Name = "repositoryItemTextEdit100";
-            // 
             // rowFacturaCuentaBancariaNumero
             // 
             this.rowFacturaCuentaBancariaNumero.Name = "rowFacturaCuentaBancariaNumero";
             this.rowFacturaCuentaBancariaNumero.Properties.Caption = "Número Cuenta Bancaria";
             this.rowFacturaCuentaBancariaNumero.Properties.FieldName = "FacturaCuentaBancariaNumero";
             this.rowFacturaCuentaBancariaNumero.Properties.RowEdit = this.repositoryItemTextEdit50;
-            // 
-            // repositoryItemTextEdit50
-            // 
-            this.repositoryItemTextEdit50.AutoHeight = false;
-            this.repositoryItemTextEdit50.MaxLength = 50;
-            this.repositoryItemTextEdit50.Name = "repositoryItemTextEdit50";
             // 
             // rowFacturaTelefono
             // 
@@ -816,7 +806,6 @@
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowGenerarCodigo;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowTiempoReposicionInventario;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowMovimientoProvision;
-        private DevExpress.XtraVerticalGrid.Rows.EditorRow rowCaminoExporta;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowCaminoSalva;
         private DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit repositoryItemSpinEdit3;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowConsecutivoMovimientoPendiente;

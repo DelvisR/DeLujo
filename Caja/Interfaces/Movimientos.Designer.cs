@@ -102,6 +102,7 @@ namespace Caja.Interfaces
             this.colMovimientoId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colFechaCreado = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colEstadoRegistro = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colTotal = new DevExpress.XtraGrid.Columns.GridColumn();
             this.roundRectShapeForm = new Telerik.WinControls.RoundRectShape(this.components);
             this.radPanel4 = new Telerik.WinControls.UI.RadPanel();
             this.ConfirmarButton = new Telerik.WinControls.UI.RadButton();
@@ -680,7 +681,8 @@ namespace Caja.Interfaces
             this.colTurnoId,
             this.colMovimientoId,
             this.colFechaCreado,
-            this.colEstadoRegistro});
+            this.colEstadoRegistro,
+            this.colTotal});
             this.MovGridView.GridControl = this.MovimientoGridControl;
             this.MovGridView.Name = "MovGridView";
             this.MovGridView.NewItemRowText = "Agregar Movimiento";
@@ -918,6 +920,25 @@ namespace Caja.Interfaces
             this.colEstadoRegistro.FieldName = "EstadoRegistro";
             this.colEstadoRegistro.Name = "colEstadoRegistro";
             // 
+            // colTotal
+            // 
+            this.colTotal.AppearanceHeader.Options.UseTextOptions = true;
+            this.colTotal.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            this.colTotal.Caption = "Total";
+            this.colTotal.DisplayFormat.FormatString = "c2";
+            this.colTotal.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.colTotal.FieldName = "colTotal";
+            this.colTotal.MinWidth = 31;
+            this.colTotal.Name = "colTotal";
+            this.colTotal.OptionsColumn.AllowEdit = false;
+            this.colTotal.OptionsColumn.ReadOnly = true;
+            this.colTotal.OptionsColumn.TabStop = false;
+            this.colTotal.OptionsColumn.AllowMove = false;
+            this.colTotal.UnboundDataType = typeof(decimal);
+            this.colTotal.Visible = true;
+            this.colTotal.VisibleIndex = 7;
+            this.colTotal.Width = 50;
+            // 
             // radPanel4
             // 
             this.radPanel4.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
@@ -1042,5 +1063,6 @@ namespace Caja.Interfaces
         private GridColumn colEstadoRegistro;
         private GridColumn colAreaInventario;
         private GridColumn colAreaRebaja;
+        private GridColumn colTotal;
     }
     }

@@ -93,7 +93,6 @@ namespace Caja
 
                 //// The following line provides localization for the application's user interface. 
                 //System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo("es");
-
                 
                 Application.Run(new UsuarioPassword());
             //}

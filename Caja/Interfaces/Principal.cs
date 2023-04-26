@@ -74,7 +74,7 @@ namespace Caja.Interfaces
                         ToolTipText = item.Descripcion,
                         Image = item.Imagen != null ? ImageHelper.GetImageFromBytes(item.Imagen) : null,
                         Font = new Font("Segoe UI", 15F),
-                        Tag = tipoPermiso + "|" + item.Modal + "|" + item.EsInforme,
+                        Tag = tipoPermiso + "|" + item.Modal + "|" + item.EsInforme + "|" + item.Parametro,
                         AccessibleName = item.Pantalla,
                         Enabled = ((item.AperturaCierre == (byte)AperturaCierre.Apertura && Globales.Turno != null) 
                                     || (item.AperturaCierre == (byte)AperturaCierre.Cierre && Globales.Turno == null) 
@@ -111,7 +111,7 @@ namespace Caja.Interfaces
                         ToolTipText = item.Descripcion,
                         Image = item.Imagen != null ? ImageHelper.GetImageFromBytes(item.Imagen) : null,
                         Font = new Font("Segoe UI", 13F),
-                        Tag = tipoPermiso + "|" + item.Modal + "|" + item.EsInforme,
+                        Tag = tipoPermiso + "|" + item.Modal + "|" + item.EsInforme + "|" + item.Parametro,
                         AccessibleName = item.Pantalla,
                         Enabled = ((item.AperturaCierre == (byte)AperturaCierre.Apertura && Globales.Turno != null)
                                     || (item.AperturaCierre == (byte)AperturaCierre.Cierre && Globales.Turno == null)
@@ -152,12 +152,15 @@ namespace Caja.Interfaces
 
             var modal = bool.Parse((menu.Tag as string).Split('|')[1]);
             var esInforme = bool.Parse((menu.Tag as string).Split('|')[2]);
+            var parametro = (menu.Tag as string).Split('|')[3];
 
             if (esInforme)
             {
                 Cursor = Cursors.WaitCursor;
 
-                var inf = (XtraReport)Activator.CreateInstance(Type.GetType("Caja.Informes." + menu.AccessibleName));
+                var inf = string.IsNullOrEmpty(parametro) 
+                    ? (XtraReport)Activator.CreateInstance(Type.GetType("Caja.Informes." + menu.AccessibleName))
+                    : (XtraReport)Activator.CreateInstance(Type.GetType("Caja.Informes." + menu.AccessibleName), parametro);
 
                 var printTool = new ReportPrintTool(inf);
                 //printTool.PreviewRibbonForm.Icon = this.Icon;
@@ -178,7 +181,9 @@ namespace Caja.Interfaces
             {
                 Cursor = Cursors.WaitCursor;
 
-                var frmX = Activator.CreateInstance(Type.GetType("Caja.Interfaces." + menu.AccessibleName));
+                var frmX = string.IsNullOrEmpty(parametro) 
+                ? Activator.CreateInstance(Type.GetType("Caja.Interfaces." + menu.AccessibleName))
+                : Activator.CreateInstance(Type.GetType("Caja.Interfaces." + menu.AccessibleName), parametro);
 
                 Cursor = Cursors.Default;
 

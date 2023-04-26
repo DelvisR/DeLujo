@@ -39,6 +39,7 @@
             this.colImagen = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.repositoryItemPictureEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemPictureEdit();
             this.colPantalla = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.colParametro = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.colEsInforme = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.colAperturaCierre = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.TurnoRepositoryItemLookUpEdit = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
@@ -184,6 +185,7 @@
             this.colOrden,
             this.colImagen,
             this.colPantalla,
+            this.colParametro,
             this.colEsInforme,
             this.colAperturaCierre,
             this.colNecesitaCaja,
@@ -191,17 +193,20 @@
             this.colEstadoRegistro});
             this.MenuTreeList.DataSource = this.menuItemBindingSource;
             this.MenuTreeList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.MenuTreeList.FixedLineWidth = 3;
+            this.MenuTreeList.HorzScrollStep = 4;
             this.MenuTreeList.KeyFieldName = "MenuItemId";
             this.MenuTreeList.Location = new System.Drawing.Point(0, 0);
+            this.MenuTreeList.Margin = new System.Windows.Forms.Padding(4);
+            this.MenuTreeList.MinWidth = 27;
             this.MenuTreeList.Name = "MenuTreeList";
-            this.MenuTreeList.OptionsBehavior.AllowQuickHideColumns = false;
-            this.MenuTreeList.OptionsBehavior.AutoFocusNewNode = true;
-            this.MenuTreeList.OptionsBehavior.AutoMoveRowFocus = true;
-            this.MenuTreeList.OptionsBehavior.DragNodes = true;
-            this.MenuTreeList.OptionsBehavior.EnterMovesNextColumn = true;
-            this.MenuTreeList.OptionsBehavior.ImmediateEditor = false;
+            this.MenuTreeList.OptionsBehavior.EditorShowMode = DevExpress.XtraTreeList.TreeListEditorShowMode.MouseDownFocused;
             this.MenuTreeList.OptionsBehavior.PopulateServiceColumns = true;
-            this.MenuTreeList.OptionsBehavior.UseTabKey = true;
+            this.MenuTreeList.OptionsCustomization.AllowQuickHideColumns = false;
+            this.MenuTreeList.OptionsDragAndDrop.DragNodesMode = DevExpress.XtraTreeList.DragNodesMode.Single;
+            this.MenuTreeList.OptionsNavigation.AutoFocusNewNode = true;
+            this.MenuTreeList.OptionsNavigation.AutoMoveRowFocus = true;
+            this.MenuTreeList.OptionsNavigation.EnterMovesNextColumn = true;
             this.MenuTreeList.OptionsView.EnableAppearanceEvenRow = true;
             this.MenuTreeList.OptionsView.EnableAppearanceOddRow = true;
             this.MenuTreeList.ParentFieldName = "PadreId";
@@ -213,9 +218,9 @@
             this.repositoryItemComboBox1,
             this.EstadoRrepositoryItemLookUpEdit,
             this.TurnoRepositoryItemLookUpEdit});
-            this.MenuTreeList.Size = new System.Drawing.Size(1047, 364);
+            this.MenuTreeList.Size = new System.Drawing.Size(1396, 448);
             this.MenuTreeList.TabIndex = 0;
-            this.MenuTreeList.AfterDragNode += this.MenuTreeList_AfterDragNode;
+            this.MenuTreeList.TreeLevelWidth = 24;
             this.MenuTreeList.PopupMenuShowing += new DevExpress.XtraTreeList.PopupMenuShowingEventHandler(this.MenuTreeList_PopupMenuShowing);
             this.MenuTreeList.CellValueChanged += new DevExpress.XtraTreeList.CellValueChangedEventHandler(this.MenuTreeList_CellValueChanged);
             this.MenuTreeList.NodesReloaded += new System.EventHandler(this.MenuTreeList_NodesReloaded);
@@ -227,10 +232,11 @@
             this.colNombreMenu.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colNombreMenu.ColumnEdit = this.repositoryItemTextEditLen20;
             this.colNombreMenu.FieldName = "NombreMenu";
+            this.colNombreMenu.MinWidth = 27;
             this.colNombreMenu.Name = "colNombreMenu";
             this.colNombreMenu.Visible = true;
             this.colNombreMenu.VisibleIndex = 0;
-            this.colNombreMenu.Width = 143;
+            this.colNombreMenu.Width = 116;
             // 
             // repositoryItemTextEditLen20
             // 
@@ -245,10 +251,11 @@
             this.colDescripcion.Caption = "Descripción";
             this.colDescripcion.ColumnEdit = this.repositoryItemTextEditLen100;
             this.colDescripcion.FieldName = "Descripcion";
+            this.colDescripcion.MinWidth = 27;
             this.colDescripcion.Name = "colDescripcion";
             this.colDescripcion.Visible = true;
             this.colDescripcion.VisibleIndex = 1;
-            this.colDescripcion.Width = 304;
+            this.colDescripcion.Width = 295;
             // 
             // repositoryItemTextEditLen100
             // 
@@ -262,11 +269,12 @@
             this.colOrden.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colOrden.ColumnEdit = this.repositoryItemSpinEditOrden;
             this.colOrden.FieldName = "Orden";
+            this.colOrden.MinWidth = 27;
             this.colOrden.Name = "colOrden";
             this.colOrden.OptionsColumn.FixedWidth = true;
             this.colOrden.Visible = true;
             this.colOrden.VisibleIndex = 2;
-            this.colOrden.Width = 97;
+            this.colOrden.Width = 129;
             // 
             // repositoryItemSpinEditOrden
             // 
@@ -296,10 +304,11 @@
             this.colImagen.Caption = "Imagen";
             this.colImagen.ColumnEdit = this.repositoryItemPictureEdit1;
             this.colImagen.FieldName = "Imagen";
+            this.colImagen.MinWidth = 27;
             this.colImagen.Name = "colImagen";
             this.colImagen.Visible = true;
             this.colImagen.VisibleIndex = 3;
-            this.colImagen.Width = 126;
+            this.colImagen.Width = 76;
             // 
             // repositoryItemPictureEdit1
             // 
@@ -311,19 +320,33 @@
             this.colPantalla.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colPantalla.ColumnEdit = this.repositoryItemTextEditLen20;
             this.colPantalla.FieldName = "Pantalla";
+            this.colPantalla.MinWidth = 27;
             this.colPantalla.Name = "colPantalla";
             this.colPantalla.Visible = true;
             this.colPantalla.VisibleIndex = 4;
-            this.colPantalla.Width = 136;
+            this.colPantalla.Width = 120;
+            // 
+            // colParametro
+            // 
+            this.colParametro.Caption = "Parámetro";
+            this.colParametro.ColumnEdit = this.repositoryItemTextEditLen100;
+            this.colParametro.FieldName = "Parametro";
+            this.colParametro.MinWidth = 27;
+            this.colParametro.Name = "colParametro";
+            this.colParametro.Visible = true;
+            this.colParametro.VisibleIndex = 5;
+            this.colParametro.Width = 129;
             // 
             // colEsInforme
             // 
             this.colEsInforme.Caption = "Es Informe";
             this.colEsInforme.FieldName = "EsInforme";
+            this.colEsInforme.MinWidth = 27;
             this.colEsInforme.Name = "colEsInforme";
             this.colEsInforme.ToolTip = "¿Se ejecuta de forma directa un informe?";
             this.colEsInforme.Visible = true;
-            this.colEsInforme.VisibleIndex = 5;
+            this.colEsInforme.VisibleIndex = 6;
+            this.colEsInforme.Width = 69;
             // 
             // colAperturaCierre
             // 
@@ -334,13 +357,14 @@
             this.colAperturaCierre.Caption = "Turno";
             this.colAperturaCierre.ColumnEdit = this.TurnoRepositoryItemLookUpEdit;
             this.colAperturaCierre.FieldName = "AperturaCierre";
+            this.colAperturaCierre.MinWidth = 27;
             this.colAperturaCierre.Name = "colAperturaCierre";
             this.colAperturaCierre.OptionsColumn.FixedWidth = true;
             this.colAperturaCierre.ToolTip = "La opción del menú se activa Siempre, Solo con Turno Abierto o solo con Turno Cer" +
     "rado";
             this.colAperturaCierre.Visible = true;
-            this.colAperturaCierre.VisibleIndex = 6;
-            this.colAperturaCierre.Width = 125;
+            this.colAperturaCierre.VisibleIndex = 7;
+            this.colAperturaCierre.Width = 118;
             // 
             // TurnoRepositoryItemLookUpEdit
             // 
@@ -351,12 +375,12 @@
             this.TurnoRepositoryItemLookUpEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.TurnoRepositoryItemLookUpEdit.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor")});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor", 27, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.TurnoRepositoryItemLookUpEdit.DataSource = this.AperturaCierreBindingSource;
             this.TurnoRepositoryItemLookUpEdit.DisplayMember = "Value";
             this.TurnoRepositoryItemLookUpEdit.DropDownRows = 3;
             this.TurnoRepositoryItemLookUpEdit.Name = "TurnoRepositoryItemLookUpEdit";
-            this.TurnoRepositoryItemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(100, 0);
+            this.TurnoRepositoryItemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(133, 0);
             this.TurnoRepositoryItemLookUpEdit.PopupSizeable = false;
             this.TurnoRepositoryItemLookUpEdit.ShowHeader = false;
             this.TurnoRepositoryItemLookUpEdit.ValueMember = "Key";
@@ -365,11 +389,12 @@
             // 
             this.colNecesitaCaja.Caption = "Caja";
             this.colNecesitaCaja.FieldName = "NecesitaCaja";
+            this.colNecesitaCaja.MinWidth = 27;
             this.colNecesitaCaja.Name = "colNecesitaCaja";
             this.colNecesitaCaja.ToolTip = "Necesita tener una No de Caja Activa";
             this.colNecesitaCaja.Visible = true;
-            this.colNecesitaCaja.VisibleIndex = 7;
-            this.colNecesitaCaja.Width = 53;
+            this.colNecesitaCaja.VisibleIndex = 8;
+            this.colNecesitaCaja.Width = 88;
             // 
             // colModal
             // 
@@ -379,12 +404,13 @@
             this.colModal.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colModal.Caption = "Modal";
             this.colModal.FieldName = "Modal";
+            this.colModal.MinWidth = 27;
             this.colModal.Name = "colModal";
             this.colModal.OptionsColumn.FixedWidth = true;
             this.colModal.ToolTip = "Marcar si se ejuta dicha pantalla de forma Modal";
             this.colModal.Visible = true;
-            this.colModal.VisibleIndex = 8;
-            this.colModal.Width = 55;
+            this.colModal.VisibleIndex = 9;
+            this.colModal.Width = 86;
             // 
             // colEstadoRegistro
             // 
@@ -395,11 +421,12 @@
             this.colEstadoRegistro.Caption = "Estado";
             this.colEstadoRegistro.ColumnEdit = this.EstadoRrepositoryItemLookUpEdit;
             this.colEstadoRegistro.FieldName = "EstadoRegistro";
+            this.colEstadoRegistro.MinWidth = 27;
             this.colEstadoRegistro.Name = "colEstadoRegistro";
             this.colEstadoRegistro.OptionsColumn.FixedWidth = true;
             this.colEstadoRegistro.Visible = true;
-            this.colEstadoRegistro.VisibleIndex = 9;
-            this.colEstadoRegistro.Width = 141;
+            this.colEstadoRegistro.VisibleIndex = 10;
+            this.colEstadoRegistro.Width = 140;
             // 
             // EstadoRrepositoryItemLookUpEdit
             // 
@@ -410,12 +437,12 @@
             this.EstadoRrepositoryItemLookUpEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.EstadoRrepositoryItemLookUpEdit.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor")});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor", 27, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.EstadoRrepositoryItemLookUpEdit.DataSource = this.EstadoBindingSource;
             this.EstadoRrepositoryItemLookUpEdit.DisplayMember = "Value";
             this.EstadoRrepositoryItemLookUpEdit.DropDownRows = 4;
             this.EstadoRrepositoryItemLookUpEdit.Name = "EstadoRrepositoryItemLookUpEdit";
-            this.EstadoRrepositoryItemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(100, 0);
+            this.EstadoRrepositoryItemLookUpEdit.PopupFormMinSize = new System.Drawing.Size(133, 0);
             this.EstadoRrepositoryItemLookUpEdit.PopupSizeable = false;
             this.EstadoRrepositoryItemLookUpEdit.ShowHeader = false;
             this.EstadoRrepositoryItemLookUpEdit.ValueMember = "Key";
@@ -469,10 +496,11 @@
             // 
             // Menu
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1047, 364);
+            this.ClientSize = new System.Drawing.Size(1396, 448);
             this.Controls.Add(this.MenuTreeList);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "Menu";
@@ -523,5 +551,6 @@
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit TurnoRepositoryItemLookUpEdit;
         private DevExpress.XtraTreeList.Columns.TreeListColumn colNecesitaCaja;
         private DevExpress.XtraTreeList.Columns.TreeListColumn colEsInforme;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn colParametro;
     }
 }
