@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Data.Linq;
 using System.Linq;
 using System.Linq.Dynamic;
-using System.Threading.Tasks;
 
 namespace CajaComun.Datos
 {
@@ -259,13 +258,13 @@ namespace CajaComun.Datos
                                                 && !md.Producto.NoInventariado)
                     if (md.ProductoDestino.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo) && dc.ProductoArea.Any(s => s.ProductoId == md.ProductoDestinoId && s.AreaId == md.Movimiento.RecibeId)) //Si es un producto conformado en dicha área
                         foreach (var componente in md.ProductoDestino.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo && !s.ProductoPrimario.NoInventariado).ObtenerComponentes(dc, md.Movimiento.AreaRecibe))
-                            method(dc, inventarios, productos, md.Movimiento.RecibeId, componente.Key.ProductoId, componente.Value * md.CantidadProducto
-                                , (byte)TipoOperacion.Entrada, false, 0);
+                            method(dc, inventarios, productos, md.Movimiento.RecibeId, componente.Key.ProductoId, componente.Value * (md.Movimiento.TipoMovimientoId == -1 ? md.CantidadProductoDestino : md.CantidadProducto)
+                                , (byte)TipoOperacion.Entrada, md.Movimiento.TipoMovimientoId == -1, 0);
                     else
-                        method(dc, inventarios, productos, md.Movimiento.RecibeId, md.ProductoDestinoId, md.CantidadProducto
-                                , (byte)TipoOperacion.Entrada, false
-                                , md.Movimiento.TipoMovimientoId == -1 ? md.ProductoDestino.PrecioCosto : md.PrecioCosto); //Si es conversión uso Costo del producto destino, 
-                                                                                                                           //sino el costo del movimiento.
+                        method(dc, inventarios, productos, md.Movimiento.RecibeId, md.ProductoDestinoId, md.Movimiento.TipoMovimientoId == -1 ? md.CantidadProductoDestino : md.CantidadProducto
+                                , (byte)TipoOperacion.Entrada, md.Movimiento.TipoMovimientoId == -1
+                                , md.Movimiento.TipoMovimientoId == -1 ? md.PrecioCosto : md.ProductoDestino.PrecioCosto); //Si es conversión uso cantidades y Costo del producto destino, 
+                                                                                                                           //sino el del movimiento.
             }
         }
 

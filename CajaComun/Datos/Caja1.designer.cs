@@ -7663,7 +7663,11 @@ namespace CajaComun.Datos
 		
 		private decimal _CantidadProducto;
 		
+		private decimal _CantidadProductoDestino;
+		
 		private decimal _CantidadInventario;
+		
+		private decimal _CantidadInventarioDestino;
 		
 		private decimal _CantidadEmpaque;
 		
@@ -7713,8 +7717,12 @@ namespace CajaComun.Datos
     partial void OnPrecioChanged();
     partial void OnCantidadProductoChanging(decimal value);
     partial void OnCantidadProductoChanged();
+    partial void OnCantidadProductoDestinoChanging(decimal value);
+    partial void OnCantidadProductoDestinoChanged();
     partial void OnCantidadInventarioChanging(decimal value);
     partial void OnCantidadInventarioChanged();
+    partial void OnCantidadInventarioDestinoChanging(decimal value);
+    partial void OnCantidadInventarioDestinoChanged();
     partial void OnCantidadEmpaqueChanging(decimal value);
     partial void OnCantidadEmpaqueChanged();
     partial void OnEstadoRegistroChanging(byte value);
@@ -7961,6 +7969,26 @@ namespace CajaComun.Datos
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CantidadProductoDestino", DbType="Decimal(15,5) NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public decimal CantidadProductoDestino
+		{
+			get
+			{
+				return this._CantidadProductoDestino;
+			}
+			set
+			{
+				if ((this._CantidadProductoDestino != value))
+				{
+					this.OnCantidadProductoDestinoChanging(value);
+					this.SendPropertyChanging();
+					this._CantidadProductoDestino = value;
+					this.SendPropertyChanged("CantidadProductoDestino");
+					this.OnCantidadProductoDestinoChanged();
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CantidadInventario", DbType="Decimal(15,5) NOT NULL", UpdateCheck=UpdateCheck.Never)]
 		public decimal CantidadInventario
 		{
@@ -7977,6 +8005,26 @@ namespace CajaComun.Datos
 					this._CantidadInventario = value;
 					this.SendPropertyChanged("CantidadInventario");
 					this.OnCantidadInventarioChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CantidadInventarioDestino", DbType="Decimal(15,5) NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public decimal CantidadInventarioDestino
+		{
+			get
+			{
+				return this._CantidadInventarioDestino;
+			}
+			set
+			{
+				if ((this._CantidadInventarioDestino != value))
+				{
+					this.OnCantidadInventarioDestinoChanging(value);
+					this.SendPropertyChanging();
+					this._CantidadInventarioDestino = value;
+					this.SendPropertyChanged("CantidadInventarioDestino");
+					this.OnCantidadInventarioDestinoChanged();
 				}
 			}
 		}

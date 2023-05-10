@@ -32,7 +32,11 @@ namespace Caja.Interfaces
         private void InitializeComponent()
             {
             this.components = new System.ComponentModel.Container();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions1 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
             DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject1 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject2 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject3 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject4 = new DevExpress.Utils.SerializableAppearanceObject();
             DevExpress.XtraGrid.GridLevelNode gridLevelNode1 = new DevExpress.XtraGrid.GridLevelNode();
             this.DetallegridView = new DevExpress.XtraGrid.Views.BandedGrid.AdvBandedGridView();
             this.gridBand1 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
@@ -58,6 +62,7 @@ namespace Caja.Interfaces
             this.gridBand2 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colCantidad = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.Decimal15_5RepositoryItemCalcEdit = new DevExpress.XtraEditors.Repository.RepositoryItemCalcEdit();
+            this.colCantidadDestino = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.gridBand6 = new DevExpress.XtraGrid.Views.BandedGrid.GridBand();
             this.colImporteCosto = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
             this.colArea = new DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn();
@@ -73,6 +78,7 @@ namespace Caja.Interfaces
             this.movimientoBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.MovGridView = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colNoMovimiento = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.Len50RepositoryItemTextEdit = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.colMovimiento = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colDocumento = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colEnvia = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -83,15 +89,14 @@ namespace Caja.Interfaces
             this.colNota = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colTurnoId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colMovimientoId = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.colEstadoRegistro = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.EstadoItemLookUpEdit = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
-            this.EnumeradoEstadobindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.colFechaCreado = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colCaja = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colTotal = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colEstadoRegistro = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.EnumeradoEstadobindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.roundRectShapeForm = new Telerik.WinControls.RoundRectShape(this.components);
             this.radPanel4 = new Telerik.WinControls.UI.RadPanel();
             this.ConfirmarButton = new Telerik.WinControls.UI.RadButton();
-            this.Len50RepositoryItemTextEdit = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             ((System.ComponentModel.ISupportInitialize)(this.DetallegridView)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ProductoItemSearchLookUpEdit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.productoBindingSource)).BeginInit();
@@ -101,14 +106,13 @@ namespace Caja.Interfaces
             ((System.ComponentModel.ISupportInitialize)(this.MovimientoGridControl)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.movimientoBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.MovGridView)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Len50RepositoryItemTextEdit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnviaRecibeRepositoryItemLookUpEdit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.areaBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.EstadoItemLookUpEdit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoEstadobindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radPanel4)).BeginInit();
             this.radPanel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ConfirmarButton)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Len50RepositoryItemTextEdit)).BeginInit();
             this.SuspendLayout();
             // 
             // DetallegridView
@@ -267,6 +271,7 @@ namespace Caja.Interfaces
             this.colPrecioCosto,
             this.colPrecioCostoDestino,
             this.colCantidad,
+            this.colCantidadDestino,
             this.colImporteCosto,
             this.colImporteCostoDestino,
             this.colArea,
@@ -275,6 +280,7 @@ namespace Caja.Interfaces
             this.colBorrar,
             this.colCosto,
             this.colCostoAnterior});
+            this.DetallegridView.DetailHeight = 431;
             this.DetallegridView.GridControl = this.MovimientoGridControl;
             this.DetallegridView.Name = "DetallegridView";
             this.DetallegridView.NewItemRowText = "Agregar Producto";
@@ -303,17 +309,18 @@ namespace Caja.Interfaces
             // 
             // gridBand1
             // 
-            this.gridBand1.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.gridBand1.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
             this.gridBand1.AppearanceHeader.Options.UseFont = true;
             this.gridBand1.Caption = "Producto Orígen/Destino";
             this.gridBand1.Columns.Add(this.colProducto);
             this.gridBand1.Columns.Add(this.colProductoDestino);
+            this.gridBand1.MinWidth = 13;
             this.gridBand1.Name = "gridBand1";
             this.gridBand1.OptionsBand.FixedWidth = true;
             this.gridBand1.OptionsBand.ShowInCustomizationForm = false;
             this.gridBand1.ToolTip = "Producto que se envía/recibe";
             this.gridBand1.VisibleIndex = 0;
-            this.gridBand1.Width = 187;
+            this.gridBand1.Width = 249;
             // 
             // colProducto
             // 
@@ -322,9 +329,10 @@ namespace Caja.Interfaces
             this.colProducto.Caption = "Orígen";
             this.colProducto.ColumnEdit = this.ProductoItemSearchLookUpEdit;
             this.colProducto.FieldName = "ProductoId";
+            this.colProducto.MinWidth = 27;
             this.colProducto.Name = "colProducto";
             this.colProducto.Visible = true;
-            this.colProducto.Width = 187;
+            this.colProducto.Width = 249;
             // 
             // ProductoItemSearchLookUpEdit
             // 
@@ -337,9 +345,9 @@ namespace Caja.Interfaces
             this.ProductoItemSearchLookUpEdit.DisplayMember = "Codigo";
             this.ProductoItemSearchLookUpEdit.Name = "ProductoItemSearchLookUpEdit";
             this.ProductoItemSearchLookUpEdit.NullText = "";
+            this.ProductoItemSearchLookUpEdit.PopupView = this.Producto;
             this.ProductoItemSearchLookUpEdit.ShowFooter = false;
             this.ProductoItemSearchLookUpEdit.ValueMember = "ProductoId";
-            this.ProductoItemSearchLookUpEdit.View = this.Producto;
             this.ProductoItemSearchLookUpEdit.EditValueChanged += new System.EventHandler(this.ProductoItemSearchLookUpEdit_EditValueChanged);
             // 
             // productoBindingSource
@@ -364,6 +372,7 @@ namespace Caja.Interfaces
             this.colUnidadMedida,
             this.colPrecioCosto2,
             this.colPrecioVenta1});
+            this.Producto.DetailHeight = 431;
             this.Producto.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
             this.Producto.Name = "Producto";
             this.Producto.OptionsBehavior.AutoUpdateTotalSummary = false;
@@ -376,16 +385,20 @@ namespace Caja.Interfaces
             // colCodigo1
             // 
             this.colCodigo1.FieldName = "Codigo";
+            this.colCodigo1.MinWidth = 27;
             this.colCodigo1.Name = "colCodigo1";
             this.colCodigo1.Visible = true;
             this.colCodigo1.VisibleIndex = 0;
+            this.colCodigo1.Width = 100;
             // 
             // colNombre1
             // 
             this.colNombre1.FieldName = "Nombre";
+            this.colNombre1.MinWidth = 27;
             this.colNombre1.Name = "colNombre1";
             this.colNombre1.Visible = true;
             this.colNombre1.VisibleIndex = 1;
+            this.colNombre1.Width = 100;
             // 
             // colUnidadMedida
             // 
@@ -395,23 +408,29 @@ namespace Caja.Interfaces
             this.colUnidadMedida.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colUnidadMedida.Caption = "U/M";
             this.colUnidadMedida.FieldName = "UnidadMedida.Abreviatura";
+            this.colUnidadMedida.MinWidth = 27;
             this.colUnidadMedida.Name = "colUnidadMedida";
             this.colUnidadMedida.Visible = true;
             this.colUnidadMedida.VisibleIndex = 2;
+            this.colUnidadMedida.Width = 100;
             // 
             // colPrecioCosto2
             // 
             this.colPrecioCosto2.FieldName = "PrecioCosto";
+            this.colPrecioCosto2.MinWidth = 27;
             this.colPrecioCosto2.Name = "colPrecioCosto2";
             this.colPrecioCosto2.Visible = true;
             this.colPrecioCosto2.VisibleIndex = 3;
+            this.colPrecioCosto2.Width = 100;
             // 
             // colPrecioVenta1
             // 
             this.colPrecioVenta1.FieldName = "PrecioVenta";
+            this.colPrecioVenta1.MinWidth = 27;
             this.colPrecioVenta1.Name = "colPrecioVenta1";
             this.colPrecioVenta1.Visible = true;
             this.colPrecioVenta1.VisibleIndex = 4;
+            this.colPrecioVenta1.Width = 100;
             // 
             // colProductoDestino
             // 
@@ -420,38 +439,44 @@ namespace Caja.Interfaces
             this.colProductoDestino.Caption = "Destino";
             this.colProductoDestino.ColumnEdit = this.ProductoItemSearchLookUpEdit;
             this.colProductoDestino.FieldName = "ProductoDestinoId";
+            this.colProductoDestino.MinWidth = 27;
             this.colProductoDestino.Name = "colProductoDestino";
             this.colProductoDestino.RowIndex = 1;
             this.colProductoDestino.Visible = true;
-            this.colProductoDestino.Width = 187;
+            this.colProductoDestino.Width = 249;
             // 
             // gridBand3
             // 
+            this.gridBand3.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
+            this.gridBand3.AppearanceHeader.Options.UseFont = true;
             this.gridBand3.Caption = "Descripción";
             this.gridBand3.Columns.Add(this.colDescripicion);
             this.gridBand3.Columns.Add(this.colDescripcionDestino);
+            this.gridBand3.MinWidth = 13;
             this.gridBand3.Name = "gridBand3";
             this.gridBand3.OptionsBand.ShowInCustomizationForm = false;
             this.gridBand3.ToolTip = "Nombre del Producto";
             this.gridBand3.VisibleIndex = 1;
-            this.gridBand3.Width = 605;
+            this.gridBand3.Width = 807;
             // 
             // colDescripicion
             // 
             this.colDescripicion.Caption = "Descripción";
             this.colDescripicion.FieldName = "Producto.Nombre";
+            this.colDescripicion.MinWidth = 27;
             this.colDescripicion.Name = "colDescripicion";
             this.colDescripicion.OptionsColumn.AllowEdit = false;
             this.colDescripicion.OptionsColumn.AllowFocus = false;
             this.colDescripicion.OptionsColumn.ReadOnly = true;
             this.colDescripicion.OptionsColumn.TabStop = false;
             this.colDescripicion.Visible = true;
-            this.colDescripicion.Width = 605;
+            this.colDescripicion.Width = 807;
             // 
             // colDescripcionDestino
             // 
             this.colDescripcionDestino.Caption = "Descripción Destino";
             this.colDescripcionDestino.FieldName = "ProductoDestino.Nombre";
+            this.colDescripcionDestino.MinWidth = 27;
             this.colDescripcionDestino.Name = "colDescripcionDestino";
             this.colDescripcionDestino.OptionsColumn.AllowEdit = false;
             this.colDescripcionDestino.OptionsColumn.AllowFocus = false;
@@ -459,20 +484,23 @@ namespace Caja.Interfaces
             this.colDescripcionDestino.OptionsColumn.TabStop = false;
             this.colDescripcionDestino.RowIndex = 1;
             this.colDescripcionDestino.Visible = true;
-            this.colDescripcionDestino.Width = 605;
+            this.colDescripcionDestino.Width = 807;
             // 
             // gridBand4
             // 
+            this.gridBand4.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
+            this.gridBand4.AppearanceHeader.Options.UseFont = true;
             this.gridBand4.AppearanceHeader.Options.UseTextOptions = true;
             this.gridBand4.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.gridBand4.Caption = "U/M";
             this.gridBand4.Columns.Add(this.colUM);
             this.gridBand4.Columns.Add(this.colUMDestino);
+            this.gridBand4.MinWidth = 13;
             this.gridBand4.Name = "gridBand4";
             this.gridBand4.OptionsBand.ShowInCustomizationForm = false;
             this.gridBand4.ToolTip = "Unidad de Medida";
             this.gridBand4.VisibleIndex = 2;
-            this.gridBand4.Width = 64;
+            this.gridBand4.Width = 85;
             // 
             // colUM
             // 
@@ -482,13 +510,14 @@ namespace Caja.Interfaces
             this.colUM.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colUM.Caption = "U/M";
             this.colUM.FieldName = "Producto.UnidadMedida.Abreviatura";
+            this.colUM.MinWidth = 27;
             this.colUM.Name = "colUM";
             this.colUM.OptionsColumn.AllowEdit = false;
             this.colUM.OptionsColumn.AllowFocus = false;
             this.colUM.OptionsColumn.ReadOnly = true;
             this.colUM.OptionsColumn.TabStop = false;
             this.colUM.Visible = true;
-            this.colUM.Width = 64;
+            this.colUM.Width = 85;
             // 
             // colUMDestino
             // 
@@ -498,6 +527,7 @@ namespace Caja.Interfaces
             this.colUMDestino.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colUMDestino.Caption = "U/M Destino";
             this.colUMDestino.FieldName = "ProductoDestino.UnidadMedida.Abreviatura";
+            this.colUMDestino.MinWidth = 27;
             this.colUMDestino.Name = "colUMDestino";
             this.colUMDestino.OptionsColumn.AllowEdit = false;
             this.colUMDestino.OptionsColumn.AllowFocus = false;
@@ -505,21 +535,24 @@ namespace Caja.Interfaces
             this.colUMDestino.OptionsColumn.TabStop = false;
             this.colUMDestino.RowIndex = 1;
             this.colUMDestino.Visible = true;
-            this.colUMDestino.Width = 64;
+            this.colUMDestino.Width = 85;
             // 
             // gridBand5
             // 
+            this.gridBand5.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
+            this.gridBand5.AppearanceHeader.Options.UseFont = true;
             this.gridBand5.AppearanceHeader.Options.UseTextOptions = true;
             this.gridBand5.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
             this.gridBand5.Caption = "Costo";
             this.gridBand5.Columns.Add(this.colPrecioCosto);
             this.gridBand5.Columns.Add(this.colPrecioCostoDestino);
+            this.gridBand5.MinWidth = 13;
             this.gridBand5.Name = "gridBand5";
             this.gridBand5.OptionsBand.FixedWidth = true;
             this.gridBand5.OptionsBand.ShowInCustomizationForm = false;
             this.gridBand5.ToolTip = "Precio de Costo";
             this.gridBand5.VisibleIndex = 3;
-            this.gridBand5.Width = 116;
+            this.gridBand5.Width = 155;
             // 
             // colPrecioCosto
             // 
@@ -529,13 +562,14 @@ namespace Caja.Interfaces
             this.colPrecioCosto.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
             this.colPrecioCosto.Caption = "Costo";
             this.colPrecioCosto.FieldName = "Producto.PrecioCosto";
+            this.colPrecioCosto.MinWidth = 27;
             this.colPrecioCosto.Name = "colPrecioCosto";
             this.colPrecioCosto.OptionsColumn.AllowEdit = false;
             this.colPrecioCosto.OptionsColumn.AllowFocus = false;
             this.colPrecioCosto.OptionsColumn.ReadOnly = true;
             this.colPrecioCosto.OptionsColumn.TabStop = false;
             this.colPrecioCosto.Visible = true;
-            this.colPrecioCosto.Width = 116;
+            this.colPrecioCosto.Width = 155;
             // 
             // colPrecioCostoDestino
             // 
@@ -543,6 +577,7 @@ namespace Caja.Interfaces
             this.colPrecioCostoDestino.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
             this.colPrecioCostoDestino.Caption = "Costo Destino";
             this.colPrecioCostoDestino.FieldName = "ProductoDestino.PrecioCosto";
+            this.colPrecioCostoDestino.MinWidth = 27;
             this.colPrecioCostoDestino.Name = "colPrecioCostoDestino";
             this.colPrecioCostoDestino.OptionsColumn.AllowEdit = false;
             this.colPrecioCostoDestino.OptionsColumn.AllowFocus = false;
@@ -550,20 +585,24 @@ namespace Caja.Interfaces
             this.colPrecioCostoDestino.OptionsColumn.TabStop = false;
             this.colPrecioCostoDestino.RowIndex = 1;
             this.colPrecioCostoDestino.Visible = true;
-            this.colPrecioCostoDestino.Width = 116;
+            this.colPrecioCostoDestino.Width = 155;
             // 
             // gridBand2
             // 
+            this.gridBand2.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
+            this.gridBand2.AppearanceHeader.Options.UseFont = true;
             this.gridBand2.AppearanceHeader.Options.UseTextOptions = true;
             this.gridBand2.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
             this.gridBand2.Caption = "Cantidad";
             this.gridBand2.Columns.Add(this.colCantidad);
+            this.gridBand2.Columns.Add(this.colCantidadDestino);
+            this.gridBand2.MinWidth = 13;
             this.gridBand2.Name = "gridBand2";
             this.gridBand2.OptionsBand.FixedWidth = true;
             this.gridBand2.OptionsBand.ShowInCustomizationForm = false;
             this.gridBand2.ToolTip = "Cantidad a mover";
             this.gridBand2.VisibleIndex = 4;
-            this.gridBand2.Width = 118;
+            this.gridBand2.Width = 157;
             // 
             // colCantidad
             // 
@@ -571,16 +610,16 @@ namespace Caja.Interfaces
             this.colCantidad.AppearanceHeader.Options.UseFont = true;
             this.colCantidad.AppearanceHeader.Options.UseTextOptions = true;
             this.colCantidad.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
-            this.colCantidad.AutoFillDown = true;
             this.colCantidad.Caption = "Cantidad";
             this.colCantidad.ColumnEdit = this.Decimal15_5RepositoryItemCalcEdit;
             this.colCantidad.DisplayFormat.FormatString = "n5";
             this.colCantidad.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colCantidad.FieldName = "CantidadProducto";
+            this.colCantidad.MinWidth = 27;
             this.colCantidad.Name = "colCantidad";
             this.colCantidad.ToolTip = "Cantidad del producto a mover";
             this.colCantidad.Visible = true;
-            this.colCantidad.Width = 118;
+            this.colCantidad.Width = 157;
             // 
             // Decimal15_5RepositoryItemCalcEdit
             // 
@@ -592,21 +631,40 @@ namespace Caja.Interfaces
             this.Decimal15_5RepositoryItemCalcEdit.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.RegEx;
             this.Decimal15_5RepositoryItemCalcEdit.Mask.ShowPlaceHolders = false;
             this.Decimal15_5RepositoryItemCalcEdit.Name = "Decimal15_5RepositoryItemCalcEdit";
+            this.Decimal15_5RepositoryItemCalcEdit.EditValueChanged += new System.EventHandler(this.Decimal15_5RepositoryItemCalcEdit_EditValueChanged);
+            // 
+            // colCantidadDestino
+            // 
+            this.colCantidadDestino.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.colCantidadDestino.AppearanceHeader.Options.UseFont = true;
+            this.colCantidadDestino.Caption = "Cantidad Destino";
+            this.colCantidadDestino.ColumnEdit = this.Decimal15_5RepositoryItemCalcEdit;
+            this.colCantidadDestino.DisplayFormat.FormatString = "n5";
+            this.colCantidadDestino.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.colCantidadDestino.FieldName = "CantidadProductoDestino";
+            this.colCantidadDestino.MinWidth = 27;
+            this.colCantidadDestino.Name = "colCantidadDestino";
+            this.colCantidadDestino.RowIndex = 1;
+            this.colCantidadDestino.Visible = true;
+            this.colCantidadDestino.Width = 157;
             // 
             // gridBand6
             // 
+            this.gridBand6.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
+            this.gridBand6.AppearanceHeader.Options.UseFont = true;
             this.gridBand6.AppearanceHeader.Options.UseTextOptions = true;
             this.gridBand6.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
             this.gridBand6.Caption = "Importe";
             this.gridBand6.Columns.Add(this.colImporteCosto);
             this.gridBand6.Columns.Add(this.colArea);
             this.gridBand6.Columns.Add(this.colImporteCostoDestino);
+            this.gridBand6.MinWidth = 13;
             this.gridBand6.Name = "gridBand6";
             this.gridBand6.OptionsBand.FixedWidth = true;
             this.gridBand6.OptionsBand.ShowInCustomizationForm = false;
             this.gridBand6.ToolTip = "Importe al Costo";
             this.gridBand6.VisibleIndex = 5;
-            this.gridBand6.Width = 134;
+            this.gridBand6.Width = 179;
             // 
             // colImporteCosto
             // 
@@ -616,6 +674,7 @@ namespace Caja.Interfaces
             this.colImporteCosto.DisplayFormat.FormatString = "#,###,###,##0.00000;-#,###,###,##0.00000;0.00000";
             this.colImporteCosto.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colImporteCosto.FieldName = "colImporteCosto";
+            this.colImporteCosto.MinWidth = 27;
             this.colImporteCosto.Name = "colImporteCosto";
             this.colImporteCosto.OptionsColumn.AllowEdit = false;
             this.colImporteCosto.OptionsColumn.AllowFocus = false;
@@ -625,14 +684,16 @@ namespace Caja.Interfaces
             this.colImporteCosto.UnboundExpression = "[CantidadProducto] * [Producto].[PrecioCosto]";
             this.colImporteCosto.UnboundType = DevExpress.Data.UnboundColumnType.Decimal;
             this.colImporteCosto.Visible = true;
-            this.colImporteCosto.Width = 134;
+            this.colImporteCosto.Width = 179;
             // 
             // colArea
             // 
             this.colArea.Caption = "Area";
             this.colArea.FieldName = "AreaId";
+            this.colArea.MinWidth = 27;
             this.colArea.Name = "colArea";
             this.colArea.OptionsColumn.AllowShowHide = false;
+            this.colArea.Width = 100;
             // 
             // colImporteCostoDestino
             // 
@@ -642,6 +703,7 @@ namespace Caja.Interfaces
             this.colImporteCostoDestino.DisplayFormat.FormatString = "#,###,###,##0.00000;-#,###,###,##0.00000;0.00000";
             this.colImporteCostoDestino.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.colImporteCostoDestino.FieldName = "colImporteCostoDestino";
+            this.colImporteCostoDestino.MinWidth = 27;
             this.colImporteCostoDestino.Name = "colImporteCostoDestino";
             this.colImporteCostoDestino.OptionsColumn.AllowEdit = false;
             this.colImporteCostoDestino.OptionsColumn.AllowFocus = false;
@@ -652,24 +714,26 @@ namespace Caja.Interfaces
             this.colImporteCostoDestino.UnboundExpression = "[CantidadProducto] * [ProductoDestino].[PrecioCosto]";
             this.colImporteCostoDestino.UnboundType = DevExpress.Data.UnboundColumnType.Decimal;
             this.colImporteCostoDestino.Visible = true;
-            this.colImporteCostoDestino.Width = 134;
+            this.colImporteCostoDestino.Width = 179;
             // 
             // gridBand7
             // 
             this.gridBand7.Caption = " ";
             this.gridBand7.Columns.Add(this.colBorrar);
+            this.gridBand7.MinWidth = 13;
             this.gridBand7.Name = "gridBand7";
             this.gridBand7.OptionsBand.AllowSize = false;
             this.gridBand7.OptionsBand.FixedWidth = true;
             this.gridBand7.OptionsBand.ShowInCustomizationForm = false;
             this.gridBand7.VisibleIndex = 6;
-            this.gridBand7.Width = 30;
+            this.gridBand7.Width = 40;
             // 
             // colBorrar
             // 
             this.colBorrar.AutoFillDown = true;
             this.colBorrar.Caption = " ";
             this.colBorrar.ColumnEdit = this.BorrarRepositoryItemButtonEdit;
+            this.colBorrar.MinWidth = 27;
             this.colBorrar.Name = "colBorrar";
             this.colBorrar.OptionsColumn.AllowGroup = DevExpress.Utils.DefaultBoolean.True;
             this.colBorrar.OptionsColumn.AllowMove = false;
@@ -684,12 +748,13 @@ namespace Caja.Interfaces
             this.colBorrar.OptionsFilter.AllowAutoFilter = false;
             this.colBorrar.OptionsFilter.AllowFilter = false;
             this.colBorrar.Visible = true;
-            this.colBorrar.Width = 30;
+            this.colBorrar.Width = 40;
             // 
             // BorrarRepositoryItemButtonEdit
             // 
+            editorButtonImageOptions1.Image = global::Caja.Properties.Resources.Borrar16x16;
             this.BorrarRepositoryItemButtonEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, DevExpress.XtraEditors.ImageLocation.MiddleCenter, global::Caja.Properties.Resources.Borrar16x16, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject1, "Borrar Renglón", null, null, true)});
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, editorButtonImageOptions1, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject1, serializableAppearanceObject2, serializableAppearanceObject3, serializableAppearanceObject4, "Borrar Renglón", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
             this.BorrarRepositoryItemButtonEdit.Name = "BorrarRepositoryItemButtonEdit";
             this.BorrarRepositoryItemButtonEdit.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             this.BorrarRepositoryItemButtonEdit.Click += new System.EventHandler(this.BorrarRepositoryItemButtonEdit_Click);
@@ -698,25 +763,32 @@ namespace Caja.Interfaces
             // 
             this.colAreaSolicitud.Caption = "AreaSolicitud";
             this.colAreaSolicitud.FieldName = "AreaSolicitudId";
+            this.colAreaSolicitud.MinWidth = 27;
             this.colAreaSolicitud.Name = "colAreaSolicitud";
             this.colAreaSolicitud.OptionsColumn.AllowShowHide = false;
+            this.colAreaSolicitud.Width = 100;
             // 
             // colFechaCreado1
             // 
             this.colFechaCreado1.FieldName = "FechaCreado";
+            this.colFechaCreado1.MinWidth = 27;
             this.colFechaCreado1.Name = "colFechaCreado1";
             this.colFechaCreado1.OptionsColumn.AllowShowHide = false;
-            this.colFechaCreado1.Width = 150;
+            this.colFechaCreado1.Width = 200;
             // 
             // colCosto
             // 
             this.colCosto.FieldName = "PrecioCosto";
+            this.colCosto.MinWidth = 27;
             this.colCosto.Name = "colCosto";
+            this.colCosto.Width = 100;
             // 
             // colCostoAnterior
             // 
             this.colCostoAnterior.FieldName = "PrecioCostoAnterior";
+            this.colCostoAnterior.MinWidth = 27;
             this.colCostoAnterior.Name = "colCostoAnterior";
+            this.colCostoAnterior.Width = 100;
             // 
             // MovimientoGridControl
             // 
@@ -726,24 +798,25 @@ namespace Caja.Interfaces
             this.MovimientoGridControl.Cursor = System.Windows.Forms.Cursors.Default;
             this.MovimientoGridControl.DataSource = this.movimientoBindingSource;
             this.MovimientoGridControl.DContext = null;
+            this.MovimientoGridControl.EmbeddedNavigator.Margin = new System.Windows.Forms.Padding(4);
             gridLevelNode1.LevelTemplate = this.DetallegridView;
             gridLevelNode1.RelationName = "MovimientoDetalle";
             this.MovimientoGridControl.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
             gridLevelNode1});
-            this.MovimientoGridControl.Location = new System.Drawing.Point(0, 45);
+            this.MovimientoGridControl.Location = new System.Drawing.Point(0, 63);
             this.MovimientoGridControl.MainView = this.MovGridView;
+            this.MovimientoGridControl.Margin = new System.Windows.Forms.Padding(4);
             this.MovimientoGridControl.MostrarBotonEliminarEnViews = "MovGridView,DetallegridView";
             this.MovimientoGridControl.MostrarBotonImprimirEnViews = "MovGridView";
             this.MovimientoGridControl.Name = "MovimientoGridControl";
             this.MovimientoGridControl.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
-            this.EstadoItemLookUpEdit,
             this.ProductoItemSearchLookUpEdit,
             this.Decimal15_5RepositoryItemCalcEdit,
             this.EnviaRecibeRepositoryItemLookUpEdit,
             this.BorrarRepositoryItemButtonEdit,
             this.Len50RepositoryItemTextEdit});
             this.MovimientoGridControl.ShowOnlyPredefinedDetails = true;
-            this.MovimientoGridControl.Size = new System.Drawing.Size(1189, 431);
+            this.MovimientoGridControl.Size = new System.Drawing.Size(1196, 520);
             this.MovimientoGridControl.TabIndex = 3;
             this.MovimientoGridControl.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.MovGridView,
@@ -883,9 +956,11 @@ namespace Caja.Interfaces
             this.colNota,
             this.colTurnoId,
             this.colMovimientoId,
-            this.colEstadoRegistro,
             this.colFechaCreado,
-            this.colCaja});
+            this.colCaja,
+            this.colTotal,
+            this.colEstadoRegistro});
+            this.MovGridView.DetailHeight = 431;
             this.MovGridView.GridControl = this.MovimientoGridControl;
             this.MovGridView.Name = "MovGridView";
             this.MovGridView.NewItemRowText = "Agregar Movimiento";
@@ -900,7 +975,7 @@ namespace Caja.Interfaces
             this.MovGridView.OptionsMenu.EnableFooterMenu = false;
             this.MovGridView.OptionsMenu.EnableGroupPanelMenu = false;
             this.MovGridView.OptionsNavigation.EnterMoveNextColumn = true;
-            this.MovGridView.OptionsSelection.CheckBoxSelectorColumnWidth = 45;
+            this.MovGridView.OptionsSelection.CheckBoxSelectorColumnWidth = 60;
             this.MovGridView.OptionsSelection.InvertSelection = true;
             this.MovGridView.OptionsSelection.MultiSelectMode = DevExpress.XtraGrid.Views.Grid.GridMultiSelectMode.CheckBoxRowSelect;
             this.MovGridView.OptionsSelection.ResetSelectionClickOutsideCheckboxSelector = true;
@@ -924,9 +999,12 @@ namespace Caja.Interfaces
             // 
             // colNoMovimiento
             // 
+            this.colNoMovimiento.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
+            this.colNoMovimiento.AppearanceHeader.Options.UseFont = true;
             this.colNoMovimiento.Caption = "No. Movimiento";
             this.colNoMovimiento.ColumnEdit = this.Len50RepositoryItemTextEdit;
             this.colNoMovimiento.FieldName = "NoMovimiento";
+            this.colNoMovimiento.MinWidth = 27;
             this.colNoMovimiento.Name = "colNoMovimiento";
             this.colNoMovimiento.OptionsColumn.AllowEdit = false;
             this.colNoMovimiento.OptionsColumn.AllowFocus = false;
@@ -934,37 +1012,50 @@ namespace Caja.Interfaces
             this.colNoMovimiento.ToolTip = "Número del Movimiento";
             this.colNoMovimiento.Visible = true;
             this.colNoMovimiento.VisibleIndex = 0;
-            this.colNoMovimiento.Width = 134;
+            this.colNoMovimiento.Width = 179;
+            // 
+            // Len50RepositoryItemTextEdit
+            // 
+            this.Len50RepositoryItemTextEdit.AutoHeight = false;
+            this.Len50RepositoryItemTextEdit.MaxLength = 50;
+            this.Len50RepositoryItemTextEdit.Name = "Len50RepositoryItemTextEdit";
             // 
             // colMovimiento
             // 
             this.colMovimiento.Caption = "Movimiento";
             this.colMovimiento.FieldName = "TipoMovimientoId";
+            this.colMovimiento.MinWidth = 27;
             this.colMovimiento.Name = "colMovimiento";
             this.colMovimiento.ToolTip = "Tipo de Movimiento a realizar";
-            this.colMovimiento.Width = 143;
+            this.colMovimiento.Width = 191;
             // 
             // colDocumento
             // 
+            this.colDocumento.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
+            this.colDocumento.AppearanceHeader.Options.UseFont = true;
             this.colDocumento.Caption = "Documento";
             this.colDocumento.ColumnEdit = this.Len50RepositoryItemTextEdit;
             this.colDocumento.FieldName = "Documento";
+            this.colDocumento.MinWidth = 27;
             this.colDocumento.Name = "colDocumento";
             this.colDocumento.Visible = true;
             this.colDocumento.VisibleIndex = 1;
-            this.colDocumento.Width = 130;
+            this.colDocumento.Width = 85;
             // 
             // colEnvia
             // 
+            this.colEnvia.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
+            this.colEnvia.AppearanceHeader.Options.UseFont = true;
             this.colEnvia.Caption = "Envía";
             this.colEnvia.ColumnEdit = this.EnviaRecibeRepositoryItemLookUpEdit;
             this.colEnvia.FieldName = "EnviaId";
+            this.colEnvia.MinWidth = 27;
             this.colEnvia.Name = "colEnvia";
             this.colEnvia.OptionsColumn.FixedWidth = true;
             this.colEnvia.ToolTip = "Área Orígen";
             this.colEnvia.Visible = true;
             this.colEnvia.VisibleIndex = 2;
-            this.colEnvia.Width = 202;
+            this.colEnvia.Width = 269;
             // 
             // EnviaRecibeRepositoryItemLookUpEdit
             // 
@@ -972,7 +1063,7 @@ namespace Caja.Interfaces
             this.EnviaRecibeRepositoryItemLookUpEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.EnviaRecibeRepositoryItemLookUpEdit.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("NombreArea", "Nombre Area", 73, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near)});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("NombreArea", "Nombre Area", 97, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.EnviaRecibeRepositoryItemLookUpEdit.DataSource = this.areaBindingSource;
             this.EnviaRecibeRepositoryItemLookUpEdit.DisplayMember = "NombreArea";
             this.EnviaRecibeRepositoryItemLookUpEdit.Name = "EnviaRecibeRepositoryItemLookUpEdit";
@@ -987,15 +1078,18 @@ namespace Caja.Interfaces
             // 
             // colRecibe
             // 
+            this.colRecibe.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
+            this.colRecibe.AppearanceHeader.Options.UseFont = true;
             this.colRecibe.Caption = "Recibe";
             this.colRecibe.ColumnEdit = this.EnviaRecibeRepositoryItemLookUpEdit;
             this.colRecibe.FieldName = "RecibeId";
+            this.colRecibe.MinWidth = 27;
             this.colRecibe.Name = "colRecibe";
             this.colRecibe.OptionsColumn.FixedWidth = true;
             this.colRecibe.ToolTip = "Área que Recibe";
             this.colRecibe.Visible = true;
             this.colRecibe.VisibleIndex = 3;
-            this.colRecibe.Width = 188;
+            this.colRecibe.Width = 251;
             // 
             // colFecha
             // 
@@ -1003,90 +1097,100 @@ namespace Caja.Interfaces
             this.colFecha.DisplayFormat.FormatString = "d";
             this.colFecha.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
             this.colFecha.FieldName = "FechaMovimiento";
+            this.colFecha.MinWidth = 27;
             this.colFecha.Name = "colFecha";
             this.colFecha.OptionsColumn.AllowEdit = false;
             this.colFecha.OptionsColumn.AllowFocus = false;
             this.colFecha.OptionsColumn.ReadOnly = true;
             this.colFecha.ToolTip = "Fecha del Movimiento";
-            this.colFecha.Width = 97;
+            this.colFecha.Width = 129;
             // 
             // colNota
             // 
+            this.colNota.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
+            this.colNota.AppearanceHeader.Options.UseFont = true;
             this.colNota.Caption = "Nota";
             this.colNota.FieldName = "Notas";
+            this.colNota.MinWidth = 27;
             this.colNota.Name = "colNota";
             this.colNota.ToolTip = "Nota del Movimiento";
             this.colNota.Visible = true;
             this.colNota.VisibleIndex = 4;
-            this.colNota.Width = 508;
+            this.colNota.Width = 334;
             // 
             // colTurnoId
             // 
             this.colTurnoId.Caption = "Turno";
             this.colTurnoId.FieldName = "TurnoId";
+            this.colTurnoId.MinWidth = 27;
             this.colTurnoId.Name = "colTurnoId";
+            this.colTurnoId.Width = 100;
             // 
             // colMovimientoId
             // 
             this.colMovimientoId.Caption = "MovimientoId";
             this.colMovimientoId.FieldName = "MovimientoId";
+            this.colMovimientoId.MinWidth = 27;
             this.colMovimientoId.Name = "colMovimientoId";
-            // 
-            // colEstadoRegistro
-            // 
-            this.colEstadoRegistro.Caption = "Estado";
-            this.colEstadoRegistro.ColumnEdit = this.EstadoItemLookUpEdit;
-            this.colEstadoRegistro.FieldName = "EstadoRegistro";
-            this.colEstadoRegistro.Name = "colEstadoRegistro";
-            this.colEstadoRegistro.OptionsColumn.AllowEdit = false;
-            this.colEstadoRegistro.OptionsColumn.AllowFocus = false;
-            this.colEstadoRegistro.OptionsColumn.FixedWidth = true;
-            this.colEstadoRegistro.Visible = true;
-            this.colEstadoRegistro.VisibleIndex = 5;
-            this.colEstadoRegistro.Width = 92;
-            // 
-            // EstadoItemLookUpEdit
-            // 
-            this.EstadoItemLookUpEdit.AutoHeight = false;
-            this.EstadoItemLookUpEdit.BestFitMode = DevExpress.XtraEditors.Controls.BestFitMode.BestFitResizePopup;
-            this.EstadoItemLookUpEdit.BestFitRowCount = 3;
-            this.EstadoItemLookUpEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.EstadoItemLookUpEdit.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor")});
-            this.EstadoItemLookUpEdit.DataSource = this.EnumeradoEstadobindingSource;
-            this.EstadoItemLookUpEdit.DisplayMember = "Value";
-            this.EstadoItemLookUpEdit.Name = "EstadoItemLookUpEdit";
-            this.EstadoItemLookUpEdit.NullText = "";
-            this.EstadoItemLookUpEdit.NullValuePrompt = "4";
-            this.EstadoItemLookUpEdit.ShowFooter = false;
-            this.EstadoItemLookUpEdit.ShowHeader = false;
-            this.EstadoItemLookUpEdit.ValueMember = "Key";
-            // 
-            // EnumeradoEstadobindingSource
-            // 
-            this.EnumeradoEstadobindingSource.AllowNew = false;
+            this.colMovimientoId.Width = 100;
             // 
             // colFechaCreado
             // 
             this.colFechaCreado.FieldName = "FechaCreado";
+            this.colFechaCreado.MinWidth = 27;
             this.colFechaCreado.Name = "colFechaCreado";
+            this.colFechaCreado.Width = 100;
             // 
             // colCaja
             // 
             this.colCaja.Caption = "Caja";
             this.colCaja.FieldName = "CajaId";
+            this.colCaja.MinWidth = 27;
             this.colCaja.Name = "colCaja";
+            this.colCaja.Width = 100;
+            // 
+            // colTotal
+            // 
+            this.colTotal.AppearanceHeader.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold);
+            this.colTotal.AppearanceHeader.Options.UseFont = true;
+            this.colTotal.AppearanceHeader.Options.UseTextOptions = true;
+            this.colTotal.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            this.colTotal.Caption = "Total";
+            this.colTotal.DisplayFormat.FormatString = "c2";
+            this.colTotal.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.colTotal.FieldName = "colTotal";
+            this.colTotal.MinWidth = 31;
+            this.colTotal.Name = "colTotal";
+            this.colTotal.OptionsColumn.AllowEdit = false;
+            this.colTotal.OptionsColumn.AllowFocus = false;
+            this.colTotal.OptionsColumn.AllowMove = false;
+            this.colTotal.OptionsColumn.ReadOnly = true;
+            this.colTotal.OptionsColumn.TabStop = false;
+            this.colTotal.UnboundDataType = typeof(decimal);
+            this.colTotal.Visible = true;
+            this.colTotal.VisibleIndex = 5;
+            this.colTotal.Width = 50;
+            // 
+            // colEstadoRegistro
+            // 
+            this.colEstadoRegistro.FieldName = "EstadoRegistro";
+            this.colEstadoRegistro.MinWidth = 25;
+            this.colEstadoRegistro.Name = "colEstadoRegistro";
+            this.colEstadoRegistro.Width = 94;
+            // 
+            // EnumeradoEstadobindingSource
+            // 
+            this.EnumeradoEstadobindingSource.AllowNew = false;
             // 
             // radPanel4
             // 
-            this.radPanel4.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.radPanel4.Controls.Add(this.ConfirmarButton);
+            this.radPanel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.radPanel4.Location = new System.Drawing.Point(0, 0);
+            this.radPanel4.Margin = new System.Windows.Forms.Padding(94, 94, 94, 94);
             this.radPanel4.Name = "radPanel4";
-            this.radPanel4.Size = new System.Drawing.Size(1189, 44);
-            this.radPanel4.TabIndex = 7;
+            this.radPanel4.Size = new System.Drawing.Size(1196, 50);
+            this.radPanel4.TabIndex = 0;
             // 
             // ConfirmarButton
             // 
@@ -1094,13 +1198,15 @@ namespace Caja.Interfaces
             this.ConfirmarButton.Enabled = false;
             this.ConfirmarButton.Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ConfirmarButton.Image = global::Caja.Properties.Resources.ok;
-            this.ConfirmarButton.Location = new System.Drawing.Point(1072, 4);
+            this.ConfirmarButton.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.ConfirmarButton.Location = new System.Drawing.Point(1019, 8);
+            this.ConfirmarButton.Margin = new System.Windows.Forms.Padding(94, 94, 94, 94);
             this.ConfirmarButton.Name = "ConfirmarButton";
             // 
             // 
             // 
             this.ConfirmarButton.RootElement.ApplyShapeToControl = true;
-            this.ConfirmarButton.Size = new System.Drawing.Size(114, 35);
+            this.ConfirmarButton.Size = new System.Drawing.Size(168, 34);
             this.ConfirmarButton.TabIndex = 6;
             this.ConfirmarButton.Text = "&Confirmar";
             this.ConfirmarButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -1111,21 +1217,17 @@ namespace Caja.Interfaces
             ((Telerik.WinControls.UI.RadButtonElement)(this.ConfirmarButton.GetChildAt(0))).TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             ((Telerik.WinControls.UI.RadButtonElement)(this.ConfirmarButton.GetChildAt(0))).ImageAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             ((Telerik.WinControls.UI.RadButtonElement)(this.ConfirmarButton.GetChildAt(0))).Text = "&Confirmar";
+            ((Telerik.WinControls.UI.RadButtonElement)(this.ConfirmarButton.GetChildAt(0))).Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             ((Telerik.WinControls.Primitives.BorderPrimitive)(this.ConfirmarButton.GetChildAt(0).GetChildAt(2))).Visibility = Telerik.WinControls.ElementVisibility.Hidden;
-            // 
-            // Len50RepositoryItemTextEdit
-            // 
-            this.Len50RepositoryItemTextEdit.AutoHeight = false;
-            this.Len50RepositoryItemTextEdit.MaxLength = 50;
-            this.Len50RepositoryItemTextEdit.Name = "Len50RepositoryItemTextEdit";
             // 
             // TraspasoProducto
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1189, 472);
+            this.ClientSize = new System.Drawing.Size(1196, 581);
             this.Controls.Add(this.radPanel4);
             this.Controls.Add(this.MovimientoGridControl);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "TraspasoProducto";
@@ -1141,14 +1243,13 @@ namespace Caja.Interfaces
             ((System.ComponentModel.ISupportInitialize)(this.MovimientoGridControl)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.movimientoBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.MovGridView)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Len50RepositoryItemTextEdit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnviaRecibeRepositoryItemLookUpEdit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.areaBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.EstadoItemLookUpEdit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoEstadobindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radPanel4)).EndInit();
             this.radPanel4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.ConfirmarButton)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Len50RepositoryItemTextEdit)).EndInit();
             this.ResumeLayout(false);
 
             }
@@ -1165,12 +1266,10 @@ namespace Caja.Interfaces
         private DevExpress.XtraGrid.Columns.GridColumn colMovimiento;
         private DevExpress.XtraGrid.Columns.GridColumn colFecha;
         private DevExpress.XtraGrid.Columns.GridColumn colNota;
-        private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit EstadoItemLookUpEdit;
         private RepositoryItemDLSearchLookUpEdit ProductoItemSearchLookUpEdit;
         private DevExpress.XtraGrid.Views.Grid.GridView Producto;
         private DevExpress.XtraGrid.Columns.GridColumn colTurnoId;
         private DevExpress.XtraGrid.Columns.GridColumn colMovimientoId;
-        private DevExpress.XtraGrid.Columns.GridColumn colEstadoRegistro;
         private DevExpress.XtraGrid.Columns.GridColumn colCodigo1;
         private DevExpress.XtraGrid.Columns.GridColumn colNombre1;
         private DevExpress.XtraGrid.Columns.GridColumn colUnidadMedida;
@@ -1199,6 +1298,14 @@ namespace Caja.Interfaces
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colFechaCreado1;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit EnviaRecibeRepositoryItemLookUpEdit;
         private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colAreaSolicitud;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colBorrar;
+        private DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit BorrarRepositoryItemButtonEdit;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colCosto;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colCostoAnterior;
+        private DevExpress.XtraGrid.Columns.GridColumn colCaja;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit Len50RepositoryItemTextEdit;
+        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colCantidadDestino;
+        private DevExpress.XtraGrid.Columns.GridColumn colTotal;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand1;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand3;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand4;
@@ -1206,11 +1313,6 @@ namespace Caja.Interfaces
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand2;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand6;
         private DevExpress.XtraGrid.Views.BandedGrid.GridBand gridBand7;
-        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colBorrar;
-        private DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit BorrarRepositoryItemButtonEdit;
-        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colCosto;
-        private DevExpress.XtraGrid.Views.BandedGrid.BandedGridColumn colCostoAnterior;
-        private DevExpress.XtraGrid.Columns.GridColumn colCaja;
-        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit Len50RepositoryItemTextEdit;
-        }
+        private DevExpress.XtraGrid.Columns.GridColumn colEstadoRegistro;
+    }
     }

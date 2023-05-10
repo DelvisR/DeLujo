@@ -20,7 +20,7 @@ namespace CajaComun.Datos
                     dc.Inventario.InsertOnSubmit(inventario);
                 }
 
-                //Ponderar el precio al producto
+                //Ponderar el costo al producto
                 if (pondera && operacion == (byte)TipoOperacion.Entrada) //Si es área interna no pondero
                 {
                     var producto = productos.SingleOrDefault(s => s.ProductoId == productoId);

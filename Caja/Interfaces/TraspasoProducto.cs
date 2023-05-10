@@ -8,6 +8,7 @@ using CajaComun;
 using CajaComun.Datos;
 using CajaComunWin.Herramientas;
 using DevExpress.Utils;
+using DevExpress.XtraBars.Customization;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
@@ -39,9 +40,9 @@ namespace Caja.Interfaces
             EnumeradoEstadobindingSource.DataSource = Enumerado.EnumToList("CajaComun.EstadoRegistro", false);
             //tomar los valores de la configuracion
             configuracion = dc.Configuracion.FirstOrDefault();
-            ConfirmarButton.Visible = configuracion != null && configuracion.ProcesarMovimientoAlMomento;
+            //ConfirmarButton.Visible = configuracion != null && configuracion.ProcesarMovimientoAlMomento;
             //ConfirmarButton.Enabled = dc.Movimiento.Any(m => !m.TipoMovimiento.EnCaja && m.EstadoRegistro == (byte)EstadoRegistro.Modificado);
-            this.MovGridView.OptionsSelection.MultiSelect = configuracion != null && configuracion.ProcesarMovimientoAlMomento;
+            this.MovGridView.OptionsSelection.MultiSelect = true; //configuracion != null && configuracion.ProcesarMovimientoAlMomento;
 
             //Permite valores negativos en los movimientos
             if (configuracion!=null && configuracion.PermitirMovimientoNegativo)
@@ -66,8 +67,17 @@ namespace Caja.Interfaces
    
         private void MovGridViewOnCustomUnboundColumnData(object sender, CustomColumnDataEventArgs e)
         {
-            if (e.Column.FieldName == "Borrar" && e.IsGetData && (sender as ColumnView).GetRowHandle(e.ListSourceRowIndex) != GridControl.NewItemRowHandle)
+            if (!e.IsGetData) return;
+
+            if (!(sender is GridView view)) return;
+
+            if (e.Column.FieldName == "Borrar" && view.GetRowHandle(e.ListSourceRowIndex) != GridControl.NewItemRowHandle)
                 e.Value = true; //Fuerzo True para borrar aunque tenga hijos porque sé que se borra en cascada en el SQL
+
+            if (e.Column.FieldName == "colTotal" && view.GetRowHandle(e.ListSourceRowIndex) != GridControl.NewItemRowHandle)
+            {
+                e.Value = ((Movimiento)e.Row).MovimientoDetalle.Sum(s => s.PrecioCosto * s.CantidadProducto);
+            }
         }
 
         private void MovGridView_InitNewRow(object sender, InitNewRowEventArgs e)
@@ -206,15 +216,26 @@ namespace Caja.Interfaces
 
             //Fuerzo a Refrezcar la relación con Producto, de lo contrario da error (LINQ ERROR)
             //if (detailView.FocusedRowHandle != GridControl.NewItemRowHandle)
-                if (detailView.FocusedColumn.FieldName == "ProductoId")
-                    ((MovimientoDetalle)detailView.GetFocusedRow()).Producto = producto;
-                else
-                    ((MovimientoDetalle)detailView.GetFocusedRow()).ProductoDestino = producto;
+            if (detailView.FocusedColumn.FieldName == "ProductoId")
+                ((MovimientoDetalle)detailView.GetFocusedRow()).Producto = producto;
+            else
+                ((MovimientoDetalle)detailView.GetFocusedRow()).ProductoDestino = producto;
 
             if (detailView.FocusedColumn.FieldName == "ProductoId" && producto != null )
             {
                 detailView.SetFocusedRowCellValue(detailView.Columns["PrecioCosto"], producto.PrecioCosto);
                 detailView.SetFocusedRowCellValue(detailView.Columns["PrecioCostoAnterior"], producto.PrecioCosto);
+            }
+        }
+
+        private void Decimal15_5RepositoryItemCalcEdit_EditValueChanged(object sender, EventArgs e)
+        {
+            var editor = sender as CalcEdit;
+
+            if (MovimientoGridControl.FocusedView is GridView detailView && detailView.FocusedColumn.FieldName == "CantidadProducto")
+            {
+                if (editor != null)
+                    detailView.SetFocusedRowCellValue(detailView.Columns["CantidadProductoDestino"], editor.EditValue);
             }
         }
 
@@ -251,7 +272,7 @@ namespace Caja.Interfaces
                             if (Convert.ToDecimal(e.Value) > cantidadDisponible)
                             {
                                 e.Valid = false;
-                                e.ErrorText = "Solo tiene " + string.Format("{0:# ### ###.00000}", cantidadDisponible).Trim() + " para rebajar";
+                                e.ErrorText = "Solo tiene " + $"{cantidadDisponible:# ### ###.00000}".Trim() + " para rebajar";
                                 return;
                             }
                         }
@@ -265,6 +286,12 @@ namespace Caja.Interfaces
                         ((MovimientoDetalle)view.GetFocusedRow()).CantidadInventario = enInventario;
                     }
                 }
+            }
+
+            if (view.FocusedColumn.Name == "colCantidadDestino" && Convert.ToDecimal(e.Value) == 0)
+            {
+                e.Valid = false;
+                e.ErrorText = "La Cantidad Destino no puede ser cero (0)";
             }
         }
        
@@ -289,13 +316,19 @@ namespace Caja.Interfaces
             if ((decimal)view.GetFocusedRowCellValue("CantidadProducto") == 0)
             {
                 e.Valid = false;
-                view.SetColumnError(view.Columns["CantidadProducto"], "La Cantidad no puede se cero (0)");
+                view.SetColumnError(view.Columns["CantidadProducto"], "La Cantidad no puede ser cero (0)");
             }
 
             if (configuracion != null && !configuracion.PermitirMovimientoNegativo && (decimal)view.GetFocusedRowCellValue("CantidadProducto") < 0)
             {
                 e.Valid = false;
                 view.SetColumnError(view.Columns["CantidadProducto"], "La Cantidad debe de ser mayor que cero (0)");
+            }
+
+            if ((decimal)view.GetFocusedRowCellValue("CantidadProductoDestino") == 0)
+            {
+                e.Valid = false;
+                view.SetColumnError(view.Columns["CantidadProductoDestino"], "La Cantidad no puede ser cero (0)");
             }
         }
 
