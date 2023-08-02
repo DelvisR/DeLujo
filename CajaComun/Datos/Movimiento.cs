@@ -121,13 +121,13 @@ namespace CajaComun.Datos
                                     .OrderByDescending(s => s.FechaModificado).FirstOrDefault();
         }
 
-        public static (int,string) ObtenerUltimoMovimientoPendiente(CajaDataContext dc)
+        public static (int, string) ObtenerUltimoMovimientoPendiente(CajaDataContext dc)
         {
             var turno = AppHelper.ObtenerTurnoActual();
             var fecha = turno != null ? turno.FechaInicio : AppHelper.ObtenerFechaServerSql(dc);
             var subEncabezado = "P" + fecha.ToString("yy");
 
-            var prenumero = dc.Movimiento.Where(w => w.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Activo 
+            var prenumero = dc.Movimiento.Where(w => w.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Activo
                                                 && w.NoMovimiento.Substring(1, 3) == subEncabezado)
                               .Max(m => m.NoMovimiento.Substring(4, 6));
 
@@ -302,7 +302,7 @@ namespace CajaComun.Datos
             }
 
             var config = dc.Configuracion.FirstOrDefault();
-                        
+
             var (ultimoPendiente, subEncab) = ObtenerUltimoMovimientoPendiente(dc);
             config.ConsecutivoMovimientoPendiente = Math.Max(ultimoAConfirmar, ultimoPendiente);
 
@@ -541,7 +541,7 @@ namespace CajaComun.Datos
 
         }
 
-        public static void CrearMovimientosDesdeImportacion(List<VentaImportExport> movimientos)
+        public static void CrearMovimientosDesdeImportacion(List<ImportExport> movimientos)
         {
             using (var dc = new CajaDataContext())
             {
@@ -551,8 +551,10 @@ namespace CajaComun.Datos
                     {
                         TurnoId = AppHelper.ObtenerTurnoActual().TurnoId,
                         TipoMovimientoId = m.TipoMovimientoId,
-                        FechaMovimiento = m.Fecha,
+                        FechaMovimiento = DateHelper.ObtenerFechaTurnoHoraActual(dc, AppHelper.ObtenerTurnoActual()),
+                        Documento = m.Documento,
                         EnviaId = m.EnviaId,
+                        RecibeId = (int)m.RecibeId,
                         Propina = m.Propina,
                         Descuento = m.Descuento,
                         EstadoRegistro = (byte)CajaComun.EstadoRegistro.Modificado
@@ -582,19 +584,21 @@ namespace CajaComun.Datos
     }
 
     [Serializable]
-    public class VentaImportExport
+    public class ImportExport
     {
         public DateTime Fecha { get; set; }
         public int TipoMovimientoId { get; set; }
         public decimal Propina { get; set; }
         public decimal Descuento { get; set; }
-        public int EnviaId { get; set; }
-
-        public List<VentaDetalleImportExport> Detalles { get; set; }
+        public int EnviaId { get; set; } = 0;
+        public int RecibeId { get; set; } = 0;
+        public string NoMovimiento { get; set; }
+        public string Documento { get; set; }
+        public List<DetalleImportExport> Detalles { get; set; }
     }
 
     [Serializable]
-    public class VentaDetalleImportExport
+    public class DetalleImportExport
     {
         public int AreaId { get; set; }
         public int AreaSolicitudId { get; set; }

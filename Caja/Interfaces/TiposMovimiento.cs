@@ -1,11 +1,13 @@
-﻿using System;
-using System.Linq;
-using System.Windows.Forms;
-using Caja.Herramientas;
-using CajaComun;
+﻿using CajaComun;
 using CajaComun.Datos;
+using DevExpress.Data.ODataLinq.Helpers;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using System;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace Caja.Interfaces
 {
@@ -27,6 +29,7 @@ namespace Caja.Interfaces
             EnumeradoEstadobindingSource.DataSource = Enumerado.EnumToList("CajaComun.EstadoRegistro", true);
             EnumeradoNomencladorbindingSource.DataSource = Enumerado.EnumToList("CajaComun.TipoNomenclador", true);
             EnumeradoGpoEstResbindingSource.DataSource = Enumerado.EnumToList("CajaComun.GrupoEstadoResultado", true);
+            tipoMovimientoBindingSource.DataSource = dc.TipoMovimiento.Select(s => new { s.TipoMovimientoId, s.Abreviatura }); //tipos de movs contrarios
 
             //TiposMovimientoGridView.BestFitColumns();
         }
@@ -45,13 +48,13 @@ namespace Caja.Interfaces
 
             view.ClearColumnErrors();
 
-            if (String.IsNullOrEmpty(view.GetFocusedRowCellValue("Nombre") as string))
+            if (string.IsNullOrEmpty(view.GetFocusedRowCellValue("Nombre") as string))
             {
                 e.Valid = false;
                 view.SetColumnError(view.Columns["Nombre"], "El valor no puede estar vacío");
             }
 
-            if (String.IsNullOrEmpty(view.GetFocusedRowCellValue("Abreviatura") as string))
+            if (string.IsNullOrEmpty(view.GetFocusedRowCellValue("Abreviatura") as string))
             {
                 e.Valid = false;
                 view.SetColumnError(view.Columns["Abreviatura"], "El valor no puede estar vacío");
@@ -62,6 +65,38 @@ namespace Caja.Interfaces
         {
             var tipoMovimiento = TiposMovimientoGridView.GetFocusedRowCellValue("TipoMovimientoId");
             TiposMovimientoGridView.OptionsBehavior.Editable = tipoMovimiento == null || (int)tipoMovimiento != -1;
+        }
+
+        private void TiposMovimientoGridView_ShownEditor(object sender, EventArgs e)
+        {
+            var view = sender as GridView;
+
+            if (view.FocusedColumn.FieldName == "MovimientoContrarioId" && view.ActiveEditor is LookUpEdit)
+            {
+                var edit = (LookUpEdit)view.ActiveEditor;
+
+                var tipoOperacion = (byte?)view.GetRowCellValue(view.FocusedRowHandle, "TipoOperacion");
+
+                var tiposMovs = dc.TipoMovimiento.Where(s =>
+                    (tipoOperacion == null && false) || s.TipoOperacion != tipoOperacion).Select(s => new { s.TipoMovimientoId, s.Abreviatura });
+
+                edit.Properties.DataSource = new BindingSource(tiposMovs, "");
+            }
+        }
+
+        private void ContrarioItemLookUpEdit_ButtonClick(object sender, ButtonPressedEventArgs e)
+        {
+            if (e.Button.Kind == ButtonPredefines.Close)
+            {
+                ((TipoMovimiento)TiposMovimientoGridView.GetFocusedRow()).LimpiarMovimientoContrario();
+                TiposMovimientoGridView.SetRowCellValue(TiposMovimientoGridView.FocusedRowHandle, "MovimientoContrarioId", null);
+            }
+        }
+
+        private void ContrarioItemLookUpEdit_EditValueChanged(object sender, EventArgs e)
+        {
+            if (((ChangingEventArgs)e).NewValue == null)
+                ((TipoMovimiento)TiposMovimientoGridView.GetFocusedRow()).LimpiarMovimientoContrario();
         }
     }
 }

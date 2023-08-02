@@ -41,9 +41,12 @@
             this.ImportarxtraOpenFileDialog = new DevExpress.XtraEditors.XtraOpenFileDialog(this.components);
             this.PathButtonEdit = new DevExpress.XtraEditors.ButtonEdit();
             this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
+            this.MovsCheckedComboBoxEdit = new DevExpress.XtraEditors.CheckedComboBoxEdit();
+            this.MovsLabel = new DevExpress.XtraEditors.LabelControl();
             ((System.ComponentModel.ISupportInitialize)(this.ExportarRadButton)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.TipoComboBoxEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PathButtonEdit.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.MovsCheckedComboBoxEdit.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // labelControl2
@@ -67,10 +70,10 @@
             // 
             this.ExportarRadButton.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ExportarRadButton.Image = ((System.Drawing.Image)(resources.GetObject("ExportarRadButton.Image")));
-            this.ExportarRadButton.Location = new System.Drawing.Point(172, 180);
-            this.ExportarRadButton.Margin = new System.Windows.Forms.Padding(19, 19, 19, 19);
+            this.ExportarRadButton.Location = new System.Drawing.Point(186, 199);
+            this.ExportarRadButton.Margin = new System.Windows.Forms.Padding(24, 24, 24, 24);
             this.ExportarRadButton.Name = "ExportarRadButton";
-            this.ExportarRadButton.Size = new System.Drawing.Size(143, 46);
+            this.ExportarRadButton.Size = new System.Drawing.Size(140, 45);
             this.ExportarRadButton.TabIndex = 43;
             this.ExportarRadButton.Tag = "";
             this.ExportarRadButton.Text = "&Importar";
@@ -93,7 +96,7 @@
             // 
             // PathButtonEdit
             // 
-            this.PathButtonEdit.Location = new System.Drawing.Point(127, 102);
+            this.PathButtonEdit.Location = new System.Drawing.Point(127, 86);
             this.PathButtonEdit.Name = "PathButtonEdit";
             this.PathButtonEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
             this.PathButtonEdit.Properties.Appearance.Options.UseFont = true;
@@ -114,7 +117,7 @@
             this.labelControl1.Appearance.Options.UseBackColor = true;
             this.labelControl1.Appearance.Options.UseFont = true;
             this.labelControl1.Appearance.Options.UseForeColor = true;
-            this.labelControl1.Location = new System.Drawing.Point(30, 109);
+            this.labelControl1.Location = new System.Drawing.Point(30, 93);
             this.labelControl1.LookAndFeel.SkinName = "High Contrast";
             this.labelControl1.LookAndFeel.UseDefaultLookAndFeel = false;
             this.labelControl1.Margin = new System.Windows.Forms.Padding(4);
@@ -123,10 +126,47 @@
             this.labelControl1.TabIndex = 46;
             this.labelControl1.Text = "Archivo:";
             // 
+            // MovsCheckedComboBoxEdit
+            // 
+            this.MovsCheckedComboBoxEdit.EditValue = "";
+            this.MovsCheckedComboBoxEdit.Location = new System.Drawing.Point(127, 152);
+            this.MovsCheckedComboBoxEdit.Name = "MovsCheckedComboBoxEdit";
+            this.MovsCheckedComboBoxEdit.Properties.AllowMultiSelect = true;
+            this.MovsCheckedComboBoxEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
+            this.MovsCheckedComboBoxEdit.Properties.Appearance.Options.UseFont = true;
+            this.MovsCheckedComboBoxEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.MovsCheckedComboBoxEdit.Properties.DisplayMember = "Descripcion";
+            this.MovsCheckedComboBoxEdit.Properties.SelectAllItemVisible = false;
+            this.MovsCheckedComboBoxEdit.Properties.ValueMember = "Id";
+            this.MovsCheckedComboBoxEdit.Size = new System.Drawing.Size(307, 34);
+            this.MovsCheckedComboBoxEdit.TabIndex = 48;
+            this.MovsCheckedComboBoxEdit.Visible = false;
+            // 
+            // MovsLabel
+            // 
+            this.MovsLabel.Appearance.BackColor = System.Drawing.Color.Transparent;
+            this.MovsLabel.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
+            this.MovsLabel.Appearance.ForeColor = System.Drawing.Color.Black;
+            this.MovsLabel.Appearance.Options.UseBackColor = true;
+            this.MovsLabel.Appearance.Options.UseFont = true;
+            this.MovsLabel.Appearance.Options.UseForeColor = true;
+            this.MovsLabel.Location = new System.Drawing.Point(30, 151);
+            this.MovsLabel.LookAndFeel.SkinName = "High Contrast";
+            this.MovsLabel.LookAndFeel.UseDefaultLookAndFeel = false;
+            this.MovsLabel.Margin = new System.Windows.Forms.Padding(4);
+            this.MovsLabel.Name = "MovsLabel";
+            this.MovsLabel.Size = new System.Drawing.Size(80, 27);
+            this.MovsLabel.TabIndex = 47;
+            this.MovsLabel.Text = "Transfs:";
+            this.MovsLabel.Visible = false;
+            // 
             // Importar
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.ClientSize = new System.Drawing.Size(465, 244);
+            this.ClientSize = new System.Drawing.Size(465, 258);
+            this.Controls.Add(this.MovsCheckedComboBoxEdit);
+            this.Controls.Add(this.MovsLabel);
             this.Controls.Add(this.labelControl1);
             this.Controls.Add(this.PathButtonEdit);
             this.Controls.Add(this.TipoComboBoxEdit);
@@ -144,6 +184,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.ExportarRadButton)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.TipoComboBoxEdit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.PathButtonEdit.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.MovsCheckedComboBoxEdit.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -156,5 +197,7 @@
         private DevExpress.XtraEditors.XtraOpenFileDialog ImportarxtraOpenFileDialog;
         private DevExpress.XtraEditors.ButtonEdit PathButtonEdit;
         private DevExpress.XtraEditors.LabelControl labelControl1;
+        private DevExpress.XtraEditors.CheckedComboBoxEdit MovsCheckedComboBoxEdit;
+        private DevExpress.XtraEditors.LabelControl MovsLabel;
     }
 }

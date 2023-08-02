@@ -71,9 +71,9 @@
             this.TurnoLabel.LookAndFeel.UseDefaultLookAndFeel = false;
             this.TurnoLabel.Margin = new System.Windows.Forms.Padding(4);
             this.TurnoLabel.Name = "TurnoLabel";
-            this.TurnoLabel.Size = new System.Drawing.Size(75, 27);
+            this.TurnoLabel.Size = new System.Drawing.Size(80, 27);
             this.TurnoLabel.TabIndex = 45;
-            this.TurnoLabel.Text = "Turnos:";
+            this.TurnoLabel.Text = "Transfs:";
             this.TurnoLabel.Visible = false;
             // 
             // TurnosCheckedComboBoxEdit
@@ -89,7 +89,7 @@
             this.TurnosCheckedComboBoxEdit.Properties.DataSource = typeof(CajaComun.Datos.Turno);
             this.TurnosCheckedComboBoxEdit.Properties.DisplayMember = "Descripcion";
             this.TurnosCheckedComboBoxEdit.Properties.SelectAllItemVisible = false;
-            this.TurnosCheckedComboBoxEdit.Properties.ValueMember = "TurnoId";
+            this.TurnosCheckedComboBoxEdit.Properties.ValueMember = "Id";
             this.TurnosCheckedComboBoxEdit.Size = new System.Drawing.Size(307, 34);
             this.TurnosCheckedComboBoxEdit.TabIndex = 46;
             this.TurnosCheckedComboBoxEdit.Visible = false;
@@ -112,10 +112,10 @@
             // 
             this.ExportarRadButton.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ExportarRadButton.Image = ((System.Drawing.Image)(resources.GetObject("ExportarRadButton.Image")));
-            this.ExportarRadButton.Location = new System.Drawing.Point(163, 140);
-            this.ExportarRadButton.Margin = new System.Windows.Forms.Padding(19, 19, 19, 19);
+            this.ExportarRadButton.Location = new System.Drawing.Point(161, 144);
+            this.ExportarRadButton.Margin = new System.Windows.Forms.Padding(38, 38, 38, 38);
             this.ExportarRadButton.Name = "ExportarRadButton";
-            this.ExportarRadButton.Size = new System.Drawing.Size(139, 49);
+            this.ExportarRadButton.Size = new System.Drawing.Size(152, 43);
             this.ExportarRadButton.TabIndex = 43;
             this.ExportarRadButton.Tag = "";
             this.ExportarRadButton.Text = "&Exportar";

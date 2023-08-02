@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 
 namespace CajaComun.Datos
@@ -27,7 +26,7 @@ namespace CajaComun.Datos
             using (var dc = new CajaDataContext())
             {
                 var inv = dc.Inventario.FirstOrDefault(s => s.ProductoId == productoId && s.AreaId == areaId);
-                var cantInv = inv != null ? inv.Cantidad : 0;
+                var cantInv = inv?.Cantidad ?? 0;
 
                 var enValesPendientes = CantidadEnValesPendientes(dc, productoId, areaId, excluirMovimientoId);
 
@@ -141,7 +140,7 @@ namespace CajaComun.Datos
                                                   {
                                                       s.AreaId,
                                                       s.Area,
-                                                      AreaSolicitudId = s.AreaSolicitudId,
+                                                      s.AreaSolicitudId,
                                                       s.ProductoId,
                                                       s.Producto.Codigo,
                                                       s.Producto.Nombre,
@@ -154,7 +153,7 @@ namespace CajaComun.Datos
                                                                 && s.NoInventariado && !s.ProductoArea.Any())
                              .Select(s => new
                              {
-                                 AreaId = area.AreaId,
+                                 area.AreaId,
                                  Area = area,
                                  AreaSolicitudId = area.AreaId,
                                  s.ProductoId,
@@ -167,7 +166,7 @@ namespace CajaComun.Datos
 
                 return inventariados.Union(compuestos).Union(noInventariados)
                     .Where(p => !productosEnVale.Contains(p.ProductoId))
-                    .OrderBy(p=> p.Codigo)
+                    .OrderBy(p => p.Codigo)
                     .AsQueryable();
             }
         }

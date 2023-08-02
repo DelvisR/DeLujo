@@ -88,6 +88,7 @@
             this.rowFacturaCuentaBancariaNumero = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowFacturaTelefono = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowFacturaNIT = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
+            this.rowNivelSuperior = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoTipoRedondeoBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ConfiguracionVGridControl)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.configuracionBindingSource)).BeginInit();
@@ -387,7 +388,8 @@
             this.rowLema,
             this.rowLogo,
             this.rowDireccion,
-            this.rowTelefono});
+            this.rowTelefono,
+            this.rowNivelSuperior});
             this.Centro.Height = 26;
             this.Centro.Name = "Centro";
             this.Centro.Properties.Caption = "Sobre el Centro o Local";
@@ -723,6 +725,13 @@
             this.rowFacturaNIT.Properties.FieldName = "FacturaNIT";
             this.rowFacturaNIT.Properties.RowEdit = this.repositoryItemTextEdit50;
             // 
+            // rowNivelSuperior
+            // 
+            this.rowNivelSuperior.Name = "rowNivelSuperior";
+            this.rowNivelSuperior.Properties.Caption = "Nivel Superior";
+            this.rowNivelSuperior.Properties.FieldName = "NivelSuperior";
+            this.rowNivelSuperior.Properties.ToolTip = "Si es el Sistema Superior o un subordinado";
+            // 
             // Configuraciones
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -818,5 +827,6 @@
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowFacturaCuentaBancariaNumero;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowFacturaTelefono;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowFacturaNIT;
+        private DevExpress.XtraVerticalGrid.Rows.EditorRow rowNivelSuperior;
     }
 }

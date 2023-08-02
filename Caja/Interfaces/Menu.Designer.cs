@@ -46,6 +46,7 @@
             this.AperturaCierreBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.colNecesitaCaja = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.colModal = new DevExpress.XtraTreeList.Columns.TreeListColumn();
+            this.colCentralizado = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.colEstadoRegistro = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.EstadoRrepositoryItemLookUpEdit = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.EstadoBindingSource = new System.Windows.Forms.BindingSource(this.components);
@@ -190,6 +191,7 @@
             this.colAperturaCierre,
             this.colNecesitaCaja,
             this.colModal,
+            this.colCentralizado,
             this.colEstadoRegistro});
             this.MenuTreeList.DataSource = this.menuItemBindingSource;
             this.MenuTreeList.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -236,7 +238,7 @@
             this.colNombreMenu.Name = "colNombreMenu";
             this.colNombreMenu.Visible = true;
             this.colNombreMenu.VisibleIndex = 0;
-            this.colNombreMenu.Width = 116;
+            this.colNombreMenu.Width = 101;
             // 
             // repositoryItemTextEditLen20
             // 
@@ -255,7 +257,7 @@
             this.colDescripcion.Name = "colDescripcion";
             this.colDescripcion.Visible = true;
             this.colDescripcion.VisibleIndex = 1;
-            this.colDescripcion.Width = 295;
+            this.colDescripcion.Width = 281;
             // 
             // repositoryItemTextEditLen100
             // 
@@ -274,7 +276,7 @@
             this.colOrden.OptionsColumn.FixedWidth = true;
             this.colOrden.Visible = true;
             this.colOrden.VisibleIndex = 2;
-            this.colOrden.Width = 129;
+            this.colOrden.Width = 85;
             // 
             // repositoryItemSpinEditOrden
             // 
@@ -308,7 +310,7 @@
             this.colImagen.Name = "colImagen";
             this.colImagen.Visible = true;
             this.colImagen.VisibleIndex = 3;
-            this.colImagen.Width = 76;
+            this.colImagen.Width = 72;
             // 
             // repositoryItemPictureEdit1
             // 
@@ -324,10 +326,12 @@
             this.colPantalla.Name = "colPantalla";
             this.colPantalla.Visible = true;
             this.colPantalla.VisibleIndex = 4;
-            this.colPantalla.Width = 120;
+            this.colPantalla.Width = 116;
             // 
             // colParametro
             // 
+            this.colParametro.AppearanceHeader.Options.UseTextOptions = true;
+            this.colParametro.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colParametro.Caption = "Parámetro";
             this.colParametro.ColumnEdit = this.repositoryItemTextEditLen100;
             this.colParametro.FieldName = "Parametro";
@@ -335,10 +339,14 @@
             this.colParametro.Name = "colParametro";
             this.colParametro.Visible = true;
             this.colParametro.VisibleIndex = 5;
-            this.colParametro.Width = 129;
+            this.colParametro.Width = 125;
             // 
             // colEsInforme
             // 
+            this.colEsInforme.AppearanceCell.Options.UseTextOptions = true;
+            this.colEsInforme.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colEsInforme.AppearanceHeader.Options.UseTextOptions = true;
+            this.colEsInforme.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colEsInforme.Caption = "Es Informe";
             this.colEsInforme.FieldName = "EsInforme";
             this.colEsInforme.MinWidth = 27;
@@ -346,7 +354,7 @@
             this.colEsInforme.ToolTip = "¿Se ejecuta de forma directa un informe?";
             this.colEsInforme.Visible = true;
             this.colEsInforme.VisibleIndex = 6;
-            this.colEsInforme.Width = 69;
+            this.colEsInforme.Width = 66;
             // 
             // colAperturaCierre
             // 
@@ -387,14 +395,18 @@
             // 
             // colNecesitaCaja
             // 
+            this.colNecesitaCaja.AppearanceCell.Options.UseTextOptions = true;
+            this.colNecesitaCaja.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colNecesitaCaja.AppearanceHeader.Options.UseTextOptions = true;
+            this.colNecesitaCaja.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.colNecesitaCaja.Caption = "Caja";
             this.colNecesitaCaja.FieldName = "NecesitaCaja";
-            this.colNecesitaCaja.MinWidth = 27;
+            this.colNecesitaCaja.MinWidth = 16;
             this.colNecesitaCaja.Name = "colNecesitaCaja";
             this.colNecesitaCaja.ToolTip = "Necesita tener una No de Caja Activa";
             this.colNecesitaCaja.Visible = true;
             this.colNecesitaCaja.VisibleIndex = 8;
-            this.colNecesitaCaja.Width = 88;
+            this.colNecesitaCaja.Width = 26;
             // 
             // colModal
             // 
@@ -407,10 +419,26 @@
             this.colModal.MinWidth = 27;
             this.colModal.Name = "colModal";
             this.colModal.OptionsColumn.FixedWidth = true;
-            this.colModal.ToolTip = "Marcar si se ejuta dicha pantalla de forma Modal";
+            this.colModal.ToolTip = "Marcar si se ejucuta la pantalla de forma Modal";
             this.colModal.Visible = true;
             this.colModal.VisibleIndex = 9;
             this.colModal.Width = 86;
+            // 
+            // colCentralizado
+            // 
+            this.colCentralizado.AppearanceCell.Options.UseTextOptions = true;
+            this.colCentralizado.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colCentralizado.AppearanceHeader.Options.UseTextOptions = true;
+            this.colCentralizado.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.colCentralizado.Caption = "Centralizado";
+            this.colCentralizado.FieldName = "Centralizado";
+            this.colCentralizado.MinWidth = 27;
+            this.colCentralizado.Name = "colCentralizado";
+            this.colCentralizado.OptionsColumn.FixedWidth = true;
+            this.colCentralizado.ToolTip = "Solo si es un nivel superior tiene acceso de edición";
+            this.colCentralizado.Visible = true;
+            this.colCentralizado.VisibleIndex = 10;
+            this.colCentralizado.Width = 150;
             // 
             // colEstadoRegistro
             // 
@@ -425,7 +453,7 @@
             this.colEstadoRegistro.Name = "colEstadoRegistro";
             this.colEstadoRegistro.OptionsColumn.FixedWidth = true;
             this.colEstadoRegistro.Visible = true;
-            this.colEstadoRegistro.VisibleIndex = 10;
+            this.colEstadoRegistro.VisibleIndex = 11;
             this.colEstadoRegistro.Width = 140;
             // 
             // EstadoRrepositoryItemLookUpEdit
@@ -552,5 +580,6 @@
         private DevExpress.XtraTreeList.Columns.TreeListColumn colNecesitaCaja;
         private DevExpress.XtraTreeList.Columns.TreeListColumn colEsInforme;
         private DevExpress.XtraTreeList.Columns.TreeListColumn colParametro;
+        private DevExpress.XtraTreeList.Columns.TreeListColumn colCentralizado;
     }
 }

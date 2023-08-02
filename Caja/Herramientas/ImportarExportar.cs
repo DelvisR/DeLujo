@@ -1,14 +1,14 @@
-﻿using System;
+﻿using CajaComun;
+using CajaComun.Datos;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Text;
-using CajaComun;
-using CajaComun.Datos;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using TipoFichero = CajaComun.TipoFichero;
 
 namespace Caja.Herramientas
@@ -30,6 +30,36 @@ namespace Caja.Herramientas
             CompressHelper.ArchiveDirectorysWithPassword(archivoZipInfo, new[] { directorioTemporalSalvas });
 
             return new FileInfo(archivoZipInfo);
+        }
+
+        private static void ChequearInformacion(IReadOnlyCollection<ImportExport> movimientos)
+        {
+            using (var dc = new CajaDataContext())
+            {
+                var tiposMovimientos = dc.TipoMovimiento.Select(a => a.TipoMovimientoId).ToList();
+
+                if (!movimientos.All(m => tiposMovimientos.Contains(m.TipoMovimientoId)))
+                    throw new CajaException("Existen Tipos de Movimientos que no se encuentran en el nomenclador.");
+
+                var areas = dc.Area.Select(a => a.AreaId).ToList();
+
+                if (!movimientos.All(m => areas.Contains(m.EnviaId)))
+                    throw new CajaException("Existen áreas que no se encuentran en el nomenclador.");
+
+                if (!movimientos.All(m => m.RecibeId == null || (m.RecibeId != null && areas.Contains((int)m.RecibeId))))
+                    throw new CajaException("Existen áreas que no se encuentran en el nomenclador.");
+
+                if (!movimientos.SelectMany(m => m.Detalles.Select(d => new { d.AreaId, d.AreaSolicitudId })).Distinct()
+                        .All(a => areas.Contains(a.AreaId) && areas.Contains(a.AreaSolicitudId)))
+                    throw new CajaException("Existen áreas que no se encuentran en el nomenclador.");
+
+                var productos = movimientos.SelectMany(m => m.Detalles.Select(d => d.ProductoId)).Distinct().ToList();
+
+                var todosProductos = dc.Producto.Select(p => p.ProductoId).ToList();
+
+                if (productos.Except(todosProductos).Any())
+                    throw new CajaException("Existen Productos que no se encuentran en el nomenclador.");
+            }
         }
 
         #endregion
@@ -426,7 +456,7 @@ namespace Caja.Herramientas
                         s.TipoMovimientoId,
                         s.EnviaId
                     })
-                    .Select(s => new VentaImportExport
+                    .Select(s => new ImportExport
                     {
                         Fecha = s.Key.Fecha,
                         TipoMovimientoId = s.Key.TipoMovimientoId,
@@ -435,7 +465,7 @@ namespace Caja.Herramientas
                         EnviaId = s.Key.EnviaId,
                         Detalles = s.SelectMany(q => q.MovimientoDetalle)
                             .GroupBy(t => new { t.AreaId, t.AreaSolicitudId, t.ProductoId, t.PrecioCosto, t.Precio })
-                            .Select(i => new VentaDetalleImportExport
+                            .Select(i => new DetalleImportExport
                             {
                                 AreaId = i.Key.AreaId,
                                 AreaSolicitudId = i.Key.AreaSolicitudId,
@@ -471,11 +501,13 @@ namespace Caja.Herramientas
                 var ficherosImportar = Directory.GetFiles(directorioTemporal);
 
                 if (ficherosImportar.Length == 0 || !ficherosImportar[0].Contains("Resumen_Ventas"))
-                    throw new CajaException("El ficheroZip seleccionado no tiene información de ventas.");
+                    throw new CajaException("El fichero Zip seleccionado no tiene información de ventas.");
 
                 var contenido = StringHelper.DeCompressString(File.ReadAllText(ficherosImportar[0], Encoding.UTF8));
 
-                var movimientos = JsonConvert.DeserializeObject<List<VentaImportExport>>(contenido);
+                var movimientos = JsonConvert.DeserializeObject<List<ImportExport>>(contenido);
+
+                ChequearInformacion(movimientos);
 
                 Movimiento.CrearMovimientosDesdeImportacion(movimientos);
 
@@ -485,6 +517,134 @@ namespace Caja.Herramientas
             {
                 AppHelper.EliminarDirectorioTemporal(directorioTemporal);
             }
+        }
+
+        #endregion
+
+        #region Transferencias
+
+        public static void ExportarTransferencias(string caminoExporta, List<int> transferencias)
+        {
+            var directorioTemporal = AppHelper.CrearDirectorioTemporal();
+
+            try
+            {
+                var tablaExporta = SqlHelper.ObtenerTablasNomencladoresEnOrden();
+
+                var ficheroComprimidoNomencladores = ObtenerFicheroSalva(directorioTemporal, tablaExporta, TipoFichero.Nomencladores);
+
+                string destino;
+
+                if (ficheroComprimidoNomencladores != null)
+                {
+                    destino = Path.Combine(caminoExporta, ficheroComprimidoNomencladores.Name);
+
+                    ficheroComprimidoNomencladores.CopyTo(destino, true);
+                }
+
+                AppHelper.VaciarDirectorio(directorioTemporal);
+
+                var obtenerFicheroTransferencias = ObtenerFicheroTransferencias(directorioTemporal, transferencias);
+
+                if (obtenerFicheroTransferencias == null) return;
+
+                destino = Path.Combine(caminoExporta, obtenerFicheroTransferencias.Name);
+
+                obtenerFicheroTransferencias.CopyTo(destino, true);
+
+                DataHelper.EscribirBitacora(OperacionesDatos.Adicionar, "Se realizó una Exportación Nomencladores y Transferencia");
+            }
+            finally
+            {
+                AppHelper.EliminarDirectorioTemporal(directorioTemporal);
+            }
+        }
+
+        private static FileInfo ObtenerFicheroTransferencias(string directorioTemporalSalvas, List<int> transferencias)
+        {
+            using (var dc = new CajaDataContext())
+            {
+                var aTransferir = dc.Movimiento
+                    .Where(s => transferencias.Contains(s.MovimientoId))
+                    .Select(s => new ImportExport
+                    {
+                        NoMovimiento = s.NoMovimiento,
+                        Documento = s.Documento,
+                        Fecha = s.FechaMovimiento,
+                        TipoMovimientoId = s.TipoMovimientoId,
+                        EnviaId = s.EnviaId,
+                        RecibeId = s.RecibeId,
+                        Detalles = s.MovimientoDetalle
+                            .Select(i => new DetalleImportExport
+                            {
+                                AreaId = s.RecibeId,
+                                AreaSolicitudId = s.RecibeId,
+                                ProductoId = i.ProductoId,
+                                PrecioCosto = i.PrecioCosto,
+                                Precio = i.Precio,
+                                Cantidad = i.CantidadProducto
+                            }).ToList()
+                    });
+
+                var datosCifrados = StringHelper.CompressString(JsonConvert.SerializeObject(aTransferir, Formatting.None,
+                    new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd HH:mm:ss.sss" }));
+
+                File.WriteAllText($"{directorioTemporalSalvas}Transferencia", datosCifrados, Encoding.UTF8);
+            }
+
+            var infoFichero = GenerarFicheroComprimidoSalvar(directorioTemporalSalvas, TipoFichero.Transferencias);
+
+            return infoFichero;
+        }
+
+        //Importar Ventas
+        public static List<ImportExport> ObtenerTransferenciasdesdeFichero(string ficheroZip)
+        {
+            var directorioTemporal = AppHelper.CrearDirectorioTemporal();
+
+            try
+            {
+                CompressHelper.ExtractZipFileWithPassword(ficheroZip, directorioTemporal);
+
+                var ficherosImportar = Directory.GetFiles(directorioTemporal);
+
+                if (ficherosImportar.Length == 0 || !ficherosImportar[0].Contains("Transferencia"))
+                    throw new CajaException("El fichero Zip seleccionado no tiene información de Transferencias.");
+
+                var contenido = StringHelper.DeCompressString(File.ReadAllText(ficherosImportar[0], Encoding.UTF8));
+
+                var movimientos = JsonConvert.DeserializeObject<List<ImportExport>>(contenido);
+
+                return movimientos;
+            }
+            finally
+            {
+                AppHelper.EliminarDirectorioTemporal(directorioTemporal);
+            }
+        }
+
+        public static void ImportarTransferencias(List<ImportExport> movimientos)
+        {
+            ChequearInformacion(movimientos);
+
+            //busco movimiento contrario del que viene
+            var tiposMovs = TipoMovimiento.ObtenerTodos();
+
+            movimientos.ForEach(m =>
+            {
+                var tipoMov = tiposMovs.FirstOrDefault(t => t.TipoMovimientoId == m.TipoMovimientoId);
+
+                if (tipoMov?.MovimientoContrarioId == null)
+                    throw new CajaException($"El Tipo de Movimiento '{tipoMov?.Abreviatura}' del movimiento {m.NoMovimiento} no tiene definido un movimiento Contrario.");
+
+                m.TipoMovimientoId = (int)tipoMov.MovimientoContrarioId;
+
+                m.Documento = m.NoMovimiento;
+            });
+
+            Movimiento.CrearMovimientosDesdeImportacion(movimientos);
+
+            DataHelper.EscribirBitacora(OperacionesDatos.Adicionar, "Se realizó una Importación de Transferencias.");
         }
 
         #endregion
@@ -549,7 +709,6 @@ namespace Caja.Herramientas
         }
 
         #endregion
-
     }
 
 

@@ -126,9 +126,6 @@ namespace CajaComun.Datos
     partial void InsertArea(Area instance);
     partial void UpdateArea(Area instance);
     partial void DeleteArea(Area instance);
-    partial void InsertTipoMovimiento(TipoMovimiento instance);
-    partial void UpdateTipoMovimiento(TipoMovimiento instance);
-    partial void DeleteTipoMovimiento(TipoMovimiento instance);
     partial void InsertTrabajadores(Trabajadores instance);
     partial void UpdateTrabajadores(Trabajadores instance);
     partial void DeleteTrabajadores(Trabajadores instance);
@@ -153,6 +150,9 @@ namespace CajaComun.Datos
     partial void InsertTablaSistema(TablaSistema instance);
     partial void UpdateTablaSistema(TablaSistema instance);
     partial void DeleteTablaSistema(TablaSistema instance);
+    partial void InsertTipoMovimiento(TipoMovimiento instance);
+    partial void UpdateTipoMovimiento(TipoMovimiento instance);
+    partial void DeleteTipoMovimiento(TipoMovimiento instance);
     #endregion
 		
 		public CajaDataContext() : 
@@ -449,14 +449,6 @@ namespace CajaComun.Datos
 			}
 		}
 		
-		public System.Data.Linq.Table<TipoMovimiento> TipoMovimiento
-		{
-			get
-			{
-				return this.GetTable<TipoMovimiento>();
-			}
-		}
-		
 		public System.Data.Linq.Table<Trabajadores> Trabajadores
 		{
 			get
@@ -518,6 +510,14 @@ namespace CajaComun.Datos
 			get
 			{
 				return this.GetTable<TablaSistema>();
+			}
+		}
+		
+		public System.Data.Linq.Table<TipoMovimiento> TipoMovimiento
+		{
+			get
+			{
+				return this.GetTable<TipoMovimiento>();
 			}
 		}
 	}
@@ -5868,6 +5868,8 @@ namespace CajaComun.Datos
 		
 		private bool _EsInforme;
 		
+		private bool _Centralizado;
+		
 		private byte _EstadoRegistro;
 		
 		private System.DateTime _FechaCreado;
@@ -5914,6 +5916,8 @@ namespace CajaComun.Datos
     partial void OnModalChanged();
     partial void OnEsInformeChanging(bool value);
     partial void OnEsInformeChanged();
+    partial void OnCentralizadoChanging(bool value);
+    partial void OnCentralizadoChanged();
     partial void OnEstadoRegistroChanging(byte value);
     partial void OnEstadoRegistroChanged();
     partial void OnFechaCreadoChanging(System.DateTime value);
@@ -6176,6 +6180,26 @@ namespace CajaComun.Datos
 					this._EsInforme = value;
 					this.SendPropertyChanged("EsInforme");
 					this.OnEsInformeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Centralizado", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool Centralizado
+		{
+			get
+			{
+				return this._Centralizado;
+			}
+			set
+			{
+				if ((this._Centralizado != value))
+				{
+					this.OnCentralizadoChanging(value);
+					this.SendPropertyChanging();
+					this._Centralizado = value;
+					this.SendPropertyChanged("Centralizado");
+					this.OnCentralizadoChanged();
 				}
 			}
 		}
@@ -16658,636 +16682,6 @@ namespace CajaComun.Datos
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TipoMovimiento")]
-	public partial class TipoMovimiento : LINQEntityBase, INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _TipoMovimientoId;
-		
-		private string _Nombre;
-		
-		private string _Abreviatura;
-		
-		private byte _TipoOperacion;
-		
-		private bool _IngresaEfectivo;
-		
-		private bool _AlCosto;
-		
-		private byte _Nomenclador;
-		
-		private bool _Agrupado;
-		
-		private bool _EnCaja;
-		
-		private bool _Pondera;
-		
-		private bool _Factura;
-		
-		private byte _GrupoEstadoResultado;
-		
-		private string _Prefijo;
-		
-		private int _Color;
-		
-		private byte _EstadoRegistro;
-		
-		private System.DateTime _FechaCreado;
-		
-		private int _CreadoPorUsuarioId;
-		
-		private System.DateTime _FechaModificado;
-		
-		private int _ModificadoPorUsuarioId;
-		
-		private System.Data.Linq.Binary _Version;
-		
-		private EntitySet<Movimiento> _Movimiento;
-		
-		private EntitySet<MovimientoFijo> _MovimientoFijo;
-		
-		private EntitySet<Configuracion> _Configuracion;
-		
-		private EntitySet<Configuracion> _Configuracion1;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnTipoMovimientoIdChanging(int value);
-    partial void OnTipoMovimientoIdChanged();
-    partial void OnNombreChanging(string value);
-    partial void OnNombreChanged();
-    partial void OnAbreviaturaChanging(string value);
-    partial void OnAbreviaturaChanged();
-    partial void OnTipoOperacionChanging(byte value);
-    partial void OnTipoOperacionChanged();
-    partial void OnIngresaEfectivoChanging(bool value);
-    partial void OnIngresaEfectivoChanged();
-    partial void OnAlCostoChanging(bool value);
-    partial void OnAlCostoChanged();
-    partial void OnNomencladorChanging(byte value);
-    partial void OnNomencladorChanged();
-    partial void OnAgrupadoChanging(bool value);
-    partial void OnAgrupadoChanged();
-    partial void OnEnCajaChanging(bool value);
-    partial void OnEnCajaChanged();
-    partial void OnPonderaChanging(bool value);
-    partial void OnPonderaChanged();
-    partial void OnFacturaChanging(bool value);
-    partial void OnFacturaChanged();
-    partial void OnGrupoEstadoResultadoChanging(byte value);
-    partial void OnGrupoEstadoResultadoChanged();
-    partial void OnPrefijoChanging(string value);
-    partial void OnPrefijoChanged();
-    partial void OnColorChanging(int value);
-    partial void OnColorChanged();
-    partial void OnEstadoRegistroChanging(byte value);
-    partial void OnEstadoRegistroChanged();
-    partial void OnFechaCreadoChanging(System.DateTime value);
-    partial void OnFechaCreadoChanged();
-    partial void OnCreadoPorUsuarioIdChanging(int value);
-    partial void OnCreadoPorUsuarioIdChanged();
-    partial void OnFechaModificadoChanging(System.DateTime value);
-    partial void OnFechaModificadoChanged();
-    partial void OnModificadoPorUsuarioIdChanging(int value);
-    partial void OnModificadoPorUsuarioIdChanged();
-    partial void OnVersionChanging(System.Data.Linq.Binary value);
-    partial void OnVersionChanged();
-    #endregion
-		
-		public TipoMovimiento()
-		{
-			this._Movimiento = new EntitySet<Movimiento>(new Action<Movimiento>(this.attach_Movimiento), new Action<Movimiento>(this.detach_Movimiento));
-			this._MovimientoFijo = new EntitySet<MovimientoFijo>(new Action<MovimientoFijo>(this.attach_MovimientoFijo), new Action<MovimientoFijo>(this.detach_MovimientoFijo));
-			this._Configuracion = new EntitySet<Configuracion>(new Action<Configuracion>(this.attach_Configuracion), new Action<Configuracion>(this.detach_Configuracion));
-			this._Configuracion1 = new EntitySet<Configuracion>(new Action<Configuracion>(this.attach_Configuracion1), new Action<Configuracion>(this.detach_Configuracion1));
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TipoMovimientoId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true, UpdateCheck=UpdateCheck.Never)]
-		public int TipoMovimientoId
-		{
-			get
-			{
-				return this._TipoMovimientoId;
-			}
-			set
-			{
-				if ((this._TipoMovimientoId != value))
-				{
-					this.OnTipoMovimientoIdChanging(value);
-					this.SendPropertyChanging();
-					this._TipoMovimientoId = value;
-					this.SendPropertyChanged("TipoMovimientoId");
-					this.OnTipoMovimientoIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Nombre", DbType="NVarChar(50) NOT NULL", CanBeNull=false, UpdateCheck=UpdateCheck.Never)]
-		public string Nombre
-		{
-			get
-			{
-				return this._Nombre;
-			}
-			set
-			{
-				if ((this._Nombre != value))
-				{
-					this.OnNombreChanging(value);
-					this.SendPropertyChanging();
-					this._Nombre = value;
-					this.SendPropertyChanged("Nombre");
-					this.OnNombreChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Abreviatura", DbType="NVarChar(20) NOT NULL", CanBeNull=false, UpdateCheck=UpdateCheck.Never)]
-		public string Abreviatura
-		{
-			get
-			{
-				return this._Abreviatura;
-			}
-			set
-			{
-				if ((this._Abreviatura != value))
-				{
-					this.OnAbreviaturaChanging(value);
-					this.SendPropertyChanging();
-					this._Abreviatura = value;
-					this.SendPropertyChanged("Abreviatura");
-					this.OnAbreviaturaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TipoOperacion", DbType="TinyInt NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public byte TipoOperacion
-		{
-			get
-			{
-				return this._TipoOperacion;
-			}
-			set
-			{
-				if ((this._TipoOperacion != value))
-				{
-					this.OnTipoOperacionChanging(value);
-					this.SendPropertyChanging();
-					this._TipoOperacion = value;
-					this.SendPropertyChanged("TipoOperacion");
-					this.OnTipoOperacionChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IngresaEfectivo", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public bool IngresaEfectivo
-		{
-			get
-			{
-				return this._IngresaEfectivo;
-			}
-			set
-			{
-				if ((this._IngresaEfectivo != value))
-				{
-					this.OnIngresaEfectivoChanging(value);
-					this.SendPropertyChanging();
-					this._IngresaEfectivo = value;
-					this.SendPropertyChanged("IngresaEfectivo");
-					this.OnIngresaEfectivoChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AlCosto", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public bool AlCosto
-		{
-			get
-			{
-				return this._AlCosto;
-			}
-			set
-			{
-				if ((this._AlCosto != value))
-				{
-					this.OnAlCostoChanging(value);
-					this.SendPropertyChanging();
-					this._AlCosto = value;
-					this.SendPropertyChanged("AlCosto");
-					this.OnAlCostoChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Nomenclador", DbType="TinyInt NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public byte Nomenclador
-		{
-			get
-			{
-				return this._Nomenclador;
-			}
-			set
-			{
-				if ((this._Nomenclador != value))
-				{
-					this.OnNomencladorChanging(value);
-					this.SendPropertyChanging();
-					this._Nomenclador = value;
-					this.SendPropertyChanged("Nomenclador");
-					this.OnNomencladorChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Agrupado", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public bool Agrupado
-		{
-			get
-			{
-				return this._Agrupado;
-			}
-			set
-			{
-				if ((this._Agrupado != value))
-				{
-					this.OnAgrupadoChanging(value);
-					this.SendPropertyChanging();
-					this._Agrupado = value;
-					this.SendPropertyChanged("Agrupado");
-					this.OnAgrupadoChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EnCaja", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public bool EnCaja
-		{
-			get
-			{
-				return this._EnCaja;
-			}
-			set
-			{
-				if ((this._EnCaja != value))
-				{
-					this.OnEnCajaChanging(value);
-					this.SendPropertyChanging();
-					this._EnCaja = value;
-					this.SendPropertyChanged("EnCaja");
-					this.OnEnCajaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Pondera", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public bool Pondera
-		{
-			get
-			{
-				return this._Pondera;
-			}
-			set
-			{
-				if ((this._Pondera != value))
-				{
-					this.OnPonderaChanging(value);
-					this.SendPropertyChanging();
-					this._Pondera = value;
-					this.SendPropertyChanged("Pondera");
-					this.OnPonderaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Factura", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public bool Factura
-		{
-			get
-			{
-				return this._Factura;
-			}
-			set
-			{
-				if ((this._Factura != value))
-				{
-					this.OnFacturaChanging(value);
-					this.SendPropertyChanging();
-					this._Factura = value;
-					this.SendPropertyChanged("Factura");
-					this.OnFacturaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GrupoEstadoResultado", DbType="TinyInt NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public byte GrupoEstadoResultado
-		{
-			get
-			{
-				return this._GrupoEstadoResultado;
-			}
-			set
-			{
-				if ((this._GrupoEstadoResultado != value))
-				{
-					this.OnGrupoEstadoResultadoChanging(value);
-					this.SendPropertyChanging();
-					this._GrupoEstadoResultado = value;
-					this.SendPropertyChanged("GrupoEstadoResultado");
-					this.OnGrupoEstadoResultadoChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Prefijo", DbType="NVarChar(1)", UpdateCheck=UpdateCheck.Never)]
-		public string Prefijo
-		{
-			get
-			{
-				return this._Prefijo;
-			}
-			set
-			{
-				if ((this._Prefijo != value))
-				{
-					this.OnPrefijoChanging(value);
-					this.SendPropertyChanging();
-					this._Prefijo = value;
-					this.SendPropertyChanged("Prefijo");
-					this.OnPrefijoChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Color", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public int Color
-		{
-			get
-			{
-				return this._Color;
-			}
-			set
-			{
-				if ((this._Color != value))
-				{
-					this.OnColorChanging(value);
-					this.SendPropertyChanging();
-					this._Color = value;
-					this.SendPropertyChanged("Color");
-					this.OnColorChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EstadoRegistro", DbType="TinyInt NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public byte EstadoRegistro
-		{
-			get
-			{
-				return this._EstadoRegistro;
-			}
-			set
-			{
-				if ((this._EstadoRegistro != value))
-				{
-					this.OnEstadoRegistroChanging(value);
-					this.SendPropertyChanging();
-					this._EstadoRegistro = value;
-					this.SendPropertyChanged("EstadoRegistro");
-					this.OnEstadoRegistroChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FechaCreado", DbType="DateTime NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public System.DateTime FechaCreado
-		{
-			get
-			{
-				return this._FechaCreado;
-			}
-			set
-			{
-				if ((this._FechaCreado != value))
-				{
-					this.OnFechaCreadoChanging(value);
-					this.SendPropertyChanging();
-					this._FechaCreado = value;
-					this.SendPropertyChanged("FechaCreado");
-					this.OnFechaCreadoChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreadoPorUsuarioId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public int CreadoPorUsuarioId
-		{
-			get
-			{
-				return this._CreadoPorUsuarioId;
-			}
-			set
-			{
-				if ((this._CreadoPorUsuarioId != value))
-				{
-					this.OnCreadoPorUsuarioIdChanging(value);
-					this.SendPropertyChanging();
-					this._CreadoPorUsuarioId = value;
-					this.SendPropertyChanged("CreadoPorUsuarioId");
-					this.OnCreadoPorUsuarioIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FechaModificado", DbType="DateTime NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public System.DateTime FechaModificado
-		{
-			get
-			{
-				return this._FechaModificado;
-			}
-			set
-			{
-				if ((this._FechaModificado != value))
-				{
-					this.OnFechaModificadoChanging(value);
-					this.SendPropertyChanging();
-					this._FechaModificado = value;
-					this.SendPropertyChanged("FechaModificado");
-					this.OnFechaModificadoChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ModificadoPorUsuarioId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public int ModificadoPorUsuarioId
-		{
-			get
-			{
-				return this._ModificadoPorUsuarioId;
-			}
-			set
-			{
-				if ((this._ModificadoPorUsuarioId != value))
-				{
-					this.OnModificadoPorUsuarioIdChanging(value);
-					this.SendPropertyChanging();
-					this._ModificadoPorUsuarioId = value;
-					this.SendPropertyChanged("ModificadoPorUsuarioId");
-					this.OnModificadoPorUsuarioIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Version", AutoSync=AutoSync.Always, DbType="rowversion NOT NULL", CanBeNull=false, IsDbGenerated=true, IsVersion=true, UpdateCheck=UpdateCheck.Never)]
-		public System.Data.Linq.Binary Version
-		{
-			get
-			{
-				return this._Version;
-			}
-			set
-			{
-				if ((this._Version != value))
-				{
-					this.OnVersionChanging(value);
-					this.SendPropertyChanging();
-					this._Version = value;
-					this.SendPropertyChanged("Version");
-					this.OnVersionChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_Movimiento", Storage="_Movimiento", ThisKey="TipoMovimientoId", OtherKey="TipoMovimientoId")]
-		public EntitySet<Movimiento> Movimiento
-		{
-			get
-			{
-				return this._Movimiento;
-			}
-			set
-			{
-				this._Movimiento.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_MovimientoFijo", Storage="_MovimientoFijo", ThisKey="TipoMovimientoId", OtherKey="TipoMovimientoId")]
-		public EntitySet<MovimientoFijo> MovimientoFijo
-		{
-			get
-			{
-				return this._MovimientoFijo;
-			}
-			set
-			{
-				this._MovimientoFijo.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_Configuracion", Storage="_Configuracion", ThisKey="TipoMovimientoId", OtherKey="MovimientoVentaId")]
-		public EntitySet<Configuracion> Configuracion
-		{
-			get
-			{
-				return this._Configuracion;
-			}
-			set
-			{
-				this._Configuracion.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_Configuracion1", Storage="_Configuracion1", ThisKey="TipoMovimientoId", OtherKey="TipoMovimientoProvisionId")]
-		public EntitySet<Configuracion> Configuracion1
-		{
-			get
-			{
-				return this._Configuracion1;
-			}
-			set
-			{
-				this._Configuracion1.Assign(value);
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_Movimiento(Movimiento entity)
-		{
-			this.SendPropertyChanging();
-			entity.TipoMovimiento = this;
-		}
-		
-		private void detach_Movimiento(Movimiento entity)
-		{
-			this.SendPropertyChanging();
-			entity.TipoMovimiento = null;
-		}
-		
-		private void attach_MovimientoFijo(MovimientoFijo entity)
-		{
-			this.SendPropertyChanging();
-			entity.TipoMovimiento = this;
-		}
-		
-		private void detach_MovimientoFijo(MovimientoFijo entity)
-		{
-			this.SendPropertyChanging();
-			entity.TipoMovimiento = null;
-		}
-		
-		private void attach_Configuracion(Configuracion entity)
-		{
-			this.SendPropertyChanging();
-			entity.TipoMovimiento = this;
-		}
-		
-		private void detach_Configuracion(Configuracion entity)
-		{
-			this.SendPropertyChanging();
-			entity.TipoMovimiento = null;
-		}
-		
-		private void attach_Configuracion1(Configuracion entity)
-		{
-			this.SendPropertyChanging();
-			entity.TipoMovimientoProvision = this;
-		}
-		
-		private void detach_Configuracion1(Configuracion entity)
-		{
-			this.SendPropertyChanging();
-			entity.TipoMovimientoProvision = null;
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Trabajadores")]
 	public partial class Trabajadores : LINQEntityBase, INotifyPropertyChanging, INotifyPropertyChanged
 	{
@@ -18471,6 +17865,8 @@ namespace CajaComun.Datos
 		
 		private string _Telefono;
 		
+		private bool _NivelSuperior;
+		
 		private int _MonedaBaseId;
 		
 		private bool _GenerarCodigoProducto;
@@ -18513,8 +17909,6 @@ namespace CajaComun.Datos
 		
 		private System.Nullable<int> _TipoMovimientoProvisionId;
 		
-		private bool _EsSubMayor;
-		
 		private int _ConsecutivoMovimientoPendiente;
 		
 		private string _FacturaEncabezado;
@@ -18547,7 +17941,7 @@ namespace CajaComun.Datos
 		
 		private EntityRef<TipoMovimiento> _TipoMovimiento;
 		
-		private EntityRef<TipoMovimiento> _TipoMovimientoProvision;
+		private EntityRef<TipoMovimiento> _TipoMovimiento1;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -18567,6 +17961,8 @@ namespace CajaComun.Datos
     partial void OnDireccionChanged();
     partial void OnTelefonoChanging(string value);
     partial void OnTelefonoChanged();
+    partial void OnNivelSuperiorChanging(bool value);
+    partial void OnNivelSuperiorChanged();
     partial void OnMonedaBaseIdChanging(int value);
     partial void OnMonedaBaseIdChanged();
     partial void OnGenerarCodigoProductoChanging(bool value);
@@ -18609,8 +18005,6 @@ namespace CajaComun.Datos
     partial void OnTiempoReposicionInventarioChanged();
     partial void OnTipoMovimientoProvisionIdChanging(System.Nullable<int> value);
     partial void OnTipoMovimientoProvisionIdChanged();
-    partial void OnEsSubMayorChanging(bool value);
-    partial void OnEsSubMayorChanged();
     partial void OnConsecutivoMovimientoPendienteChanging(int value);
     partial void OnConsecutivoMovimientoPendienteChanged();
     partial void OnFacturaEncabezadoChanging(string value);
@@ -18644,7 +18038,7 @@ namespace CajaComun.Datos
 			this._Area = default(EntityRef<Area>);
 			this._TipoMoneda = default(EntityRef<TipoMoneda>);
 			this._TipoMovimiento = default(EntityRef<TipoMovimiento>);
-			this._TipoMovimientoProvision = default(EntityRef<TipoMovimiento>);
+			this._TipoMovimiento1 = default(EntityRef<TipoMovimiento>);
 			OnCreated();
 		}
 		
@@ -18788,6 +18182,26 @@ namespace CajaComun.Datos
 					this._Telefono = value;
 					this.SendPropertyChanged("Telefono");
 					this.OnTelefonoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NivelSuperior", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool NivelSuperior
+		{
+			get
+			{
+				return this._NivelSuperior;
+			}
+			set
+			{
+				if ((this._NivelSuperior != value))
+				{
+					this.OnNivelSuperiorChanging(value);
+					this.SendPropertyChanging();
+					this._NivelSuperior = value;
+					this.SendPropertyChanged("NivelSuperior");
+					this.OnNivelSuperiorChanged();
 				}
 			}
 		}
@@ -19211,7 +18625,7 @@ namespace CajaComun.Datos
 			{
 				if ((this._TipoMovimientoProvisionId != value))
 				{
-					if (this._TipoMovimientoProvision.HasLoadedOrAssignedValue)
+					if (this._TipoMovimiento1.HasLoadedOrAssignedValue)
 					{
 						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
 					}
@@ -19220,26 +18634,6 @@ namespace CajaComun.Datos
 					this._TipoMovimientoProvisionId = value;
 					this.SendPropertyChanged("TipoMovimientoProvisionId");
 					this.OnTipoMovimientoProvisionIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EsSubMayor", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
-		public bool EsSubMayor
-		{
-			get
-			{
-				return this._EsSubMayor;
-			}
-			set
-			{
-				if ((this._EsSubMayor != value))
-				{
-					this.OnEsSubMayorChanging(value);
-					this.SendPropertyChanging();
-					this._EsSubMayor = value;
-					this.SendPropertyChanged("EsSubMayor");
-					this.OnEsSubMayorChanged();
 				}
 			}
 		}
@@ -19606,26 +19000,26 @@ namespace CajaComun.Datos
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_Configuracion1", Storage="_TipoMovimientoProvision", ThisKey="TipoMovimientoProvisionId", OtherKey="TipoMovimientoId", IsForeignKey=true)]
-		public TipoMovimiento TipoMovimientoProvision
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_Configuracion1", Storage="_TipoMovimiento1", ThisKey="TipoMovimientoProvisionId", OtherKey="TipoMovimientoId", IsForeignKey=true)]
+		public TipoMovimiento TipoMovimiento1
 		{
 			get
 			{
-				return this._TipoMovimientoProvision.Entity;
+				return this._TipoMovimiento1.Entity;
 			}
 			set
 			{
-				TipoMovimiento previousValue = this._TipoMovimientoProvision.Entity;
+				TipoMovimiento previousValue = this._TipoMovimiento1.Entity;
 				if (((previousValue != value) 
-							|| (this._TipoMovimientoProvision.HasLoadedOrAssignedValue == false)))
+							|| (this._TipoMovimiento1.HasLoadedOrAssignedValue == false)))
 				{
 					this.SendPropertyChanging();
 					if ((previousValue != null))
 					{
-						this._TipoMovimientoProvision.Entity = null;
+						this._TipoMovimiento1.Entity = null;
 						previousValue.Configuracion1.Remove(this);
 					}
-					this._TipoMovimientoProvision.Entity = value;
+					this._TipoMovimiento1.Entity = value;
 					if ((value != null))
 					{
 						value.Configuracion1.Add(this);
@@ -19635,7 +19029,7 @@ namespace CajaComun.Datos
 					{
 						this._TipoMovimientoProvisionId = default(Nullable<int>);
 					}
-					this.SendPropertyChanged("TipoMovimientoProvision");
+					this.SendPropertyChanged("TipoMovimiento1");
 				}
 			}
 		}
@@ -20591,6 +19985,729 @@ namespace CajaComun.Datos
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TipoMovimiento")]
+	public partial class TipoMovimiento : LINQEntityBase, INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _TipoMovimientoId;
+		
+		private string _Nombre;
+		
+		private string _Abreviatura;
+		
+		private byte _TipoOperacion;
+		
+		private bool _IngresaEfectivo;
+		
+		private bool _AlCosto;
+		
+		private byte _Nomenclador;
+		
+		private bool _Agrupado;
+		
+		private bool _EnCaja;
+		
+		private bool _Pondera;
+		
+		private bool _Factura;
+		
+		private byte _GrupoEstadoResultado;
+		
+		private string _Prefijo;
+		
+		private int _Color;
+		
+		private System.Nullable<int> _MovimientoContrarioId;
+		
+		private byte _EstadoRegistro;
+		
+		private System.DateTime _FechaCreado;
+		
+		private int _CreadoPorUsuarioId;
+		
+		private System.DateTime _FechaModificado;
+		
+		private int _ModificadoPorUsuarioId;
+		
+		private System.Data.Linq.Binary _Version;
+		
+		private EntitySet<Movimiento> _Movimiento;
+		
+		private EntitySet<MovimientoFijo> _MovimientoFijo;
+		
+		private EntitySet<Configuracion> _Configuracion;
+		
+		private EntitySet<Configuracion> _Configuracion1;
+		
+		private EntitySet<TipoMovimiento> _TipoMovimiento2;
+		
+		private EntityRef<TipoMovimiento> _TipoMovimiento1;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnTipoMovimientoIdChanging(int value);
+    partial void OnTipoMovimientoIdChanged();
+    partial void OnNombreChanging(string value);
+    partial void OnNombreChanged();
+    partial void OnAbreviaturaChanging(string value);
+    partial void OnAbreviaturaChanged();
+    partial void OnTipoOperacionChanging(byte value);
+    partial void OnTipoOperacionChanged();
+    partial void OnIngresaEfectivoChanging(bool value);
+    partial void OnIngresaEfectivoChanged();
+    partial void OnAlCostoChanging(bool value);
+    partial void OnAlCostoChanged();
+    partial void OnNomencladorChanging(byte value);
+    partial void OnNomencladorChanged();
+    partial void OnAgrupadoChanging(bool value);
+    partial void OnAgrupadoChanged();
+    partial void OnEnCajaChanging(bool value);
+    partial void OnEnCajaChanged();
+    partial void OnPonderaChanging(bool value);
+    partial void OnPonderaChanged();
+    partial void OnFacturaChanging(bool value);
+    partial void OnFacturaChanged();
+    partial void OnGrupoEstadoResultadoChanging(byte value);
+    partial void OnGrupoEstadoResultadoChanged();
+    partial void OnPrefijoChanging(string value);
+    partial void OnPrefijoChanged();
+    partial void OnColorChanging(int value);
+    partial void OnColorChanged();
+    partial void OnMovimientoContrarioIdChanging(System.Nullable<int> value);
+    partial void OnMovimientoContrarioIdChanged();
+    partial void OnEstadoRegistroChanging(byte value);
+    partial void OnEstadoRegistroChanged();
+    partial void OnFechaCreadoChanging(System.DateTime value);
+    partial void OnFechaCreadoChanged();
+    partial void OnCreadoPorUsuarioIdChanging(int value);
+    partial void OnCreadoPorUsuarioIdChanged();
+    partial void OnFechaModificadoChanging(System.DateTime value);
+    partial void OnFechaModificadoChanged();
+    partial void OnModificadoPorUsuarioIdChanging(int value);
+    partial void OnModificadoPorUsuarioIdChanged();
+    partial void OnVersionChanging(System.Data.Linq.Binary value);
+    partial void OnVersionChanged();
+    #endregion
+		
+		public TipoMovimiento()
+		{
+			this._Movimiento = new EntitySet<Movimiento>(new Action<Movimiento>(this.attach_Movimiento), new Action<Movimiento>(this.detach_Movimiento));
+			this._MovimientoFijo = new EntitySet<MovimientoFijo>(new Action<MovimientoFijo>(this.attach_MovimientoFijo), new Action<MovimientoFijo>(this.detach_MovimientoFijo));
+			this._Configuracion = new EntitySet<Configuracion>(new Action<Configuracion>(this.attach_Configuracion), new Action<Configuracion>(this.detach_Configuracion));
+			this._Configuracion1 = new EntitySet<Configuracion>(new Action<Configuracion>(this.attach_Configuracion1), new Action<Configuracion>(this.detach_Configuracion1));
+			this._TipoMovimiento2 = new EntitySet<TipoMovimiento>(new Action<TipoMovimiento>(this.attach_TipoMovimiento2), new Action<TipoMovimiento>(this.detach_TipoMovimiento2));
+			this._TipoMovimiento1 = default(EntityRef<TipoMovimiento>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TipoMovimientoId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true, UpdateCheck=UpdateCheck.Never)]
+		public int TipoMovimientoId
+		{
+			get
+			{
+				return this._TipoMovimientoId;
+			}
+			set
+			{
+				if ((this._TipoMovimientoId != value))
+				{
+					this.OnTipoMovimientoIdChanging(value);
+					this.SendPropertyChanging();
+					this._TipoMovimientoId = value;
+					this.SendPropertyChanged("TipoMovimientoId");
+					this.OnTipoMovimientoIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Nombre", DbType="NVarChar(50) NOT NULL", CanBeNull=false, UpdateCheck=UpdateCheck.Never)]
+		public string Nombre
+		{
+			get
+			{
+				return this._Nombre;
+			}
+			set
+			{
+				if ((this._Nombre != value))
+				{
+					this.OnNombreChanging(value);
+					this.SendPropertyChanging();
+					this._Nombre = value;
+					this.SendPropertyChanged("Nombre");
+					this.OnNombreChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Abreviatura", DbType="NVarChar(20) NOT NULL", CanBeNull=false, UpdateCheck=UpdateCheck.Never)]
+		public string Abreviatura
+		{
+			get
+			{
+				return this._Abreviatura;
+			}
+			set
+			{
+				if ((this._Abreviatura != value))
+				{
+					this.OnAbreviaturaChanging(value);
+					this.SendPropertyChanging();
+					this._Abreviatura = value;
+					this.SendPropertyChanged("Abreviatura");
+					this.OnAbreviaturaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TipoOperacion", DbType="TinyInt NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public byte TipoOperacion
+		{
+			get
+			{
+				return this._TipoOperacion;
+			}
+			set
+			{
+				if ((this._TipoOperacion != value))
+				{
+					this.OnTipoOperacionChanging(value);
+					this.SendPropertyChanging();
+					this._TipoOperacion = value;
+					this.SendPropertyChanged("TipoOperacion");
+					this.OnTipoOperacionChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IngresaEfectivo", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool IngresaEfectivo
+		{
+			get
+			{
+				return this._IngresaEfectivo;
+			}
+			set
+			{
+				if ((this._IngresaEfectivo != value))
+				{
+					this.OnIngresaEfectivoChanging(value);
+					this.SendPropertyChanging();
+					this._IngresaEfectivo = value;
+					this.SendPropertyChanged("IngresaEfectivo");
+					this.OnIngresaEfectivoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AlCosto", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool AlCosto
+		{
+			get
+			{
+				return this._AlCosto;
+			}
+			set
+			{
+				if ((this._AlCosto != value))
+				{
+					this.OnAlCostoChanging(value);
+					this.SendPropertyChanging();
+					this._AlCosto = value;
+					this.SendPropertyChanged("AlCosto");
+					this.OnAlCostoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Nomenclador", DbType="TinyInt NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public byte Nomenclador
+		{
+			get
+			{
+				return this._Nomenclador;
+			}
+			set
+			{
+				if ((this._Nomenclador != value))
+				{
+					this.OnNomencladorChanging(value);
+					this.SendPropertyChanging();
+					this._Nomenclador = value;
+					this.SendPropertyChanged("Nomenclador");
+					this.OnNomencladorChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Agrupado", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool Agrupado
+		{
+			get
+			{
+				return this._Agrupado;
+			}
+			set
+			{
+				if ((this._Agrupado != value))
+				{
+					this.OnAgrupadoChanging(value);
+					this.SendPropertyChanging();
+					this._Agrupado = value;
+					this.SendPropertyChanged("Agrupado");
+					this.OnAgrupadoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EnCaja", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool EnCaja
+		{
+			get
+			{
+				return this._EnCaja;
+			}
+			set
+			{
+				if ((this._EnCaja != value))
+				{
+					this.OnEnCajaChanging(value);
+					this.SendPropertyChanging();
+					this._EnCaja = value;
+					this.SendPropertyChanged("EnCaja");
+					this.OnEnCajaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Pondera", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool Pondera
+		{
+			get
+			{
+				return this._Pondera;
+			}
+			set
+			{
+				if ((this._Pondera != value))
+				{
+					this.OnPonderaChanging(value);
+					this.SendPropertyChanging();
+					this._Pondera = value;
+					this.SendPropertyChanged("Pondera");
+					this.OnPonderaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Factura", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool Factura
+		{
+			get
+			{
+				return this._Factura;
+			}
+			set
+			{
+				if ((this._Factura != value))
+				{
+					this.OnFacturaChanging(value);
+					this.SendPropertyChanging();
+					this._Factura = value;
+					this.SendPropertyChanged("Factura");
+					this.OnFacturaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GrupoEstadoResultado", DbType="TinyInt NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public byte GrupoEstadoResultado
+		{
+			get
+			{
+				return this._GrupoEstadoResultado;
+			}
+			set
+			{
+				if ((this._GrupoEstadoResultado != value))
+				{
+					this.OnGrupoEstadoResultadoChanging(value);
+					this.SendPropertyChanging();
+					this._GrupoEstadoResultado = value;
+					this.SendPropertyChanged("GrupoEstadoResultado");
+					this.OnGrupoEstadoResultadoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Prefijo", DbType="NVarChar(1)", UpdateCheck=UpdateCheck.Never)]
+		public string Prefijo
+		{
+			get
+			{
+				return this._Prefijo;
+			}
+			set
+			{
+				if ((this._Prefijo != value))
+				{
+					this.OnPrefijoChanging(value);
+					this.SendPropertyChanging();
+					this._Prefijo = value;
+					this.SendPropertyChanged("Prefijo");
+					this.OnPrefijoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Color", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public int Color
+		{
+			get
+			{
+				return this._Color;
+			}
+			set
+			{
+				if ((this._Color != value))
+				{
+					this.OnColorChanging(value);
+					this.SendPropertyChanging();
+					this._Color = value;
+					this.SendPropertyChanged("Color");
+					this.OnColorChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MovimientoContrarioId", DbType="Int", UpdateCheck=UpdateCheck.Never)]
+		public System.Nullable<int> MovimientoContrarioId
+		{
+			get
+			{
+				return this._MovimientoContrarioId;
+			}
+			set
+			{
+				if ((this._MovimientoContrarioId != value))
+				{
+					if (this._TipoMovimiento1.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMovimientoContrarioIdChanging(value);
+					this.SendPropertyChanging();
+					this._MovimientoContrarioId = value;
+					this.SendPropertyChanged("MovimientoContrarioId");
+					this.OnMovimientoContrarioIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EstadoRegistro", DbType="TinyInt NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public byte EstadoRegistro
+		{
+			get
+			{
+				return this._EstadoRegistro;
+			}
+			set
+			{
+				if ((this._EstadoRegistro != value))
+				{
+					this.OnEstadoRegistroChanging(value);
+					this.SendPropertyChanging();
+					this._EstadoRegistro = value;
+					this.SendPropertyChanged("EstadoRegistro");
+					this.OnEstadoRegistroChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FechaCreado", DbType="DateTime NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public System.DateTime FechaCreado
+		{
+			get
+			{
+				return this._FechaCreado;
+			}
+			set
+			{
+				if ((this._FechaCreado != value))
+				{
+					this.OnFechaCreadoChanging(value);
+					this.SendPropertyChanging();
+					this._FechaCreado = value;
+					this.SendPropertyChanged("FechaCreado");
+					this.OnFechaCreadoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreadoPorUsuarioId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public int CreadoPorUsuarioId
+		{
+			get
+			{
+				return this._CreadoPorUsuarioId;
+			}
+			set
+			{
+				if ((this._CreadoPorUsuarioId != value))
+				{
+					this.OnCreadoPorUsuarioIdChanging(value);
+					this.SendPropertyChanging();
+					this._CreadoPorUsuarioId = value;
+					this.SendPropertyChanged("CreadoPorUsuarioId");
+					this.OnCreadoPorUsuarioIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FechaModificado", DbType="DateTime NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public System.DateTime FechaModificado
+		{
+			get
+			{
+				return this._FechaModificado;
+			}
+			set
+			{
+				if ((this._FechaModificado != value))
+				{
+					this.OnFechaModificadoChanging(value);
+					this.SendPropertyChanging();
+					this._FechaModificado = value;
+					this.SendPropertyChanged("FechaModificado");
+					this.OnFechaModificadoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ModificadoPorUsuarioId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public int ModificadoPorUsuarioId
+		{
+			get
+			{
+				return this._ModificadoPorUsuarioId;
+			}
+			set
+			{
+				if ((this._ModificadoPorUsuarioId != value))
+				{
+					this.OnModificadoPorUsuarioIdChanging(value);
+					this.SendPropertyChanging();
+					this._ModificadoPorUsuarioId = value;
+					this.SendPropertyChanged("ModificadoPorUsuarioId");
+					this.OnModificadoPorUsuarioIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Version", AutoSync=AutoSync.Always, DbType="rowversion NOT NULL", CanBeNull=false, IsDbGenerated=true, IsVersion=true, UpdateCheck=UpdateCheck.Never)]
+		public System.Data.Linq.Binary Version
+		{
+			get
+			{
+				return this._Version;
+			}
+			set
+			{
+				if ((this._Version != value))
+				{
+					this.OnVersionChanging(value);
+					this.SendPropertyChanging();
+					this._Version = value;
+					this.SendPropertyChanged("Version");
+					this.OnVersionChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_Movimiento", Storage="_Movimiento", ThisKey="TipoMovimientoId", OtherKey="TipoMovimientoId")]
+		public EntitySet<Movimiento> Movimiento
+		{
+			get
+			{
+				return this._Movimiento;
+			}
+			set
+			{
+				this._Movimiento.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_MovimientoFijo", Storage="_MovimientoFijo", ThisKey="TipoMovimientoId", OtherKey="TipoMovimientoId")]
+		public EntitySet<MovimientoFijo> MovimientoFijo
+		{
+			get
+			{
+				return this._MovimientoFijo;
+			}
+			set
+			{
+				this._MovimientoFijo.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_Configuracion", Storage="_Configuracion", ThisKey="TipoMovimientoId", OtherKey="MovimientoVentaId")]
+		public EntitySet<Configuracion> Configuracion
+		{
+			get
+			{
+				return this._Configuracion;
+			}
+			set
+			{
+				this._Configuracion.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_Configuracion1", Storage="_Configuracion1", ThisKey="TipoMovimientoId", OtherKey="TipoMovimientoProvisionId")]
+		public EntitySet<Configuracion> Configuracion1
+		{
+			get
+			{
+				return this._Configuracion1;
+			}
+			set
+			{
+				this._Configuracion1.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_TipoMovimiento", Storage="_TipoMovimiento2", ThisKey="TipoMovimientoId", OtherKey="MovimientoContrarioId")]
+		public EntitySet<TipoMovimiento> TipoMovimientoContrario
+		{
+			get
+			{
+				return this._TipoMovimiento2;
+			}
+			set
+			{
+				this._TipoMovimiento2.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoMovimiento_TipoMovimiento", Storage="_TipoMovimiento1", ThisKey="MovimientoContrarioId", OtherKey="TipoMovimientoId", IsForeignKey=true)]
+		public TipoMovimiento MovimientoContrario
+		{
+			get
+			{
+				return this._TipoMovimiento1.Entity;
+			}
+			set
+			{
+				TipoMovimiento previousValue = this._TipoMovimiento1.Entity;
+				if (((previousValue != value) 
+							|| (this._TipoMovimiento1.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._TipoMovimiento1.Entity = null;
+						previousValue.TipoMovimientoContrario.Remove(this);
+					}
+					this._TipoMovimiento1.Entity = value;
+					if ((value != null))
+					{
+						value.TipoMovimientoContrario.Add(this);
+						this._MovimientoContrarioId = value.TipoMovimientoId;
+					}
+					else
+					{
+						this._MovimientoContrarioId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("MovimientoContrario");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+		
+		private void attach_Movimiento(Movimiento entity)
+		{
+			this.SendPropertyChanging();
+			entity.TipoMovimiento = this;
+		}
+		
+		private void detach_Movimiento(Movimiento entity)
+		{
+			this.SendPropertyChanging();
+			entity.TipoMovimiento = null;
+		}
+		
+		private void attach_MovimientoFijo(MovimientoFijo entity)
+		{
+			this.SendPropertyChanging();
+			entity.TipoMovimiento = this;
+		}
+		
+		private void detach_MovimientoFijo(MovimientoFijo entity)
+		{
+			this.SendPropertyChanging();
+			entity.TipoMovimiento = null;
+		}
+		
+		private void attach_Configuracion(Configuracion entity)
+		{
+			this.SendPropertyChanging();
+			entity.TipoMovimiento = this;
+		}
+		
+		private void detach_Configuracion(Configuracion entity)
+		{
+			this.SendPropertyChanging();
+			entity.TipoMovimiento = null;
+		}
+		
+		private void attach_Configuracion1(Configuracion entity)
+		{
+			this.SendPropertyChanging();
+			entity.TipoMovimiento1 = this;
+		}
+		
+		private void detach_Configuracion1(Configuracion entity)
+		{
+			this.SendPropertyChanging();
+			entity.TipoMovimiento1 = null;
+		}
+		
+		private void attach_TipoMovimiento2(TipoMovimiento entity)
+		{
+			this.SendPropertyChanging();
+			entity.MovimientoContrario = this;
+		}
+		
+		private void detach_TipoMovimiento2(TipoMovimiento entity)
+		{
+			this.SendPropertyChanging();
+			entity.MovimientoContrario = null;
 		}
 	}
 }

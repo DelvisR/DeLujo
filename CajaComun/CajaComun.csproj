@@ -106,6 +106,8 @@
     <Compile Include="Datos\PedidoDeMateriasPrimas.cs" />
     <Compile Include="Datos\Producto.cs" />
     <Compile Include="Datos\ProductoArea.cs" />
+    <Compile Include="Datos\Area.cs" />
+    <Compile Include="Datos\TipoMovimiento.cs" />
     <Compile Include="Declaraciones.cs" />
     <Compile Include="Logger.cs" />
     <Compile Include="ManagerCrypto.cs" />

@@ -1,19 +1,22 @@
-﻿using System;
-using System.Diagnostics;
-using System.Linq;
-using System.Windows.Forms;
-using Caja.Herramientas;
+﻿using Caja.Herramientas;
 using CajaComun;
 using CajaComun.Datos;
 using CajaComunWin.Herramientas;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 using Globales = Caja.Herramientas.Globales;
 
 namespace Caja.Interfaces
 {
     public partial class Importar : Form
     {
+        private List<ImportExport> _movimientosEnFichero = new List<ImportExport>();
+
         public Importar()
         {
             InitializeComponent();
@@ -37,7 +40,13 @@ namespace Caja.Interfaces
             if (!seleccion.Equals(TipoFichero.Nomencladores) && AppHelper.ObtenerTurnoActual() == null)
             {
                 XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "¡¡ Debe tener un turno abierto para realizar esta importación !!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                PathButtonEdit.Focus();
+                return;
+            }
+
+            if (seleccion.Equals(TipoFichero.Transferencias) && !MovsCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Any())
+            {
+                XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "¡¡ Debe seleccionar al menos un Elemento para Importar !!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MovsCheckedComboBoxEdit.Focus();
                 return;
             }
 
@@ -56,6 +65,9 @@ namespace Caja.Interfaces
                             ImportarExportar.ImportarVentas(PathButtonEdit.Text);
                             break;
                         case TipoFichero.Transferencias:
+                            var transferencias = MovsCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Cast<string>().ToList();
+                            var movs = _movimientosEnFichero.Where(s => transferencias.Contains(s.NoMovimiento)).ToList();
+                            ImportarExportar.ImportarTransferencias(movs);
                             break;
                         default:
                             throw new ArgumentOutOfRangeException();
@@ -63,7 +75,7 @@ namespace Caja.Interfaces
                 }
 
                 var msg = "<b>Proceso de Importación realizado</b>." + (resultado != "" ? "<br><br>" + resultado : "");
-                
+
                 XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), msg, "Información", MessageBoxButtons.OK, MessageBoxIcon.Information, DefaultBoolean.True);
 
             }
@@ -89,6 +101,41 @@ namespace Caja.Interfaces
             {
                 // Get the path of specified file.
                 PathButtonEdit.Text = ImportarxtraOpenFileDialog.FileName;
+
+                if (MovsLabel.Visible)
+                {
+                    try
+                    {
+                        _movimientosEnFichero = ImportarExportar.ObtenerTransferenciasdesdeFichero(PathButtonEdit.Text);
+
+                        var areas = Area.ObtenerTodos().ToDictionary(s => s.AreaId, s => s.Abreviatura);
+
+                        MovsCheckedComboBoxEdit.Properties.DataSource = _movimientosEnFichero.OrderByDescending(s => s.Fecha).ThenByDescending(s => s.NoMovimiento)
+                            .Select(s => new
+                            {
+                                Id = s.NoMovimiento,
+                                Descripcion = $"{s.NoMovimiento} ({s.Fecha:dd/MM/yyyy h:mm t}) Envía: {areas[s.EnviaId]}, Recibe: {areas[s.RecibeId]}"
+                            });
+
+                        MovsCheckedComboBoxEdit.Refresh();
+
+                        MovsCheckedComboBoxEdit.Properties.PopupFormSize = new Size(550, 0);
+                    }
+                    catch (CajaException exception)
+                    {
+                        PathButtonEdit.Text = "";
+                        ImportarxtraOpenFileDialog.FileName = "";
+
+                        _movimientosEnFichero = new List<ImportExport>();
+
+                        MovsCheckedComboBoxEdit.EditValue = null;
+                        MovsCheckedComboBoxEdit.RefreshEditValue();
+                        MovsCheckedComboBoxEdit.Properties.DataSource = null;
+                        MovsCheckedComboBoxEdit.Refresh();
+
+                        XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), exception.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
             }
         }
 
@@ -96,6 +143,10 @@ namespace Caja.Interfaces
         {
             PathButtonEdit.Text = "";
             ImportarxtraOpenFileDialog.FileName = "";
+
+            var seleccion = Enum.Parse(typeof(TipoFichero), TipoComboBoxEdit.SelectedItem.ToString());
+
+            MovsLabel.Visible = MovsCheckedComboBoxEdit.Visible = seleccion.Equals(TipoFichero.Transferencias);
         }
     }
 }

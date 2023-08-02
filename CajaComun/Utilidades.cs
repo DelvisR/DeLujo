@@ -1,30 +1,30 @@
-﻿using System;
+﻿using CajaComun.Datos;
+using DevExpress.Compression;
+using Microsoft.AspNet.SignalR;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Linq;
 using System.Data.SqlClient;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Drawing.Printing;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Linq.Dynamic;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Formatters.Binary;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
-using System.IO.Compression;
+using System.Transactions;
 using System.Web;
 using System.Windows.Forms;
-using CajaComun.Datos;
-using System.Security.Cryptography;
-using System.Transactions;
-using Microsoft.AspNet.SignalR;
-using DevExpress.Compression;
 using ZipArchive = DevExpress.Compression.ZipArchive;
 
 namespace CajaComun
@@ -50,6 +50,20 @@ namespace CajaComun
             if (Directory.Exists(directorioTemporal))
             {
                 Directory.Delete(directorioTemporal, true);
+            }
+        }
+
+        public static void VaciarDirectorio(string path)
+        {
+            var di = new DirectoryInfo(path);
+
+            foreach (var file in di.GetFiles())
+            {
+                file.Delete();
+            }
+            foreach (var dir in di.GetDirectories())
+            {
+                dir.Delete(true);
             }
         }
 
@@ -303,12 +317,12 @@ namespace CajaComun
             {
                 // Could be: if (size.Height < minsize) size.Height = minsize;
                 size.Height = minsize;
-                size.Width = (size.Height*img.Width + img.Height - 1)/img.Height;
+                size.Width = (size.Height * img.Width + img.Height - 1) / img.Height;
             }
             else
             {
                 size.Width = minsize;
-                size.Height = (size.Width*img.Height + img.Width - 1)/img.Width;
+                size.Height = (size.Width * img.Height + img.Width - 1) / img.Width;
             }
             return new Bitmap(img, size);
         }
@@ -326,13 +340,13 @@ namespace CajaComun
             var originalHeight = image.Height;
 
             // To preserve the aspect ratio
-            var ratioX = (float) maxWidth/(float) originalWidth;
-            var ratioY = (float) maxHeight/(float) originalHeight;
+            var ratioX = (float)maxWidth / (float)originalWidth;
+            var ratioY = (float)maxHeight / (float)originalHeight;
             var ratio = Math.Min(ratioX, ratioY);
 
             // New width and height based on aspect ratio
-            var newWidth = (int) (originalWidth*ratio);
-            var newHeight = (int) (originalHeight*ratio);
+            var newWidth = (int)(originalWidth * ratio);
+            var newHeight = (int)(originalHeight * ratio);
 
             // Convert other formats (including CMYK) to RGB.
             var newImage = new Bitmap(newWidth, newHeight, PixelFormat.Format24bppRgb);
@@ -364,13 +378,13 @@ namespace CajaComun
             var originalHeight = image.Height;
 
             // To preserve the aspect ratio
-            var ratioX = (float) maxWidth/(float) originalWidth;
-            var ratioY = (float) maxHeight/(float) originalHeight;
+            var ratioX = (float)maxWidth / (float)originalWidth;
+            var ratioY = (float)maxHeight / (float)originalHeight;
             var ratio = Math.Min(ratioX, ratioY);
 
             // New width and height based on aspect ratio
-            var newWidth = (int) (originalWidth*ratio);
-            var newHeight = (int) (originalHeight*ratio);
+            var newWidth = (int)(originalWidth * ratio);
+            var newHeight = (int)(originalHeight * ratio);
 
             // Convert other formats (including CMYK) to RGB.
             var newImage = new Bitmap(newWidth, newHeight, PixelFormat.Format24bppRgb);
@@ -527,7 +541,7 @@ namespace CajaComun
             if (entity.GetType().GetProperty("ModificadoPorUsuarioId") != null)
                 entity.ModificadoPorUsuarioId = idUsuario;
         }
-        
+
         /// <summary>
         /// Obtiene dado una lista de Tipos las tablas que dependen de ellos en forma de Cascada
         /// Se llama al método de forma recursiva
@@ -540,7 +554,7 @@ namespace CajaComun
 
             foreach (var type in types)
             {
-                resultEntities.AddRange(type.GetProperties().Where(p =>p.PropertyType.Name.StartsWith("EntitySet") &&
+                resultEntities.AddRange(type.GetProperties().Where(p => p.PropertyType.Name.StartsWith("EntitySet") &&
                                                                     p.PropertyType.GetGenericArguments()[0].SeBorraEnCascadaCon(type))
                                                                     .Select(p => p.PropertyType.GetGenericArguments()[0]));
             }
@@ -651,17 +665,17 @@ namespace CajaComun
         public static void EscribirBitacora(OperacionesDatos operacion, string descripcion, CajaDataContext cdc = null)
         {
             var dc = cdc ?? new CajaDataContext();
-            
+
             try
             {
-                SeguridadTabla.BloquearTabla("Bitacora"); 
+                SeguridadTabla.BloquearTabla("Bitacora");
 
                 //dc.Connection.Open();
                 //dc.Transaction = dc.Connection.BeginTransaction(System.Data.IsolationLevel.Serializable);
 
                 var bitacora = new Bitacora
                 {
-                    Accion = Enum.GetName(typeof (OperacionesDatos), operacion),
+                    Accion = Enum.GetName(typeof(OperacionesDatos), operacion),
                     Descripcion = descripcion,
                     FechaCreado = AppHelper.ObtenerFechaServerSql(dc),
                     CreadoPorUsuarioId = AppHelper.ObtenerUsuarioActual().UsuarioId
@@ -687,7 +701,7 @@ namespace CajaComun
 
                 SeguridadTabla.DesbloquearTabla("Bitacora");
             }
-            
+
         }
 
         public static void EscribirBitacora(List<KeyValuePair<ChangeAction, string>> list)
@@ -703,7 +717,7 @@ namespace CajaComun
 
                     dc.Bitacora.InsertAllOnSubmit(list.Select(s => new Bitacora
                     {
-                        Accion = Enum.GetName(typeof (ChangeAction), s.Key),
+                        Accion = Enum.GetName(typeof(ChangeAction), s.Key),
                         Descripcion = s.Value
                     }));
 
@@ -837,7 +851,7 @@ namespace CajaComun
             var tablasNomencladores = new List<KeyValuePair<int, string>>();
 
             var nomencladores = Dc.TablaSistema.Where(ts => ts.EsNomenclador).Select(ts => ts.Tabla).ToList();
-            
+
             foreach (var tableTree in nomencladores.Select(n => new TableTree { Table = n }))
             {
                 GetTableTreeDependencies(tableTree);
@@ -883,101 +897,101 @@ namespace CajaComun
     #region StringHelper
 
     public static class StringHelper
+    {
+        public static string PadLeft(this string source, int totalWidth, string paddingString)
         {
-            public static string PadLeft(this string source, int totalWidth, string paddingString)
+            var result = source;
+            for (int i = 0; i < totalWidth - source.Length; i++)
             {
-                var result = source;
-                for (int i = 0; i < totalWidth - source.Length; i++)
-                {
-                    result = paddingString + result;
-                }
-
-                return result;
+                result = paddingString + result;
             }
 
-            public static string Right(this string cadena, int cantidad)
+            return result;
+        }
+
+        public static string Right(this string cadena, int cantidad)
+        {
+            //return Microsoft.VisualBasic.Strings.Right(cadena, cantidad);
+
+            try
             {
-                //return Microsoft.VisualBasic.Strings.Right(cadena, cantidad);
-
-                try
-                {
-                    var i = cadena.Length - cantidad < 0 ? 0 : cadena.Length - cantidad;
-                    return cadena.Substring(i, cantidad > cadena.Length ? cadena.Length : cantidad);
-                }
-                catch (Exception exception)
-                {
-
-                    throw new ArgumentException(exception.Message, exception);
-                }
+                var i = cadena.Length - cantidad < 0 ? 0 : cadena.Length - cantidad;
+                return cadena.Substring(i, cantidad > cadena.Length ? cadena.Length : cantidad);
             }
-
-            public static string[] GetStringRows(string str)
+            catch (Exception exception)
             {
-                if (string.IsNullOrEmpty(str)) return null;
 
-                var messageRows = str.Split(new char[] { '\n' }, StringSplitOptions.None);
-                return messageRows;
-            }
-
-            public static string GetMd5Hash(string input)
-            {
-                // Create a new instance of the MD5CryptoServiceProvider object.
-                var md5Hasher = MD5.Create();
-
-                // Convert the input string to a byte array and compute the hash.
-                byte[] data = md5Hasher.ComputeHash(Encoding.Default.GetBytes(input));
-
-                // Create a new Stringbuilder to collect the bytes
-                // and create a string.
-                var sBuilder = new StringBuilder();
-
-                // Loop through each byte of the hashed data 
-                // and format each one as a hexadecimal string.
-                for (int i = 0; i < data.Length; i++)
-                {
-                    sBuilder.Append(data[i].ToString("x2"));
-                }
-
-                // Return the hexadecimal string.
-                return sBuilder.ToString();
-            }
-
-            public static string CompressString(string text)
-            {
-                var buffer = Encoding.UTF8.GetBytes(text);
-                var ms = new MemoryStream();
-                using (var zip = new GZipStream(ms, CompressionMode.Compress, true))
-                {
-                    zip.Write(buffer, 0, buffer.Length);
-                }
-                ms.Position = 0;
-                var compressed = new byte[ms.Length];
-                ms.Read(compressed, 0, compressed.Length);
-                var gzBuffer = new byte[compressed.Length + 4];
-                Buffer.BlockCopy(compressed, 0, gzBuffer, 4, compressed.Length);
-                Buffer.BlockCopy(BitConverter.GetBytes(buffer.Length), 0, gzBuffer, 0, 4);
-                return Convert.ToBase64String(gzBuffer);
-            }
-
-            public static string DeCompressString(string text)
-            {
-                var gzBuffer = Convert.FromBase64String(text);
-                using (var ms = new MemoryStream())
-                {
-                    var msgLength = BitConverter.ToInt32(gzBuffer, 0);
-                    ms.Write(gzBuffer, 4, gzBuffer.Length - 4);
-                    var buffer = new byte[msgLength];
-                    ms.Position = 0;
-                    using (var zip = new GZipStream(ms, CompressionMode.Decompress))
-                    {
-                        zip.Read(buffer, 0, buffer.Length);
-                    }
-                    return Encoding.UTF8.GetString(buffer);
-                }
+                throw new ArgumentException(exception.Message, exception);
             }
         }
 
-        #endregion
+        public static string[] GetStringRows(string str)
+        {
+            if (string.IsNullOrEmpty(str)) return null;
+
+            var messageRows = str.Split(new char[] { '\n' }, StringSplitOptions.None);
+            return messageRows;
+        }
+
+        public static string GetMd5Hash(string input)
+        {
+            // Create a new instance of the MD5CryptoServiceProvider object.
+            var md5Hasher = MD5.Create();
+
+            // Convert the input string to a byte array and compute the hash.
+            byte[] data = md5Hasher.ComputeHash(Encoding.Default.GetBytes(input));
+
+            // Create a new Stringbuilder to collect the bytes
+            // and create a string.
+            var sBuilder = new StringBuilder();
+
+            // Loop through each byte of the hashed data 
+            // and format each one as a hexadecimal string.
+            for (int i = 0; i < data.Length; i++)
+            {
+                sBuilder.Append(data[i].ToString("x2"));
+            }
+
+            // Return the hexadecimal string.
+            return sBuilder.ToString();
+        }
+
+        public static string CompressString(string text)
+        {
+            var buffer = Encoding.UTF8.GetBytes(text);
+            var ms = new MemoryStream();
+            using (var zip = new GZipStream(ms, CompressionMode.Compress, true))
+            {
+                zip.Write(buffer, 0, buffer.Length);
+            }
+            ms.Position = 0;
+            var compressed = new byte[ms.Length];
+            ms.Read(compressed, 0, compressed.Length);
+            var gzBuffer = new byte[compressed.Length + 4];
+            Buffer.BlockCopy(compressed, 0, gzBuffer, 4, compressed.Length);
+            Buffer.BlockCopy(BitConverter.GetBytes(buffer.Length), 0, gzBuffer, 0, 4);
+            return Convert.ToBase64String(gzBuffer);
+        }
+
+        public static string DeCompressString(string text)
+        {
+            var gzBuffer = Convert.FromBase64String(text);
+            using (var ms = new MemoryStream())
+            {
+                var msgLength = BitConverter.ToInt32(gzBuffer, 0);
+                ms.Write(gzBuffer, 4, gzBuffer.Length - 4);
+                var buffer = new byte[msgLength];
+                ms.Position = 0;
+                using (var zip = new GZipStream(ms, CompressionMode.Decompress))
+                {
+                    zip.Read(buffer, 0, buffer.Length);
+                }
+                return Encoding.UTF8.GetString(buffer);
+            }
+        }
+    }
+
+    #endregion
 
     #region NumericHelper
 
@@ -989,16 +1003,16 @@ namespace CajaComun
 
             switch (tipoRedondeo)
             {
-                case (byte) TipoRedondeo.Superior:
+                case (byte)TipoRedondeo.Superior:
                     valorRedondeado = Decimal.Ceiling(valor);
                     break;
-                case (byte) TipoRedondeo.SuperiorCercano05:
+                case (byte)TipoRedondeo.SuperiorCercano05:
                     valorRedondeado = Ceiling(valor, 0.05m);
                     break;
-                case (byte) TipoRedondeo.Inferior:
+                case (byte)TipoRedondeo.Inferior:
                     valorRedondeado = Decimal.Floor(valor);
                     break;
-                case (byte) TipoRedondeo.InferiorCercano05:
+                case (byte)TipoRedondeo.InferiorCercano05:
                     valorRedondeado = Floor(valor, 0.05m);
                     break;
             }
@@ -1014,9 +1028,9 @@ namespace CajaComun
         /// <returns></returns>
         public static double Ceiling(this double value, double significance)
         {
-            if ((value%significance) != 0)
+            if ((value % significance) != 0)
             {
-                return ((int) (value/significance)*significance) + significance;
+                return ((int)(value / significance) * significance) + significance;
             }
 
             return value;
@@ -1030,9 +1044,9 @@ namespace CajaComun
         /// <returns></returns>
         public static double Floor(this double value, double significance)
         {
-            if ((value%significance) != 0)
+            if ((value % significance) != 0)
             {
-                return ((int) (value/significance)*significance);
+                return ((int)(value / significance) * significance);
             }
 
             return value;
@@ -1046,9 +1060,9 @@ namespace CajaComun
         /// <returns></returns>
         public static decimal Ceiling(this decimal value, decimal significance)
         {
-            if ((value%significance) != 0)
+            if ((value % significance) != 0)
             {
-                return ((int) (value/significance)*significance) + significance;
+                return ((int)(value / significance) * significance) + significance;
             }
 
             return value;
@@ -1062,9 +1076,9 @@ namespace CajaComun
         /// <returns></returns>
         public static decimal Floor(this decimal value, decimal significance)
         {
-            if ((value%significance) != 0)
+            if ((value % significance) != 0)
             {
-                return ((int) (value/significance)*significance);
+                return ((int)(value / significance) * significance);
             }
 
             return value;
@@ -1135,7 +1149,7 @@ namespace CajaComun
     #endregion
 
     #region Seguridad
-    
+
     public class SeguridadTabla
     {
         /// <summary>
@@ -1147,12 +1161,12 @@ namespace CajaComun
             using (var cnn = new SqlConnection(DataHelper.ObtenerCadenaConexion()))
             {
                 var cmd = new SqlCommand
-                              {
-                                  CommandText = "select sum(cast(version as bigint)) as total from " + tabla,
-                                  CommandType = CommandType.Text,
-                                  Connection = cnn,
-                                  CommandTimeout = 3600
-                              };
+                {
+                    CommandText = "select sum(cast(version as bigint)) as total from " + tabla,
+                    CommandType = CommandType.Text,
+                    Connection = cnn,
+                    CommandTimeout = 3600
+                };
 
                 cnn.Open();
 
@@ -1228,7 +1242,7 @@ namespace CajaComun
                     //Como ya está bloqueado los demas tienen que esperar
                     if (tablasAfectadas.Any())
                     {
-                        foreach (var tabla in dc.TablaSistema.Where(s => tablasAfectadas.Contains(s.Tabla) && (s.EnUso-1) == 0))
+                        foreach (var tabla in dc.TablaSistema.Where(s => tablasAfectadas.Contains(s.Tabla) && (s.EnUso - 1) == 0))
                         {
                             var seguridad = ObtenerSeguridad(dc, tabla).Split('|');
                             dc.ExecuteCommand("UPDATE TablaSistema SET Campo1 = '" + seguridad[0] + "', Campo2 = '" + seguridad[1] + "' WHERE Tabla = '" + tabla.Tabla + "'");
@@ -1278,9 +1292,9 @@ namespace CajaComun
             nomenclador.Campo1 = seguridad[0];
             nomenclador.Campo2 = seguridad[1];
         }/// <summary>
-        /// Ponerle seguridad a todas las tablas
-        /// </summary>
-        /// <returns></returns>
+         /// Ponerle seguridad a todas las tablas
+         /// </summary>
+         /// <returns></returns>
         public static void PonerSeguridadTodoSistema(params string[] tablas)
         {
             using (var dc = new CajaDataContext())
@@ -1519,7 +1533,7 @@ namespace CajaComun
                 }
                 catch
                 {
-                    return Path.Combine(Application.StartupPath, "Salvas");                    
+                    return Path.Combine(Application.StartupPath, "Salvas");
                 }
             }
         }
@@ -1862,7 +1876,7 @@ namespace CajaComun
                     else
                     {
                         parte1 = par1;
-                    } 
+                    }
                     ticket = parte1; // agrega articulo
                     max = (4 - cant.ToString().Length) + (nombreprod - parte1.Length);
                     for (int i = 0; i < max; i++) // **********
@@ -1870,7 +1884,7 @@ namespace CajaComun
                         ticket += " "; // Agrega espacios para poner el valor de cantidad
                     }
                     ticket += cant + "\n"; // agrega cantidad
-                    
+
                     SendStringToPrinter(ticket); // imprime texto
                 }
                 else
@@ -1966,7 +1980,7 @@ namespace CajaComun
                     Task.Factory.StartNew(() => RawPrinterHelper.SendStringToPrinter(TipoImpresora, cadena, NombreDocumento))
                         .ContinueWith(t =>
                         {
-                            var msg = t.Exception.InnerException.Message + Environment.NewLine + t.Exception.InnerException.StackTrace;ComunExceptionHelper.MostrarComunException(msg);
+                            var msg = t.Exception.InnerException.Message + Environment.NewLine + t.Exception.InnerException.StackTrace; ComunExceptionHelper.MostrarComunException(msg);
                         }, TaskContinuationOptions.OnlyOnFaulted);
             }
 
@@ -2243,7 +2257,8 @@ namespace CajaComun
             public void PrintTicketEnHilo()
             {
                 Task.Factory.StartNew(PrintTicket)
-                    .ContinueWith(t =>{
+                    .ContinueWith(t =>
+                    {
                         ComunExceptionHelper.MostrarComunException(t.Exception.InnerException.Message);
                     }, TaskContinuationOptions.OnlyOnFaulted);
             }
@@ -2263,7 +2278,7 @@ namespace CajaComun
                 pr.PrintPage += pr_PrintPage;
                 pr.Print();
 
-                
+
             }
 
             private void pr_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
@@ -2601,13 +2616,13 @@ namespace CajaComun
             {
                 var configuracion = dc.Configuracion.FirstOrDefault();
 
-                if (configuracion == null) throw  new Exception("No está definida la configuración");
+                if (configuracion == null) throw new Exception("No está definida la configuración");
 
                 var vales = dc.Movimiento.Where(s => s.TurnoId == turnoId && s.CajaId != null && s.EstadoRegistro != (byte)EstadoRegistro.Pendiente
                                                      && tiposMovimientos.Contains(s.TipoMovimientoId)).ToList()
-                                         .Where(s => string.CompareOrdinal(s.NoVale,fromVale) >=0 && string.CompareOrdinal(s.NoVale, toVale) <= 0)
+                                         .Where(s => string.CompareOrdinal(s.NoVale, fromVale) >= 0 && string.CompareOrdinal(s.NoVale, toVale) <= 0)
                     .Where(s => s.MovimientoDetalle.GroupBy(q => q.ProductoId)
-                                                   .Select(r => new { CantidadProducto = r.Sum(p => p.CantidadProducto)})
+                                                   .Select(r => new { CantidadProducto = r.Sum(p => p.CantidadProducto) })
                                                    .Any(p => p.CantidadProducto > 0));
 
                 foreach (var vale in vales)
@@ -2620,8 +2635,8 @@ namespace CajaComun
             }
         }
 
-        private static void ImprimirValeRAW(Configuracion configuracion, string tipoImpresora, string nombreCajero, Movimiento vale, decimal propina = 0m, 
-                                            bool reImprimir = false, bool cobrando = false, decimal pagado = 0m, decimal vuelto = 0m, decimal tasaConversion = 0, 
+        private static void ImprimirValeRAW(Configuracion configuracion, string tipoImpresora, string nombreCajero, Movimiento vale, decimal propina = 0m,
+                                            bool reImprimir = false, bool cobrando = false, decimal pagado = 0m, decimal vuelto = 0m, decimal tasaConversion = 0,
                                             string monedaConversion = "", bool cortePapel = true, bool imprimirHora = true, bool imprimirNegativos = true)
         {
             var ticket = new CreaTicket
@@ -2642,9 +2657,9 @@ namespace CajaComun
                 .Select(s => new
                 {
                     Producto = s.Key,
-                    CantidadProducto = s.Sum(p=>p.CantidadProducto)
+                    CantidadProducto = s.Sum(p => p.CantidadProducto)
                 })
-                .Where(s=>s.CantidadProducto != 0)
+                .Where(s => s.CantidadProducto != 0)
                 .Where(s => imprimirNegativos || s.CantidadProducto > 0)
                 .ToArray();
 
@@ -2797,9 +2812,9 @@ namespace CajaComun
 
             if (!string.IsNullOrEmpty(configuracion.PieVale))
                 ticket.AddFooterLine(configuracion.PieVale.PadLeft((configuracion.CaracteresPorRenglon + configuracion.PieVale.Length) / 2)); //centrado
-            
+
             //ticket.AddFooterLine("".PadRight(configuracion.CaracteresPorRenglon, '-')); //agrego una linea
-            
+
             var valeFecha = configuracion.ImprimirNoValeEnTicket ? "Vale: " + vale.NoVale : string.Empty;
             valeFecha = valeFecha + vale.FechaModificado.ToString("d/MM/yyyy h:mm t").PadLeft(configuracion.CaracteresPorRenglon - valeFecha.Length);
             ticket.AddFooterLine(valeFecha);
@@ -2870,7 +2885,7 @@ namespace CajaComun
         //    ticket.TextoCentro(configuracion.PieVale); // imprime en el centro "Venta mostrador"
         //    //Ticket1.TextoCentro(" ");
         //    ticket.TextoExtremos(configuracion.ImprimirNoValeEnTicket ? "Vale: " + vale.NoVale : string.Empty, vale.FechaModificado.ToString("d/MM/yyyy h:mm t"));
-            
+
         //    ticket.CortaTicket(); // corta el ticket
 
         //    ticket.ImprimirLote();
@@ -2914,7 +2929,7 @@ namespace CajaComun
             foreach (var area in prodParaImprimir.Select(s => s.Area).Distinct())
             {
                 var productos = prodParaImprimir.Where(s => s.Area.AreaId == area.AreaId)
-                                                .Select(s => new ProductoAImprimir{Producto = s.Producto, Cantidad = s.canProd, CantidadEmpaque = s.canLlevar});
+                                                .Select(s => new ProductoAImprimir { Producto = s.Producto, Cantidad = s.canProd, CantidadEmpaque = s.canLlevar });
 
                 if (configuracion.UsarImpresoraEnServer)
                     ImprimirPorAreaServer(configuracion, area, vale, productos, cancelando);
@@ -3071,7 +3086,7 @@ namespace CajaComun
             foreach (var prod in productos)
                 ticket.AddItem(prod.Cantidad.ToString("0"), prod.Producto.Codigo + ' ' + prod.Producto.Abreviatura,
                                 vale.Caja.PermiteLlevar ? prod.CantidadEmpaque.ToString("0") : "");
-            
+
             if (!string.IsNullOrEmpty(vale.Notas))
             {
                 ticket.AddFooterLine("");
@@ -3109,7 +3124,7 @@ namespace CajaComun
         /// <returns>The copied object.</returns>
         public static T CloneSerializableObject<T>(this T source)
         {
-            if (!typeof (T).IsSerializable)
+            if (!typeof(T).IsSerializable)
             {
                 throw new ArgumentException("The type must be serializable.", "source");
             }
@@ -3126,7 +3141,7 @@ namespace CajaComun
             {
                 formatter.Serialize(stream, source);
                 stream.Seek(0, SeekOrigin.Begin);
-                return (T) formatter.Deserialize(stream);
+                return (T)formatter.Deserialize(stream);
             }
         }
 
@@ -3141,7 +3156,7 @@ namespace CajaComun
             if (obj == null) return null;
             MethodInfo inst = obj.GetType().GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
             if (inst != null)
-                return (T) inst.Invoke(obj, null);
+                return (T)inst.Invoke(obj, null);
 
             return null;
         }
@@ -3156,10 +3171,10 @@ namespace CajaComun
         public static TransactionScope CreateTransactionScope()
         {
             var transactionOptions = new TransactionOptions
-                                         {
-                                             IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted,
-                                             Timeout = TransactionManager.MaximumTimeout
-                                         };
+            {
+                IsolationLevel = System.Transactions.IsolationLevel.ReadCommitted,
+                Timeout = TransactionManager.MaximumTimeout
+            };
             return new TransactionScope(TransactionScopeOption.Required, transactionOptions);
         }
 
@@ -3168,7 +3183,7 @@ namespace CajaComun
             //TransactionScope inherits a *maximum* timeout from Machine.config.  There's no way to override it from
             //code unless you use reflection.  Hence this code!
             //TransactionManager._cachedMaxTimeout
-            var type = typeof (TransactionManager);
+            var type = typeof(TransactionManager);
             var cachedMaxTimeout = type.GetField("_cachedMaxTimeout", BindingFlags.NonPublic | BindingFlags.Static);
             cachedMaxTimeout.SetValue(null, true);
 
@@ -3182,47 +3197,47 @@ namespace CajaComun
 
     #endregion
 
-//    #region RuntimePolicyHelper
+    //    #region RuntimePolicyHelper
 
-//    public static class RuntimePolicyHelper
-//    {
-//        public static bool LegacyV2RuntimeEnabledSuccessfully { get; private set; }
+    //    public static class RuntimePolicyHelper
+    //    {
+    //        public static bool LegacyV2RuntimeEnabledSuccessfully { get; private set; }
 
-//        static RuntimePolicyHelper()
-//        {
-//            var clrRuntimeInfo = (ICLRRuntimeInfo)RuntimeEnvironment.GetRuntimeInterfaceAsObject(Guid.Empty, typeof(ICLRRuntimeInfo).GUID);
-//            try
-//            {
-//                clrRuntimeInfo.BindAsLegacyV2Runtime();
-//                LegacyV2RuntimeEnabledSuccessfully = true;
-//            }
-//            catch (COMException)
-//            {
-//                // This occurs with an HRESULT meaning 
-//                // "A different runtime was already bound to the legacy CLR version 2 activation policy."
-//                LegacyV2RuntimeEnabledSuccessfully = false;
-//            }
-//        }
+    //        static RuntimePolicyHelper()
+    //        {
+    //            var clrRuntimeInfo = (ICLRRuntimeInfo)RuntimeEnvironment.GetRuntimeInterfaceAsObject(Guid.Empty, typeof(ICLRRuntimeInfo).GUID);
+    //            try
+    //            {
+    //                clrRuntimeInfo.BindAsLegacyV2Runtime();
+    //                LegacyV2RuntimeEnabledSuccessfully = true;
+    //            }
+    //            catch (COMException)
+    //            {
+    //                // This occurs with an HRESULT meaning 
+    //                // "A different runtime was already bound to the legacy CLR version 2 activation policy."
+    //                LegacyV2RuntimeEnabledSuccessfully = false;
+    //            }
+    //        }
 
-//        [ComImport]
-//        [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-//        [Guid("BD39D1D2-BA2F-486A-89B0-B4B0CB466891")]
-//        private interface ICLRRuntimeInfo
-//        {
-//            void xGetVersionString();
-//            void xGetRuntimeDirectory();
-//            void xIsLoaded();
-//            void xIsLoadable();
-//            void xLoadErrorString();
-//            void xLoadLibrary();
-//            void xGetProcAddress();
-//            void xGetInterface();
-//            void xSetDefaultStartupFlags();
-//            void xGetDefaultStartupFlags();
+    //        [ComImport]
+    //        [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    //        [Guid("BD39D1D2-BA2F-486A-89B0-B4B0CB466891")]
+    //        private interface ICLRRuntimeInfo
+    //        {
+    //            void xGetVersionString();
+    //            void xGetRuntimeDirectory();
+    //            void xIsLoaded();
+    //            void xIsLoadable();
+    //            void xLoadErrorString();
+    //            void xLoadLibrary();
+    //            void xGetProcAddress();
+    //            void xGetInterface();
+    //            void xSetDefaultStartupFlags();
+    //            void xGetDefaultStartupFlags();
 
-//            [MethodImpl(MethodImplOptions.InternalCall, MethodCodeType = MethodCodeType.Runtime)]
-//            void BindAsLegacyV2Runtime();
-//        }
-//    }
-//#endregion
+    //            [MethodImpl(MethodImplOptions.InternalCall, MethodCodeType = MethodCodeType.Runtime)]
+    //            void BindAsLegacyV2Runtime();
+    //        }
+    //    }
+    //#endregion
 }

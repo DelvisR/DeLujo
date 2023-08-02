@@ -1,24 +1,20 @@
-﻿using System;
+﻿using Caja.Herramientas;
+using CajaComun;
+using CajaComun.Datos;
+using CajaComunWin.Herramientas;
+using DevExpress.Utils.Drawing;
+using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Views.Grid;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data.Linq;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Linq;
 using System.Linq.Dynamic;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Caja.Controles;
-using Caja.Herramientas;
-using CajaComun;
-using CajaComun.Datos;
-using CajaComunWin.Herramientas;
-using DevExpress.Utils.Drawing;
-using DevExpress.XtraBars.Docking;
-using DevExpress.XtraEditors;
-using DevExpress.XtraGrid.Views.Grid;
 using Telerik.WinControls;
 using Telerik.WinControls.UI;
 using FormState = Caja.Herramientas.FormState;
@@ -318,7 +314,19 @@ namespace Caja.Interfaces
             {
                 productos = Producto.CargarProductosParaLaVenta();
 
-                ProductoMultiColumnComboBox.DataSource = productos.Select(s => new { s.Area, s.AreaSolicitud, s.Producto.ProductoId, s.Producto.Codigo, s.Producto.Nombre, s.Costo, s.Producto.PrecioVenta, Filtro = s.Producto.Codigo + s.Producto.Nombre }).OrderBy(s => s.Codigo);
+                ProductoMultiColumnComboBox.DataSource = productos.Select(s => new
+                {
+                    s.Area,
+                    s.AreaSolicitud,
+                    s.Producto.ProductoId,
+                    s.Producto.Codigo,
+                    s.Producto.Nombre,
+                    s.Costo,
+                    s.Producto.PrecioVenta,
+                    Filtro = s.Producto.Codigo + s.Producto.Nombre,
+                    NoInventariado = s.Producto.NoInventariado ||
+                                     (s.Producto.ProductoConformador.Any() && s.Producto.ProductoArea.Any(pa => pa.AreaId == s.Area.AreaId))
+                }).OrderBy(s => s.Codigo);
                 ProductoMultiColumnComboBox.MultiColumnComboBoxElement.Columns["Area"].IsVisible = productos.Select(s => s.Area.AreaId).Distinct().Count() > 1;
                 //ProductoMultiColumnComboBox.MultiColumnComboBoxElement.Columns["Inventariado"].IsVisible = productos.Select(s => s.Producto.ProductoId+s.Inventariado.ToString()).Distinct().Count() > 1;
                 ProductoMultiColumnComboBox.BestFitColumns();
@@ -585,8 +593,37 @@ namespace Caja.Interfaces
             }
         }
 
+        private (bool, decimal) ChequearExistencias(object selectedProducto)
+        {
+            var noInventariado = (bool)selectedProducto.GetFieldValue("NoInventariado");
+
+            if ((!configuracion.SobreGiraInventario || !valeActual.Caja.SobreGiraInventario) && !noInventariado && CantidadSpinEditor.Value > 0)
+            {
+                var cantidadDisponible = Producto.CantidadDisponible((int)ProductoMultiColumnComboBox.SelectedValue,
+                    (int)selectedProducto.GetFieldValue("Area.AreaId"), valeActual.TipoMovimientoId);
+
+                if (CantidadSpinEditor.Value > cantidadDisponible)
+                {
+                    return (false, cantidadDisponible);
+                }
+            }
+
+            return (true, 0);
+        }
+
         private bool ProcesarProducto()
         {
+            var selectedProducto = ((GridViewDataRowInfo)ProductoMultiColumnComboBox.SelectedItem).DataBoundItem;
+
+            var (existencias, cantidadDisponible) = ChequearExistencias(selectedProducto);
+
+            if (!existencias)
+            {
+                var msg = $"<color=Black><size=18>  No se puede rebajar <color=Red><b>{CantidadSpinEditor.Value:0}</b><color=Black> del producto <br><b><i>  {ProductoMultiColumnComboBox.Text} - {((GridViewDataRowInfo)ProductoMultiColumnComboBox.SelectedItem).Cells["Nombre"].Value}</i></b><br>  Solo tiene <color=Red><b>{cantidadDisponible:0}</b><color=Black> de existencia.";
+                Globales.PantallaPrincipal.MostraNotificacion(msg, "<color=Red><size=15>Error", TipoNotificacion.Error, 5);
+                return false;
+            }
+
             var detalle = valeActual.MovimientoDetalle.FirstOrDefault(s => s.ProductoId == (int)ProductoMultiColumnComboBox.SelectedValue && s.CantidadProducto > 0 && ((s.Area.ImprimeVale && s.EstadoRegistro == (byte)EstadoRegistro.Pendiente) || !s.Area.ImprimeVale));
 
             //if (CantidadSpinEditor.Value < 0)
@@ -610,8 +647,6 @@ namespace Caja.Interfaces
             else
             //los productos los detallo conforme entran (no se hace resumen)
             {
-                var selectedProducto = ((GridViewDataRowInfo)ProductoMultiColumnComboBox.SelectedItem).DataBoundItem;
-
                 valeActual.MovimientoDetalle.Add(new MovimientoDetalle
                 {
                     ProductoId = (int)ProductoMultiColumnComboBox.SelectedValue,

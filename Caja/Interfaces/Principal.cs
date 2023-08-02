@@ -34,7 +34,7 @@ namespace Caja.Interfaces
         #endregion
 
         #region Menu
-        
+
         private static bool SinHijos(int padreId, IEnumerable<MenuItem> coleccion)
         {
             return coleccion.All(hijo => hijo.PadreId != padreId);
@@ -46,6 +46,8 @@ namespace Caja.Interfaces
 
             var menuItems = dc.MenuItem.Where(m => GlobalesComunes.UsuarioActual.UsuarioId == 0 || m.EstadoRegistro == (byte)EstadoRegistro.Activo).OrderBy(m => m.Orden).ToList();
 
+            var nivelSuperior = dc.Configuracion.FirstOrDefault()?.NivelSuperior ?? true;
+
             List<KeyValuePair<int, byte>> menuesyPermiso = null;
 
             if (GlobalesComunes.UsuarioActual.UsuarioId != 0)
@@ -55,11 +57,11 @@ namespace Caja.Interfaces
                         .OrderBy(p => p.Key).ThenByDescending(p => p.Value) // Ordenos los menues de forma tal que los Tipos de Acceso mayores queden de primero por si se repiten los menues
                         .GroupBy(b => b.Key).Select(g => g.First()).ToList(); // tomo de todos los menues que tiene acceso el primero por si se repiten
 
-                menuItems.RemoveAll(m => !String.IsNullOrEmpty(m.Pantalla) && !menuesyPermiso.Exists(mp => mp.Key == m.MenuItemId));
-                    //Elimino todos los que no tenga acceso
+                menuItems.RemoveAll(m => !string.IsNullOrEmpty(m.Pantalla) && !menuesyPermiso.Exists(mp => mp.Key == m.MenuItemId));
+                //Elimino todos los que no tenga acceso
 
-                menuItems.RemoveAll(m => String.IsNullOrEmpty(m.Pantalla) && SinHijos(m.MenuItemId, menuItems));
-                    //Elimino todos los padres sin hijos
+                menuItems.RemoveAll(m => string.IsNullOrEmpty(m.Pantalla) && SinHijos(m.MenuItemId, menuItems));
+                //Elimino todos los padres sin hijos
             }
 
             foreach (var item in menuItems)
@@ -76,14 +78,14 @@ namespace Caja.Interfaces
                         Font = new Font("Segoe UI", 15F),
                         Tag = tipoPermiso + "|" + item.Modal + "|" + item.EsInforme + "|" + item.Parametro,
                         AccessibleName = item.Pantalla,
-                        Enabled = ((item.AperturaCierre == (byte)AperturaCierre.Apertura && Globales.Turno != null) 
-                                    || (item.AperturaCierre == (byte)AperturaCierre.Cierre && Globales.Turno == null) 
+                        Enabled = ((item.AperturaCierre == (byte)AperturaCierre.Apertura && Globales.Turno != null)
+                                    || (item.AperturaCierre == (byte)AperturaCierre.Cierre && Globales.Turno == null)
                                     || (item.AperturaCierre == (byte)AperturaCierre.Nada)
                                   )
                                   && ((item.NecesitaCaja && Globales.NoCaja != null) || !item.NecesitaCaja)
                     };
 
-                    if (!String.IsNullOrEmpty(item.Pantalla))
+                    if (!string.IsNullOrEmpty(item.Pantalla))
                         padreItem.Click += menuItem_Click;
 
                     CajaMenu.Items.Add(padreItem);
@@ -91,19 +93,23 @@ namespace Caja.Interfaces
                     var hijos = menuItems.Where(s => (GlobalesComunes.UsuarioActual.UsuarioId == 0 || s.EstadoRegistro == (byte)EstadoRegistro.Activo) && s.PadreId == item.MenuItemId).ToList();
 
                     if (hijos.Any())
-                        CreaMenuHijos(menuItems, ref padreItem, item, hijos, menuesyPermiso);
+                        CreaMenuHijos(menuItems, ref padreItem, item, hijos, menuesyPermiso, nivelSuperior);
                 }
             }
             //dc.Dispose();
         }
 
-        private void CreaMenuHijos(List<MenuItem> menuItems, ref RadMenuItem menuItem, MenuItem padreItem, List<MenuItem> subItems, List<KeyValuePair<int, byte>> menuesyPermiso)
+        private void CreaMenuHijos(List<MenuItem> menuItems, ref RadMenuItem menuItem, MenuItem padreItem, List<MenuItem> subItems, List<KeyValuePair<int, byte>> menuesyPermiso, bool nivelSuperior)
         {
             foreach (var item in subItems)
             {
                 if (item.PadreId != null && item.PadreId == padreItem.MenuItemId)
                 {
-                    var tipoPermiso = (byte)(GlobalesComunes.UsuarioActual.UsuarioId == 0 ? 2 : menuesyPermiso.FirstOrDefault(mp => mp.Key == item.MenuItemId).Value); //Value tiene el tipo de acceso
+                    var tipoPermiso = GlobalesComunes.UsuarioActual.UsuarioId == 0
+                        ? (byte)TipoPermiso.Modificacion
+                        : item.Centralizado && !nivelSuperior
+                            ? (byte)TipoPermiso.Lectura
+                            : menuesyPermiso.FirstOrDefault(mp => mp.Key == item.MenuItemId).Value; //Value tiene el tipo de acceso
 
                     var hijoItem = new RadMenuItem
                     {
@@ -120,7 +126,7 @@ namespace Caja.Interfaces
                                   && ((item.NecesitaCaja && Globales.NoCaja != null) || !item.NecesitaCaja)
                     };
 
-                    if (!String.IsNullOrEmpty(item.Pantalla))
+                    if (!string.IsNullOrEmpty(item.Pantalla))
                         hijoItem.Click += menuItem_Click;
 
                     menuItem.Items.Add(hijoItem);
@@ -128,14 +134,14 @@ namespace Caja.Interfaces
                     var hijos = menuItems.Where(s => (GlobalesComunes.UsuarioActual.UsuarioId == 0 || s.EstadoRegistro == (byte)EstadoRegistro.Activo) && s.PadreId == item.MenuItemId).ToList();
 
                     if (hijos.Any())
-                        CreaMenuHijos(menuItems, ref hijoItem, item, hijos, menuesyPermiso);
+                        CreaMenuHijos(menuItems, ref hijoItem, item, hijos, menuesyPermiso, nivelSuperior);
                 }
             }
         }
 
         void menuItem_Click(object sender, EventArgs e)
         {
-            
+
             if (ActiveMdiChild != null && !ActiveMdiChild.Validate()) return;
 
             var menu = sender as RadMenuItem;
@@ -158,7 +164,7 @@ namespace Caja.Interfaces
             {
                 Cursor = Cursors.WaitCursor;
 
-                var inf = string.IsNullOrEmpty(parametro) 
+                var inf = string.IsNullOrEmpty(parametro)
                     ? (XtraReport)Activator.CreateInstance(Type.GetType("Caja.Informes." + menu.AccessibleName))
                     : (XtraReport)Activator.CreateInstance(Type.GetType("Caja.Informes." + menu.AccessibleName), parametro);
 
@@ -171,7 +177,7 @@ namespace Caja.Interfaces
                     printTool.ShowRibbonPreviewDialog(this, UserLookAndFeel.Default);
                 else
                     printTool.ShowRibbonPreview(this, UserLookAndFeel.Default);
-                
+
                 return;
             }
 
@@ -181,7 +187,7 @@ namespace Caja.Interfaces
             {
                 Cursor = Cursors.WaitCursor;
 
-                var frmX = string.IsNullOrEmpty(parametro) 
+                var frmX = string.IsNullOrEmpty(parametro)
                 ? Activator.CreateInstance(Type.GetType("Caja.Interfaces." + menu.AccessibleName))
                 : Activator.CreateInstance(Type.GetType("Caja.Interfaces." + menu.AccessibleName), parametro);
 
@@ -189,7 +195,7 @@ namespace Caja.Interfaces
 
                 if (frmX != null)
                 {
-                    var frm = (Form) frmX;
+                    var frm = (Form)frmX;
 
                     if (frmX is CajaForm)
                         CajaComunWin.Herramientas.ApplicationHelper.Wait(this);
@@ -211,7 +217,7 @@ namespace Caja.Interfaces
             }
             finally
             {
-                Cursor = Cursors.Default;                
+                Cursor = Cursors.Default;
             }
         }
 
@@ -296,7 +302,7 @@ namespace Caja.Interfaces
         public void MostraNotificacion(string mensaje, string titulo, TipoNotificacion tipo, int tiempo)
         {
             CajaDesktopAlert.Hide();
-            
+
             CajaDesktopAlert.ContentText = "<html>" + mensaje + "</html>";
             CajaDesktopAlert.CaptionText = "<html>" + titulo + "</html>";
 
@@ -356,18 +362,18 @@ namespace Caja.Interfaces
                 if (hi.HitTest == GridHitTest.RowCell && hi.Column.ColumnEdit is RepositoryItemImageComboBox)
                 {
                     var cellValue = view.GetRowCellValue(hi.RowHandle, hi.Column);
-                    var item = ((RepositoryItemImageComboBox) hi.Column.ColumnEdit).Items.GetItem(cellValue);
+                    var item = ((RepositoryItemImageComboBox)hi.Column.ColumnEdit).Items.GetItem(cellValue);
                     e.Info = item == null ? null : new ToolTipControlInfo(hi.RowHandle.ToString() + hi.Column.FieldName, item.Description);
                 }
             }
         }
-        
+
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
             SplashScreenManager.HideImage();
         }
 
-        
+
     }
 }
