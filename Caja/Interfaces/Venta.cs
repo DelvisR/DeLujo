@@ -322,7 +322,8 @@ namespace Caja.Interfaces
                     s.Producto.Codigo,
                     s.Producto.Nombre,
                     s.Costo,
-                    s.Producto.PrecioVenta,
+                    //s.Producto.PrecioVenta,
+                    PrecioVenta = s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
                     Filtro = s.Producto.Codigo + s.Producto.Nombre,
                     NoInventariado = s.Producto.NoInventariado ||
                                      (s.Producto.ProductoConformador.Any() && s.Producto.ProductoArea.Any(pa => pa.AreaId == s.Area.AreaId))
@@ -819,15 +820,16 @@ namespace Caja.Interfaces
 
             var shape = new RoundRectShape();
 
-            foreach (var producto in productos.Where(p => p.Producto.Categoria.CategoriaId == categoriaId && p.Producto.MuestraTeclaCaliente).Select(s => s.Producto).Distinct())
+            foreach (var p in productos.Where(p => p.Producto.Categoria.CategoriaId == categoriaId && p.Producto.MuestraTeclaCaliente)
+                         .Select(s => new { s.Area.PorcientoPagar, s.Producto }).Distinct())
             {
                 var liveTileElement = new RadLiveTileElement
                 {
-                    Name = producto.ProductoId.ToString(),
-                    AccessibleName = producto.Codigo,
+                    Name = p.Producto.ProductoId.ToString(),
+                    AccessibleName = p.Producto.Codigo,
                     //Text = producto.Codigo + "\n" + producto.Abreviatura,
-                    Text = producto.Codigo + Environment.NewLine + producto.Abreviatura,
-                    ToolTipText = producto.Nombre + " - $ " + producto.PrecioVenta.ToString("0.00"),
+                    Text = p.Producto.Codigo + Environment.NewLine + p.Producto.Abreviatura,
+                    ToolTipText = p.Producto.Nombre + " - $ " + (p.Producto.PrecioVenta + Convert.ToDecimal(p.Producto.PrecioVenta * p.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)).ToString("0.00"),
                     //Image = Herramientas.ImagenHelper.GetImageFromBytes(producto.Imagen),
                     //ImageLayout = ImageLayout.Zoom,
                     Shape = shape,
@@ -953,7 +955,12 @@ namespace Caja.Interfaces
                     var movDetalles = from detalle in valeActual.MovimientoDetalle
                                       from producto in productos
                                       where detalle.ProductoId == producto.Producto.ProductoId && detalle.AreaId == producto.Area.AreaId
-                                      select new { detalle, producto.Costo, producto.Producto.PrecioVenta };
+                                      select new
+                                      {
+                                          detalle,
+                                          producto.Costo,
+                                          PrecioVenta = producto.Producto.PrecioVenta + Convert.ToDecimal(producto.Producto.PrecioVenta * producto.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
+                                      };
 
                     foreach (var md in movDetalles)
                     {

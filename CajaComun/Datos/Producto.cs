@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace CajaComun.Datos
@@ -118,6 +119,7 @@ namespace CajaComun.Datos
                 var inventariados = dc.Inventario.Where(s => (s.AreaId == area.AreaId || s.Area.Comun)
                                                     && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
                                                     && (sobreGiraInventario || s.Cantidad > 0)).OrderByDescending(s => s.Cantidad)
+                                     .ToList()
                                      .Select(s => new
                                      {
                                          s.AreaId,
@@ -128,7 +130,8 @@ namespace CajaComun.Datos
                                          s.Producto.Nombre,
                                          s.Producto.UnidadMedida,
                                          s.Producto.PrecioCosto,
-                                         s.Producto.PrecioVenta
+                                         //s.Producto.PrecioVenta
+                                         PrecioVenta = s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
                                      }).ToList();
 
 
@@ -136,33 +139,37 @@ namespace CajaComun.Datos
                                                             && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo).ToList()
                                                      .Where(s => (sobreGiraInventario || s.Cantidad > 0)
                                                                       && !inventariados.Exists(i => i.ProductoId == s.ProductoId && i.AreaId == s.AreaId))
-                                                  .Select(s => new
-                                                  {
-                                                      s.AreaId,
-                                                      s.Area,
-                                                      s.AreaSolicitudId,
-                                                      s.ProductoId,
-                                                      s.Producto.Codigo,
-                                                      s.Producto.Nombre,
-                                                      s.Producto.UnidadMedida,
-                                                      s.Producto.PrecioCosto,
-                                                      s.Producto.PrecioVenta
-                                                  }).ToList();
+                                                     .ToList()
+                                                     .Select(s => new
+                                                     {
+                                                         s.AreaId,
+                                                         s.Area,
+                                                         s.AreaSolicitudId,
+                                                         s.ProductoId,
+                                                         s.Producto.Codigo,
+                                                         s.Producto.Nombre,
+                                                         s.Producto.UnidadMedida,
+                                                         s.Producto.PrecioCosto,
+                                                         //s.Producto.PrecioVenta
+                                                         PrecioVenta = s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
+                                                     }).ToList();
 
                 var noInventariados = dc.Producto.Where(s => s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
                                                                 && s.NoInventariado && !s.ProductoArea.Any())
-                             .Select(s => new
-                             {
-                                 area.AreaId,
-                                 Area = area,
-                                 AreaSolicitudId = area.AreaId,
-                                 s.ProductoId,
-                                 s.Codigo,
-                                 s.Nombre,
-                                 s.UnidadMedida,
-                                 s.PrecioCosto,
-                                 s.PrecioVenta
-                             }).ToList();
+                    .ToList()
+                    .Select(s => new
+                    {
+                        area.AreaId,
+                        Area = area,
+                        AreaSolicitudId = area.AreaId,
+                        s.ProductoId,
+                        s.Codigo,
+                        s.Nombre,
+                        s.UnidadMedida,
+                        s.PrecioCosto,
+                        //s.PrecioVenta
+                        PrecioVenta = s.PrecioVenta + Convert.ToDecimal(s.PrecioVenta * area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
+                    }).ToList();
 
                 return inventariados.Union(compuestos).Union(noInventariados)
                     .Where(p => !productosEnVale.Contains(p.ProductoId))

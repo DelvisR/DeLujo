@@ -1,8 +1,8 @@
-﻿using System;
-using System.Linq;
-using CajaComun;
+﻿using CajaComun;
 using CajaComun.Datos;
 using DevExpress.XtraReports.UI;
+using System;
+using System.Linq;
 
 namespace Caja.Informes
 {
@@ -37,6 +37,7 @@ namespace Caja.Informes
         {
             var inventarios = _dc.Inventario
                 .Where(w => w.Cantidad > 0 && w.Producto.ParaLaVenta && w.Producto.PrecioVenta > 0)
+                .ToList()
                 .Select(s => new InformePrecio
                 {
                     CategoriaId = s.Producto.CategoriaId,
@@ -44,7 +45,8 @@ namespace Caja.Informes
                     Imagen = s.Producto.Categoria.Imagen,
                     ProductoId = s.ProductoId,
                     Producto = s.Producto.Nombre.Trim(),
-                    Precio = s.Producto.PrecioVenta,
+                    //Precio = s.Producto.PrecioVenta,
+                    Precio = s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
                     AreaId = s.AreaId,
                     Area = s.Area.NombreArea.Trim()
                 }).ToList();
@@ -54,6 +56,7 @@ namespace Caja.Informes
                 var compuestos = _dc.ProductoArea.Where(s => s.Producto.ParaLaVenta &&
                                                              s.Producto.EstadoRegistro == (byte)EstadoRegistro.Activo &&
                                                              s.Producto.PrecioVenta > 0)
+                    .ToList()
                     .Select(s => new InformePrecio
                     {
                         CategoriaId = s.Producto.CategoriaId,
@@ -61,7 +64,8 @@ namespace Caja.Informes
                         Imagen = s.Producto.Categoria.Imagen,
                         ProductoId = s.ProductoId,
                         Producto = s.Producto.Nombre.Trim(),
-                        Precio = s.Producto.PrecioVenta,
+                        //Precio = s.Producto.PrecioVenta,
+                        Precio = s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
                         AreaId = s.AreaId,
                         Area = s.Area.NombreArea.Trim()
                     });
@@ -69,7 +73,9 @@ namespace Caja.Informes
                 inventarios.AddRange(compuestos);
             }
 
-            var ds = inventarios.OrderBy(s => (bool)Parameters["MostrarCategorias"].Value ? s.Categoria : s.Producto);
+            var ds = (bool)Parameters["MostrarCategorias"].Value
+                ? inventarios.OrderBy(s => s.Categoria).ThenBy(s => s.Producto)
+                : inventarios.OrderBy(s => s.Producto);
 
             DataSource = ds;
         }
