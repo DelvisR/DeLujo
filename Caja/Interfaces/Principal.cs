@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Threading;
-using System.Windows.Forms;
+﻿using Caja.Controles;
 using Caja.Herramientas;
-using Caja.Informes;
 using Caja.Properties;
 using CajaComun;
 using CajaComun.Datos;
@@ -17,10 +12,13 @@ using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using DevExpress.XtraReports.UI;
 using DevExpress.XtraSplashScreen;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 using Telerik.WinControls;
 using Telerik.WinControls.UI;
-using System.Linq;
-using Caja.Controles;
 using MenuItem = CajaComun.Datos.MenuItem;
 
 namespace Caja.Interfaces
@@ -275,6 +273,20 @@ namespace Caja.Interfaces
                     this.Text = conf.NombreCentro.Trim();
                 }
 
+            }
+
+            //Chequear licencia
+            var licencia = ManejadorLicencia.ObtenerDatosLicencia();
+
+            if (licencia == null) return;
+
+            //var conf = dc.Configuracion.FirstOrDefault();
+            var estadoLicencia = ManejadorLicencia.ChequearParametrosDeLicencia(/*conf, */licencia);
+
+            if (!string.IsNullOrEmpty(estadoLicencia))
+            {
+                var msg = Environment.NewLine + Environment.NewLine + Environment.NewLine + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + estadoLicencia + Environment.NewLine;
+                MostraNotificacion(msg, "Estado de la Licencia", TipoNotificacion.Alerta, 0);
             }
         }
 

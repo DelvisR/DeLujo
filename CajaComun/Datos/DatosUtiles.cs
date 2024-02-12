@@ -21,8 +21,8 @@ namespace CajaComun.Datos
         {
             using (var dc = new CajaDataContext())
             {
-                return (from componente in producto.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)EstadoRegistro.Activo && !s.ProductoPrimario.NoInventariado).ObtenerComponentes(dc, area) 
-                        let inventario = componente.Key.Inventario.FirstOrDefault(s => s.AreaId == area.AreaId) 
+                return (from componente in producto.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)EstadoRegistro.Activo && !s.ProductoPrimario.NoInventariado).ObtenerComponentes(dc, area)
+                        let inventario = componente.Key.Inventario.FirstOrDefault(s => s.AreaId == area.AreaId)
                         select inventario != null ? inventario.Cantidad / componente.Value : 0).Min();
             }
         }
@@ -56,55 +56,55 @@ namespace CajaComun.Datos
                 else
                 {
                     //componente.Cantidad *= cantidad;
-                    componentesResultante.Add(new KeyValuePair<global::CajaComun.Datos.Producto, decimal>(componente.ProductoPrimario, componente.Cantidad*cantidad));
+                    componentesResultante.Add(new KeyValuePair<global::CajaComun.Datos.Producto, decimal>(componente.ProductoPrimario, componente.Cantidad * cantidad));
                 }
             }
 
             return componentesResultante;
         }
-//        public static List<Pedidos> ObtenerComponentes(this List<Pedidos> pedido, CajaDataContext dc)
-//        {
-            
-//            var pedidoProductos=from t in pedido
-//                                join t0 in dc.Producto on t.ProductoId equals t0.ProductoId
-//                                select new {
-//                                             t.PedidoId,
-//                                             t.CajaId,
-//                                             t.AreaId,
-//                                              ProductoId = (System.Int32?)t.ProductoId,
-//                                             CantidadProducto=t.Cantidad,
-//                                             t.PrecioVenta,
-//                                             t.PrecioCosto,
-//                                             t.Porciento,
-//                                             Cantidad=t.Cantidad*t.Porciento/100
-                                
-//}
-//            var movimientoDetalleNew = new List<MovimientoDetalle>();
+        //        public static List<Pedidos> ObtenerComponentes(this List<Pedidos> pedido, CajaDataContext dc)
+        //        {
 
-//            foreach (var md in Pedido)
-//            {
-//                if (md.Producto.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)EstadoRegistro.Activo) && dc.ProductoArea.Any(s => s.ProductoId == md.ProductoId && s.AreaId == md.AreaId)) //Es Compuesto para esa área y se desglosa
-//                {
-//                    movimientoDetalleNew.AddRange(md.Producto.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)EstadoRegistro.Activo && !s.ProductoPrimario.NoInventariado).ObtenerComponentes(dc, md.Area).Select(componente => new MovimientoDetalle
-//                    {
-//                        MovimientoDetalleId = md.MovimientoDetalleId,
-//                        Movimiento = md.Movimiento,
-//                        Area = md.Area,
-//                        Producto = componente.Key, //Key=ProductoPrimario
-//                        PrecioCosto = componente.Key.PrecioCosto,
-//                        PrecioCostoAnterior = componente.Key.PrecioCosto,
-//                        Precio = 0,
-//                        CantidadInventario = 0,
-//                        CantidadEmpaque = 0,
-//                        CantidadProducto = componente.Value * md.CantidadProducto //Value = Cantidad 
-//                    }));
-//                }
-//                else
-//                    movimientoDetalleNew.Add(md);
-//            }
+        //            var pedidoProductos=from t in pedido
+        //                                join t0 in dc.Producto on t.ProductoId equals t0.ProductoId
+        //                                select new {
+        //                                             t.PedidoId,
+        //                                             t.CajaId,
+        //                                             t.AreaId,
+        //                                              ProductoId = (System.Int32?)t.ProductoId,
+        //                                             CantidadProducto=t.Cantidad,
+        //                                             t.PrecioVenta,
+        //                                             t.PrecioCosto,
+        //                                             t.Porciento,
+        //                                             Cantidad=t.Cantidad*t.Porciento/100
 
-//            return movimientoDetalleNew;
-//        }
+        //}
+        //            var movimientoDetalleNew = new List<MovimientoDetalle>();
+
+        //            foreach (var md in Pedido)
+        //            {
+        //                if (md.Producto.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)EstadoRegistro.Activo) && dc.ProductoArea.Any(s => s.ProductoId == md.ProductoId && s.AreaId == md.AreaId)) //Es Compuesto para esa área y se desglosa
+        //                {
+        //                    movimientoDetalleNew.AddRange(md.Producto.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)EstadoRegistro.Activo && !s.ProductoPrimario.NoInventariado).ObtenerComponentes(dc, md.Area).Select(componente => new MovimientoDetalle
+        //                    {
+        //                        MovimientoDetalleId = md.MovimientoDetalleId,
+        //                        Movimiento = md.Movimiento,
+        //                        Area = md.Area,
+        //                        Producto = componente.Key, //Key=ProductoPrimario
+        //                        PrecioCosto = componente.Key.PrecioCosto,
+        //                        PrecioCostoAnterior = componente.Key.PrecioCosto,
+        //                        Precio = 0,
+        //                        CantidadInventario = 0,
+        //                        CantidadEmpaque = 0,
+        //                        CantidadProducto = componente.Value * md.CantidadProducto //Value = Cantidad 
+        //                    }));
+        //                }
+        //                else
+        //                    movimientoDetalleNew.Add(md);
+        //            }
+
+        //            return movimientoDetalleNew;
+        //        }
         public static IEnumerable<MovimientoDetalle> ObtenerComponentes(this IEnumerable<MovimientoDetalle> movimientoDetalles, CajaDataContext dc)
         {
             var movimientoDetalleNew = new List<MovimientoDetalle>();
@@ -121,9 +121,9 @@ namespace CajaComun.Datos
                         Producto = componente.Key, //Key=ProductoPrimario
                         PrecioCosto = componente.Key.PrecioCosto,
                         PrecioCostoAnterior = componente.Key.PrecioCosto,
-                        Precio = 0, 
-                        CantidadInventario = 0, 
-                        CantidadEmpaque = 0, 
+                        Precio = 0,
+                        CantidadInventario = 0,
+                        CantidadEmpaque = 0,
                         CantidadProducto = componente.Value * md.CantidadProducto //Value = Cantidad 
                     }));
                 }
@@ -153,11 +153,16 @@ namespace CajaComun.Datos
                         Precio = 0,
                         CantidadInventario = 0,
                         CantidadEmpaque = 0,
-                        CantidadProducto = componente.Value * md.CantidadProducto //Value = Cantidad 
+                        CantidadProducto = componente.Value * (md.Movimiento.TipoMovimientoId == -1 ? md.CantidadProductoDestino : md.CantidadProducto) //Value = Cantidad 
                     }));
                 }
                 else
+                {
+                    if (md.Movimiento.TipoMovimientoId == -1)
+                        md.CantidadProducto = md.CantidadProductoDestino;
+
                     movimientoDetalleNew.Add(md);
+                }
             }
 
             return movimientoDetalleNew;

@@ -43,10 +43,7 @@ namespace Caja.Herramientas
 
                 var areas = dc.Area.Select(a => a.AreaId).ToList();
 
-                if (!movimientos.All(m => areas.Contains(m.EnviaId)))
-                    throw new CajaException("Existen áreas que no se encuentran en el nomenclador.");
-
-                if (!movimientos.All(m => m.RecibeId == null || (m.RecibeId != null && areas.Contains((int)m.RecibeId))))
+                if (!movimientos.All(m => (m.EnviaId == 0 || areas.Contains(m.EnviaId)) && (m.RecibeId == 0 || areas.Contains(m.RecibeId))))
                     throw new CajaException("Existen áreas que no se encuentran en el nomenclador.");
 
                 if (!movimientos.SelectMany(m => m.Detalles.Select(d => new { d.AreaId, d.AreaSolicitudId })).Distinct()

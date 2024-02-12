@@ -1,8 +1,6 @@
-﻿using System;
-using System.Linq;
-using Caja.Herramientas;
+﻿using Caja.Herramientas;
 using CajaComun;
-using CajaComun.Datos;
+using System;
 
 namespace Caja.Interfaces
 {
@@ -25,14 +23,14 @@ namespace Caja.Interfaces
 
             //using (var dc = new CajaDataContext())
             //{
-                var licencia = ManejadorLicencia.ObtenerDatosLicencia();
-               
-                if (licencia == null) return;
+            var licencia = ManejadorLicencia.ObtenerDatosLicencia();
 
-                //var conf = dc.Configuracion.FirstOrDefault();
-                var estadoLicencia = ManejadorLicencia.ChequearParametrosDeLicencia(/*conf, */licencia);
+            if (licencia == null) return;
 
-                this.radLabelDescription.Text = $"<html><b>Licencia Otorgada a: </b><color=Blue>\"{licencia.Entity}\"<color=Black><br/>{(string.IsNullOrEmpty(licencia.EntityReupCode) ? "" : "<b>Código REUP:</b> " + licencia.EntityReupCode)}<br/><b>{ManagerPcIdentifier.ServerValue()}<br/><b>Propietario:</b> {licencia.OwnerName + (string.IsNullOrEmpty(licencia.OwnerEmail) ? "" : " (" + licencia.OwnerEmail + ")")}<br/><b>Válida desde:</b> {licencia.StartDate.ToShortDateString()}<br/><b>Válida por:</b> {(licencia.Years != 0 ? licencia.Years > 1 ? licencia.Years + " años" : licencia.Years + " año" : " - ")}<br/><b>Prórroga:</b> {(licencia.ExtentionDays != 0 ? licencia.ExtentionDays + " días." : " - ")}<br/><b>Funcionalidades activas:</b> {(string.IsNullOrEmpty(licencia.Modules) ? "Todas" : licencia.Modules.Replace(",", ", "))}<br/><color:red>{(!string.IsNullOrEmpty(estadoLicencia) && (estadoLicencia.Contains("prórroga") || estadoLicencia.Contains("prueba")) ? estadoLicencia : null)}";
+            //var conf = dc.Configuracion.FirstOrDefault();
+            var estadoLicencia = ManejadorLicencia.ChequearParametrosDeLicencia(/*conf, */licencia);
+
+            this.radLabelDescription.Text = $"<html><b>Licencia Otorgada a: </b><color=Blue>\"{licencia.Entity}\"<color=Black><br/>{(string.IsNullOrEmpty(licencia.EntityReupCode) ? "" : "<b>Código REUP:</b> " + licencia.EntityReupCode)}<br/><b>{ManagerPcIdentifier.ServerValue()}<br/><b>Propietario:</b> {licencia.OwnerName + (string.IsNullOrEmpty(licencia.OwnerEmail) ? "" : " (" + licencia.OwnerEmail + ")")}<br/><b>Válida desde:</b> {licencia.StartDate.ToShortDateString()}<br/><b>Válida por:</b> {(licencia.Years != 0 ? licencia.Years > 1 ? licencia.Years + " años" : licencia.Years + " año" : " - ")}<br/><b>Prórroga:</b> {(licencia.ExtentionDays != 0 ? licencia.ExtentionDays + " días." : " - ")}<br/><b>Funcionalidades activas:</b> {(string.IsNullOrEmpty(licencia.Modules) ? "Todas" : licencia.Modules.Replace(",", ", "))}<br/><color:red>{(!string.IsNullOrEmpty(estadoLicencia) && (estadoLicencia.Contains("prórroga") || estadoLicencia.Contains("prueba")) ? estadoLicencia : null)}";
             //}
         }
 

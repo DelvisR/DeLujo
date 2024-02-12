@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Drawing;
-using System.Linq;
-using System.Windows.Forms;
-using Caja.Herramientas;
+﻿using Caja.Herramientas;
 using CajaComun;
 using CajaComun.Datos;
 using DevExpress.Data;
@@ -16,6 +10,12 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 using Producto = CajaComun.Datos.Producto;
 
 namespace Caja.Interfaces
@@ -46,8 +46,8 @@ namespace Caja.Interfaces
             categoriaBindingSource.DataSource = dc.Categoria; //.Select(s => new { s.CategoriaId, s.Imagen, s.Nombre });
             //productoBindingSource.DataSource = dc.Categoria.SelectMany(s=>s.Producto).OrderBy(o => o.Codigo);
             productoBindingSource.DataSource = dc.Producto.OrderByDescending(o => o.Codigo);
-            areaBindingSource.DataSource = dc.Area.OrderBy(a=>a.NombreArea);
-            unidadMedidaBindingSource.DataSource = dc.UnidadMedida.OrderBy(s=>s.Nombre);
+            areaBindingSource.DataSource = dc.Area.OrderBy(a => a.NombreArea);
+            unidadMedidaBindingSource.DataSource = dc.UnidadMedida.OrderBy(s => s.Nombre);
             EnumeradoEstadobindingSource.DataSource = Enumerado.EnumToList("CajaComun.EstadoRegistro", true);
 
             var conf = dc.Configuracion.FirstOrDefault();
@@ -161,7 +161,7 @@ namespace Caja.Interfaces
 
         private void CategoriagridView_CustomRowFilter(object sender, RowFilterEventArgs e)
         {
-            if (FiltroSC.EditValue == null || Equals(FiltroSC.EditValue, String.Empty) ) return;
+            if (FiltroSC.EditValue == null || Equals(FiltroSC.EditValue, String.Empty)) return;
 
             var view = (sender as GridView);
             var controller = view.DataController;
@@ -178,7 +178,7 @@ namespace Caja.Interfaces
             if (detail == null) return false; //Es un registro que no tiene hijos aun
 
             var c = CriteriaOperator.Parse("Contains([Codigo], '" + FiltroSC.EditValue + "') OR Contains([Nombre], '" + FiltroSC.EditValue + "')");
-            
+
             PropertyDescriptorCollection pdc;
             if (detail is ITypedList)
                 pdc = (detail as ITypedList).GetItemProperties(null);
@@ -269,20 +269,20 @@ namespace Caja.Interfaces
             }
 
             //Chequeo que no desactive un producto o lo ponga No Inventariado si tiene saldos en inventario
-            if (view.FocusedRowHandle != GridControl.NewItemRowHandle 
+            if (view.FocusedRowHandle != GridControl.NewItemRowHandle
                 && ((byte)view.GetFocusedRowCellValue("EstadoRegistro") != (byte)EstadoRegistro.Activo
                         || (bool)view.GetFocusedRowCellValue("NoInventariado")))
             {
-                var prodId = (int) view.GetFocusedRowCellValue("ProductoId");
+                var prodId = (int)view.GetFocusedRowCellValue("ProductoId");
 
                 if (dc.Inventario.Any(s => s.ProductoId == prodId && !(s.CantidadInicial == 0 && s.CantidadRebajada == 0 && s.Cantidad == 0)))
                 {
                     e.Valid = false;
-                    
+
                     view.SetColumnError(null, " No puede cambiar el Estado a este producto\n" +
                                               " porque tiene existencias en inventario");
 
-                    
+
                 }
             }
 
@@ -292,7 +292,7 @@ namespace Caja.Interfaces
             //    e.Valid = false;
             //    view.SetColumnError(view.Columns["PrecioVenta"], "Si el producto es \"Para la Venta\" debe especificar un Precio de Venta");
             //}
-            
+
             ////Si estoy modificando y activo que es un Producto NO Inventariado verifico que no sea componente de algún producto
             //if (view.FocusedRowHandle != GridControl.NewItemRowHandle && (bool)view.GetFocusedRowCellValue("NoInventariado")
             //    && new CajaDataContext().Producto.FirstOrDefault(s => s.ProductoId == (e.Row as Producto).ProductoId).ProductoConformador.Any())
@@ -315,8 +315,8 @@ namespace Caja.Interfaces
                 if (((Producto)e.Row).EstadoRegistro != (byte)EstadoRegistro.Activo)
                     // lo quito de Producto Area
                     dc.ProductoArea.DeleteAllOnSubmit(dc.ProductoArea.Where(s => s.ProductoId == ((Producto)e.Row).ProductoId));
-                
-                if (((Producto) e.Row).NoInventariado && ((Producto)e.Row).Componentes.Any())
+
+                if (((Producto)e.Row).NoInventariado && ((Producto)e.Row).Componentes.Any())
                     //le quito los componentes
                     ((Producto)e.Row).Componentes.Clear();
             }
@@ -398,7 +398,7 @@ namespace Caja.Interfaces
 
                 //Fuerzo a Refrezcar la relación con Producto, de lo contrario da error LINQ ERROR
                 //if (detailView.FocusedRowHandle != GridControl.NewItemRowHandle)
-                    ((ProductoConformador)detailView.GetFocusedRow()).ProductoPrimario = producto;
+                ((ProductoConformador)detailView.GetFocusedRow()).ProductoPrimario = producto;
 
                 //Si no hago esto no me salva el cambio cuando es un nuevo registro. Parece ERROR del DEVExpress
                 detailView.SetFocusedRowCellValue("ComponenteId", producto.ProductoId);
@@ -436,8 +436,8 @@ namespace Caja.Interfaces
             //verifico que no este usado él padre o algún ancestro en un turno abierto
             var prod = view.SourceRow as Producto;
             if (prod.MovimientoDetalle.Any(p => !p.Movimiento.Turno.Cerrado) || Producto.EstaUsadoMiPadreEnturnoAbierto(dc, prod.ProductoId))
-                //esta usado en algún movimiento de algún turno abierto
-                //o es componente de algún producto que está usado en algún movimiento de algun turno abierto
+            //esta usado en algún movimiento de algún turno abierto
+            //o es componente de algún producto que está usado en algún movimiento de algun turno abierto
             {
                 view.SetColumnError(null, "No puede realizar cambios ya que el producto padre o un ancestro tiene movimientos sin confirmar en un Turno Abierto");
                 e.Valid = false;
@@ -577,7 +577,7 @@ namespace Caja.Interfaces
         private void gridControl_DragDrop(object sender, System.Windows.Forms.DragEventArgs e)
         {
             var grid = sender as GridControl;
-            
+
             var targetView = grid.GetViewAt(new Point(e.X, e.Y)) as GridView;
 
             if (sourceView == null || sourceView.Name != "ProductogridView"
@@ -604,6 +604,6 @@ namespace Caja.Interfaces
 
         #endregion
 
-        
+
     }
 }

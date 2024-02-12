@@ -8406,6 +8406,8 @@ namespace CajaComun.Datos
 		
 		private decimal _PrecioVenta;
 		
+		private bool _Topado;
+		
 		private bool _NoInventariado;
 		
 		private bool _ParaLaVenta;
@@ -8472,6 +8474,8 @@ namespace CajaComun.Datos
     partial void OnPrecioCostoChanged();
     partial void OnPrecioVentaChanging(decimal value);
     partial void OnPrecioVentaChanged();
+    partial void OnTopadoChanging(bool value);
+    partial void OnTopadoChanged();
     partial void OnNoInventariadoChanging(bool value);
     partial void OnNoInventariadoChanged();
     partial void OnParaLaVentaChanging(bool value);
@@ -8676,6 +8680,26 @@ namespace CajaComun.Datos
 					this._PrecioVenta = value;
 					this.SendPropertyChanged("PrecioVenta");
 					this.OnPrecioVentaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Topado", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool Topado
+		{
+			get
+			{
+				return this._Topado;
+			}
+			set
+			{
+				if ((this._Topado != value))
+				{
+					this.OnTopadoChanging(value);
+					this.SendPropertyChanging();
+					this._Topado = value;
+					this.SendPropertyChanged("Topado");
+					this.OnTopadoChanged();
 				}
 			}
 		}

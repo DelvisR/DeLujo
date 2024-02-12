@@ -1,9 +1,4 @@
-﻿using System;
-using System.ComponentModel;
-using System.Drawing;
-using System.Linq;
-using System.Windows.Forms;
-using Caja.Herramientas;
+﻿using Caja.Herramientas;
 using Caja.Properties;
 using CajaComun;
 using CajaComun.Datos;
@@ -17,6 +12,11 @@ using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Localization;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using System;
+using System.ComponentModel;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace Caja.Controles
 {
@@ -119,7 +119,7 @@ namespace Caja.Controles
             }
         }
 
-        void  CrearColumnaBorrar(GridView view)
+        void CrearColumnaBorrar(GridView view)
         {
 
             var borrarGridColumn = view.Columns.AddField("Borrar");
@@ -127,7 +127,7 @@ namespace Caja.Controles
             borrarGridColumn.VisibleIndex = view.Columns.Count;
 
             borrarGridColumn.ColumnEdit = borrarRepositoryItemImageComboBox;
-            borrarGridColumn.MaxWidth = 35;
+            borrarGridColumn.MaxWidth = 25;
             borrarGridColumn.OptionsColumn.AllowGroup = DevExpress.Utils.DefaultBoolean.False;
             borrarGridColumn.OptionsColumn.AllowMove = false;
             borrarGridColumn.OptionsColumn.AllowShowHide = false;
@@ -142,7 +142,8 @@ namespace Caja.Controles
             borrarGridColumn.ToolTip = "Borrar renglón";
             borrarGridColumn.UnboundType = DevExpress.Data.UnboundColumnType.Boolean;
             borrarGridColumn.Visible = true;
-            borrarGridColumn.Width = 35;
+            borrarGridColumn.Width = 25;
+            borrarGridColumn.OptionsColumn.FixedWidth = true;
         }
 
         void CrearRepositorioBorrar()
@@ -154,7 +155,7 @@ namespace Caja.Controles
 
             ((System.ComponentModel.ISupportInitialize)(borrarRepositoryItemImageComboBox)).BeginInit();
 
-            borrarRepositoryItemImageComboBox.GlyphAlignment = DevExpress.Utils.HorzAlignment.Center;
+            borrarRepositoryItemImageComboBox.GlyphAlignment = DevExpress.Utils.HorzAlignment.Near;
             borrarRepositoryItemImageComboBox.Items.AddRange(new[] { new DevExpress.XtraEditors.Controls.ImageComboBoxItem("Borrar renglón", true, 0) });
             borrarRepositoryItemImageComboBox.Name = "BorrarRepositoryItemImageComboBox";
             borrarRepositoryItemImageComboBox.ShowDropDown = DevExpress.XtraEditors.Controls.ShowDropDown.Never;
@@ -184,7 +185,7 @@ namespace Caja.Controles
             colImprimir.OptionsFilter.AllowFilter = false;
             colImprimir.Tag = view.Tag;
             colImprimir.Visible = true;
-            colImprimir.Width = 35; 
+            colImprimir.Width = 35;
         }
 
         void CrearRepositorioImprimir()
@@ -228,7 +229,7 @@ namespace Caja.Controles
 
         void SalvarDatos()
         {
-            if (DContext !=null)
+            if (DContext != null)
                 try
                 {
                     DContext.SubmitChanges(TipoSubmit.CamposControlyBitacora);

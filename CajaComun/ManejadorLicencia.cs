@@ -1,8 +1,8 @@
-﻿using System;
+﻿using CajaComun.Datos;
+using Newtonsoft.Json;
+using System;
 using System.IO;
 using System.Linq;
-using CajaComun.Datos;
-using Newtonsoft.Json;
 
 namespace CajaComun
 {
@@ -126,26 +126,26 @@ namespace CajaComun
                     {
                         try
                         {
-                            Logger.Error($"La licencia proporcionada está a menos de dos meses de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga concidere obtener una nueva.");
+                            Logger.Error($"La licencia proporcionada está a menos de dos meses de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga. Concidere obtener una nueva.");
                         }
                         catch (Exception)
                         {
                             //Problemas con Logger
                         }
-                        return $"La licencia proporcionada está a menos de dos meses de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga concidere obtener una nueva.";
+                        return $"La licencia proporcionada está a menos de dos meses de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga. Concidere obtener una nueva.";
                     }
 
                     if (diasFinalizar >= 1 && diasFinalizar < 30)
                     {
                         try
                         {
-                            Logger.Error($"La licencia proporcionada está a menos de un mes de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga concidere obtener una nueva.");
+                            Logger.Error($"La licencia proporcionada está a menos de un mes de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga. Concidere obtener una nueva.");
                         }
                         catch (Exception)
                         {
                             //Problemas con Logger
                         }
-                        return $"La licencia proporcionada está a menos de un mes de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga concidere obtener una nueva.";
+                        return $"La licencia proporcionada está a menos de un mes de expirar, solo le restan ({diasFinalizar}) días para entrar en el tiempo de prórroga. Concidere obtener una nueva.";
                     }
 
                     var prorroga = annosValida.AddDays(serial.ExtentionDays).Date;
@@ -155,7 +155,7 @@ namespace CajaComun
                     // Chequeando que la licencia sea de prueba
                     var mensaje = serial.Years == 0
                             ? $"La licencia que esta utilizando es de prueba y solo le restan ({prorroga.Subtract(currentDate).Days}) días para inhabilitar el Sistema."
-                        : $"La licencia proporcionada ha expirado, actualmente se encuentra en su período de prórroga y solo le restan ({prorroga.Subtract(currentDate).Days}) días para inhabilitar el Sistema.";
+                        : $"La licencia proporcionada ha expirado. Actualmente se encuentra en su período de prórroga y solo le restan ({prorroga.Subtract(currentDate).Days}) días para inhabilitar el Sistema.";
                     try
                     {
                         Logger.Error(string.Format(mensaje, prorroga.Subtract(currentDate).Days));

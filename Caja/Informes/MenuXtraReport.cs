@@ -8,7 +8,7 @@ namespace Caja.Informes
 {
     public partial class MenuXtraReport : XtraReportBase
     {
-        readonly CajaDataContext _dc = new CajaDataContext();
+        private readonly CajaDataContext _dc = new CajaDataContext();
 
         private string _nombreCentro;
 
@@ -46,7 +46,7 @@ namespace Caja.Informes
                     ProductoId = s.ProductoId,
                     Producto = s.Producto.Nombre.Trim(),
                     //Precio = s.Producto.PrecioVenta,
-                    Precio = s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
+                    Precio = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
                     AreaId = s.AreaId,
                     Area = s.Area.NombreArea.Trim()
                 }).ToList();
@@ -65,7 +65,7 @@ namespace Caja.Informes
                         ProductoId = s.ProductoId,
                         Producto = s.Producto.Nombre.Trim(),
                         //Precio = s.Producto.PrecioVenta,
-                        Precio = s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
+                        Precio = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
                         AreaId = s.AreaId,
                         Area = s.Area.NombreArea.Trim()
                     });

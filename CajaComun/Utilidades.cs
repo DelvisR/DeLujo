@@ -801,14 +801,26 @@ namespace CajaComun
             //return "Data Source=" + (AppHelper.ObtenerSqlServer() ?? @".\sqlexpress") + ";Initial Catalog=master;Persist Security Info=True;User ID=caja;Password=caja;";
         }
 
-        public static void LimpiarTodoSistema(bool incluirProductos)
+        public static void LimpiarTodoSistema(bool incluirProductos, bool incluirInventarios)
         {
             using (var dc = new CajaDataContext())
             {
                 dc.ExecuteCommand("DELETE FROM Turno");
 
                 if (incluirProductos)
+                {
                     dc.ExecuteCommand("DELETE FROM Producto");
+                }
+                else
+                {
+                    if (incluirInventarios)
+                    {
+                        dc.ExecuteCommand("DELETE FROM Inventario");
+                    }
+
+                    dc.ExecuteCommand("DELETE FROM Provision");
+                    dc.ExecuteCommand("DELETE FROM PedidoDeMateriasPrimas");
+                }
 
                 dc.ExecuteCommand("DELETE FROM Bitacora");
                 dc.ExecuteCommand("DELETE FROM Excepcion");
@@ -2653,10 +2665,11 @@ namespace CajaComun
             //if (!reImprimir) ticket.AbreCajon();  //abre el cajon
             var prodParaImprimir = vale.MovimientoDetalle
                 .Where(m => m.EstadoRegistro != (byte)EstadoRegistro.Borrado)
-                .GroupBy(o => o.Producto)
+                .GroupBy(o => new { o.Producto, o.Precio })
                 .Select(s => new
                 {
-                    Producto = s.Key,
+                    s.Key.Producto,
+                    s.Key.Precio,
                     CantidadProducto = s.Sum(p => p.CantidadProducto)
                 })
                 .Where(s => s.CantidadProducto != 0)
@@ -2680,8 +2693,8 @@ namespace CajaComun
             double total = 0;
             foreach (var prod in prodParaImprimir)
             {
-                ticket.AgregaArticulo(/*prod.Producto.Codigo + ' ' + */prod.Producto.Abreviatura, Convert.ToDouble(prod.CantidadProducto), Convert.ToDouble(prod.Producto.PrecioVenta), Convert.ToDouble(prod.CantidadProducto * prod.Producto.PrecioVenta)); //imprime una linea de descripcion
-                total += Convert.ToDouble(prod.CantidadProducto * prod.Producto.PrecioVenta);
+                ticket.AgregaArticulo(/*prod.Producto.Codigo + ' ' + */prod.Producto.Abreviatura, Convert.ToDouble(prod.CantidadProducto), Convert.ToDouble(prod.Precio), Convert.ToDouble(prod.CantidadProducto * prod.Precio)); //imprime una linea de descripcion
+                total += Convert.ToDouble(prod.CantidadProducto * prod.Precio);
             }
 
             if (propina > 0)
@@ -2746,10 +2759,11 @@ namespace CajaComun
             //if (!reImprimir) ticket.AbreCajon();  //abre el cajon
             var prodParaImprimir = vale.MovimientoDetalle
                .Where(m => m.EstadoRegistro != (byte)EstadoRegistro.Borrado)
-               .GroupBy(o => o.Producto)
+               .GroupBy(o => new { o.Producto, o.Precio })
                .Select(s => new
                {
-                   Producto = s.Key,
+                   s.Key.Producto,
+                   s.Key.Precio,
                    CantidadProducto = s.Sum(p => p.CantidadProducto)
                })
                .Where(s => s.CantidadProducto != 0)
@@ -2780,8 +2794,8 @@ namespace CajaComun
             decimal total = 0;
             foreach (var prod in prodParaImprimir)
             {
-                ticket.AddItem(prod.CantidadProducto.ToString("0"), prod.Producto.Abreviatura, (prod.CantidadProducto * prod.Producto.PrecioVenta).ToString("#,##0.00")); //imprime una linea de descripcion
-                total += prod.CantidadProducto * prod.Producto.PrecioVenta;
+                ticket.AddItem(prod.CantidadProducto.ToString("0"), prod.Producto.Abreviatura, (prod.CantidadProducto * prod.Precio).ToString("#,##0.00")); //imprime una linea de descripcion
+                total += prod.CantidadProducto * prod.Precio;
             }
 
             if (propina > 0)

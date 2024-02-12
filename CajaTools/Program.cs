@@ -1,18 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Threading;
-using System.Windows.Forms;
-using CajaComun;
+﻿using CajaComun;
 using CajaComunWin.Controles;
 using CajaComunWin.Herramientas;
-using DevExpress.UserSkins;
-using DevExpress.Skins;
 using DevExpress.LookAndFeel;
+using DevExpress.Skins;
+using DevExpress.UserSkins;
 using DevExpress.Utils;
-using DevExpress.XtraPrinting;
+using DevExpress.XtraEditors;
 using DevExpress.XtraSplashScreen;
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.Threading;
+using System.Windows.Forms;
 
 namespace CajaTools
 {
@@ -32,9 +31,13 @@ namespace CajaTools
             }
 
             //Global Exception Handler
-            Application.ThreadException += ApplicationOnThreadException;
-            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException, true);
-            AppDomain.CurrentDomain.UnhandledException += CurrentDomainOnUnhandledException;
+            if (!Debugger.IsAttached)
+            {
+                //Global Exception Handler
+                Application.ThreadException += ApplicationOnThreadException;
+                Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException, true);
+                AppDomain.CurrentDomain.UnhandledException += CurrentDomainOnUnhandledException;
+            }
 
             // The following line provides localization for data formats. 
             System.Threading.Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo("es-MX");
@@ -71,14 +74,7 @@ namespace CajaTools
 
         private static void TrataException(Exception e)
         {
-            try
-            {
-                Logger.Error(e);
-            }
-            catch (Exception ex)
-            {
-                Logger.Error(ex);
-            }
+            XtraMessageBox.Show(Globales.MsBoxLook(), e.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

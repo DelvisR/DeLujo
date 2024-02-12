@@ -31,7 +31,7 @@
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>false</MapFileExtensions>
     <OpenBrowserOnPublish>false</OpenBrowserOnPublish>
-    <ApplicationRevision>34</ApplicationRevision>
+    <ApplicationRevision>49</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -302,6 +302,12 @@
     <Compile Include="Herramientas\FlashedCellsHelper.cs" />
     <Compile Include="Herramientas\ImportarExportar.cs" />
     <Compile Include="Herramientas\Utilidades.cs" />
+    <Compile Include="Informes\CodigoBarraXtraReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Informes\CodigoBarraXtraReport.Designer.cs">
+      <DependentUpon>CodigoBarraXtraReport.cs</DependentUpon>
+    </Compile>
     <Compile Include="Informes\FacturaXtraReport.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -373,6 +379,12 @@
     </Compile>
     <Compile Include="Interfaces\GastosFijos.Designer.cs">
       <DependentUpon>GastosFijos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Interfaces\CodigoBarra.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Interfaces\CodigoBarra.Designer.cs">
+      <DependentUpon>CodigoBarra.cs</DependentUpon>
     </Compile>
     <Compile Include="Interfaces\PagoSalario.cs">
       <SubType>Form</SubType>
@@ -663,6 +675,9 @@
     <EmbeddedResource Include="Controles\frmShowErrorMessage.resx">
       <DependentUpon>frmShowErrorMessage.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Informes\CodigoBarraXtraReport.resx">
+      <DependentUpon>CodigoBarraXtraReport.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Informes\FacturaXtraReport.resx">
       <DependentUpon>FacturaXtraReport.cs</DependentUpon>
     </EmbeddedResource>
@@ -698,6 +713,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Interfaces\GastosFijos.resx">
       <DependentUpon>GastosFijos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Interfaces\CodigoBarra.resx">
+      <DependentUpon>CodigoBarra.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Interfaces\PagoSalario.resx">
       <DependentUpon>PagoSalario.cs</DependentUpon>
@@ -845,7 +863,6 @@
     <EmbeddedResource Include="Interfaces\Ventas.resx">
       <DependentUpon>Ventas.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Properties\licenses.licx" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <SubType>Designer</SubType>

@@ -323,7 +323,7 @@ namespace Caja.Interfaces
                     s.Producto.Nombre,
                     s.Costo,
                     //s.Producto.PrecioVenta,
-                    PrecioVenta = s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
+                    PrecioVenta = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
                     Filtro = s.Producto.Codigo + s.Producto.Nombre,
                     NoInventariado = s.Producto.NoInventariado ||
                                      (s.Producto.ProductoConformador.Any() && s.Producto.ProductoArea.Any(pa => pa.AreaId == s.Area.AreaId))
@@ -829,7 +829,7 @@ namespace Caja.Interfaces
                     AccessibleName = p.Producto.Codigo,
                     //Text = producto.Codigo + "\n" + producto.Abreviatura,
                     Text = p.Producto.Codigo + Environment.NewLine + p.Producto.Abreviatura,
-                    ToolTipText = p.Producto.Nombre + " - $ " + (p.Producto.PrecioVenta + Convert.ToDecimal(p.Producto.PrecioVenta * p.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)).ToString("0.00"),
+                    ToolTipText = p.Producto.Nombre + " - $ " + (p.Producto.Topado ? p.Producto.PrecioVenta : p.Producto.PrecioVenta + Convert.ToDecimal(p.Producto.PrecioVenta * p.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)).ToString("0.00"),
                     //Image = Herramientas.ImagenHelper.GetImageFromBytes(producto.Imagen),
                     //ImageLayout = ImageLayout.Zoom,
                     Shape = shape,
@@ -959,7 +959,7 @@ namespace Caja.Interfaces
                                       {
                                           detalle,
                                           producto.Costo,
-                                          PrecioVenta = producto.Producto.PrecioVenta + Convert.ToDecimal(producto.Producto.PrecioVenta * producto.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
+                                          PrecioVenta = producto.Producto.Topado ? producto.Producto.PrecioVenta : producto.Producto.PrecioVenta + Convert.ToDecimal(producto.Producto.PrecioVenta * producto.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
                                       };
 
                     foreach (var md in movDetalles)

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Diagnostics;
-using System.Drawing;
-using System.Threading;
-using System.Windows.Forms;
-using Caja.Controles;
-using Caja.Herramientas;
+﻿using Caja.Herramientas;
 using Caja.Interfaces;
 using CajaComun;
 using CajaComunWin.Controles;
@@ -12,7 +6,11 @@ using CajaComunWin.Herramientas;
 using DevExpress.LookAndFeel;
 using DevExpress.Utils;
 using DevExpress.XtraSplashScreen;
-using Globales = Caja.Herramientas.Globales;
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.Threading;
+using System.Windows.Forms;
 
 namespace Caja
 {
@@ -21,7 +19,7 @@ namespace Caja
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
-        
+
         [STAThread]
         private static void Main()
         {
@@ -37,8 +35,8 @@ namespace Caja
                 Application.ExitThread();
                 return;
             }
-           
-//#if !DEBUG
+
+            //#if !DEBUG
             if (!Debugger.IsAttached)
             {
                 //Global Exception Handler
@@ -46,55 +44,56 @@ namespace Caja
                 Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException, true);
                 AppDomain.CurrentDomain.UnhandledException += CurrentDomainOnUnhandledException;
             }
-//#endif
+            //#endif
 
             //var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
 
             // The following line provides localization for data formats. 
-             Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo("es-MX");
+            Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo("es-MX");
 
-             // The following line provides localization for the application's user interface. 
-             Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo("es");
+            // The following line provides localization for the application's user interface. 
+            Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo("es");
 
-             Logger.Info($"Versión: {VersionHelper.Version}, Fecha de Versión: {VersionHelper.VersionDate}, Fecha de Compilación: {VersionHelper.BuildDate}");
+            Logger.Info($"Versión: {VersionHelper.Version}, Fecha de Versión: {VersionHelper.VersionDate}, Fecha de Compilación: {VersionHelper.BuildDate}");
 
             //if (Utilidades.TieneLicencia()) //Se chequea licencia de pc
             //{
 
-                Application.EnableVisualStyles();
-                Application.SetCompatibleTextRenderingDefault(false);
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
 
-                //Establece Tema de todos los controles de Telerik de la aplicación
-                //ThemeResolutionService.ApplicationThemeName = "Desert";
+            //Establece Tema de todos los controles de Telerik de la aplicación
+            //ThemeResolutionService.ApplicationThemeName = "Desert";
 
-                //Establece theme solo a donde estoy y sus hijos y no afecta cuando personalizamos RadMessageBox.SetThemeName("Desert")
-                //ThemeResolutionService.ApplyThemeToControlTree(this, "Windows7");
+            //Establece theme solo a donde estoy y sus hijos y no afecta cuando personalizamos RadMessageBox.SetThemeName("Desert")
+            //ThemeResolutionService.ApplyThemeToControlTree(this, "Windows7");
 
-                DevExpress.Skins.SkinManager.EnableFormSkins();
-                DevExpress.UserSkins.BonusSkins.Register();
-                UserLookAndFeel.Default.SetSkinStyle("DevExpress Style");
-                AppearanceObject.DefaultFont = new Font("Tahoma", 11F); // Define el tamaño de letra para toda la aplicacion DevExpress
+            DevExpress.Skins.SkinManager.EnableFormSkins();
+            DevExpress.UserSkins.BonusSkins.Register();
+            UserLookAndFeel.Default.SetSkinStyle("DevExpress Style");
+            AppearanceObject.DefaultFont = new Font("Tahoma", 11F); // Define el tamaño de letra para toda la aplicacion DevExpress
 
-                SplashScreenManager.ShowForm(typeof(CajaWaitForm), true, true);
+            SplashScreenManager.ShowForm(typeof(CajaWaitForm), true, true);
 
-                TransactionHelper.OverrideMaximumTimeout(60); // 1 horas maximo
+            TransactionHelper.OverrideMaximumTimeout(60); // 1 horas maximo
 
-                if (/*GlobalesComunes.ChequearLicencia &&*/ !ManejadorLicencia.ChequearLicenciaExistente()) //chequear licencia server
-                {
-                    var lic = new ActivarLicencia();
-                    if (lic.ShowDialog() != DialogResult.OK) return;
-                }
+#if !DEBUG
+            if (/*GlobalesComunes.ChequearLicencia &&*/ !ManejadorLicencia.ChequearLicenciaExistente()) //chequear licencia server
+            {
+                var lic = new ActivarLicencia();
+                if (lic.ShowDialog() != DialogResult.OK) return;
+            }
+#endif
+            //if (!RuntimePolicyHelper.LegacyV2RuntimeEnabledSuccessfully)
+            //    XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(),"Para que las tareas de mantenimiento de la Base de Datos funcionen de forma correcta debe agregar en el fichero de configuración del Sistema: \n\n <startup useLegacyV2RuntimeActivationPolicy=\"true\"/> ", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                //if (!RuntimePolicyHelper.LegacyV2RuntimeEnabledSuccessfully)
-                //    XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(),"Para que las tareas de mantenimiento de la Base de Datos funcionen de forma correcta debe agregar en el fichero de configuración del Sistema: \n\n <startup useLegacyV2RuntimeActivationPolicy=\"true\"/> ", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //// The following line provides localization for data formats. 
+            //System.Threading.Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo("es-MX");
 
-                //// The following line provides localization for data formats. 
-                //System.Threading.Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo("es-MX");
+            //// The following line provides localization for the application's user interface. 
+            //System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo("es");
 
-                //// The following line provides localization for the application's user interface. 
-                //System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo("es");
-                
-                Application.Run(new UsuarioPassword());
+            Application.Run(new UsuarioPassword());
             //}
         }
 
@@ -112,6 +111,6 @@ namespace Caja
             ExceptionHelper.TrataException(e.ExceptionObject as Exception);
         }
 
-        
+
     }
 }

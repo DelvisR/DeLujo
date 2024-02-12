@@ -1,19 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Windows.Forms;
-using Caja.Controles;
-using Caja.Herramientas;
+﻿using Caja.Herramientas;
 using CajaComun;
 using CajaComun.Datos;
 using CajaComunWin.Herramientas;
-using DevExpress.Utils;
-using DevExpress.XtraBars.Customization;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
-using Telerik.WinControls;
+using System;
+using System.Linq;
+using System.Windows.Forms;
 using Globales = Caja.Herramientas.Globales;
 using Movimiento = CajaComun.Datos.Movimiento;
 using Producto = CajaComun.Datos.Producto;
@@ -45,7 +40,7 @@ namespace Caja.Interfaces
             this.MovGridView.OptionsSelection.MultiSelect = true; //configuracion != null && configuracion.ProcesarMovimientoAlMomento;
 
             //Permite valores negativos en los movimientos
-            if (configuracion!=null && configuracion.PermitirMovimientoNegativo)
+            if (configuracion != null && configuracion.PermitirMovimientoNegativo)
                 Decimal15_5RepositoryItemCalcEdit.Mask.EditMask = "-?" + Decimal15_5RepositoryItemCalcEdit.Mask.EditMask;
 
             movimientoBindingSource.ListChanged += movimientoBindingSource_ListChanged;
@@ -64,7 +59,7 @@ namespace Caja.Interfaces
 
             MovGridView.BestFitColumns();
         }
-   
+
         private void MovGridViewOnCustomUnboundColumnData(object sender, CustomColumnDataEventArgs e)
         {
             if (!e.IsGetData) return;
@@ -101,7 +96,7 @@ namespace Caja.Interfaces
             if (MovGridView.FocusedColumn.FieldName == "EnviaId")
                 movimiento.AreaEnvia = (Area)editor.GetSelectedDataRow();
             else
-                movimiento.AreaRecibe = (Area) editor.GetSelectedDataRow();
+                movimiento.AreaRecibe = (Area)editor.GetSelectedDataRow();
 
             if (MovGridView.FocusedColumn.FieldName == "EnviaId" && movimiento.MovimientoDetalle.Any()) //El campo modificado es el que actualiza el detalle
             {
@@ -115,7 +110,7 @@ namespace Caja.Interfaces
                 //dc.SaveChanges();
             }
         }
-        
+
         private void MovGridView_ValidateRow(object sender, ValidateRowEventArgs e)
         {
             var view = sender as GridView;
@@ -136,11 +131,11 @@ namespace Caja.Interfaces
 
             //Esto es para que no me de error al salvar la modificación con la relación con Usuario (LINQ ERROR)
             if (e.Valid)
-                ((Movimiento)MovGridView.GetFocusedRow()).ModificadoPorUsuario = dc.Usuario.SingleOrDefault(s=>s.UsuarioId == GlobalesComunes.UsuarioActual.UsuarioId);
+                ((Movimiento)MovGridView.GetFocusedRow()).ModificadoPorUsuario = dc.Usuario.SingleOrDefault(s => s.UsuarioId == GlobalesComunes.UsuarioActual.UsuarioId);
         }
 
         #region Para abrir detalle al insertar nuevo registro
-        
+
         private bool insertando = false;
 
         private void MovGridView_BeforeLeaveRow(object sender, RowAllowEventArgs e)
@@ -188,13 +183,13 @@ namespace Caja.Interfaces
             if (!(view.ActiveEditor is SearchLookUpEdit)) return;
 
             var edit = (SearchLookUpEdit)view.ActiveEditor;
-            var productosEnVale = new int[] {};
+            var productosEnVale = new int[] { };
 
             if (view.FocusedColumn.FieldName == "ProductoId")
             {
-                var gMov = (Movimiento) view.SourceRow; //Obtengo los datos del Padre (Producto)
+                var gMov = (Movimiento)view.SourceRow; //Obtengo los datos del Padre (Producto)
                 productosEnVale = dc.MovimientoDetalle.Where(w => w.MovimientoId == gMov.MovimientoId).Select(s => s.ProductoId).ToList()
-                /*Excluyo el que ya estaba puesto en el editor*/.Where(s => edit.EditValue == null || s != (int) edit.EditValue).ToArray();
+                /*Excluyo el que ya estaba puesto en el editor*/.Where(s => edit.EditValue == null || s != (int)edit.EditValue).ToArray();
             }
 
             var prodsInve = dc.Producto.Where(p => p.EstadoRegistro == (byte)EstadoRegistro.Activo && !p.NoInventariado)
@@ -217,11 +212,16 @@ namespace Caja.Interfaces
             //Fuerzo a Refrezcar la relación con Producto, de lo contrario da error (LINQ ERROR)
             //if (detailView.FocusedRowHandle != GridControl.NewItemRowHandle)
             if (detailView.FocusedColumn.FieldName == "ProductoId")
+            {
                 ((MovimientoDetalle)detailView.GetFocusedRow()).Producto = producto;
+
+                if (((MovimientoDetalle)detailView.GetFocusedRow()).ProductoDestino == null)
+                    ((MovimientoDetalle)detailView.GetFocusedRow()).ProductoDestino = producto;
+            }
             else
                 ((MovimientoDetalle)detailView.GetFocusedRow()).ProductoDestino = producto;
 
-            if (detailView.FocusedColumn.FieldName == "ProductoId" && producto != null )
+            if (detailView.FocusedColumn.FieldName == "ProductoId" && producto != null)
             {
                 detailView.SetFocusedRowCellValue(detailView.Columns["PrecioCosto"], producto.PrecioCosto);
                 detailView.SetFocusedRowCellValue(detailView.Columns["PrecioCostoAnterior"], producto.PrecioCosto);
@@ -294,14 +294,14 @@ namespace Caja.Interfaces
                 e.ErrorText = "La Cantidad Destino no puede ser cero (0)";
             }
         }
-       
+
         private void DetallegridView_ValidateRow(object sender, ValidateRowEventArgs e)
         {
             var view = sender as GridView;
 
             view.ClearColumnErrors();
 
-            if ((int)view.GetFocusedRowCellValue("ProductoId") == 0) 
+            if ((int)view.GetFocusedRowCellValue("ProductoId") == 0)
             {
                 e.Valid = false;
                 view.SetColumnError(view.Columns[0], "El valor no puede estar vacío");
@@ -339,10 +339,10 @@ namespace Caja.Interfaces
 
         private void ConfirmarButton_Click(object sender, EventArgs e)
         {
-            if (XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(),"¿Confirma que desea Procesar los Movimientos Pendientes?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            if (XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "¿Confirma que desea Procesar los Movimientos Pendientes?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
                 using (new Wait(Globales.PantallaPrincipal, "Procesando Movimientos", "Por favor espere...", true))
-                { 
+                {
                     var movimientos = MovGridView.GetSelectedRows().Select(selectedRow => (int)MovGridView.GetRowCellValue(selectedRow, "MovimientoId")).ToArray();
 
                     //var movimientos = dc.Movimiento.Where(w => w.TipoMovimientoId == -1 && w.TurnoId == Globales.Turno.TurnoId && w.EstadoRegistro == (byte)EstadoRegistro.Modificado).Select(s => s.MovimientoId).ToArray();

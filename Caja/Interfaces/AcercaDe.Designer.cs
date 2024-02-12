@@ -70,7 +70,7 @@
             this.tableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8F));
             this.tableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 60F));
             this.tableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 8F));
-            this.tableLayoutPanel.Size = new System.Drawing.Size(558, 269);
+            this.tableLayoutPanel.Size = new System.Drawing.Size(558, 310);
             this.tableLayoutPanel.TabIndex = 0;
             // 
             // logoPictureBox
@@ -80,7 +80,7 @@
             this.logoPictureBox.Location = new System.Drawing.Point(3, 3);
             this.logoPictureBox.Name = "logoPictureBox";
             this.tableLayoutPanel.SetRowSpan(this.logoPictureBox, 6);
-            this.logoPictureBox.Size = new System.Drawing.Size(178, 263);
+            this.logoPictureBox.Size = new System.Drawing.Size(178, 304);
             this.logoPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.logoPictureBox.TabIndex = 12;
             this.logoPictureBox.TabStop = false;
@@ -89,60 +89,60 @@
             // 
             this.radLabelProductName.Dock = System.Windows.Forms.DockStyle.Fill;
             this.radLabelProductName.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.radLabelProductName.Location = new System.Drawing.Point(190, 0);
-            this.radLabelProductName.Margin = new System.Windows.Forms.Padding(6, 0, 3, 0);
-            this.radLabelProductName.MaximumSize = new System.Drawing.Size(0, 17);
+            this.radLabelProductName.Location = new System.Drawing.Point(192, 0);
+            this.radLabelProductName.Margin = new System.Windows.Forms.Padding(8, 0, 4, 0);
+            this.radLabelProductName.MaximumSize = new System.Drawing.Size(0, 21);
             this.radLabelProductName.Name = "radLabelProductName";
             // 
             // 
             // 
-            this.radLabelProductName.RootElement.MaxSize = new System.Drawing.Size(0, 17);
-            this.radLabelProductName.Size = new System.Drawing.Size(100, 17);
+            this.radLabelProductName.RootElement.MaxSize = new System.Drawing.Size(0, 21);
+            this.radLabelProductName.Size = new System.Drawing.Size(124, 21);
             this.radLabelProductName.TabIndex = 19;
             this.radLabelProductName.Text = "Product Name";
             // 
             // radLabelVersion
             // 
             this.radLabelVersion.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.radLabelVersion.Location = new System.Drawing.Point(190, 21);
-            this.radLabelVersion.Margin = new System.Windows.Forms.Padding(6, 0, 3, 0);
-            this.radLabelVersion.MaximumSize = new System.Drawing.Size(0, 17);
+            this.radLabelVersion.Location = new System.Drawing.Point(192, 24);
+            this.radLabelVersion.Margin = new System.Windows.Forms.Padding(8, 0, 4, 0);
+            this.radLabelVersion.MaximumSize = new System.Drawing.Size(0, 21);
             this.radLabelVersion.Name = "radLabelVersion";
             // 
             // 
             // 
-            this.radLabelVersion.RootElement.MaxSize = new System.Drawing.Size(0, 17);
-            this.radLabelVersion.Size = new System.Drawing.Size(44, 17);
+            this.radLabelVersion.RootElement.MaxSize = new System.Drawing.Size(0, 21);
+            this.radLabelVersion.Size = new System.Drawing.Size(54, 21);
             this.radLabelVersion.TabIndex = 0;
             this.radLabelVersion.Text = "Version";
             // 
             // radLabelCopyright
             // 
             this.radLabelCopyright.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.radLabelCopyright.Location = new System.Drawing.Point(190, 42);
-            this.radLabelCopyright.Margin = new System.Windows.Forms.Padding(6, 0, 3, 0);
-            this.radLabelCopyright.MaximumSize = new System.Drawing.Size(0, 17);
+            this.radLabelCopyright.Location = new System.Drawing.Point(192, 48);
+            this.radLabelCopyright.Margin = new System.Windows.Forms.Padding(8, 0, 4, 0);
+            this.radLabelCopyright.MaximumSize = new System.Drawing.Size(0, 21);
             this.radLabelCopyright.Name = "radLabelCopyright";
             // 
             // 
             // 
-            this.radLabelCopyright.RootElement.MaxSize = new System.Drawing.Size(0, 17);
-            this.radLabelCopyright.Size = new System.Drawing.Size(56, 17);
+            this.radLabelCopyright.RootElement.MaxSize = new System.Drawing.Size(0, 21);
+            this.radLabelCopyright.Size = new System.Drawing.Size(69, 21);
             this.radLabelCopyright.TabIndex = 21;
             this.radLabelCopyright.Text = "Copyright";
             // 
             // radLabelCompanyName
             // 
             this.radLabelCompanyName.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.radLabelCompanyName.Location = new System.Drawing.Point(190, 63);
-            this.radLabelCompanyName.Margin = new System.Windows.Forms.Padding(6, 0, 3, 0);
-            this.radLabelCompanyName.MaximumSize = new System.Drawing.Size(0, 17);
+            this.radLabelCompanyName.Location = new System.Drawing.Point(192, 72);
+            this.radLabelCompanyName.Margin = new System.Windows.Forms.Padding(8, 0, 4, 0);
+            this.radLabelCompanyName.MaximumSize = new System.Drawing.Size(0, 21);
             this.radLabelCompanyName.Name = "radLabelCompanyName";
             // 
             // 
             // 
-            this.radLabelCompanyName.RootElement.MaxSize = new System.Drawing.Size(0, 17);
-            this.radLabelCompanyName.Size = new System.Drawing.Size(87, 17);
+            this.radLabelCompanyName.RootElement.MaxSize = new System.Drawing.Size(0, 21);
+            this.radLabelCompanyName.Size = new System.Drawing.Size(108, 21);
             this.radLabelCompanyName.TabIndex = 22;
             this.radLabelCompanyName.Text = "Company Name";
             // 
@@ -150,9 +150,10 @@
             // 
             this.okRadButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.okRadButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.okRadButton.Location = new System.Drawing.Point(480, 249);
+            this.okRadButton.Location = new System.Drawing.Point(460, 286);
+            this.okRadButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.okRadButton.Name = "okRadButton";
-            this.okRadButton.Size = new System.Drawing.Size(75, 17);
+            this.okRadButton.Size = new System.Drawing.Size(94, 20);
             this.okRadButton.TabIndex = 24;
             this.okRadButton.Text = "&Aceptar";
             this.okRadButton.Click += new System.EventHandler(this.okRadButton_Click);
@@ -165,21 +166,22 @@
             this.radLabelDescription.AutoScroll = true;
             this.radLabelDescription.AutoSize = false;
             this.radLabelDescription.BackColor = System.Drawing.Color.White;
-            this.radLabelDescription.Location = new System.Drawing.Point(187, 87);
+            this.radLabelDescription.Location = new System.Drawing.Point(188, 100);
+            this.radLabelDescription.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.radLabelDescription.Name = "radLabelDescription";
-            this.radLabelDescription.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.radLabelDescription.Padding = new System.Windows.Forms.Padding(6, 0, 0, 0);
             // 
             // 
             // 
             this.radLabelDescription.RootElement.AutoSize = true;
-            this.radLabelDescription.Size = new System.Drawing.Size(368, 155);
+            this.radLabelDescription.Size = new System.Drawing.Size(366, 178);
             this.radLabelDescription.TabIndex = 25;
             // 
             // AcercaDe
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(576, 287);
+            this.ClientSize = new System.Drawing.Size(576, 328);
             this.Controls.Add(this.tableLayoutPanel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;

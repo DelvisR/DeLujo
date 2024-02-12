@@ -1,14 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.Linq;
-using System.Linq;
-using System.Linq.Dynamic;
-using System.Windows.Forms;
-using Caja.Controles;
-using CajaComun;
+﻿using CajaComun;
 using CajaComun.Datos;
 using CajaComunWin.Herramientas;
 using DevExpress.XtraEditors;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Dynamic;
+using System.Windows.Forms;
 using Telerik.WinControls.UI;
 using Globales = Caja.Herramientas.Globales;
 
@@ -25,17 +23,10 @@ namespace Caja.Interfaces
 
         private void AceptarButton_Click(object sender, EventArgs e)
         {
-            var incluirProductos = false;
-
             if (TurnoRadDropDownList.SelectedValue != null || CompactarcheckEdit.Checked || LogcheckEdit.Checked)
             {
                 if (XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "¿Confirma que desea ejecutar las acciones seleccionadas?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                 {
-                    if (TurnoRadDropDownList.SelectedValue.Equals(-1))
-                    {
-                        incluirProductos = XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "¿Eliminar Productos e Inventarios?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
-                    }
-
                     using (new Wait(Globales.PantallaPrincipal, "Realizando Mantenimiento", "Por favor espere...", true))
                     {
                         //Realizo Salva para por si
@@ -45,15 +36,13 @@ namespace Caja.Interfaces
                         {
                             Globales.Turno = null;
 
-                            DataHelper.LimpiarTodoSistema(incluirProductos);
+                            DataHelper.LimpiarTodoSistema(ProductosCheckEdit.Checked, InventariosCheckEdit.Checked);
                         }
                         var tablasModificadas = new List<string>();
 
                         if (TurnoRadDropDownList.SelectedValue != null)
                         {
-                            var turno = TurnoRadDropDownList.SelectedValue as Turno;
-
-                            if (turno != null)
+                            if (TurnoRadDropDownList.SelectedValue is Turno turno)
                             {
                                 //Busco todas las tablas que pueden ser borradas en Cascada
                                 var tablasDependientes = DataHelper.ObtenerTablasDependientes(turno.GetType()).Distinct().ToList();
@@ -159,6 +148,11 @@ namespace Caja.Interfaces
             //    AceptarButton.Enabled = false;
             //}
             TurnoRadDropDownList.Items.Add(new RadListDataItem("Inicializar TODO el Sistema desde 0 !!!!", -1));
+        }
+
+        private void TurnoRadDropDownList_SelectedIndexChanged(object sender, Telerik.WinControls.UI.Data.PositionChangedEventArgs e)
+        {
+            InventariosCheckEdit.Visible = ProductosCheckEdit.Visible = TurnoRadDropDownList.SelectedValue != null && TurnoRadDropDownList.SelectedValue.Equals(-1);
         }
     }
 }

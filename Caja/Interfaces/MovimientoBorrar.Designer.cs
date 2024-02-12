@@ -38,6 +38,8 @@
             this.TurnoRadDropDownList = new Telerik.WinControls.UI.RadDropDownList();
             this.CompactarcheckEdit = new DevExpress.XtraEditors.CheckEdit();
             this.LogcheckEdit = new DevExpress.XtraEditors.CheckEdit();
+            this.ProductosCheckEdit = new DevExpress.XtraEditors.CheckEdit();
+            this.InventariosCheckEdit = new DevExpress.XtraEditors.CheckEdit();
             ((System.ComponentModel.ISupportInitialize)(this.radTitleBar1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radTitleBar2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AceptarButton)).BeginInit();
@@ -45,6 +47,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.TurnoRadDropDownList)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CompactarcheckEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.LogcheckEdit.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ProductosCheckEdit.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.InventariosCheckEdit.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // radTitleBar1
@@ -52,13 +56,14 @@
             this.radTitleBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.radTitleBar1.Location = new System.Drawing.Point(1, 1);
+            this.radTitleBar1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.radTitleBar1.Name = "radTitleBar1";
             // 
             // 
             // 
             this.radTitleBar1.RootElement.ApplyShapeToControl = true;
             this.radTitleBar1.RootElement.Shape = this.roundRectShapeTitle;
-            this.radTitleBar1.Size = new System.Drawing.Size(530, 23);
+            this.radTitleBar1.Size = new System.Drawing.Size(823, 29);
             this.radTitleBar1.TabIndex = 0;
             this.radTitleBar1.TabStop = false;
             this.radTitleBar1.Text = "Borrar Movimientos";
@@ -73,12 +78,13 @@
             this.radTitleBar2.BackColor = System.Drawing.Color.Green;
             this.radTitleBar2.Dock = System.Windows.Forms.DockStyle.Top;
             this.radTitleBar2.Location = new System.Drawing.Point(0, 0);
+            this.radTitleBar2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.radTitleBar2.Name = "radTitleBar2";
             // 
             // 
             // 
             this.radTitleBar2.RootElement.ApplyShapeToControl = true;
-            this.radTitleBar2.Size = new System.Drawing.Size(532, 35);
+            this.radTitleBar2.Size = new System.Drawing.Size(693, 44);
             this.radTitleBar2.TabIndex = 27;
             this.radTitleBar2.TabStop = false;
             this.radTitleBar2.Text = "Borrar Movimientos";
@@ -100,13 +106,14 @@
             // 
             this.AceptarButton.Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.AceptarButton.Image = global::Caja.Properties.Resources.CheckInv;
-            this.AceptarButton.Location = new System.Drawing.Point(412, 125);
+            this.AceptarButton.Location = new System.Drawing.Point(294, 214);
+            this.AceptarButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.AceptarButton.Name = "AceptarButton";
             // 
             // 
             // 
             this.AceptarButton.RootElement.ApplyShapeToControl = true;
-            this.AceptarButton.Size = new System.Drawing.Size(108, 40);
+            this.AceptarButton.Size = new System.Drawing.Size(135, 50);
             this.AceptarButton.TabIndex = 3;
             this.AceptarButton.Text = "&Ejecutar";
             this.AceptarButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -123,23 +130,28 @@
             // 
             this.radLabel7.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.radLabel7.ForeColor = System.Drawing.Color.MintCream;
-            this.radLabel7.Location = new System.Drawing.Point(15, 53);
+            this.radLabel7.Location = new System.Drawing.Point(19, 66);
+            this.radLabel7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.radLabel7.Name = "radLabel7";
-            this.radLabel7.Size = new System.Drawing.Size(171, 25);
+            this.radLabel7.Size = new System.Drawing.Size(213, 31);
             this.radLabel7.TabIndex = 31;
             this.radLabel7.Text = "¿Borrar Hasta Turno?";
             // 
             // TurnoRadDropDownList
             // 
             this.TurnoRadDropDownList.DropDownAnimationEnabled = true;
+            this.TurnoRadDropDownList.DropDownHeight = 133;
             this.TurnoRadDropDownList.DropDownSizingMode = ((Telerik.WinControls.UI.SizingMode)((Telerik.WinControls.UI.SizingMode.RightBottom | Telerik.WinControls.UI.SizingMode.UpDown)));
             this.TurnoRadDropDownList.DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
             this.TurnoRadDropDownList.EnableAlternatingItemColor = true;
-            this.TurnoRadDropDownList.Location = new System.Drawing.Point(178, 53);
+            this.TurnoRadDropDownList.ItemHeight = 23;
+            this.TurnoRadDropDownList.Location = new System.Drawing.Point(240, 66);
+            this.TurnoRadDropDownList.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.TurnoRadDropDownList.Name = "TurnoRadDropDownList";
-            this.TurnoRadDropDownList.Size = new System.Drawing.Size(342, 20);
+            this.TurnoRadDropDownList.Size = new System.Drawing.Size(428, 24);
             this.TurnoRadDropDownList.TabIndex = 0;
             this.TurnoRadDropDownList.ThemeName = "TelerikMetroTouch";
+            this.TurnoRadDropDownList.SelectedIndexChanged += new Telerik.WinControls.UI.Data.PositionChangedEventHandler(this.TurnoRadDropDownList_SelectedIndexChanged);
             ((Telerik.WinControls.UI.RadDropDownListElement)(this.TurnoRadDropDownList.GetChildAt(0))).DropDownStyle = Telerik.WinControls.RadDropDownStyle.DropDownList;
             ((Telerik.WinControls.UI.RadDropDownListElement)(this.TurnoRadDropDownList.GetChildAt(0))).AutoSizeMode = Telerik.WinControls.RadAutoSizeMode.Auto;
             // 
@@ -147,7 +159,7 @@
             // 
             this.CompactarcheckEdit.EditValue = true;
             this.CompactarcheckEdit.EnterMoveNextControl = true;
-            this.CompactarcheckEdit.Location = new System.Drawing.Point(15, 104);
+            this.CompactarcheckEdit.Location = new System.Drawing.Point(31, 109);
             this.CompactarcheckEdit.Name = "CompactarcheckEdit";
             this.CompactarcheckEdit.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.CompactarcheckEdit.Properties.Appearance.ForeColor = System.Drawing.Color.MintCream;
@@ -155,7 +167,7 @@
             this.CompactarcheckEdit.Properties.Appearance.Options.UseForeColor = true;
             this.CompactarcheckEdit.Properties.Caption = "Compactar Base de Datos";
             this.CompactarcheckEdit.Properties.CheckStyle = DevExpress.XtraEditors.Controls.CheckStyles.Style15;
-            this.CompactarcheckEdit.Size = new System.Drawing.Size(224, 25);
+            this.CompactarcheckEdit.Size = new System.Drawing.Size(323, 32);
             this.CompactarcheckEdit.TabIndex = 1;
             this.CompactarcheckEdit.ToolTipTitle = "Compactar la BD para reducir su tamaño";
             // 
@@ -163,7 +175,7 @@
             // 
             this.LogcheckEdit.EditValue = true;
             this.LogcheckEdit.EnterMoveNextControl = true;
-            this.LogcheckEdit.Location = new System.Drawing.Point(15, 136);
+            this.LogcheckEdit.Location = new System.Drawing.Point(31, 141);
             this.LogcheckEdit.Name = "LogcheckEdit";
             this.LogcheckEdit.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.LogcheckEdit.Properties.Appearance.ForeColor = System.Drawing.Color.MintCream;
@@ -171,16 +183,52 @@
             this.LogcheckEdit.Properties.Appearance.Options.UseForeColor = true;
             this.LogcheckEdit.Properties.Caption = "Compactar Log";
             this.LogcheckEdit.Properties.CheckStyle = DevExpress.XtraEditors.Controls.CheckStyles.Style15;
-            this.LogcheckEdit.Size = new System.Drawing.Size(152, 25);
+            this.LogcheckEdit.Size = new System.Drawing.Size(323, 32);
             this.LogcheckEdit.TabIndex = 2;
             this.LogcheckEdit.ToolTipTitle = "Compactar la BD para reducir su tamaño";
             // 
+            // ProductosCheckEdit
+            // 
+            this.ProductosCheckEdit.EditValue = true;
+            this.ProductosCheckEdit.EnterMoveNextControl = true;
+            this.ProductosCheckEdit.Location = new System.Drawing.Point(430, 141);
+            this.ProductosCheckEdit.Name = "ProductosCheckEdit";
+            this.ProductosCheckEdit.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.ProductosCheckEdit.Properties.Appearance.ForeColor = System.Drawing.Color.MintCream;
+            this.ProductosCheckEdit.Properties.Appearance.Options.UseFont = true;
+            this.ProductosCheckEdit.Properties.Appearance.Options.UseForeColor = true;
+            this.ProductosCheckEdit.Properties.Caption = "Eliminar Productos";
+            this.ProductosCheckEdit.Properties.CheckStyle = DevExpress.XtraEditors.Controls.CheckStyles.Style15;
+            this.ProductosCheckEdit.Size = new System.Drawing.Size(224, 32);
+            this.ProductosCheckEdit.TabIndex = 33;
+            this.ProductosCheckEdit.ToolTipTitle = "Eliminar TODOS los Productos";
+            this.ProductosCheckEdit.Visible = false;
+            // 
+            // InventariosCheckEdit
+            // 
+            this.InventariosCheckEdit.EditValue = true;
+            this.InventariosCheckEdit.EnterMoveNextControl = true;
+            this.InventariosCheckEdit.Location = new System.Drawing.Point(430, 109);
+            this.InventariosCheckEdit.Name = "InventariosCheckEdit";
+            this.InventariosCheckEdit.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.InventariosCheckEdit.Properties.Appearance.ForeColor = System.Drawing.Color.MintCream;
+            this.InventariosCheckEdit.Properties.Appearance.Options.UseFont = true;
+            this.InventariosCheckEdit.Properties.Appearance.Options.UseForeColor = true;
+            this.InventariosCheckEdit.Properties.Caption = "Eliminar Inventarios";
+            this.InventariosCheckEdit.Properties.CheckStyle = DevExpress.XtraEditors.Controls.CheckStyles.Style15;
+            this.InventariosCheckEdit.Size = new System.Drawing.Size(224, 32);
+            this.InventariosCheckEdit.TabIndex = 32;
+            this.InventariosCheckEdit.ToolTipTitle = "Eliminar TODO el Inventario";
+            this.InventariosCheckEdit.Visible = false;
+            // 
             // MovimientoBorrar
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.SteelBlue;
-            this.ClientSize = new System.Drawing.Size(532, 193);
+            this.ClientSize = new System.Drawing.Size(693, 288);
+            this.Controls.Add(this.ProductosCheckEdit);
+            this.Controls.Add(this.InventariosCheckEdit);
             this.Controls.Add(this.LogcheckEdit);
             this.Controls.Add(this.CompactarcheckEdit);
             this.Controls.Add(this.TurnoRadDropDownList);
@@ -188,6 +236,7 @@
             this.Controls.Add(this.radLabel7);
             this.Controls.Add(this.radTitleBar2);
             this.Controls.Add(this.radTitleBar1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "MovimientoBorrar";
@@ -204,6 +253,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.TurnoRadDropDownList)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.CompactarcheckEdit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.LogcheckEdit.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ProductosCheckEdit.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.InventariosCheckEdit.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -220,5 +271,7 @@
         private Telerik.WinControls.UI.RadDropDownList TurnoRadDropDownList;
         private DevExpress.XtraEditors.CheckEdit CompactarcheckEdit;
         private DevExpress.XtraEditors.CheckEdit LogcheckEdit;
+        private DevExpress.XtraEditors.CheckEdit ProductosCheckEdit;
+        private DevExpress.XtraEditors.CheckEdit InventariosCheckEdit;
     }
 }

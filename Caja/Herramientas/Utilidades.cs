@@ -1,19 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Drawing;
-using System.IO;
-using System.Linq;
-using System.Linq.Dynamic;
-using System.Reflection;
-using System.Runtime.InteropServices;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using Caja.Controles;
+﻿using Caja.Controles;
 using Caja.Informes;
 using Caja.Interfaces;
 using CajaComun;
 using CajaComun.Datos;
+using CajaComunWin.Herramientas;
 using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
@@ -21,16 +11,17 @@ using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraPrinting;
 using DevExpress.XtraReports.UI;
-using Telerik.WinControls;
-using Telerik.WinControls.Themes;
+using DevExpress.XtraSplashScreen;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Linq;
+using System.Linq.Dynamic;
+using System.Reflection;
+using System.Windows.Forms;
 using Telerik.WinControls.UI;
 using Telerik.WinControls.UI.Localization;
-using System.Management;
-using System.Runtime.Serialization;
-using System.Text;
-using CajaComunWin.Controles;
-using CajaComunWin.Herramientas;
-using DevExpress.XtraSplashScreen;
 
 namespace Caja.Herramientas
 {
@@ -115,9 +106,9 @@ namespace Caja.Herramientas
                 //    ViolacionDatos("TablaSistema");
                 //    return true;
                 //}
-                
+
                 var valor = Math.Pow(SeguridadTabla.CalcularValor("TablaSistema"), 2) / 2;
-                    
+
                 var registroSeguridad = dc.ResumeSeguridad.SingleOrDefault();
 
                 if (registroSeguridad == null || Math.Abs(registroSeguridad.Seguridad - valor) > 0.00001)
@@ -342,7 +333,7 @@ namespace Caja.Herramientas
     {
         public static void CloseCurrentForm()
         {
-            if (SplashScreenManager.Default != null && SplashScreenManager.Default.IsSplashFormVisible) SplashScreenManager.CloseForm(false); 
+            if (SplashScreenManager.Default != null && SplashScreenManager.Default.IsSplashFormVisible) SplashScreenManager.CloseForm(false);
 
             if (Application.OpenForms.Count == 0) return;
 
@@ -800,7 +791,7 @@ namespace Caja.Herramientas
     #region PrintHelper
 
     public static class DevExpressHelper
-    {       
+    {
         #region DevExpress Printing Add
 
         public static void ShowPreview(DevExpress.XtraPrinting.IPrintable sender, string nombreReporte = "", bool papelHorizontal = false)
@@ -878,6 +869,17 @@ namespace Caja.Herramientas
             var facturaRpt = new FacturaXtraReport(movimiento);
 
             var printTool = new ReportPrintTool(facturaRpt);
+
+            // Invoke the Print Preview form modally,  
+            // and load the report document into it. 
+            printTool.ShowRibbonPreviewDialog(owner, UserLookAndFeel.Default);
+        }
+
+        public static void ImprimirCodigoBarra(IWin32Window owner, string[] productos)
+        {
+            var rpt = new CodigoBarraXtraReport(productos);
+
+            var printTool = new ReportPrintTool(rpt);
 
             // Invoke the Print Preview form modally,  
             // and load the report document into it. 
@@ -1033,12 +1035,12 @@ namespace Caja.Herramientas
             {
                 // Get all Title attributes on this assembly
                 object[] attributes =
-                    Assembly.GetExecutingAssembly().GetCustomAttributes(typeof (AssemblyTitleAttribute), false);
+                    Assembly.GetExecutingAssembly().GetCustomAttributes(typeof(AssemblyTitleAttribute), false);
                 // If there is at least one Title attribute
                 if (attributes.Length > 0)
                 {
                     // Select the first one
-                    AssemblyTitleAttribute titleAttribute = (AssemblyTitleAttribute) attributes[0];
+                    AssemblyTitleAttribute titleAttribute = (AssemblyTitleAttribute)attributes[0];
                     // If it is not an empty string, return it
                     if (titleAttribute.Title != "")
                         return titleAttribute.Title;
@@ -1059,12 +1061,12 @@ namespace Caja.Herramientas
             {
                 // Get all Description attributes on this assembly
                 object[] attributes =
-                    Assembly.GetExecutingAssembly().GetCustomAttributes(typeof (AssemblyDescriptionAttribute), false);
+                    Assembly.GetExecutingAssembly().GetCustomAttributes(typeof(AssemblyDescriptionAttribute), false);
                 // If there aren't any Description attributes, return an empty string
                 if (attributes.Length == 0)
                     return "";
                 // If there is a Description attribute, return its value
-                return ((AssemblyDescriptionAttribute) attributes[0]).Description;
+                return ((AssemblyDescriptionAttribute)attributes[0]).Description;
             }
         }
 
@@ -1074,12 +1076,12 @@ namespace Caja.Herramientas
             {
                 // Get all Product attributes on this assembly
                 object[] attributes =
-                    Assembly.GetExecutingAssembly().GetCustomAttributes(typeof (AssemblyProductAttribute), false);
+                    Assembly.GetExecutingAssembly().GetCustomAttributes(typeof(AssemblyProductAttribute), false);
                 // If there aren't any Product attributes, return an empty string
                 if (attributes.Length == 0)
                     return "";
                 // If there is a Product attribute, return its value
-                return ((AssemblyProductAttribute) attributes[0]).Product;
+                return ((AssemblyProductAttribute)attributes[0]).Product;
             }
         }
 
@@ -1089,12 +1091,12 @@ namespace Caja.Herramientas
             {
                 // Get all Copyright attributes on this assembly
                 object[] attributes =
-                    Assembly.GetExecutingAssembly().GetCustomAttributes(typeof (AssemblyCopyrightAttribute), false);
+                    Assembly.GetExecutingAssembly().GetCustomAttributes(typeof(AssemblyCopyrightAttribute), false);
                 // If there aren't any Copyright attributes, return an empty string
                 if (attributes.Length == 0)
                     return "";
                 // If there is a Copyright attribute, return its value
-                return ((AssemblyCopyrightAttribute) attributes[0]).Copyright;
+                return ((AssemblyCopyrightAttribute)attributes[0]).Copyright;
             }
         }
 
@@ -1104,12 +1106,12 @@ namespace Caja.Herramientas
             {
                 // Get all Company attributes on this assembly
                 object[] attributes =
-                    Assembly.GetExecutingAssembly().GetCustomAttributes(typeof (AssemblyCompanyAttribute), false);
+                    Assembly.GetExecutingAssembly().GetCustomAttributes(typeof(AssemblyCompanyAttribute), false);
                 // If there aren't any Company attributes, return an empty string
                 if (attributes.Length == 0)
                     return "";
                 // If there is a Company attribute, return its value
-                return ((AssemblyCompanyAttribute) attributes[0]).Company;
+                return ((AssemblyCompanyAttribute)attributes[0]).Company;
             }
         }
     }

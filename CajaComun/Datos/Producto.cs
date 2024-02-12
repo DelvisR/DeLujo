@@ -131,7 +131,7 @@ namespace CajaComun.Datos
                                          s.Producto.UnidadMedida,
                                          s.Producto.PrecioCosto,
                                          //s.Producto.PrecioVenta
-                                         PrecioVenta = s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
+                                         PrecioVenta = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
                                      }).ToList();
 
 
@@ -151,7 +151,7 @@ namespace CajaComun.Datos
                                                          s.Producto.UnidadMedida,
                                                          s.Producto.PrecioCosto,
                                                          //s.Producto.PrecioVenta
-                                                         PrecioVenta = s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
+                                                         PrecioVenta = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
                                                      }).ToList();
 
                 var noInventariados = dc.Producto.Where(s => s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
@@ -168,7 +168,7 @@ namespace CajaComun.Datos
                         s.UnidadMedida,
                         s.PrecioCosto,
                         //s.PrecioVenta
-                        PrecioVenta = s.PrecioVenta + Convert.ToDecimal(s.PrecioVenta * area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
+                        PrecioVenta = s.Topado ? s.PrecioVenta : s.PrecioVenta + Convert.ToDecimal(s.PrecioVenta * area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior)
                     }).ToList();
 
                 return inventariados.Union(compuestos).Union(noInventariados)
@@ -193,6 +193,39 @@ namespace CajaComun.Datos
                             && EstaUsadoMiPadreEnturnoAbierto(dc, productoConformador.ProductoId));
             }
             return false;
+        }
+
+        public static IQueryable CargarProductosParaCodigoBarra(params string[] productosFiltro)
+        {
+            var dc = new CajaDataContext();
+
+            var inventariados = dc.Inventario
+                .Where(s => s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo)
+                .ToList()
+                .Where(s => !productosFiltro.Any() || productosFiltro.Contains($"{s.AreaId}_{s.ProductoId}"))
+                .Select(s => new
+                {
+                    s.Area,
+                    s.Producto,
+                    s.Cantidad,
+                    Precio = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
+                    Inventariado = true
+                }).ToList();
+
+            var compuestosEIntangibles = dc.ProductoArea
+                .Where(s => s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo)
+                .ToList()
+                .Where(s => !productosFiltro.Any() || productosFiltro.Contains($"{s.AreaId}_{s.ProductoId}"))
+                .Select(s => new
+                {
+                    s.Area,
+                    s.Producto,
+                    Cantidad = (decimal)0,
+                    Precio = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
+                    Inventariado = false
+                }).ToList();
+
+            return inventariados.Union(compuestosEIntangibles).Distinct().AsQueryable();
         }
     }
 }

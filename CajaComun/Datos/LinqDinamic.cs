@@ -2,18 +2,16 @@
 
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data.Linq;
 using System.Data.Linq.Mapping;
 using System.Globalization;
-using System.Runtime.CompilerServices;
-using System.Text;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
-using CajaComun;
 using AssemblyBuilder = System.Reflection.Emit.AssemblyBuilder;
 
 
@@ -30,10 +28,11 @@ namespace System.Linq.Dynamic
             Delegate[] onChangingHandlers = dEvent.GetInvocationList();
 
             // Obtain the ChangeTracker
-            return (from handler in onChangingHandlers where handler.Target.GetType().Name == "StandardChangeTracker" 
-                    select handler.Target into tracker 
-                        select tracker.GetType().GetField("services", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(tracker) into services 
-                            select services.GetType().GetProperty("Context").GetValue(services, null) as DataContext).FirstOrDefault();
+            return (from handler in onChangingHandlers
+                    where handler.Target.GetType().Name == "StandardChangeTracker"
+                    select handler.Target into tracker
+                    select tracker.GetType().GetField("services", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(tracker) into services
+                    select services.GetType().GetProperty("Context").GetValue(services, null) as DataContext).FirstOrDefault();
         }
 
         public static void ClearCache(this System.Data.Linq.DataContext context)
@@ -96,7 +95,7 @@ namespace System.Linq.Dynamic
 
         public static List<String> GetTables(this DataContext dataContext)
         {
-            return dataContext.Mapping.GetTables().Select(t => t.TableName.Replace("dbo.", "")).OrderBy(s=>s).ToList();
+            return dataContext.Mapping.GetTables().Select(t => t.TableName.Replace("dbo.", "")).OrderBy(s => s).ToList();
         }
     }
 
@@ -189,7 +188,7 @@ namespace System.Linq.Dynamic
             foreach (var col in entityType.GetProperties())
             {
                 //Columns
-                var columns = col.GetCustomAttributes(typeof (ColumnAttribute), false).FirstOrDefault(x => ((((ColumnAttribute) x).IsPrimaryKey && includePrimaryKey) || !((ColumnAttribute) x).IsPrimaryKey) && (includeAllowNullField || ((ColumnAttribute) x).DbType.Contains("NOT NULL")));
+                var columns = col.GetCustomAttributes(typeof(ColumnAttribute), false).FirstOrDefault(x => ((((ColumnAttribute)x).IsPrimaryKey && includePrimaryKey) || !((ColumnAttribute)x).IsPrimaryKey) && (includeAllowNullField || ((ColumnAttribute)x).DbType.Contains("NOT NULL")));
                 if (columns != null) list.Add(col.Name);
                 //Associations
                 var associations = col.GetCustomAttributes(typeof(AssociationAttribute), false).FirstOrDefault(x => ((AssociationAttribute)x).IsForeignKey);
@@ -216,11 +215,11 @@ namespace System.Linq.Dynamic
         public static bool SeBorraEnCascadaCon(this Type hijo, Type padre)
         {
             return hijo.GetProperties(BindingFlags.Instance | BindingFlags.Public)
-                    .Any(p => p.PropertyType.Name == padre.Name 
-                                && p.GetCustomAttributes(typeof(AssociationAttribute), true).Any() 
+                    .Any(p => p.PropertyType.Name == padre.Name
+                                && p.GetCustomAttributes(typeof(AssociationAttribute), true).Any()
                                 && ((AssociationAttribute)p.GetCustomAttributes(typeof(AssociationAttribute), true)[0]).DeleteRule == "CASCADE");
         }
-        
+
         //Obtiene el Objeto (Tipo) correspondiente al Nombre de la clase
         //Debe venir de la forma Ensamblado.Directorio.Clase
         //Ej.: Zeus.Comun.DataContext.ENTArea
@@ -248,7 +247,7 @@ namespace System.Linq.Dynamic
             return value;
         }
 
-        public static void  SetFieldValue(this object source, string field, object newValue)
+        public static void SetFieldValue(this object source, string field, object newValue)
         {
             if (source == null) throw new ArgumentNullException("source");
 
@@ -259,13 +258,13 @@ namespace System.Linq.Dynamic
     }
 
     #endregion
-	
-	#region "Extensiones al IQueryable"
+
+    #region "Extensiones al IQueryable"
     /// <summary>
     /// Clase incluida en los ejemplos de la SDK de LINQ para generar consultas dinámicas con LINQ
-	/// Patch for Solar code
+    /// Patch for Solar code
     /// </summary>
-	public static class DynamicQueryable
+    public static class DynamicQueryable
     {
         public static IQueryable OfType(this IQueryable source, string typeStr)
         {
@@ -304,7 +303,7 @@ namespace System.Linq.Dynamic
 
             var typeArgs = new[]
                                {
-                                   source.ElementType, 
+                                   source.ElementType,
                                    memberInit.Type
                                };
 
@@ -325,8 +324,8 @@ namespace System.Linq.Dynamic
         {
             return source.AsQueryable().Transform<TResult>();
         }
-		
-		public static IQueryable Query(this IQueryable source, String func, params Object[] values)
+
+        public static IQueryable Query(this IQueryable source, String func, params Object[] values)
         {
             return Execute<IQueryable>(source, func, values);
         }
@@ -372,8 +371,8 @@ namespace System.Linq.Dynamic
                                                                         }, null, func, values);
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "Aggregate",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Aggregate",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -387,8 +386,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute<Boolean>(
                 Expression.Call(
-                    typeof (Queryable), "Any",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "Any",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -403,12 +402,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute<Boolean>(
                 Expression.Call(
-                    typeof (Queryable), "Any",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Any",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -422,8 +421,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute<Boolean>(
                 Expression.Call(
-                    typeof (Queryable), "All",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "All",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -438,12 +437,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute<Boolean>(
                 Expression.Call(
-                    typeof (Queryable), "All",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "All",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -465,8 +464,8 @@ namespace System.Linq.Dynamic
             }
             return first.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "Concat",
-                    new Type[] {first.ElementType,},
+                    typeof(Queryable), "Concat",
+                    new Type[] { first.ElementType, },
                     first.Expression, Expression.Constant(second)
                     )
                 );
@@ -484,8 +483,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute<Boolean>(
                 Expression.Call(
-                    typeof (Queryable), "Contains",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Contains",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Constant(item)
                     )
                 );
@@ -500,8 +499,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute<Int32>(
                 Expression.Call(
-                    typeof (Queryable), "Count",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "Count",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -516,12 +515,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute<Int32>(
                 Expression.Call(
-                    typeof (Queryable), "Count",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Count",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -535,8 +534,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "DefaultIfEmpty",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "DefaultIfEmpty",
+                    new Type[] { source.ElementType, },
                     source.Expression
                     )
                 );
@@ -550,8 +549,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "DefaultIfEmpty",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "DefaultIfEmpty",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Constant(defaultValue)
                     )
                 );
@@ -565,8 +564,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "Distinct",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Distinct",
+                    new Type[] { source.ElementType, },
                     source.Expression
                     )
                 );
@@ -580,8 +579,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "ElementAt",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "ElementAt",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Constant(index)
                     )
                 );
@@ -595,8 +594,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute<T>(
                 Expression.Call(
-                    typeof (Queryable), "ElementAt",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "ElementAt",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Constant(index)
                     )
                 );
@@ -610,8 +609,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "ElementAtOrDefault",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "ElementAtOrDefault",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Constant(index)
                     )
                 );
@@ -625,8 +624,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute<T>(
                 Expression.Call(
-                    typeof (Queryable), "ElementAtOrDefault",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "ElementAtOrDefault",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Constant(index)
                     )
                 );
@@ -644,8 +643,8 @@ namespace System.Linq.Dynamic
             }
             return source1.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "Except",
-                    new Type[] {source1.ElementType,},
+                    typeof(Queryable), "Except",
+                    new Type[] { source1.ElementType, },
                     source1.Expression, Expression.Constant(source2)
                     )
                 );
@@ -675,12 +674,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "First",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "First",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -710,12 +709,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute<T>(
                 Expression.Call(
-                    typeof (Queryable), "First",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "First",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -759,12 +758,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "FirstOrDefault",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "FirstOrDefault",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -780,12 +779,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute<T>(
                 Expression.Call(
-                    typeof (Queryable), "FirstOrDefault",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "FirstOrDefault",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -811,8 +810,8 @@ namespace System.Linq.Dynamic
                                                                            values);
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "GroupBy",
-                    new Type[] {source.ElementType, keyLambda.Body.Type, elementLambda.Body.Type,},
+                    typeof(Queryable), "GroupBy",
+                    new Type[] { source.ElementType, keyLambda.Body.Type, elementLambda.Body.Type, },
                     source.Expression, Expression.Quote(keyLambda), Expression.Quote(elementLambda)
                     )
                 );
@@ -828,8 +827,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "Intersect",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Intersect",
+                    new Type[] { source.ElementType, },
                     source.Expression
                     )
                 );
@@ -845,8 +844,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "Last",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "Last",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -859,8 +858,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute<T>(
                 Expression.Call(
-                    typeof (Queryable), "Last",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "Last",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -875,12 +874,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "Last",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Last",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -896,12 +895,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute<T>(
                 Expression.Call(
-                    typeof (Queryable), "Last",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Last",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -915,8 +914,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "LastOrDefault",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "LastOrDefault",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -929,8 +928,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute<T>(
                 Expression.Call(
-                    typeof (Queryable), "LastOrDefault",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "LastOrDefault",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -945,12 +944,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "LastOrDefault",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "LastOrDefault",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -966,12 +965,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute<T>(
                 Expression.Call(
-                    typeof (Queryable), "LastOrDefault",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "LastOrDefault",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -985,8 +984,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute<Int64>(
                 Expression.Call(
-                    typeof (Queryable), "LongCount",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "LongCount",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -1001,12 +1000,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute<Int64>(
                 Expression.Call(
-                    typeof (Queryable), "LongCount",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "LongCount",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1020,8 +1019,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "Max",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "Max",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -1039,8 +1038,8 @@ namespace System.Linq.Dynamic
             LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, null, selector, values);
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "Max",
-                    new Type[] {source.ElementType, lambda.ReturnType,},
+                    typeof(Queryable), "Max",
+                    new Type[] { source.ElementType, lambda.ReturnType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1054,8 +1053,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "Min",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "Min",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -1073,8 +1072,8 @@ namespace System.Linq.Dynamic
             LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, null, selector, values);
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "Min",
-                    new Type[] {source.ElementType, lambda.ReturnType,},
+                    typeof(Queryable), "Min",
+                    new Type[] { source.ElementType, lambda.ReturnType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1084,7 +1083,7 @@ namespace System.Linq.Dynamic
 
         public static IQueryable<T> OrderBy<T>(this IQueryable<T> source, String ordering, params Object[] values)
         {
-            return (IQueryable<T>) OrderBy((IQueryable) source, ordering, values);
+            return (IQueryable<T>)OrderBy((IQueryable)source, ordering, values);
         }
 
         public static IQueryable OrderBy(this IQueryable source, String ordering, params Object[] values)
@@ -1109,8 +1108,8 @@ namespace System.Linq.Dynamic
             foreach (DynamicOrdering o in orderings)
             {
                 queryExpr = Expression.Call(
-                    typeof (Queryable), o.Ascending ? methodAsc : methodDesc,
-                    new Type[] {source.ElementType, o.Selector.Type,},
+                    typeof(Queryable), o.Ascending ? methodAsc : methodDesc,
+                    new Type[] { source.ElementType, o.Selector.Type, },
                     queryExpr, Expression.Quote(Expression.Lambda(o.Selector, parameters))
                     );
                 methodAsc = "ThenBy";
@@ -1127,8 +1126,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "Reverse",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Reverse",
+                    new Type[] { source.ElementType, },
                     source.Expression
                     )
                 );
@@ -1147,8 +1146,8 @@ namespace System.Linq.Dynamic
             LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, null, selector, values);
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "Select",
-                    new Type[] {source.ElementType, lambda.Body.Type,},
+                    typeof(Queryable), "Select",
+                    new Type[] { source.ElementType, lambda.Body.Type, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1172,8 +1171,8 @@ namespace System.Linq.Dynamic
             LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, null, selector, values);
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "SelectMany",
-                    new Type[] {source.ElementType, lambda.Body.Type,},
+                    typeof(Queryable), "SelectMany",
+                    new Type[] { source.ElementType, lambda.Body.Type, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1191,8 +1190,8 @@ namespace System.Linq.Dynamic
             }
             return source1.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "SequenceEqual",
-                    new Type[] {source1.ElementType,},
+                    typeof(Queryable), "SequenceEqual",
+                    new Type[] { source1.ElementType, },
                     source1.Expression, Expression.Constant(source2)
                     )
                 );
@@ -1206,8 +1205,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "Single",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "Single",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -1220,8 +1219,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.Execute<T>(
                 Expression.Call(
-                    typeof (Queryable), "Single",
-                    new Type[] {source.ElementType,}, source.Expression
+                    typeof(Queryable), "Single",
+                    new Type[] { source.ElementType, }, source.Expression
                     )
                 );
         }
@@ -1236,12 +1235,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "Single",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Single",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1257,12 +1256,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute<T>(
                 Expression.Call(
-                    typeof (Queryable), "Single",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Single",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1306,12 +1305,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute(
                 Expression.Call(
-                    typeof (Queryable), "SingleOrDefault",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "SingleOrDefault",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1327,12 +1326,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.Execute<T>(
                 Expression.Call(
-                    typeof (Queryable), "SingleOrDefault",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "SingleOrDefault",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1346,8 +1345,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "Skip",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Skip",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Constant(count)
                     )
                 );
@@ -1361,8 +1360,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.CreateQuery<T>(
                 Expression.Call(
-                    typeof (Queryable), "Skip",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Skip",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Constant(count)
                     )
                 );
@@ -1378,12 +1377,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "SkipWhile",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "SkipWhile",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1399,20 +1398,20 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.CreateQuery<T>(
                 Expression.Call(
-                    typeof (Queryable), "SkipWhile",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "SkipWhile",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
         }
 
         // Sum
-		
-		public static object Sum(this IQueryable source, string member)
+
+        public static object Sum(this IQueryable source, string member)
         {
 
             if (source == null) throw new ArgumentNullException("source");
@@ -1455,8 +1454,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "Take",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Take",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Constant(count)
                     )
                 );
@@ -1470,8 +1469,8 @@ namespace System.Linq.Dynamic
             }
             return source.Provider.CreateQuery<T>(
                 Expression.Call(
-                    typeof (Queryable), "Take",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Take",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Constant(count)
                     )
                 );
@@ -1487,12 +1486,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "TakeWhile",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "TakeWhile",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1508,12 +1507,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.CreateQuery<T>(
                 Expression.Call(
-                    typeof (Queryable), "TakeWhile",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "TakeWhile",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1531,8 +1530,8 @@ namespace System.Linq.Dynamic
             }
             return source1.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "Union",
-                    new Type[] {source1.ElementType,},
+                    typeof(Queryable), "Union",
+                    new Type[] { source1.ElementType, },
                     source1.Expression, Expression.Constant(source2)
                     )
                 );
@@ -1540,7 +1539,7 @@ namespace System.Linq.Dynamic
 
         public static IQueryable<T> Where<T>(this IQueryable<T> source, String predicate, params Object[] values)
         {
-            return (IQueryable<T>) Where((IQueryable) source, predicate, values);
+            return (IQueryable<T>)Where((IQueryable)source, predicate, values);
         }
 
         public static IQueryable Where(this IQueryable source, String predicate, params Object[] values)
@@ -1553,12 +1552,12 @@ namespace System.Linq.Dynamic
             {
                 throw new ArgumentNullException("predicate");
             }
-            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof (Boolean), predicate,
+            LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(Boolean), predicate,
                                                                     values);
             return source.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "Where",
-                    new Type[] {source.ElementType,},
+                    typeof(Queryable), "Where",
+                    new Type[] { source.ElementType, },
                     source.Expression, Expression.Quote(lambda)
                     )
                 );
@@ -1589,18 +1588,18 @@ namespace System.Linq.Dynamic
                                                                         }, null, selector, values);
             return source1.Provider.CreateQuery(
                 Expression.Call(
-                    typeof (Queryable), "Zip",
-                    new Type[] {source1.ElementType, source2ElementType, lambda.ReturnType,},
+                    typeof(Queryable), "Zip",
+                    new Type[] { source1.ElementType, source2ElementType, lambda.ReturnType, },
                     source1.Expression, Expression.Constant(source2), Expression.Quote(lambda)
                     )
                 );
         }
     }
-	
-	#endregion
 
-	#region "Clase DynamicClass"
-	
+    #endregion
+
+    #region "Clase DynamicClass"
+
     public abstract class DynamicClass
     {
         public override String ToString()
@@ -1620,11 +1619,11 @@ namespace System.Linq.Dynamic
             return sb.ToString();
         }
     }
-	
-	#endregion
+
+    #endregion
 
     #region "Clase DynamicProperty"
-	
+
     public class DynamicProperty
     {
         public String Name { get; private set; }
@@ -1646,10 +1645,10 @@ namespace System.Linq.Dynamic
         }
     }
 
-	#endregion
+    #endregion
 
     #region "Clase DynamicExpression"
-	
+
     public static class DynamicExpression
     {
         public static Expression Parse(Type resultType, String expression, params Object[] values)
@@ -1665,7 +1664,7 @@ namespace System.Linq.Dynamic
         public static LambdaExpression ParseLambda(Type itType, Type resultType, String expression,
                                                    params Object[] values)
         {
-            return ParseLambda(new ParameterExpression[] {Expression.Parameter(itType, ""),}, resultType, expression,
+            return ParseLambda(new ParameterExpression[] { Expression.Parameter(itType, ""), }, resultType, expression,
                                values);
         }
 
@@ -1677,12 +1676,12 @@ namespace System.Linq.Dynamic
 
         public static Expression<Func<TReturn>> ParseLambda<TReturn>(String expression, params Object[] values)
         {
-            return (Expression<Func<TReturn>>) ParseLambda(typeof (TReturn), expression, values);
+            return (Expression<Func<TReturn>>)ParseLambda(typeof(TReturn), expression, values);
         }
 
         public static Expression<Func<T, TReturn>> ParseLambda<T, TReturn>(String expression, params Object[] values)
         {
-            return (Expression<Func<T, TReturn>>) ParseLambda(typeof (T), typeof (TReturn), expression, values);
+            return (Expression<Func<T, TReturn>>)ParseLambda(typeof(T), typeof(TReturn), expression, values);
         }
 
         public static Type CreateClass(params DynamicProperty[] properties)
@@ -1699,17 +1698,17 @@ namespace System.Linq.Dynamic
     #endregion
 
     #region "Clase DynamicOrdering"
-	
+
     internal class DynamicOrdering
     {
         public Expression Selector;
         public Boolean Ascending;
     }
 
-	#endregion
+    #endregion
 
     #region "Clase Signature"
-	
+
     internal class Signature
         : IEquatable<Signature>
     {
@@ -1734,7 +1733,7 @@ namespace System.Linq.Dynamic
 
         public override Boolean Equals(Object obj)
         {
-            return obj is Signature ? this.Equals((Signature) obj) : false;
+            return obj is Signature ? this.Equals((Signature)obj) : false;
         }
 
         public Boolean Equals(Signature other)
@@ -1802,7 +1801,7 @@ namespace System.Linq.Dynamic
             {
                 String typeName = "DynamicClass" + (this.classCount + 1);
                 TypeBuilder tb = this.module.DefineType(typeName, TypeAttributes.Class |
-                                                                  TypeAttributes.Public, typeof (DynamicClass));
+                                                                  TypeAttributes.Public, typeof(DynamicClass));
                 IEnumerable<FieldInfo> fields = GenerateProperties(tb, properties);
                 GenerateEquals(tb, fields);
                 GenerateGetHashCode(tb, fields);
@@ -1833,7 +1832,7 @@ namespace System.Linq.Dynamic
                 MethodBuilder mbSet = tb.DefineMethod("set_" + dp.Name,
                                                       MethodAttributes.Public | MethodAttributes.SpecialName |
                                                       MethodAttributes.HideBySig,
-                                                      null, new Type[] {dp.Type,});
+                                                      null, new Type[] { dp.Type, });
                 ILGenerator genSet = mbSet.GetILGenerator();
                 genSet.Emit(OpCodes.Ldarg_0);
                 genSet.Emit(OpCodes.Ldarg_1);
@@ -1850,7 +1849,7 @@ namespace System.Linq.Dynamic
             MethodBuilder mb = tb.DefineMethod("Equals",
                                                MethodAttributes.Public | MethodAttributes.ReuseSlot |
                                                MethodAttributes.Virtual | MethodAttributes.HideBySig,
-                                               typeof (Boolean), new Type[] {typeof (Object),});
+                                               typeof(Boolean), new Type[] { typeof(Object), });
             ILGenerator gen = mb.GetILGenerator();
             LocalBuilder other = gen.DeclareLocal(tb);
             Label next = gen.DefineLabel();
@@ -1865,14 +1864,14 @@ namespace System.Linq.Dynamic
             foreach (FieldInfo field in fields)
             {
                 Type ft = field.FieldType;
-                Type ct = typeof (EqualityComparer<>).MakeGenericType(ft);
+                Type ct = typeof(EqualityComparer<>).MakeGenericType(ft);
                 next = gen.DefineLabel();
                 gen.EmitCall(OpCodes.Call, ct.GetMethod("get_Default"), null);
                 gen.Emit(OpCodes.Ldarg_0);
                 gen.Emit(OpCodes.Ldfld, field);
                 gen.Emit(OpCodes.Ldloc, other);
                 gen.Emit(OpCodes.Ldfld, field);
-                gen.EmitCall(OpCodes.Callvirt, ct.GetMethod("Equals", new Type[] {ft, ft,}), null);
+                gen.EmitCall(OpCodes.Callvirt, ct.GetMethod("Equals", new Type[] { ft, ft, }), null);
                 gen.Emit(OpCodes.Brtrue_S, next);
                 gen.Emit(OpCodes.Ldc_I4_0);
                 gen.Emit(OpCodes.Ret);
@@ -1887,17 +1886,17 @@ namespace System.Linq.Dynamic
             MethodBuilder mb = tb.DefineMethod("GetHashCode",
                                                MethodAttributes.Public | MethodAttributes.ReuseSlot |
                                                MethodAttributes.Virtual | MethodAttributes.HideBySig,
-                                               typeof (Int32), Type.EmptyTypes);
+                                               typeof(Int32), Type.EmptyTypes);
             ILGenerator gen = mb.GetILGenerator();
             gen.Emit(OpCodes.Ldc_I4_0);
             foreach (FieldInfo field in fields)
             {
                 Type ft = field.FieldType;
-                Type ct = typeof (EqualityComparer<>).MakeGenericType(ft);
+                Type ct = typeof(EqualityComparer<>).MakeGenericType(ft);
                 gen.EmitCall(OpCodes.Call, ct.GetMethod("get_Default"), null);
                 gen.Emit(OpCodes.Ldarg_0);
                 gen.Emit(OpCodes.Ldfld, field);
-                gen.EmitCall(OpCodes.Callvirt, ct.GetMethod("GetHashCode", new Type[] {ft,}), null);
+                gen.EmitCall(OpCodes.Callvirt, ct.GetMethod("GetHashCode", new Type[] { ft, }), null);
                 gen.Emit(OpCodes.Xor);
             }
             gen.Emit(OpCodes.Ret);
@@ -1907,7 +1906,7 @@ namespace System.Linq.Dynamic
     #endregion
 
     #region "Clase ParseException"
-	
+
     public sealed class ParseException
         : Exception
     {
@@ -1928,7 +1927,7 @@ namespace System.Linq.Dynamic
     #endregion
 
     #region "Clase ExpressionParser"
-	
+
     internal class ExpressionParser
     {
         #region Nested Types
@@ -2155,13 +2154,13 @@ namespace System.Linq.Dynamic
             }
 
             this.symbols.Add("$", this.symbols);
-            this.symbols.Add("$type", ((Expression<Func<String, Type>>) (s =>
+            this.symbols.Add("$type", ((Expression<Func<String, Type>>)(s =>
                                                                          AppDomain.CurrentDomain.GetAssemblies()
                                                                              .Select(_ => _.GetType(s))
                                                                              .FirstOrDefault(_ => _ != null)
                                                                         )));
 
-            this.statics.Add("#var", ((Action<String, String>) ((s, t) =>
+            this.statics.Add("#var", ((Action<String, String>)((s, t) =>
                                                                 this.symbols.Add(s, Expression.Variable(
                                                                     AppDomain.CurrentDomain.GetAssemblies()
                                                                         .Select(_ => _.GetType(t))
@@ -2169,7 +2168,7 @@ namespace System.Linq.Dynamic
                                                                     s
                                                                                         ))
                                                                )));
-            this.statics.Add("#import", ((Action<String>) (t =>
+            this.statics.Add("#import", ((Action<String>)(t =>
                                                            this.predefinedTypes.Add(
                                                                AppDomain.CurrentDomain.GetAssemblies()
                                                                    .Select(_ => _.GetType(t))
@@ -2204,7 +2203,7 @@ namespace System.Linq.Dynamic
                 Object value = values[i];
                 if (i == values.Length - 1 && value is IDictionary<String, Object>)
                 {
-                    foreach (KeyValuePair<String, Object> e in (IDictionary<String, Object>) value)
+                    foreach (KeyValuePair<String, Object> e in (IDictionary<String, Object>)value)
                     {
                         this.symbols.Add(e.Key, e.Value);
                     }
@@ -2249,7 +2248,7 @@ namespace System.Linq.Dynamic
                                                           });
             if (this.symbols.ContainsKey("#imports"))
             {
-                foreach (Type t in (IEnumerable<Type>) this.symbols["#imports"])
+                foreach (Type t in (IEnumerable<Type>)this.symbols["#imports"])
                 {
                     imports.Add(t);
                 }
@@ -2287,10 +2286,10 @@ namespace System.Linq.Dynamic
                     ascending = false;
                 }
                 orderings.Add(new DynamicOrdering()
-                                  {
-                                      Selector = expr,
-                                      Ascending = ascending
-                                  });
+                {
+                    Selector = expr,
+                    Ascending = ascending
+                });
                 if (this.token.id != TokenId.Comma)
                 {
                     break;
@@ -2315,8 +2314,8 @@ namespace System.Linq.Dynamic
                     right.Type,
                     this.symbols.Values.OfType<ParameterExpression>(),
                     left is BlockExpression
-                        ? ((BlockExpression) left).Expressions.Concat(new Expression[] {right,})
-                        : new Expression[] {left, right,}
+                        ? ((BlockExpression)left).Expressions.Concat(new Expression[] { right, })
+                        : new Expression[] { left, right, }
                     );
             }
             return left;
@@ -2332,7 +2331,7 @@ namespace System.Linq.Dynamic
                 Expression right = this.ParseConditional();
                 if (left is MethodCallExpression)
                 {
-                    MethodCallExpression e = (MethodCallExpression) left;
+                    MethodCallExpression e = (MethodCallExpression)left;
                     left = Expression.Property(e.Object, e.Method.Name.Substring(4), e.Arguments.ToArray());
                 }
                 left = Expression.Assign(left, right);
@@ -2366,7 +2365,7 @@ namespace System.Linq.Dynamic
                 Token op = this.token;
                 this.NextToken();
                 Expression right = this.ParseLogicalAnd();
-                this.CheckAndPromoteOperands(typeof (ILogicalSignatures), op.text, ref left, ref right, op.pos);
+                this.CheckAndPromoteOperands(typeof(ILogicalSignatures), op.text, ref left, ref right, op.pos);
                 left = Expression.OrElse(left, right);
             }
             return left;
@@ -2381,7 +2380,7 @@ namespace System.Linq.Dynamic
                 Token op = this.token;
                 this.NextToken();
                 Expression right = this.ParseComparison();
-                this.CheckAndPromoteOperands(typeof (ILogicalSignatures), op.text, ref left, ref right, op.pos);
+                this.CheckAndPromoteOperands(typeof(ILogicalSignatures), op.text, ref left, ref right, op.pos);
                 left = Expression.AndAlso(left, right);
             }
             return left;
@@ -2441,7 +2440,7 @@ namespace System.Linq.Dynamic
                 else
                 {
                     this.CheckAndPromoteOperands(
-                        isEquality ? typeof (IEqualitySignatures) : typeof (IRelationalSignatures),
+                        isEquality ? typeof(IEqualitySignatures) : typeof(IRelationalSignatures),
                         op.text, ref left, ref right, op.pos);
                 }
                 switch (op.id)
@@ -2484,15 +2483,15 @@ namespace System.Linq.Dynamic
                 switch (op.id)
                 {
                     case TokenId.Plus:
-                        if (left.Type == typeof (String) || right.Type == typeof (String))
+                        if (left.Type == typeof(String) || right.Type == typeof(String))
                         {
                             goto case TokenId.Amphersand;
                         }
-                        this.CheckAndPromoteOperands(typeof (IAddSignatures), op.text, ref left, ref right, op.pos);
+                        this.CheckAndPromoteOperands(typeof(IAddSignatures), op.text, ref left, ref right, op.pos);
                         left = this.GenerateAdd(left, right);
                         break;
                     case TokenId.Minus:
-                        this.CheckAndPromoteOperands(typeof (ISubtractSignatures), op.text, ref left, ref right, op.pos);
+                        this.CheckAndPromoteOperands(typeof(ISubtractSignatures), op.text, ref left, ref right, op.pos);
                         left = this.GenerateSubtract(left, right);
                         break;
                     case TokenId.Amphersand:
@@ -2513,7 +2512,7 @@ namespace System.Linq.Dynamic
                 Token op = this.token;
                 this.NextToken();
                 Expression right = this.ParseUnary();
-                this.CheckAndPromoteOperands(typeof (IArithmeticSignatures), op.text, ref left, ref right, op.pos);
+                this.CheckAndPromoteOperands(typeof(IArithmeticSignatures), op.text, ref left, ref right, op.pos);
                 switch (op.id)
                 {
                     case TokenId.Asterisk:
@@ -2549,12 +2548,12 @@ namespace System.Linq.Dynamic
                 Expression expr = this.ParseUnary();
                 if (op.id == TokenId.Minus)
                 {
-                    this.CheckAndPromoteOperand(typeof (INegationSignatures), op.text, ref expr, op.pos);
+                    this.CheckAndPromoteOperand(typeof(INegationSignatures), op.text, ref expr, op.pos);
                     expr = Expression.Negate(expr);
                 }
                 else
                 {
-                    this.CheckAndPromoteOperand(typeof (INotSignatures), op.text, ref expr, op.pos);
+                    this.CheckAndPromoteOperand(typeof(INotSignatures), op.text, ref expr, op.pos);
                     expr = Expression.Not(expr);
                 }
                 return expr;
@@ -2622,7 +2621,7 @@ namespace System.Linq.Dynamic
                 // Treat quoting token ' as " and create Char literal only if quote is ' and literal
                 // length is 1.
                 this.NextToken();
-                return this.CreateLiteral(quote == '\'' && s.Length == 1 ? (Object) s[0] : s, s);
+                return this.CreateLiteral(quote == '\'' && s.Length == 1 ? (Object)s[0] : s, s);
             }
             this.NextToken();
             return this.CreateLiteral(s, s);
@@ -2639,11 +2638,11 @@ namespace System.Linq.Dynamic
                     throw this.ParseError(Res.InvalidIntegerLiteral, text);
                 this.NextToken();
                 if (value <= Int32.MaxValue)
-                    return this.CreateLiteral((Int32) value, text);
+                    return this.CreateLiteral((Int32)value, text);
                 if (value <= UInt32.MaxValue)
-                    return this.CreateLiteral((UInt32) value, text);
+                    return this.CreateLiteral((UInt32)value, text);
                 if (value <= Int64.MaxValue)
-                    return this.CreateLiteral((Int64) value, text);
+                    return this.CreateLiteral((Int64)value, text);
                 return this.CreateLiteral(value, text);
             }
             else
@@ -2656,7 +2655,7 @@ namespace System.Linq.Dynamic
                 this.NextToken();
                 if (value >= Int32.MinValue && value <= Int32.MaxValue)
                 {
-                    return this.CreateLiteral((Int32) value, text);
+                    return this.CreateLiteral((Int32)value, text);
                 }
                 return this.CreateLiteral(value, text);
             }
@@ -2718,7 +2717,7 @@ namespace System.Linq.Dynamic
                 value = this.statics[this.token.text];
                 this.NextToken();
                 return Expression.Constant(value is Delegate
-                                               ? ((Delegate) value).DynamicInvoke(this.ParseArgumentList()
+                                               ? ((Delegate)value).DynamicInvoke(this.ParseArgumentList()
                                                                                       .Cast<ConstantExpression>()
                                                                                       .Select(e => e.Value)
                                                                                       .ToArray()
@@ -2728,24 +2727,24 @@ namespace System.Linq.Dynamic
             }
             if (keywords.TryGetValue(this.token.text, out value))
             {
-                if (value == (Object) keywordIt)
+                if (value == (Object)keywordIt)
                 {
                     return this.ParseIt();
                 }
-                if (value == (Object) keywordIif)
+                if (value == (Object)keywordIif)
                 {
                     return this.ParseIif();
                 }
-                if (value == (Object) keywordNew)
+                if (value == (Object)keywordNew)
                 {
                     return this.ParseNew();
                 }
                 this.NextToken();
-                return (Expression) value;
+                return (Expression)value;
             }
             else if ((value = this.predefinedTypes.SingleOrDefault(t => t.Name == this.token.text)) != null)
             {
-                return this.ParseTypeAccess((Type) value);
+                return this.ParseTypeAccess((Type)value);
             }
             if (this.symbols.TryGetValue(this.token.text, out value))
             {
@@ -2805,7 +2804,7 @@ namespace System.Linq.Dynamic
 
         private Expression GenerateConditional(Expression test, Expression expr1, Expression expr2, Int32 errorPos)
         {
-            if (test.Type != typeof (Boolean))
+            if (test.Type != typeof(Boolean))
             {
                 throw this.ParseError(errorPos, Res.FirstExprMustBeBool);
             }
@@ -2904,7 +2903,7 @@ namespace System.Linq.Dynamic
                 {
                     throw this.ParseError(errorPos, Res.TypeHasNoNullableForm, GetTypeName(type));
                 }
-                type = typeof (Nullable<>).MakeGenericType(type);
+                type = typeof(Nullable<>).MakeGenericType(type);
                 this.NextToken();
             }
             if (this.token.id == TokenId.OpenParen)
@@ -2918,7 +2917,7 @@ namespace System.Linq.Dynamic
                             return this.GenerateConversion(args[0], type, errorPos);
                         throw this.ParseError(errorPos, Res.NoMatchingConstructor, GetTypeName(type));
                     case 1:
-                        return Expression.New((ConstructorInfo) method, args);
+                        return Expression.New((ConstructorInfo)method, args);
                     default:
                         throw this.ParseError(errorPos, Res.AmbiguousConstructorInvocation, GetTypeName(type));
                 }
@@ -2978,7 +2977,7 @@ namespace System.Linq.Dynamic
                         throw this.ParseError(errorPos, Res.NoApplicableMethod,
                                               id, GetTypeName(type));
                     case 1:
-                        MethodInfo method = (MethodInfo) mb;
+                        MethodInfo method = (MethodInfo)mb;
                         if (method.IsGenericMethodDefinition)
                         {
                             Type thisArgType = method.GetParameters().First().ParameterType;
@@ -3002,7 +3001,7 @@ namespace System.Linq.Dynamic
                         {
                             parameters = parameters.Skip(1).ToArray();
                         }
-                        if (parameters.Any() && Attribute.IsDefined(parameters.Last(), typeof (ParamArrayAttribute)))
+                        if (parameters.Any() && Attribute.IsDefined(parameters.Last(), typeof(ParamArrayAttribute)))
                         {
                             Type t = parameters.Last().ParameterType.GetElementType();
                             args = args.Take(parameters.Length - 1).Concat(new Expression[]
@@ -3017,7 +3016,7 @@ namespace System.Linq.Dynamic
                                                                                }).ToArray();
                         }
                         return IsExtensionMethod(method)
-                                   ? Expression.Call(null, method, new Expression[] {instance,}.Concat(args))
+                                   ? Expression.Call(null, method, new Expression[] { instance, }.Concat(args))
                                    : Expression.Call(instance, method, args);
                     default:
                         throw this.ParseError(errorPos, Res.AmbiguousMethodInvocation,
@@ -3031,8 +3030,8 @@ namespace System.Linq.Dynamic
                                       id, GetTypeName(type));
             }
             return member is PropertyInfo
-                       ? Expression.Property(instance, (PropertyInfo) member)
-                       : Expression.Field(instance, (FieldInfo) member);
+                       ? Expression.Property(instance, (PropertyInfo)member)
+                       : Expression.Field(instance, (FieldInfo)member);
         }
 
         private Expression[] ParseArgumentList()
@@ -3074,7 +3073,7 @@ namespace System.Linq.Dynamic
                 {
                     throw this.ParseError(errorPos, Res.CannotIndexMultiDimArray);
                 }
-                Expression index = this.PromoteExpression(args[0], typeof (Int32), true);
+                Expression index = this.PromoteExpression(args[0], typeof(Int32), true);
                 if (index == null)
                 {
                     throw this.ParseError(errorPos, Res.InvalidIndex);
@@ -3088,7 +3087,7 @@ namespace System.Linq.Dynamic
                     throw this.ParseError(errorPos, Res.NoApplicableIndexer,
                                           GetTypeName(expr.Type));
                 case 1:
-                    return Expression.Call(expr, (MethodInfo) mb, args);
+                    return Expression.Call(expr, (MethodInfo)mb, args);
                 default:
                     throw this.ParseError(errorPos, Res.AmbiguousIndexerInvocation,
                                           GetTypeName(expr.Type));
@@ -3097,7 +3096,7 @@ namespace System.Linq.Dynamic
 
         private static Boolean IsNullableType(Type type)
         {
-            return type.IsGenericType && type.GetGenericTypeDefinition() == typeof (Nullable<>);
+            return type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>);
         }
 
         private static Type GetNonNullableType(Type type)
@@ -3167,7 +3166,7 @@ namespace System.Linq.Dynamic
 
         private void CheckAndPromoteOperand(Type signatures, String opName, ref Expression expr, Int32 errorPos)
         {
-            Expression[] args = new Expression[] {expr};
+            Expression[] args = new Expression[] { expr };
             MethodBase method;
             if (this.FindMethod(signatures, "F", expr, args, out method) != 1)
             {
@@ -3180,7 +3179,7 @@ namespace System.Linq.Dynamic
         private void CheckAndPromoteOperands(Type signatures, String opName, ref Expression left, ref Expression right,
                                              Int32 errorPos)
         {
-            Expression[] args = new Expression[] {left, right,};
+            Expression[] args = new Expression[] { left, right, };
             MethodBase method;
             if (this.FindMethod(signatures, "F", left, args, out method) != 1)
             {
@@ -3220,7 +3219,7 @@ namespace System.Linq.Dynamic
             {
                 Int32 count = this.FindBestMethod(
                     (searchExtensionMethods
-                         ? members.Where(m => IsExtensionMethod((MethodBase) m))
+                         ? members.Where(m => IsExtensionMethod((MethodBase)m))
                          : members
                     ).Cast<MethodBase>(),
                     args, out method
@@ -3232,9 +3231,9 @@ namespace System.Linq.Dynamic
             }
             if (!(instance == null || searchExtensionMethods))
             {
-                foreach (Type t in this.predefinedTypes.Where(t => Attribute.IsDefined(t, typeof (ExtensionAttribute))))
+                foreach (Type t in this.predefinedTypes.Where(t => Attribute.IsDefined(t, typeof(ExtensionAttribute))))
                 {
-                    int count = this.FindMethod(t, methodName, null, new Expression[] {instance,}.Concat(args).ToArray(),
+                    int count = this.FindMethod(t, methodName, null, new Expression[] { instance, }.Concat(args).ToArray(),
                                                 true, out method);
                     if (count != 0)
                     {
@@ -3248,7 +3247,7 @@ namespace System.Linq.Dynamic
 
         private static Boolean IsExtensionMethod(MethodBase m)
         {
-            return m.GetCustomAttributes(typeof (ExtensionAttribute), false).Any();
+            return m.GetCustomAttributes(typeof(ExtensionAttribute), false).Any();
         }
 
         private Int32 FindMethod(Type type, string methodName, Expression instance, Expression[] args,
@@ -3266,7 +3265,7 @@ namespace System.Linq.Dynamic
                 {
                     IEnumerable<MethodBase> methods = members
                         .OfType<PropertyInfo>()
-                        .Select(p => (MethodBase) p.GetGetMethod())
+                        .Select(p => (MethodBase)p.GetGetMethod())
                         .Where(m => m != null);
                     Int32 count = this.FindBestMethod(methods, args, out method);
                     if (count != 0)
@@ -3322,10 +3321,10 @@ namespace System.Linq.Dynamic
         {
             MethodData[] applicable = methods
                 .Select(m => new MethodData()
-                                 {
-                                     MethodBase = m,
-                                     Parameters = m.GetParameters()
-                                 })
+                {
+                    MethodBase = m,
+                    Parameters = m.GetParameters()
+                })
                 .Where(m => this.IsApplicable(m, args))
                 .ToArray();
             if (applicable.Length > 1)
@@ -3401,7 +3400,7 @@ namespace System.Linq.Dynamic
         private static Boolean HasParamsParameter(MethodData method)
         {
             return method.Parameters.Any() &&
-                   Attribute.IsDefined(method.Parameters.Last(), typeof (ParamArrayAttribute));
+                   Attribute.IsDefined(method.Parameters.Last(), typeof(ParamArrayAttribute));
         }
 
         private Expression PromoteExpression(Expression expr, Type type, Boolean exact)
@@ -3412,7 +3411,7 @@ namespace System.Linq.Dynamic
             }
             if (expr is ConstantExpression)
             {
-                ConstantExpression ce = (ConstantExpression) expr;
+                ConstantExpression ce = (ConstantExpression)expr;
                 if (ce == nullLiteral)
                 {
                     if (!type.IsValueType || IsNullableType(type))
@@ -3436,7 +3435,7 @@ namespace System.Linq.Dynamic
                                 value = ParseNumber(text, target);
                                 break;
                             case TypeCode.Double:
-                                if (target == typeof (Decimal))
+                                if (target == typeof(Decimal))
                                     value = ParseNumber(text, target);
                                 break;
                             case TypeCode.String:
@@ -3556,7 +3555,7 @@ namespace System.Linq.Dynamic
                                                             Type.FilterNameIgnoreCase, name);
                 if (memberInfos.Length != 0)
                 {
-                    return ((FieldInfo) memberInfos[0]).GetValue(null);
+                    return ((FieldInfo)memberInfos[0]).GetValue(null);
                 }
             }
             return null;
@@ -3794,7 +3793,7 @@ namespace System.Linq.Dynamic
 
         private Expression GenerateGreaterThan(Expression left, Expression right)
         {
-            if (left.Type == typeof (String))
+            if (left.Type == typeof(String))
             {
                 return Expression.GreaterThan(
                     this.GenerateStaticMethodCall("Compare", left, right),
@@ -3806,7 +3805,7 @@ namespace System.Linq.Dynamic
 
         private Expression GenerateGreaterThanEqual(Expression left, Expression right)
         {
-            if (left.Type == typeof (String))
+            if (left.Type == typeof(String))
             {
                 return Expression.GreaterThanOrEqual(
                     this.GenerateStaticMethodCall("Compare", left, right),
@@ -3818,7 +3817,7 @@ namespace System.Linq.Dynamic
 
         private Expression GenerateLessThan(Expression left, Expression right)
         {
-            if (left.Type == typeof (String))
+            if (left.Type == typeof(String))
             {
                 return Expression.LessThan(
                     this.GenerateStaticMethodCall("Compare", left, right),
@@ -3830,7 +3829,7 @@ namespace System.Linq.Dynamic
 
         private Expression GenerateLessThanEqual(Expression left, Expression right)
         {
-            if (left.Type == typeof (String))
+            if (left.Type == typeof(String))
             {
                 return Expression.LessThanOrEqual(
                     this.GenerateStaticMethodCall("Compare", left, right),
@@ -3842,7 +3841,7 @@ namespace System.Linq.Dynamic
 
         private Expression GenerateAdd(Expression left, Expression right)
         {
-            if (left.Type == typeof (String) && right.Type == typeof (String))
+            if (left.Type == typeof(String) && right.Type == typeof(String))
             {
                 return this.GenerateStaticMethodCall("Concat", left, right);
             }
@@ -3858,19 +3857,19 @@ namespace System.Linq.Dynamic
         {
             return Expression.Call(
                 null,
-                typeof (String).GetMethod("Concat", new[] {typeof (Object), typeof (Object),}),
-                new[] {left, right,}
+                typeof(String).GetMethod("Concat", new[] { typeof(Object), typeof(Object), }),
+                new[] { left, right, }
                 );
         }
 
         private MethodInfo GetStaticMethod(String methodName, Expression left, Expression right)
         {
-            return left.Type.GetMethod(methodName, new[] {left.Type, right.Type,});
+            return left.Type.GetMethod(methodName, new[] { left.Type, right.Type, });
         }
 
         private Expression GenerateStaticMethodCall(String methodName, Expression left, Expression right)
         {
-            return Expression.Call(null, this.GetStaticMethod(methodName, left, right), new[] {left, right,});
+            return Expression.Call(null, this.GetStaticMethod(methodName, left, right), new[] { left, right, });
         }
 
         private void SetTextPos(Int32 pos)
@@ -4176,6 +4175,6 @@ namespace System.Linq.Dynamic
             return d;
         }
     }
-	
-	#endregion
+
+    #endregion
 }

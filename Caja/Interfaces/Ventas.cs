@@ -1,18 +1,16 @@
-﻿using System;
-using System.Drawing;
-using System.Linq;
-using System.Windows.Forms;
-using Caja.Controles;
+﻿using Caja.Controles;
 using Caja.Herramientas;
 using Caja.Informes;
 using CajaComun;
 using CajaComun.Datos;
 using CajaComunWin.Herramientas;
 using DevExpress.LookAndFeel;
-using DevExpress.Utils;
 using DevExpress.Utils.Menu;
 using DevExpress.XtraPivotGrid;
 using DevExpress.XtraReports.UI;
+using System;
+using System.Drawing;
+using System.Linq;
 using Globales = Caja.Herramientas.Globales;
 
 namespace Caja.Interfaces
@@ -51,7 +49,7 @@ namespace Caja.Interfaces
             var fechaHasta = FHastaVtaDateTimePicker.Value;
 
             var encabezados = dc.Movimiento.Where(w => w.FechaModificado >= fechaDesde && w.FechaModificado <= fechaHasta
-                            && w.TipoMovimiento.IngresaEfectivo 
+                            && w.TipoMovimiento.IngresaEfectivo
                             && w.EstadoRegistro != (byte)EstadoRegistro.Pendiente && w.EstadoRegistro != (byte)EstadoRegistro.Borrado)
                 .Select(s => new
                 {
@@ -65,35 +63,35 @@ namespace Caja.Interfaces
                                                             && w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Pendiente && w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Borrado).ToList();
 
             var ventas = (from m in encabezados
-                      from md in detalles
-                      where m.MovimientoId == md.MovimientoId
+                          from md in detalles
+                          where m.MovimientoId == md.MovimientoId
                           let cantidad = md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)
-                      select new 
-                      {
-                          Turno = (md.Movimiento.Turno.Descripcion + " (" + (md.Movimiento.Turno.Cerrado ? "Cerrado -> " + md.Movimiento.Turno.FechaCierre : "Abierto -> " + md.Movimiento.Turno.FechaInicio) + ")"),
-                          Caja = md.Movimiento.Caja != null ? md.Movimiento.Caja.NoCaja + " (" + md.Movimiento.Caja.Descripcion + ")" : "",
-                          md.Movimiento.NoMovimiento,
-                          Vale = md.Movimiento.Documento,
-                          FechaTurno = md.Movimiento.Turno.FechaInicio,
-                          Descuento = (md.Precio * cantidad) * m.porcDescuento / 100,
-                          Propina = (md.Precio * cantidad) * m.porcPropina / 100,
-                          Area = md.Area.NombreArea,
-                          AreaSolicitud = md.AreaSolicitud.NombreArea,
-                          Producto = md.Producto.Codigo,
-                          md.Producto.Nombre,
-                          md.Precio,
-                          Cantidad = cantidad,
-                          Costo = md.PrecioCosto,
-                          Cliente = md.Movimiento.ClienteSuministradorRecibe != null ? md.Movimiento.ClienteSuministradorRecibe.Nombre : "",
-                          Fecha = md.Movimiento.FechaMovimiento,
-                          Hora = md.Movimiento.FechaMovimiento.Hour,
-                          Dia = md.Movimiento.FechaMovimiento.Day,
-                          Um = md.Producto.UnidadMedida.Abreviatura,
-                          m.porcDescuento,
-                          m.porcPropina,
-                          CosPeso = md.Precio == 0 ? 0 : (md.PrecioCosto * cantidad) / (md.Precio * cantidad + ((md.Precio * cantidad) * m.porcPropina / 100) - ((md.Precio * cantidad) * m.porcDescuento / 100))
-                      }).ToList();
-            
+                          select new
+                          {
+                              Turno = (md.Movimiento.Turno.Descripcion + " (" + (md.Movimiento.Turno.Cerrado ? "Cerrado -> " + md.Movimiento.Turno.FechaCierre : "Abierto -> " + md.Movimiento.Turno.FechaInicio) + ")"),
+                              Caja = md.Movimiento.Caja != null ? md.Movimiento.Caja.NoCaja + " (" + md.Movimiento.Caja.Descripcion + ")" : "",
+                              md.Movimiento.NoMovimiento,
+                              Vale = md.Movimiento.Documento,
+                              FechaTurno = md.Movimiento.Turno.FechaInicio,
+                              Descuento = (md.Precio * cantidad) * m.porcDescuento / 100,
+                              Propina = (md.Precio * cantidad) * m.porcPropina / 100,
+                              Area = md.Area.NombreArea,
+                              AreaSolicitud = md.AreaSolicitud.NombreArea,
+                              Producto = md.Producto.Codigo,
+                              md.Producto.Nombre,
+                              md.Precio,
+                              Cantidad = cantidad,
+                              Costo = md.PrecioCosto,
+                              Cliente = md.Movimiento.ClienteSuministradorRecibe != null ? md.Movimiento.ClienteSuministradorRecibe.Nombre : "",
+                              Fecha = md.Movimiento.FechaMovimiento,
+                              Hora = md.Movimiento.FechaMovimiento.Hour,
+                              Dia = md.Movimiento.FechaMovimiento.Day,
+                              Um = md.Producto.UnidadMedida.Abreviatura,
+                              m.porcDescuento,
+                              m.porcPropina,
+                              CosPeso = md.Precio == 0 ? 0 : (md.PrecioCosto * cantidad) / (md.Precio * cantidad + ((md.Precio * cantidad) * m.porcPropina / 100) - ((md.Precio * cantidad) * m.porcDescuento / 100))
+                          }).ToList();
+
             MovimientoDetalleBindingSource.DataSource = ventas;
 
             VentasPivotGridControl.BestFit();
@@ -104,7 +102,8 @@ namespace Caja.Interfaces
             using (new Wait(Globales.PantallaPrincipal, "Obteniendo Datos", "Por favor espere...", true))
             {
                 ActualizarDatosVentasGrid();
-            }}
+            }
+        }
 
         private void ImprimirExcelButton_Click(object sender, EventArgs e)
         {
@@ -114,13 +113,13 @@ namespace Caja.Interfaces
         private void InformeRadButton_Click(object sender, EventArgs e)
         {
             var ventaRpt = new VentasXtraReport
-                               {
-                                   NombreReporte = "Informe de Venta",
-                                   FiltrarFecha = { Value = true },
-                                   FechaInicio = {Value = FDesdeVtasDateTimePicker.Value},
-                                   FechaFin = {Value = FHastaVtaDateTimePicker.Value},
-                                   Caja = {Value = 0}
-                               };
+            {
+                NombreReporte = "Informe de Venta",
+                FiltrarFecha = { Value = true },
+                FechaInicio = { Value = FDesdeVtasDateTimePicker.Value },
+                FechaFin = { Value = FHastaVtaDateTimePicker.Value },
+                Caja = { Value = 0 }
+            };
 
             var printTool = new ReportPrintTool(ventaRpt);
 
@@ -153,39 +152,39 @@ namespace Caja.Interfaces
             }
         }
 
-      private void VentasPivotGridControl_CustomSummary(object sender, PivotGridCustomSummaryEventArgs e)
-      {
-         var impoCosto = 0M;
-          var impoVenta = 0M;
-         if (e.FieldName == "PesoCosto")
-          {
-            
-              PivotDrillDownDataSource ds = e.CreateDrillDownDataSource();
-              // Iterate through the records and count the orders.
-              for (int i = 0; i < ds.RowCount; i++)
-              {
-                  PivotDrillDownDataRow row = ds[i];
-                  // Get the order's total sum.
-                  impoCosto = (decimal)row[fieldImporteCosto];
-                  impoVenta = (decimal)row[fieldImporte];
-              }
-              if (impoVenta != 0)
-                  e.CustomValue = (decimal.Round(impoCosto / impoVenta, 2));
-              else
-                  e.CustomValue = (decimal.Round((impoCosto / 1), 2));//}
+        private void VentasPivotGridControl_CustomSummary(object sender, PivotGridCustomSummaryEventArgs e)
+        {
+            var impoCosto = 0M;
+            var impoVenta = 0M;
+            if (e.FieldName == "PesoCosto")
+            {
 
-          }
-         
-      }
+                PivotDrillDownDataSource ds = e.CreateDrillDownDataSource();
+                // Iterate through the records and count the orders.
+                for (int i = 0; i < ds.RowCount; i++)
+                {
+                    PivotDrillDownDataRow row = ds[i];
+                    // Get the order's total sum.
+                    impoCosto += (decimal)row[fieldImporteCosto];
+                    impoVenta += (decimal)row[fieldImporte];
+                }
+                if (impoVenta != 0)
+                    e.CustomValue = (decimal.Round(impoCosto / impoVenta, 2));
+                else
+                    e.CustomValue = (decimal.Round((impoCosto / 1), 2));//}
 
-      private void VentasPivotGridControl_PopupMenuShowing(object sender, PopupMenuShowingEventArgs e)
-      {
-          e.Menu.Items.Add(new DXMenuItem("Ajustar Columnas al Contenido", BestFit_ItemClick) { BeginGroup = true, Image = Properties.Resources.fit });
-      }
+            }
 
-      private void BestFit_ItemClick(object sender, EventArgs e)
-      {
-          VentasPivotGridControl.BestFit();
-      }
+        }
+
+        private void VentasPivotGridControl_PopupMenuShowing(object sender, PopupMenuShowingEventArgs e)
+        {
+            e.Menu.Items.Add(new DXMenuItem("Ajustar Columnas al Contenido", BestFit_ItemClick) { BeginGroup = true, Image = Properties.Resources.fit });
+        }
+
+        private void BestFit_ItemClick(object sender, EventArgs e)
+        {
+            VentasPivotGridControl.BestFit();
+        }
     }
 }

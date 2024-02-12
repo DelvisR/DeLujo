@@ -1,23 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data.Linq;
-using System.Drawing;
-using System.Linq;
-using System.Linq.Dynamic;
-using System.Windows.Forms;
+﻿using Caja.Controles;
 using Caja.Herramientas;
-using Caja.Controles;
 using CajaComun;
 using CajaComun.Datos;
 using CajaComunWin.Herramientas;
-using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Linq;
+using System.Linq.Dynamic;
+using System.Windows.Forms;
 using Telerik.WinControls;
 using Globales = Caja.Herramientas.Globales;
 using Movimiento = CajaComun.Datos.Movimiento;
@@ -39,7 +37,7 @@ namespace Caja.Interfaces
         {
             public int Id { get; set; }
             public string Codigo { get; set; }
-            public string Nombre { get; set; } 
+            public string Nombre { get; set; }
         }
 
         //private int movSel;
@@ -57,7 +55,8 @@ namespace Caja.Interfaces
             tipoMovimientoBindingSource.DataSource = dc.TipoMovimiento.Where(w => w.EstadoRegistro == (byte)EstadoRegistro.Activo /*&& !w.EnCaja*/ && w.TipoMovimientoId != -1).OrderBy(o => o.TipoOperacion);
             productoBindingSource.DataSource = todosProductos;
             CargarMovimientos();
-            productosPrimarios = todosProductos.Where(p => p.EstadoRegistro == (byte)EstadoRegistro.Activo && !p.NoInventariado && !p.Componentes.Any()).OrderBy(o => o.Codigo).ToList();
+            //productosPrimarios = todosProductos.Where(p => p.EstadoRegistro == (byte)EstadoRegistro.Activo && !p.NoInventariado && !p.Componentes.Any()).OrderBy(o => o.Codigo).ToList();
+            productosPrimarios = todosProductos.Where(p => p.EstadoRegistro == (byte)EstadoRegistro.Activo && !p.NoInventariado).OrderBy(o => o.Codigo).ToList();
             areas = dc.Area.Where(p => p.EstadoRegistro == (byte)EstadoRegistro.Activo).OrderBy(o => o.NombreArea).ToList();
             entidades = dc.ClienteSuministrador.Where(p => p.EstadoRegistro == (byte)EstadoRegistro.Activo).OrderBy(o => o.Nombre).ToList();
             //tomar los valores de la configuracion
@@ -67,20 +66,20 @@ namespace Caja.Interfaces
             this.MovGridView.OptionsSelection.MultiSelect = true;//configuracion != null && configuracion.ProcesarMovimientoAlMomento;
 
             //Permite valores negativos en los movimientos
-            if (configuracion!=null && configuracion.PermitirMovimientoNegativo)
+            if (configuracion != null && configuracion.PermitirMovimientoNegativo)
                 Decimal15_5RepositoryItemCalcEdit.Mask.EditMask = "-?" + Decimal15_5RepositoryItemCalcEdit.Mask.EditMask;
 
             if (configuracion != null)
             {
                 colFecha.Visible = configuracion.ModificarFechaMovimiento;
-                FechaMovimientoRepositoryItemDateEdit.MinValue = Globales.Turno.FechaInicio.AddMinutes(1) ;
-                FechaMovimientoRepositoryItemDateEdit.MaxValue = new DateTime(Globales.Turno.FechaInicio.Year, Globales.Turno.FechaInicio.Month, DateTime.DaysInMonth(Globales.Turno.FechaInicio.Year, Globales.Turno.FechaInicio.Month),11,59,59);
+                FechaMovimientoRepositoryItemDateEdit.MinValue = Globales.Turno.FechaInicio.AddMinutes(1);
+                FechaMovimientoRepositoryItemDateEdit.MaxValue = new DateTime(Globales.Turno.FechaInicio.Year, Globales.Turno.FechaInicio.Month, DateTime.DaysInMonth(Globales.Turno.FechaInicio.Year, Globales.Turno.FechaInicio.Month), 11, 59, 59);
             }
 
             movimientoBindingSource.ListChanged += movimientoBindingSource_ListChanged;
-            MovimientoGridControl.RowPrinting  += MovimientoGridControl_RowPrinting;
+            MovimientoGridControl.RowPrinting += MovimientoGridControl_RowPrinting;
             MovGridView.BestFitColumns();
-            
+
         }
         private void MovimientoGridControl_RowPrinting(object sender, BeforeEventArgs e)
         {
@@ -149,8 +148,8 @@ namespace Caja.Interfaces
                 if (tipoMovimiento == null) return;
 
                 editor.Properties.DataSource = Movimiento.EsArea(tipoMovimiento, view.FocusedColumn.FieldName)
-                    ? new BindingSource(areas.Select(t => new ComboData{Id = t.AreaId, Codigo = t.Codigo, Nombre = t.NombreArea}).ToList(), "")
-                    : new BindingSource(entidades.Select(t => new ComboData{Id = t.ClienteSuministradorId, Codigo = t.Codigo, Nombre = t.Nombre}).ToList(), "");
+                    ? new BindingSource(areas.Select(t => new ComboData { Id = t.AreaId, Codigo = t.Codigo, Nombre = t.NombreArea }).ToList(), "")
+                    : new BindingSource(entidades.Select(t => new ComboData { Id = t.ClienteSuministradorId, Codigo = t.Codigo, Nombre = t.Nombre }).ToList(), "");
             }
         }
 
@@ -196,7 +195,7 @@ namespace Caja.Interfaces
             //MovGridView.SetFocusedRowCellValue("TipoMovimientoId", tipoMovimiento.TipoMovimientoId);
             movimiento.LimpiarAreaEnviaRecibe();
             movimiento.LimpiarClienteSuministradorEnviaRecibe();
-            
+
             MovGridView.SetFocusedRowCellValue("EnviaId", 0);
             MovGridView.SetFocusedRowCellValue("RecibeId", 0);
 
@@ -220,8 +219,8 @@ namespace Caja.Interfaces
             else
             {
                 colEnvia.OptionsColumn.AllowFocus = tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida
-                                                   || (tipoMovimiento.TipoOperacion == (byte) TipoOperacion.Entrada
-                                                       && tipoMovimiento.Nomenclador != (byte) TipoNomenclador.Ninguno);
+                                                   || (tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada
+                                                       && tipoMovimiento.Nomenclador != (byte)TipoNomenclador.Ninguno);
                 colRecibe.OptionsColumn.AllowFocus = tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada
                                    || (tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida
                                        && tipoMovimiento.Nomenclador != (byte)TipoNomenclador.Ninguno);
@@ -245,9 +244,9 @@ namespace Caja.Interfaces
                     movimiento.ClienteSuministradorEnvia = entidades.SingleOrDefault(s => s.ClienteSuministradorId == (int)editor.EditValue);
             else
                 if (Movimiento.EsArea(movimiento.TipoMovimiento, MovGridView.FocusedColumn.FieldName))
-                    movimiento.AreaRecibe = areas.SingleOrDefault(s => s.AreaId == (int)editor.EditValue);
-                else
-                    movimiento.ClienteSuministradorRecibe = entidades.SingleOrDefault(s => s.ClienteSuministradorId == (int)editor.EditValue);
+                movimiento.AreaRecibe = areas.SingleOrDefault(s => s.AreaId == (int)editor.EditValue);
+            else
+                movimiento.ClienteSuministradorRecibe = entidades.SingleOrDefault(s => s.ClienteSuministradorId == (int)editor.EditValue);
 
             var campoDetalle = movimiento.TipoMovimiento.TipoOperacion == (int)TipoOperacion.Entrada ? "RecibeId" : "EnviaId";
 
@@ -274,7 +273,7 @@ namespace Caja.Interfaces
                 dc.SubmitChanges(TipoSubmit.SinBitacora);
             }
         }
-        
+
         private void MovGridView_ValidateRow(object sender, ValidateRowEventArgs e)
         {
             var view = sender as GridView;
@@ -309,7 +308,7 @@ namespace Caja.Interfaces
         }
 
         #region Para abrir detalle al insertar nuevo registro
-        
+
         private bool insertando = false;
 
         private void MovGridView_BeforeLeaveRow(object sender, RowAllowEventArgs e)
@@ -373,7 +372,7 @@ namespace Caja.Interfaces
                     colPrecioCosto.OptionsColumn.AllowFocus = true;
 
                     var subProds = gMov.TipoMovimiento.Pondera
-                        ? productosPrimarios.Where(s => !productosEnVale.Contains(s.ProductoId))
+                        ? productosPrimarios.Where(s => !productosEnVale.Contains(s.ProductoId) && gMov.AreaRecibe.ProductoArea.All(pa => pa.ProductoId != s.ProductoId))
                         : todosProductos.Where(p => p.EstadoRegistro == (byte)EstadoRegistro.Activo /*&& !p.NoInventariado*/)
                                                .Where(p => !productosEnVale.Contains(p.ProductoId))
                                                .OrderBy(o => o.Codigo).ToList();
@@ -396,7 +395,7 @@ namespace Caja.Interfaces
                     colPrecioCosto.OptionsColumn.ReadOnly = true;
                     colPrecioCosto.OptionsColumn.AllowEdit = false;
                     colPrecioCosto.OptionsColumn.AllowFocus = false;
-                    
+
                     //Precio de Venta. Permito o no modificar el precio de venta
                     var colPrecio = view.Columns.ColumnByFieldName("Precio");
                     //activo la columna precio
@@ -444,8 +443,8 @@ namespace Caja.Interfaces
             //if (detailView.FocusedRowHandle != GridControl.NewItemRowHandle)
             ////Fuerzo a Refrezcar la relación con Producto, de lo contrario da error (LINQ ERROR)
             //{
-                //((MovimientoDetalle) detailView.GetFocusedRow()).Producto = producto;
-                //((MovimientoDetalle) detailView.GetFocusedRow()).ProductoDestino = producto;
+            //((MovimientoDetalle) detailView.GetFocusedRow()).Producto = producto;
+            //((MovimientoDetalle) detailView.GetFocusedRow()).ProductoDestino = producto;
             //}
 
             //Limpio los valores previos si tenía para que no de error de Linq ForeignKeyReferenceAlreadyHasValueException
@@ -460,7 +459,7 @@ namespace Caja.Interfaces
                 detailView.SetFocusedRowCellValue(detailView.Columns["ProductoDestinoId"], producto.GetFieldValue("ProductoId"));
                 detailView.SetFocusedRowCellValue(detailView.Columns["PrecioCosto"], producto.GetFieldValue("PrecioCosto"));
                 //if (((Movimiento)detailView.SourceRow).TipoMovimiento.IngresaEfectivo)
-                    detailView.SetFocusedRowCellValue(detailView.Columns["Precio"], producto.GetFieldValue("PrecioVenta"));
+                detailView.SetFocusedRowCellValue(detailView.Columns["Precio"], producto.GetFieldValue("PrecioVenta"));
                 detailView.SetFocusedRowCellValue(detailView.Columns["PrecioCostoAnterior"], producto.GetFieldValue("PrecioCosto"));
                 detailView.SetFocusedRowCellValue(detailView.Columns["CantidadProducto"], 0.0);
             }
@@ -484,17 +483,18 @@ namespace Caja.Interfaces
                 }
                 else
                 {
-                    var gMov = (Movimiento) view.SourceRow; //Obtengo los datos del Padre (Producto)
+                    var gMov = (Movimiento)view.SourceRow; //Obtengo los datos del Padre (Movimiento)
 
                     var prod = todosProductos.FirstOrDefault(s => s.ProductoId == (int)view.GetFocusedRowCellValue(view.Columns["ProductoId"]));
 
                     if (prod == null)
                     {
                         e.Valid = false;
-                        e.ErrorText = "Debe escoger un producto";}
+                        e.ErrorText = "Debe escoger un producto";
+                    }
                     else
                     {
-                        var areaId = gMov.TipoMovimiento.TipoOperacion == (byte) TipoOperacion.Entrada
+                        var areaId = gMov.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada
                             ? gMov.RecibeId
                             : gMov.EnviaId;
 
@@ -502,7 +502,7 @@ namespace Caja.Interfaces
                             ? 0
                             : CajaComun.Datos.Producto.CantidadDisponible(prod.ProductoId, (int)areaId, gMov.MovimientoId);
 
-                        if (!prod.NoInventariado && gMov.TipoMovimiento.TipoOperacion == (byte) TipoOperacion.Salida && !configuracion.SobreGiraInventario)
+                        if (!prod.NoInventariado && gMov.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida && !configuracion.SobreGiraInventario)
                         {
                             if (Convert.ToDecimal(e.Value) > cantidadDisponible)
                             {
@@ -514,7 +514,7 @@ namespace Caja.Interfaces
 
                         var enInventario = prod.NoInventariado
                             ? 0
-                            : cantidadDisponible + Convert.ToDecimal(e.Value)*(gMov.TipoMovimiento.TipoOperacion == (byte) TipoOperacion.Entrada ? 1 : -1);
+                            : cantidadDisponible + Convert.ToDecimal(e.Value) * (gMov.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? 1 : -1);
 
                         ((MovimientoDetalle)view.GetFocusedRow()).CantidadInventario = enInventario;
                     }
@@ -533,6 +533,14 @@ namespace Caja.Interfaces
             {
                 e.Valid = false;
                 view.SetColumnError(view.Columns[0], "El valor no puede estar vacío");
+            }
+
+            var prod = todosProductos.FirstOrDefault(s => s.ProductoId == (int)view.GetFocusedRowCellValue(view.Columns["ProductoId"]));
+
+            if (prod != null && prod.Topado && (decimal)view.GetFocusedRowCellValue("Precio") > prod.PrecioVenta)
+            {
+                e.Valid = false;
+                view.SetColumnError(view.Columns["Precio"], $"El producto tiene precio Topado a {prod.PrecioVenta:#,##0.00}");
             }
 
             if ((decimal)view.GetFocusedRowCellValue("CantidadProducto") == 0)
@@ -572,20 +580,20 @@ namespace Caja.Interfaces
 
         private void ConfirmarButton_Click(object sender, EventArgs e)
         {
-            if (XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(),"¿Confirma que desea Procesar los Movimientos Pendientes?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            if (XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "¿Confirma que desea Procesar los Movimientos Pendientes?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
-                int[] movimientos; 
+                int[] movimientos;
 
                 using (new Wait(Globales.PantallaPrincipal, "Procesando Movimientos", "Por favor espere...", true))
-                { 
-                    movimientos = MovGridView.GetSelectedRows().Select(selectedRow => (int) MovGridView.GetRowCellValue(selectedRow, "MovimientoId")).ToArray();
+                {
+                    movimientos = MovGridView.GetSelectedRows().Select(selectedRow => (int)MovGridView.GetRowCellValue(selectedRow, "MovimientoId")).ToArray();
 
                     //var movimientos = dc.Movimiento.Where(w => !w.TipoMovimiento.EnCaja && w.TurnoId == Globales.Turno.TurnoId && w.EstadoRegistro == (byte)EstadoRegistro.Modificado).Select(s => s.MovimientoId).ToArray();
                     Movimiento.HacerEfectivoMovimientos(Globales.Turno.TurnoId, null, movimientos);
 
                     CargarMovimientos(); //refresco el gridp
 
-                    
+
                 }
 
                 ChequeaEImprimeFactura(movimientos);
@@ -618,7 +626,7 @@ namespace Caja.Interfaces
 
                 if (e.Column.Name == "colUM" || e.Column.Name == "colDescripcion")
                 {
-                    
+
                     var producto = todosProductos.FirstOrDefault(s => s.ProductoId == (int)view.GetListSourceRowCellValue(e.ListSourceRowIndex, "ProductoId"));
                     if (producto != null)
                         e.Value = e.Column.Name == "colUM" ? producto.UnidadMedida.Abreviatura : producto.Nombre;
