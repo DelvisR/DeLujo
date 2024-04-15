@@ -30,14 +30,16 @@ namespace Caja.Interfaces
                     using (new Wait(Globales.PantallaPrincipal, "Realizando Mantenimiento", "Por favor espere...", true))
                     {
                         //Realizo Salva para por si
-                        SalvaRestaura.Salvar("Antes_Mtto_");
+                        if (TurnoRadDropDownList.SelectedValue != null)
+                            SalvaRestaura.Salvar("Antes_Mtto_");
 
-                        if (TurnoRadDropDownList.SelectedValue.Equals(-1))
+                        if (TurnoRadDropDownList.SelectedValue != null && TurnoRadDropDownList.SelectedValue.Equals(-1))
                         {
                             Globales.Turno = null;
 
                             DataHelper.LimpiarTodoSistema(ProductosCheckEdit.Checked, InventariosCheckEdit.Checked);
                         }
+
                         var tablasModificadas = new List<string>();
 
                         if (TurnoRadDropDownList.SelectedValue != null)

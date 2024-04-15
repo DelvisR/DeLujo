@@ -985,6 +985,7 @@ namespace Caja.Interfaces
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Movimientos";
             this.Load += new System.EventHandler(this.Movimiento_Load);
+            this.FormClosing += OnFormClosing;
             ((System.ComponentModel.ISupportInitialize)(this.DetallegridView)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ProductoItemSearchLookUpEdit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.productoBindingSource)).EndInit();

@@ -76,8 +76,7 @@ namespace Caja.Interfaces
                     view.SetFocusedRowCellValue("OrdenMenu", 1);
                     break;
                 case "ProductogridView":
-                    var ultimoCodigo = (dc.Producto.Any() ? dc.Producto.Max(s => Convert.ToDecimal(s.Codigo)) : 99) + 1;
-
+                    var ultimoCodigo = (dc.Producto.Any() ? dc.Producto.Max(s => Convert.ToInt64(s.Codigo)) : 99) + 1;
                     view.SetFocusedRowCellValue("Codigo", ultimoCodigo.ToString("0"));
                     view.SetFocusedRowCellValue("CategoriaId", ((Categoria)view.SourceRow).CategoriaId);
                     view.SetFocusedRowCellValue("UnidadMedidaId", UMrepositoryItemLookUpEdit.GetDataSourceValue("UnidadMedidaId", 0));

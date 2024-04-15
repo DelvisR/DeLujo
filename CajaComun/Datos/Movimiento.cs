@@ -39,6 +39,13 @@ namespace CajaComun.Datos
 
         partial void OnValidate(ChangeAction action)
         {
+            if (action != ChangeAction.Delete)
+            {
+                var turno = new CajaDataContext().Turno.FirstOrDefault(t => t.TurnoId == this.TurnoId);
+
+                if (turno != null && turno.Cerrado)
+                    throw new CajaException("No se pueden realizar movimientos en un turno cerrado.");
+            }
             //using (var dc = new CajaDataContext())
             //{
             //     if (dc.Movimiento.Any())
@@ -70,7 +77,7 @@ namespace CajaComun.Datos
             var ultVale = dc.Movimiento.Where(s => s.CajaId == cajaId).Max(s => s.NoVale);
 
             var nv = "C" + dc.Caja.FirstOrDefault(s => s.CajaId == cajaId).NoCaja.ToString("00")
-                     + (ultVale == null ? 1 : Int32.Parse(ultVale.Substring(3, 7)) + 1).ToString().PadLeft(7, '0');
+                     + (ultVale == null ? 1 : int.Parse(ultVale.Substring(3, 7)) + 1).ToString().PadLeft(7, '0');
 
             NoVale = nv;
         }
@@ -89,7 +96,7 @@ namespace CajaComun.Datos
 
             var nroVale = vales.Count + 1;
 
-            var nombreVale = (!String.IsNullOrEmpty(cajaActual.NombreVale) ? cajaActual.NombreVale : "Vale") + " ";
+            var nombreVale = (!string.IsNullOrEmpty(cajaActual.NombreVale) ? cajaActual.NombreVale : "Vale") + " ";
 
             while (vales.Exists(v => v.Documento == (nombreVale + nroVale)))
             {
@@ -169,7 +176,7 @@ namespace CajaComun.Datos
         {
             var operacion = Enumerado.StringValue("CajaComun.TipoOperacion", this.TipoMovimiento.TipoOperacion.ToString());
             var turno = AppHelper.ObtenerTurnoActual();
-            var fecha = turno != null ? turno.FechaInicio : AppHelper.ObtenerFechaServerSql(dc);
+            var fecha = turno?.FechaInicio ?? AppHelper.ObtenerFechaServerSql(dc);
             var encabezado = operacion.Substring(0, 1) + fecha.ToString("yy");
             string numeroFinal;
             var prenumero = movimientos.Where(w => w.NoMovimiento.Substring(0, 3) == encabezado).Max(m => m.NoMovimiento);
@@ -179,7 +186,7 @@ namespace CajaComun.Datos
             }
             else
             {
-                var numeroCadena = (Int32.Parse(prenumero.Substring(3, 6)) + 1).ToString();
+                var numeroCadena = (int.Parse(prenumero.Substring(3, 6)) + 1).ToString();
                 numeroFinal = encabezado + numeroCadena.PadLeft(6, '0');
             }
             this.NoMovimiento = numeroFinal;
@@ -453,7 +460,7 @@ namespace CajaComun.Datos
                 Agrupado = movimiento.TipoMovimiento.Agrupado,
                 Operacion = movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida && !esDobleAnotacion ? "Salida" : "Entrada",
                 TurnoId = movimiento.TurnoId,
-                Turno = movimiento.Turno == null ? String.Empty : movimiento.Turno.Descripcion + " (" + String.Format("{0:dd/MM/yyyy h:mm t}", movimiento.Turno.FechaInicio) + ")",
+                Turno = movimiento.Turno == null ? string.Empty : movimiento.Turno.Descripcion + " (" + string.Format("{0:dd/MM/yyyy h:mm t}", movimiento.Turno.FechaInicio) + ")",
                 TurnoCerrado = movimiento.Turno != null && movimiento.Turno.Cerrado,
                 Caja = movimiento.Caja == null ? null : movimiento.Caja.NoCaja + " - " + movimiento.Caja.Descripcion,
                 MovimientoId = movimiento.MovimientoId,
@@ -503,15 +510,15 @@ namespace CajaComun.Datos
             {
                 case (byte)TipoOperacion.Entrada:
                     return movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Ninguno
-                                ? String.Empty
+                                ? string.Empty
                                 : movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
-                                      ? movimiento.AreaEnvia == null ? String.Empty : movimiento.AreaEnvia.Abreviatura
-                                      : movimiento.ClienteSuministradorEnvia == null ? String.Empty : movimiento.ClienteSuministradorEnvia.Nombre;
+                                      ? movimiento.AreaEnvia == null ? string.Empty : movimiento.AreaEnvia.Abreviatura
+                                      : movimiento.ClienteSuministradorEnvia == null ? string.Empty : movimiento.ClienteSuministradorEnvia.Nombre;
                 case (byte)TipoOperacion.Salida:
                     //envia = movimiento.AreaEnvia == null ? null : movimiento.AreaEnvia.Abreviatura;
                     return area;
             }
-            return String.Empty;
+            return string.Empty;
         }
 
         public static string ObtenerRecibe(Movimiento movimiento, string area)
@@ -523,12 +530,12 @@ namespace CajaComun.Datos
                     return area;
                 case (byte)TipoOperacion.Salida:
                     return movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Ninguno
-                                 ? String.Empty
+                                 ? string.Empty
                                  : movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
-                                       ? movimiento.AreaRecibe == null ? String.Empty : movimiento.AreaRecibe.Abreviatura
-                                      : movimiento.ClienteSuministradorRecibe == null ? String.Empty : movimiento.ClienteSuministradorRecibe.Nombre;
+                                       ? movimiento.AreaRecibe == null ? string.Empty : movimiento.AreaRecibe.Abreviatura
+                                      : movimiento.ClienteSuministradorRecibe == null ? string.Empty : movimiento.ClienteSuministradorRecibe.Nombre;
             }
-            return String.Empty;
+            return string.Empty;
         }
 
         public static void CerrarTurnoEnMovimientosDetallesReales(CajaDataContext dc, int turnoId)

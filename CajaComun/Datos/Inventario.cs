@@ -110,68 +110,54 @@ namespace CajaComun.Datos
             {
                 var invent = dc.Inventario.Where(s => s.CantidadInicial != 0 && /*s.Cantidad != 0 && */
                                                     (turnoId == 0 || areas.Contains(s.AreaId)))
-                    .GroupBy(g => new
-                    {
-                        g.Area,
-                        g.Producto,
-                        //g.Producto.UnidadMedida,
-                        g.CantidadInicial
-                    })
                     .Select(s => new
                     {
-                        s.Key.Area.AreaId,
-                        Area = s.Key.Area.Abreviatura,
-                        Categoria = s.Key.Producto.Categoria.Nombre,
-                        s.Key.Producto.ProductoId,
-                        s.Key.Producto.Codigo,
-                        s.Key.Producto.Nombre,
-                        UM = s.Key.Producto.UnidadMedida.Abreviatura,
-                        //s.Key.Producto.PrecioCosto,
+                        s.Area.AreaId,
+                        Area = s.Area.Abreviatura,
+                        Categoria = s.Producto.Categoria.Nombre,
+                        s.Producto.ProductoId,
+                        s.Producto.Codigo,
+                        s.Producto.Nombre,
+                        UM = s.Producto.UnidadMedida.Abreviatura,
                         Movimiento = "Inicio",
                         Orden = 0,
-                        Cantidad = s.Key.CantidadInicial
+                        Cantidad = s.CantidadInicial
                     }).ToList();
 
                 var inventRebajado = dc.Inventario.Where(s => s.CantidadRebajada != 0 && (turnoId == 0 || areas.Contains(s.AreaId)))
-                    .GroupBy(g => new
-                    {
-                        g.Area,
-                        g.Producto,
-                        //g.Producto.UnidadMedida,
-                        g.CantidadRebajada
-                    })
                     .Select(s => new
                     {
-                        s.Key.Area.AreaId,
-                        Area = s.Key.Area.Abreviatura,
-                        Categoria = s.Key.Producto.Categoria.Nombre,
-                        s.Key.Producto.ProductoId,
-                        s.Key.Producto.Codigo,
-                        s.Key.Producto.Nombre,
-                        UM = s.Key.Producto.UnidadMedida.Abreviatura,
-                        //s.Key.Producto.PrecioCosto,
+                        s.Area.AreaId,
+                        Area = s.Area.Abreviatura,
+                        Categoria = s.Producto.Categoria.Nombre,
+                        s.Producto.ProductoId,
+                        s.Producto.Codigo,
+                        s.Producto.Nombre,
+                        UM = s.Producto.UnidadMedida.Abreviatura,
                         Movimiento = "Procesados",
                         Orden = 1,
-                        Cantidad = s.Key.CantidadRebajada
-                    }).ToList();
+                        Cantidad = s.CantidadRebajada
+                    })
+                    .ToList();
 
                 //Cojo los movimientos ya procesados que están en MovimientoDetalleReal, 
                 var movprocesados = dc.MovimientoDetalleReal.Where(w => ((turnoId == 0 && !w.TurnoCerrado) || (w.TurnoId == turnoId && areas.Contains(w.AreaId)))
                                     && !w.NoInventariado && !w.Hijos.Any())
-                        .GroupBy(g => new
-                        {
-                            g.TipoMovimiento,
-                            g.Operacion,
-                            g.Agrupado,
-                            g.AreaId,
-                            g.Area,
-                            g.Categoria,
-                            g.ProductoId,
-                            g.Producto,
-                            g.Nombre,
-                            g.UM,
-                            //g.Costo
-                        })
+                    .AsParallel() // Convertir la secuencia en una secuencia paralela    
+                    .GroupBy(g => new
+                    {
+                        g.TipoMovimiento,
+                        g.Operacion,
+                        g.Agrupado,
+                        g.AreaId,
+                        g.Area,
+                        g.Categoria,
+                        g.ProductoId,
+                        g.Producto,
+                        g.Nombre,
+                        g.UM,
+                        //g.Costo
+                    })
                             .Select(s => new
                             {
                                 s.Key.AreaId,
@@ -196,7 +182,8 @@ namespace CajaComun.Datos
                     /*&& w.Movimiento.EstadoRegistro != (byte)EstadoNomenclador.Pendiente
                     && w.Movimiento.EstadoRegistro != (byte)EstadoNomenclador.Borrado*/
                     && w.Movimiento.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado && !w.Producto.NoInventariado)
-                        .ObtenerComponentes(dc)
+                    .AsParallel() // Convertir la secuencia en una secuencia paralela    
+                    .ObtenerComponentes(dc)
                         .GroupBy(g => new
                         {
                             g.Movimiento.TipoMovimiento,
@@ -235,7 +222,8 @@ namespace CajaComun.Datos
                                                                 && w.Movimiento.AreaRecibe != null && w.Movimiento.AreaRecibe.EsInterna
                                                                 && w.Movimiento.TipoMovimiento.GrupoEstadoResultado != (byte)GrupoEstadoResultado.Gastos
                                                                 && ((turnoId == 0 && !w.Movimiento.Turno.Cerrado) || (w.Movimiento.TurnoId == turnoId && areas.Contains(w.Movimiento.RecibeId))))
-                        .ObtenerComponentesDestino(dc)
+                    .AsParallel() // Convertir la secuencia en una secuencia paralela    
+                    .ObtenerComponentesDestino(dc)
                         .GroupBy(g => new
                         {
                             g.Movimiento.AreaRecibe,
@@ -261,6 +249,7 @@ namespace CajaComun.Datos
                 //UNION hace el UNION en SQL (Registros unicos)
                 //CONCAT hace el UNION ALL en SQL (Todos)
                 var invUnido = invent.Concat(inventRebajado).Concat(movprocesados).Concat(movi).Concat(moviEntrada)
+                    .AsParallel() // Habilita el procesamiento paralelo
                     .GroupBy(g => new
                     {
                         g.Area,
@@ -289,26 +278,26 @@ namespace CajaComun.Datos
                         s.Key.Movimiento,
                         s.Key.Orden,
                         Cantidad = s.Sum(sm => sm.Cantidad)
-                    });
+                    })
+                    .AsSequential(); // Asegura que el resultado final se procese de manera secuencial;
                 var invFinal = (from i in invUnido
                                 from p in dc.Producto
                                 where i.ProductoId == p.ProductoId
-                                select new
+                                select new DatosIPV
                                 {
-                                    IpvId = 0,
                                     TurnoId = turnoId,
-                                    i.AreaId,
-                                    i.Area,
-                                    i.Categoria,
-                                    i.ProductoId,
-                                    i.Codigo,
-                                    i.Nombre,
-                                    i.UM,
-                                    p.PrecioCosto,
-                                    i.Movimiento,
-                                    i.Orden,
-                                    i.Cantidad
-                                }).Transform<DatosIPV>().OrderBy(o => o.Area).ToList();
+                                    AreaId = i.AreaId,
+                                    Area = i.Area,
+                                    Categoria = i.Categoria,
+                                    ProductoId = i.ProductoId,
+                                    Codigo = i.Codigo,
+                                    Nombre = i.Nombre,
+                                    UM = i.UM,
+                                    PrecioCosto = p.PrecioCosto,
+                                    Movimiento = i.Movimiento,
+                                    Orden = i.Orden,
+                                    Cantidad = i.Cantidad
+                                }).OrderBy(o => o.Area).ToList();
 
                 return invFinal;
             }

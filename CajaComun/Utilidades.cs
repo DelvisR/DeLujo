@@ -21,6 +21,7 @@ using System.Runtime.Serialization;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Transactions;
 using System.Web;
@@ -910,6 +911,12 @@ namespace CajaComun
 
     public static class StringHelper
     {
+        public static string ReplaceWholeWord(this string input, string oldValue, string newValue, RegexOptions options = RegexOptions.None)
+        {
+            var pattern = $@"\b{oldValue}\b";
+            return Regex.Replace(input, pattern, newValue, options);
+        }
+
         public static string PadLeft(this string source, int totalWidth, string paddingString)
         {
             var result = source;

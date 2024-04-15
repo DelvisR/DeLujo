@@ -1,27 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.Linq;
-using System.Drawing;
-using System.Linq;
-using System.Transactions;
-using System.Windows.Forms;
-using Caja.Controles;
+﻿using Caja.Controles;
 using Caja.Herramientas;
 using Caja.Informes;
 using CajaComun;
 using CajaComun.Datos;
 using DevExpress.LookAndFeel;
-using DevExpress.Utils;
 using DevExpress.Utils.Menu;
 using DevExpress.XtraEditors;
 using DevExpress.XtraReports.UI;
 using DevExpress.XtraSplashScreen;
-using Telerik.WinControls;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 using Telerik.WinControls.UI;
 using Inventario = CajaComun.Datos.Inventario;
 using IPV = CajaComun.Datos.IPV;
 using Movimiento = CajaComun.Datos.Movimiento;
-using PositionChangedEventArgs = Telerik.WinControls.UI.Data.PositionChangedEventArgs;
 using SalvaRestaura = CajaComun.SalvaRestaura;
 
 namespace Caja.Interfaces
@@ -40,7 +35,7 @@ namespace Caja.Interfaces
         public IPVS()
         {
             InitializeComponent();
-            
+
             IPVLayoutMRUEdit.PivotControl = IPVPivotGridControl;
             IPVLayoutMRUEdit.DContext = dc;
 
@@ -63,7 +58,7 @@ namespace Caja.Interfaces
 
             if (cargado)
                 CajaComunWin.Herramientas.ApplicationHelper.Wait(Globales.PantallaPrincipal, "Obteniendo Información", "Por favor espere...", true);
- 
+
             if (_turno.Cerrado)
                 IPVPivotGridControl.DataSource = new CajaDataContext().IPV.Where(s => s.TurnoId == _turno.TurnoId);
             else
@@ -86,7 +81,7 @@ namespace Caja.Interfaces
             IPVPivotGridControl.BestFit();
 
             CerrarTurnoButton.Visible = _cerrando && _turno.TurnoId != 0 && !_turno.Cerrado && ipv.Any() && ipv.GroupBy(s => new { s.Area, s.Codigo }).Select(g => g.Sum(s => s.Cantidad)).All(s => s >= 0);
-            
+
             CajaComunWin.Herramientas.ApplicationHelper.CloseWait();
         }
 
@@ -97,7 +92,7 @@ namespace Caja.Interfaces
 
         private void IPVxAreaButton_Click(object sender, EventArgs e)
         {
-            var ds = ipv.GroupBy(s => new {s.Area, s.Codigo, s.Nombre, s.UM}).Select(s => new
+            var ds = ipv.GroupBy(s => new { s.Area, s.Codigo, s.Nombre, s.UM }).Select(s => new
             {
                 s.Key.Area,
                 s.Key.Codigo,
@@ -124,9 +119,9 @@ namespace Caja.Interfaces
 
         private void IPV_Load(object sender, EventArgs e)
         {
-            var turnos = dc.Turno.OrderBy(t=>t.Cerrado).ThenByDescending(s => s.FechaCierre).Select(s => new RadListDataItem((s.Descripcion + " (" + (s.Cerrado ? "Cerrado -> " + s.FechaCierre : "Abierto -> " + s.FechaInicio) + ")"), s)).ToList();
+            var turnos = dc.Turno.OrderBy(t => t.Cerrado).ThenByDescending(s => s.FechaCierre).Select(s => new RadListDataItem((s.Descripcion + " (" + (s.Cerrado ? "Cerrado -> " + s.FechaCierre : "Abierto -> " + s.FechaInicio) + ")"), s)).ToList();
             TurnoRadDropDownList.Items.AddRange(turnos);
-            TurnoRadDropDownList.Items.Insert(0, new RadListDataItem { Value = new Turno{TurnoId = 0}, Text = "Ver Todo"});
+            TurnoRadDropDownList.Items.Insert(0, new RadListDataItem { Value = new Turno { TurnoId = 0 }, Text = "Ver Todo" });
 
             AreaComunCheckEdit.Checked = _areasComun;
 
@@ -145,7 +140,7 @@ namespace Caja.Interfaces
         {
             _turno = TurnoRadDropDownList.SelectedValue as Turno;
 
-            AreaComunCheckEdit.Visible = !_turno.Cerrado && _turno.TurnoId !=0;
+            AreaComunCheckEdit.Visible = !_turno.Cerrado && _turno.TurnoId != 0;
 
             ActualizarDatosGridIPV();
         }
@@ -153,7 +148,7 @@ namespace Caja.Interfaces
         private void CerrarTurnoButton_Click(object sender, EventArgs e)
         {
             //Si va a Cerrar un turno, tiene otro abierto y quiere cerrar las áreas comunes
-            if (AreaComunCheckEdit.Checked && dc.Turno.Count(t => !t.Cerrado) > 1 && XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(),"Tiene más de un Turno Abierto y ha decidido Cerrar las áreas Comunes. ¿Está seguro de Cerrar las áreas Comunes con este Cierre de Turno?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            if (AreaComunCheckEdit.Checked && dc.Turno.Count(t => !t.Cerrado) > 1 && XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "Tiene más de un Turno Abierto y ha decidido Cerrar las áreas Comunes. ¿Está seguro de Cerrar las áreas Comunes con este Cierre de Turno?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 return;
 
             //Si solo hay un turno abierto debo fijar inventario de las áreas comunes tambien
@@ -161,78 +156,78 @@ namespace Caja.Interfaces
                 ? areas.Where(s => !s.Comun || s.Comun == _areasComun).Select(s => s.AreaId).ToArray()
                 : areas.Select(s => s.AreaId).ToArray();
 
-                var cerrarFrm = new CerrarTurno(dc, _turno);
+            var cerrarFrm = new CerrarTurno(dc, _turno);
 
-                if (cerrarFrm.ShowDialog() == DialogResult.OK)
+            if (cerrarFrm.ShowDialog() == DialogResult.OK)
+            {
+                //var dlg = new WaitDialog("Procesando Cierre", "Por favor espere...", "Office 2007 Pink" );
+                CajaComunWin.Herramientas.ApplicationHelper.Wait(Globales.PantallaPrincipal, "Procesando Cierre", "Por favor espere...", true);
+
+                //Realizo Salva para por si
+                SalvaRestaura.Salvar("Cierre_Turno_" + _turno.Descripcion);
+
+                //Elimino vales vacíos
+                var movimientosPendientes = dc.Movimiento.Where(w => (w.Turno.Cerrado || w.TurnoId == _turno.TurnoId) && w.EstadoRegistro == (byte)EstadoRegistro.Pendiente);
+                dc.Movimiento.DeleteAllOnSubmit(movimientosPendientes.Where(s => !s.MovimientoDetalle.Any())); //Borro los movimientos pendientes sin detalles
+                                                                                                               //Elimino lógico los que no están vacíos
+                foreach (var movimientosPendiente in movimientosPendientes.Where(s => s.MovimientoDetalle.Any()))
+                    movimientosPendiente.EstadoRegistro = (byte)EstadoRegistro.Borrado;
+
+                dc.SubmitChanges();
+
+                try
                 {
-                    //var dlg = new WaitDialog("Procesando Cierre", "Por favor espere...", "Office 2007 Pink" );
-                    CajaComunWin.Herramientas.ApplicationHelper.Wait(Globales.PantallaPrincipal, "Procesando Cierre", "Por favor espere...", true);
-
-                    //Realizo Salva para por si
-                    SalvaRestaura.Salvar("Cierre_Turno_" + _turno.Descripcion);
-
-                    //Elimino vales vacíos
-                    var movimientosPendientes = dc.Movimiento.Where(w => w.TurnoId == _turno.TurnoId && w.EstadoRegistro == (byte)EstadoRegistro.Pendiente);
-                    dc.Movimiento.DeleteAllOnSubmit(movimientosPendientes.Where(s=>!s.MovimientoDetalle.Any())); //Borro los movimientos pendientes sin detalles
-                    //Elimino lógico los que no están vacíos
-                    foreach (var movimientosPendiente in movimientosPendientes.Where(s => s.MovimientoDetalle.Any()))
-                            movimientosPendiente.EstadoRegistro = (byte)EstadoRegistro.Borrado;
-
-                    dc.SubmitChanges();
-                    
-                    try
+                    //Abro transacción
+                    using (var transaction = TransactionHelper.CreateTransactionScope())
                     {
-                        //Abro transacción
-                        using (var transaction = TransactionHelper.CreateTransactionScope())
-                        {
-                            // Guardo IPV en BD para si luego quieren consultarlo
-                            IPV.GuardarIPVBD(dc, ipv);
+                        // Guardo IPV en BD para si luego quieren consultarlo
+                        IPV.GuardarIPVBD(dc, ipv);
 
-                            //Proceso los movimientos no confirmados
-                            Movimiento.HacerEfectivoMovimientos(_turno.TurnoId, dc);
+                        //Proceso los movimientos no confirmados
+                        Movimiento.HacerEfectivoMovimientos(_turno.TurnoId, dc);
 
-                            //// Actualizo el Inventario con lo que procesó el IPV 
-                            //Inventario.ActualizarInventario(ipv);
+                        //// Actualizo el Inventario con lo que procesó el IPV 
+                        //Inventario.ActualizarInventario(ipv);
 
-                            //ACTUALIZO LAS CANTIDADES REBAJADAS POR EL CIERRE DE ESTE TURNO
-                            //Movimiento.ActualizarCantidadesRebajadasEnInventario(_turno.TurnoId);
-                            Inventario.ActualizarCantidadesProcesadasInventario(dc, ipv);
+                        //ACTUALIZO LAS CANTIDADES REBAJADAS POR EL CIERRE DE ESTE TURNO
+                        //Movimiento.ActualizarCantidadesRebajadasEnInventario(_turno.TurnoId);
+                        Inventario.ActualizarCantidadesProcesadasInventario(dc, ipv);
 
-                            // Inicializo el inventario de las áreas que cerró
-                            Inventario.FijarInventario(dc, _turno.TurnoId, areasCerrar);
+                        // Inicializo el inventario de las áreas que cerró
+                        Inventario.FijarInventario(dc, _turno.TurnoId, areasCerrar);
 
-                            //Movimiento.CrearMovimientosDetallesReales(_turno.TurnoId);
-                            Movimiento.CerrarTurnoEnMovimientosDetallesReales(dc, _turno.TurnoId);
+                        //Movimiento.CrearMovimientosDetallesReales(_turno.TurnoId);
+                        Movimiento.CerrarTurnoEnMovimientosDetallesReales(dc, _turno.TurnoId);
 
-                            DialogResult = DialogResult.OK;
+                        DialogResult = DialogResult.OK;
 
-                            _turno.Cerrado = true;
+                        _turno.Cerrado = true;
 
-                            _turno.EstadoRegistro = (byte)EstadoRegistro.Activo;
+                        _turno.EstadoRegistro = (byte)EstadoRegistro.Activo;
 
-                            dc.SubmitChanges(TipoSubmit.CamposControlyBitacora);
+                        dc.SubmitChanges(TipoSubmit.CamposControlyBitacora);
 
-                            CajaComunWin.Herramientas.ApplicationHelper.CloseWait();
-
-                            transaction.Complete();
-                            
-                            transaction.Dispose();
-
-                            Globales.PantallaPrincipal.MostraNotificacion("<size=15>  Turno cerrado correctamente", "<size=12><color=Blue>Información", TipoNotificacion.Informacion, 5);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
                         CajaComunWin.Herramientas.ApplicationHelper.CloseWait();
 
-                        //XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "Ocurrió algún error realizando el Cierre del Turno.\n\nDetalles:\n\n" + ex, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        throw new Exception("Ocurrió algún error realizando el Cierre del Turno.", ex);
-                    }
-                    finally
-                    {
-                        CajaComunWin.Herramientas.ApplicationHelper.CloseWait();
+                        transaction.Complete();
+
+                        transaction.Dispose();
+
+                        Globales.PantallaPrincipal.MostraNotificacion("<size=15>  Turno cerrado correctamente", "<size=12><color=Blue>Información", TipoNotificacion.Informacion, 5);
                     }
                 }
+                catch (Exception ex)
+                {
+                    CajaComunWin.Herramientas.ApplicationHelper.CloseWait();
+
+                    //XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "Ocurrió algún error realizando el Cierre del Turno.\n\nDetalles:\n\n" + ex, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    throw new Exception("Ocurrió algún error realizando el Cierre del Turno.", ex);
+                }
+                finally
+                {
+                    CajaComunWin.Herramientas.ApplicationHelper.CloseWait();
+                }
+            }
         }
 
         private void AreaComunCheckEdit_CheckedChanged(object sender, EventArgs e)
@@ -280,6 +275,6 @@ namespace Caja.Interfaces
             }
         }
 
-        
+
     }
 }

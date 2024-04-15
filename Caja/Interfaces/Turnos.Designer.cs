@@ -307,6 +307,7 @@
             this.TurnosGridView.ShowingEditor += new System.ComponentModel.CancelEventHandler(this.TurnosGridView_ShowingEditor);
             this.TurnosGridView.InitNewRow += new DevExpress.XtraGrid.Views.Grid.InitNewRowEventHandler(this.TurnosGridView_InitNewRow);
             this.TurnosGridView.ValidateRow += new DevExpress.XtraGrid.Views.Base.ValidateRowEventHandler(this.TurnosGridView_ValidateRow);
+            this.TurnosGridView.RowDeleted += TurnosGridViewOnRowDeleted;
             // 
             // colDescripcion
             // 

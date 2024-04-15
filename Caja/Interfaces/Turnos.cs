@@ -1,12 +1,12 @@
-﻿using System;
-using System.Linq;
-using System.Windows.Forms;
-using Caja.Herramientas;
+﻿using Caja.Herramientas;
 using CajaComun;
 using CajaComun.Datos;
+using DevExpress.Data;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
-using Telerik.WinControls;
+using System;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace Caja.Interfaces
 {
@@ -31,7 +31,7 @@ namespace Caja.Interfaces
         {
             TurnosGridControl.DContext = dc;
 
-            TurnosBindingSource.DataSource = dc.Turno.Where(t=>!t.Cerrado).OrderBy(t=>t.FechaInicio);
+            TurnosBindingSource.DataSource = dc.Turno.Where(t => !t.Cerrado).OrderBy(t => t.FechaInicio);
 
             cajaBindingSource.DataSource = dc.Caja.Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Activo).OrderBy(s => s.Descripcion);
 
@@ -40,10 +40,10 @@ namespace Caja.Interfaces
             if (ultimoFecha != null)
             {
                 //fechaInicio = ultimoFecha.FechaCierre.Value.AddMinutes(5);
-                FechaRepositoryItemDateEdit.MinValue = ultimoFecha.FechaCierre.Value.AddMinutes(1); 
+                FechaRepositoryItemDateEdit.MinValue = ultimoFecha.FechaCierre.Value.AddMinutes(1);
             }
 
-            
+
         }
 
         private void TurnosGridView_InitNewRow(object sender, DevExpress.XtraGrid.Views.Grid.InitNewRowEventArgs e)
@@ -62,7 +62,7 @@ namespace Caja.Interfaces
 
             view.ClearColumnErrors();
 
-            if (String.IsNullOrEmpty(view.GetFocusedRowCellValue("Descripcion") as string))
+            if (string.IsNullOrEmpty(view.GetFocusedRowCellValue("Descripcion") as string))
             {
                 e.Valid = false;
                 view.SetColumnError(view.Columns["Descripcion"], "El valor no puede estar vacío");
@@ -115,7 +115,7 @@ namespace Caja.Interfaces
 
                 TurnosBindingSource.DataSource = dc.Turno.Where(t => !t.Cerrado).OrderBy(t => t.FechaInicio);
             }
-            
+
             //var cerrarFrm = new CerrarTurno(dc, turno);
 
             //if (cerrarFrm.ShowDialog() == DialogResult.OK)
@@ -160,7 +160,7 @@ namespace Caja.Interfaces
                 case "1":
                     Globales.Turno = TurnosGridView.GetFocusedRow() as Turno;
                     //Si tengo una caja activa y no pertenece al turno lo desactivo
-                    if (Globales.NoCaja != null && !String.IsNullOrEmpty(Globales.Turno.Cajas) && !Globales.Turno.Cajas.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries).Select(n => Convert.ToInt32(n)).ToList().Contains(Globales.NoCaja.CajaId))
+                    if (Globales.NoCaja != null && !string.IsNullOrEmpty(Globales.Turno.Cajas) && !Globales.Turno.Cajas.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries).Select(n => Convert.ToInt32(n)).ToList().Contains(Globales.NoCaja.CajaId))
                         Globales.NoCaja = null;
                     break;
                 case "2":
@@ -173,6 +173,12 @@ namespace Caja.Interfaces
         {
             if (e.MenuType == GridMenuType.Row && !(e.HitInfo.RowHandle < 0))
                 TurnoContextMenuStrip.Show(MousePosition);
+        }
+
+        private void TurnosGridViewOnRowDeleted(object sender, RowDeletedEventArgs e)
+        {
+            if (Globales.Turno != null && Globales.Turno.TurnoId == ((Turno)e.Row).TurnoId)
+                Globales.Turno = null;
         }
     }
 }

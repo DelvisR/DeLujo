@@ -29,10 +29,10 @@ namespace Caja.Interfaces
             FDesdeVtasDateTimePicker.Value = Globales.Turno != null
                 ? Globales.Turno.FechaInicio
                 : ultimoTurno != -1 && dc.Movimiento.Any(s => s.TurnoId == ultimoTurno)
-                    ? dc.Movimiento.Where(s => s.TurnoId == ultimoTurno).Min(s => s.FechaModificado)
+                    ? dc.Movimiento.Where(s => s.TurnoId == ultimoTurno).Min(s => s.FechaMovimiento)
                     : fecha;
 
-            FHastaVtaDateTimePicker.Value = dc.Movimiento.Any() ? dc.Movimiento.Max(f => f.FechaModificado) : fecha;
+            FHastaVtaDateTimePicker.Value = dc.Movimiento.Any() ? dc.Movimiento.Max(f => f.FechaMovimiento) : fecha;
 
             var conf = dc.Configuracion.FirstOrDefault();
             VentasPivotGridControl.Fields["Propina"].Caption = conf != null ? conf.NombreRecargo : "Propina";
@@ -48,7 +48,7 @@ namespace Caja.Interfaces
             var fechaDesde = FDesdeVtasDateTimePicker.Value;
             var fechaHasta = FHastaVtaDateTimePicker.Value;
 
-            var encabezados = dc.Movimiento.Where(w => w.FechaModificado >= fechaDesde && w.FechaModificado <= fechaHasta
+            var encabezados = dc.Movimiento.Where(w => w.FechaMovimiento >= fechaDesde && w.FechaMovimiento <= fechaHasta
                             && w.TipoMovimiento.IngresaEfectivo
                             && w.EstadoRegistro != (byte)EstadoRegistro.Pendiente && w.EstadoRegistro != (byte)EstadoRegistro.Borrado)
                 .Select(s => new
@@ -58,7 +58,7 @@ namespace Caja.Interfaces
                     porcDescuento = s.MovimientoDetalle.Sum(md => md.Precio * md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)) != 0 ? s.Descuento * 100 / s.MovimientoDetalle.Sum(md => md.Precio * md.CantidadProducto * (md.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? -1 : 1)) : 0
                 }).ToList();
 
-            var detalles = dc.MovimientoDetalle.Where(w => w.Movimiento.FechaModificado >= fechaDesde && w.Movimiento.FechaModificado <= fechaHasta
+            var detalles = dc.MovimientoDetalle.Where(w => w.Movimiento.FechaMovimiento >= fechaDesde && w.Movimiento.FechaMovimiento <= fechaHasta
                                                             && w.Movimiento.TipoMovimiento.IngresaEfectivo
                                                             && w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Pendiente && w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Borrado).ToList();
 

@@ -105,6 +105,7 @@ namespace CajaComun.Datos
 
         //            return movimientoDetalleNew;
         //        }
+
         public static IEnumerable<MovimientoDetalle> ObtenerComponentes(this IEnumerable<MovimientoDetalle> movimientoDetalles, CajaDataContext dc)
         {
             var movimientoDetalleNew = new List<MovimientoDetalle>();

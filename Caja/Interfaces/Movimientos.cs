@@ -3,6 +3,7 @@ using Caja.Herramientas;
 using CajaComun;
 using CajaComun.Datos;
 using CajaComunWin.Herramientas;
+using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid;
@@ -80,7 +81,41 @@ namespace Caja.Interfaces
             MovimientoGridControl.RowPrinting += MovimientoGridControl_RowPrinting;
             MovGridView.BestFitColumns();
 
+            MovGridView.MouseMove += MovGridViewOnMouseMove;
+
+            MovimientoGridControl.ToolTipController.GetActiveObjectInfo += ToolTipControllerOnGetActiveObjectInfo;
         }
+
+        private void ToolTipControllerOnGetActiveObjectInfo(object sender, ToolTipControllerGetActiveObjectInfoEventArgs e)
+        {
+            if (e.Info == null && e.SelectedControl == MovimientoGridControl)
+            {
+                var view = MovimientoGridControl.FocusedView as GridView;
+
+                if (view == MovGridView)
+                {
+                    var hi = view.CalcHitInfo(e.ControlMousePosition);
+                    if (hi.InRowCell && hi.Column.Name == "DX$CheckboxSelectorColumn" && hi.InDataRow &&
+                        (int)view.GetRowCellValue(hi.RowHandle, "TurnoId") != Globales.Turno.TurnoId)
+                    {
+                        var cellKey = hi.RowHandle + " - " + hi.Column;
+                        e.Info = new ToolTipControlInfo(cellKey, "El movimiento NO pertenece al Turno actual.");
+                    }
+                }
+            }
+        }
+
+        private void MovGridViewOnMouseMove(object sender, MouseEventArgs e)
+        {
+            var view = sender as GridView;
+            var hi = view.CalcHitInfo(new Point(e.X, e.Y));
+            if (hi.InRowCell && hi.Column.Name == "DX$CheckboxSelectorColumn" && hi.InDataRow &&
+                (int)view.GetRowCellValue(hi.RowHandle, "TurnoId") != Globales.Turno.TurnoId)
+                view.GridControl.Cursor = Cursors.No;
+            else
+                view.GridControl.Cursor = Cursors.Default;
+        }
+
         private void MovimientoGridControl_RowPrinting(object sender, BeforeEventArgs e)
         {
             DevExpressHelper.ImprimirMovimiento(this, dc, MovGridView.GetFocusedRow() as Movimiento);
@@ -88,7 +123,7 @@ namespace Caja.Interfaces
 
         private void CargarMovimientos()
         {
-            movimientoBindingSource.DataSource = dc.Movimiento.Where(w => w.CajaId == null && w.TipoMovimientoId != -1 && w.TurnoId == Globales.Turno.TurnoId && w.EstadoRegistro == (byte)EstadoRegistro.Modificado);
+            movimientoBindingSource.DataSource = dc.Movimiento.Where(w => w.CajaId == null && w.TipoMovimientoId != -1 && (w.Turno.Cerrado || w.TurnoId == Globales.Turno.TurnoId) && w.EstadoRegistro == (byte)EstadoRegistro.Modificado);
         }
 
         void movimientoBindingSource_ListChanged(object sender, ListChangedEventArgs e)
@@ -615,7 +650,29 @@ namespace Caja.Interfaces
 
         private void MovGridView_SelectionChanged(object sender, DevExpress.Data.SelectionChangedEventArgs e)
         {
+            var view = sender as GridView;
+
+            var selectedRows = view.GetSelectedRows();
+
+            if (view.GetSelectedRows().Length > 0)
+            {
+                view.BeginSelection();
+
+                foreach (var rowHandle in selectedRows)
+                {
+                    if ((int)view.GetRowCellValue(rowHandle, "TurnoId") != Globales.Turno.TurnoId)
+                        view.UnselectRow(rowHandle);
+                }
+
+                view.SelectionChanged -= MovGridView_SelectionChanged;
+
+                view.EndSelection();
+
+                view.SelectionChanged += MovGridView_SelectionChanged;
+            }
+
             ConfirmarButton.Enabled = MovGridView.SelectedRowsCount > 0;
+
         }
 
         private void DetallegridView_CustomUnboundColumnData(object sender, CustomColumnDataEventArgs e)
@@ -643,7 +700,10 @@ namespace Caja.Interfaces
 
         }
 
-
+        private void OnFormClosing(object sender, FormClosingEventArgs e)
+        {
+            MovimientoGridControl.ToolTipController.GetActiveObjectInfo -= ToolTipControllerOnGetActiveObjectInfo;
+        }
     }
 }
 
