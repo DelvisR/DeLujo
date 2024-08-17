@@ -39,13 +39,6 @@ namespace CajaComun.Datos
 
         partial void OnValidate(ChangeAction action)
         {
-            if (action != ChangeAction.Delete)
-            {
-                var turno = new CajaDataContext().Turno.FirstOrDefault(t => t.TurnoId == this.TurnoId);
-
-                if (turno != null && turno.Cerrado)
-                    throw new CajaException("No se pueden realizar movimientos en un turno cerrado.");
-            }
             //using (var dc = new CajaDataContext())
             //{
             //     if (dc.Movimiento.Any())
@@ -59,6 +52,11 @@ namespace CajaComun.Datos
 
             if (action == ChangeAction.Insert)
             {
+                var turno = new CajaDataContext().Turno.FirstOrDefault(t => t.TurnoId == this.TurnoId);
+
+                if (turno != null && turno.Cerrado)
+                    throw new CajaException("No se pueden realizar operaciones en un Turno cerrado.");
+
                 if (string.IsNullOrEmpty(NoMovimiento))
                     GenerarNumeroMovimientoPendiente();
 

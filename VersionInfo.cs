@@ -14,5 +14,5 @@
 //      Revision
 [assembly: AssemblyVersion("8.7")]
 [assembly: AssemblyFileVersion("8.7")]
-[assembly: AssemblyInformationalVersion("8.7.0.240210")]
+[assembly: AssemblyInformationalVersion("8.7.5.240816")]
 

@@ -167,7 +167,8 @@ namespace Caja.Interfaces
                 SalvaRestaura.Salvar("Cierre_Turno_" + _turno.Descripcion);
 
                 //Elimino vales vacíos
-                var movimientosPendientes = dc.Movimiento.Where(w => (w.Turno.Cerrado || w.TurnoId == _turno.TurnoId) && w.EstadoRegistro == (byte)EstadoRegistro.Pendiente);
+                var movimientosPendientes = dc.Movimiento.Where(w => (w.Turno.Cerrado && (w.EstadoRegistro == (byte)EstadoRegistro.Pendiente || w.EstadoRegistro == (byte)EstadoRegistro.Modificado))
+                                                                     || (w.TurnoId == _turno.TurnoId && w.EstadoRegistro == (byte)EstadoRegistro.Pendiente));
                 dc.Movimiento.DeleteAllOnSubmit(movimientosPendientes.Where(s => !s.MovimientoDetalle.Any())); //Borro los movimientos pendientes sin detalles
                                                                                                                //Elimino lógico los que no están vacíos
                 foreach (var movimientosPendiente in movimientosPendientes.Where(s => s.MovimientoDetalle.Any()))
