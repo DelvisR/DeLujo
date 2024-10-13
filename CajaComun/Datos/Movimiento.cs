@@ -342,7 +342,8 @@ namespace CajaComun.Datos
 
             foreach (var md in dc.MovimientoDetalle.Where(m => m.Movimiento.TurnoId == turnoId && (filtroMovimientos.Length == 0 || filtroMovimientos.Contains(m.MovimientoId)))
                 .GroupBy(g => new { g.Movimiento, g.Area, g.Producto, g.ProductoDestino, g.PrecioCosto, g.Precio })
-                .Select(s => new { s.Key.Movimiento, s.Key.Area, s.Key.Producto, s.Key.ProductoDestino, s.Key.PrecioCosto, s.Key.Precio, Cantidad = s.Sum(g => g.CantidadProducto) }))
+                .Select(s => new { s.Key.Movimiento, s.Key.Area, s.Key.Producto, s.Key.ProductoDestino, s.Key.PrecioCosto, s.Key.Precio, Cantidad = s.Sum(g => g.CantidadProducto) })
+                .Where(s => s.Cantidad != 0))
             {
                 AgregarMovimientoArbol(dc, md.Movimiento, md.Area, md.Producto, usuarios, ref movimientos, md.PrecioCosto, md.Precio, md.Cantidad, true);
 
@@ -377,7 +378,8 @@ namespace CajaComun.Datos
                                                                 && (incluirTodosLosMovimientos || m.Movimiento.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado)
                                                                 && m.Movimiento.FechaModificado >= fechaInicio && m.Movimiento.FechaModificado <= fechaFinal)
                     .GroupBy(g => new { g.Movimiento, g.Area, g.Producto, g.ProductoDestino, g.PrecioCosto, g.Precio })
-                    .Select(s => new { s.Key.Movimiento, s.Key.Area, s.Key.Producto, s.Key.ProductoDestino, s.Key.PrecioCosto, s.Key.Precio, Cantidad = s.Sum(g => g.CantidadProducto) }))
+                    .Select(s => new { s.Key.Movimiento, s.Key.Area, s.Key.Producto, s.Key.ProductoDestino, s.Key.PrecioCosto, s.Key.Precio, Cantidad = s.Sum(g => g.CantidadProducto) })
+                    .Where(s => s.Cantidad != 0))
                 {
                     AgregarMovimientoArbol(dc, md.Movimiento, md.Area, md.Producto, usuarios, ref movimientos, md.PrecioCosto, md.Precio, md.Cantidad);
 
@@ -453,12 +455,12 @@ namespace CajaComun.Datos
             {
                 Id = id,
                 Padre = padre,
-                PadreId = padre == null ? (int?)null : padre.Id,
+                PadreId = padre?.Id,
                 TipoMovimiento = movimiento.TipoMovimiento.Abreviatura,
                 Agrupado = movimiento.TipoMovimiento.Agrupado,
                 Operacion = movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida && !esDobleAnotacion ? "Salida" : "Entrada",
                 TurnoId = movimiento.TurnoId,
-                Turno = movimiento.Turno == null ? string.Empty : movimiento.Turno.Descripcion + " (" + string.Format("{0:dd/MM/yyyy h:mm t}", movimiento.Turno.FechaInicio) + ")",
+                Turno = movimiento.Turno == null ? string.Empty : movimiento.Turno.Descripcion + $" ({movimiento.Turno.FechaInicio:dd/MM/yyyy h:mm t})",
                 TurnoCerrado = movimiento.Turno != null && movimiento.Turno.Cerrado,
                 Caja = movimiento.Caja == null ? null : movimiento.Caja.NoCaja + " - " + movimiento.Caja.Descripcion,
                 MovimientoId = movimiento.MovimientoId,

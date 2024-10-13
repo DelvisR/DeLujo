@@ -53,9 +53,11 @@ namespace Caja.Informes
 
             if ((bool)Parameters["Compuestos"].Value)
             {
-                var compuestos = _dc.ProductoArea.Where(s => s.Producto.ParaLaVenta &&
-                                                             s.Producto.EstadoRegistro == (byte)EstadoRegistro.Activo &&
-                                                             s.Producto.PrecioVenta > 0)
+                var compuestos = _dc.ProductoArea
+                    .Where(s => s.Producto.ParaLaVenta && s.Producto.EstadoRegistro == (byte)EstadoRegistro.Activo &&
+                                s.Producto.PrecioVenta > 0 &&
+                                (s.Producto.NoInventariado || s.Producto.ProductoConformador
+                                    .All(c => c.ProductoPrimario.Inventario.FirstOrDefault(i => i.AreaId == s.AreaId && i.Cantidad > 0) != null)))
                     .ToList()
                     .Select(s => new InformePrecio
                     {
@@ -65,7 +67,11 @@ namespace Caja.Informes
                         ProductoId = s.ProductoId,
                         Producto = s.Producto.Nombre.Trim(),
                         //Precio = s.Producto.PrecioVenta,
-                        Precio = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
+                        Precio = s.Producto.Topado
+                            ? s.Producto.PrecioVenta
+                            : s.Producto.PrecioVenta + Convert
+                                .ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100)
+                                .Redondear((int)TipoRedondeo.Superior),
                         AreaId = s.AreaId,
                         Area = s.Area.NombreArea.Trim()
                     });
