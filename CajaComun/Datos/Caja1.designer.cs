@@ -8400,6 +8400,8 @@ namespace CajaComun.Datos
 		
 		private string _Abreviatura;
 		
+		private string _Descripcion;
+		
 		private int _UnidadMedidaId;
 		
 		private decimal _PrecioCosto;
@@ -8414,7 +8416,7 @@ namespace CajaComun.Datos
 		
 		private bool _MuestraTeclaCaliente;
 		
-		private System.Data.Linq.Binary _Imagen;
+		private byte[] _Imagen;
 		
 		private byte _EstadoRegistro;
 		
@@ -8468,6 +8470,8 @@ namespace CajaComun.Datos
     partial void OnNombreChanged();
     partial void OnAbreviaturaChanging(string value);
     partial void OnAbreviaturaChanged();
+    partial void OnDescripcionChanging(string value);
+    partial void OnDescripcionChanged();
     partial void OnUnidadMedidaIdChanging(int value);
     partial void OnUnidadMedidaIdChanged();
     partial void OnPrecioCostoChanging(decimal value);
@@ -8482,7 +8486,7 @@ namespace CajaComun.Datos
     partial void OnParaLaVentaChanged();
     partial void OnMuestraTeclaCalienteChanging(bool value);
     partial void OnMuestraTeclaCalienteChanged();
-    partial void OnImagenChanging(System.Data.Linq.Binary value);
+    partial void OnImagenChanging(byte[] value);
     partial void OnImagenChanged();
     partial void OnEstadoRegistroChanging(byte value);
     partial void OnEstadoRegistroChanged();
@@ -8616,6 +8620,26 @@ namespace CajaComun.Datos
 					this._Abreviatura = value;
 					this.SendPropertyChanged("Abreviatura");
 					this.OnAbreviaturaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Descripcion", DbType="NVarChar(255)", UpdateCheck=UpdateCheck.Never)]
+		public string Descripcion
+		{
+			get
+			{
+				return this._Descripcion;
+			}
+			set
+			{
+				if ((this._Descripcion != value))
+				{
+					this.OnDescripcionChanging(value);
+					this.SendPropertyChanging();
+					this._Descripcion = value;
+					this.SendPropertyChanged("Descripcion");
+					this.OnDescripcionChanged();
 				}
 			}
 		}
@@ -8765,7 +8789,7 @@ namespace CajaComun.Datos
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Imagen", DbType="VarBinary(MAX)", UpdateCheck=UpdateCheck.Never)]
-		public System.Data.Linq.Binary Imagen
+		public byte[] Imagen
 		{
 			get
 			{

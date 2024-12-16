@@ -139,7 +139,6 @@
     <Content Include="Images\usuario24x24.png" />
     <Content Include="Web.config" />
     <None Include="packages.config" />
-    <None Include="Properties\PublishProfiles\CajaWeb.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -182,6 +181,9 @@
       <Project>{911474c1-6899-41dc-bf54-261e2aa4de35}</Project>
       <Name>CajaComun</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Properties\PublishProfiles\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

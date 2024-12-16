@@ -90,9 +90,9 @@ namespace Caja.Interfaces
             view.SetFocusedRowCellValue("EstadoRegistro", 1);
         }
 
-        private void CategoriagridView_ValidatingEditor(object sender, DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventArgs e)
+        private void GridView_ValidatingEditor(object sender, DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventArgs e)
         {
-            //validando categoría
+            //validando imágen
             if (((GridView)sender).FocusedColumn.FieldName == "Imagen" && e.Value != null)
             {
                 var imagen = ImagenHelper.GetImageFromBytes((byte[])e.Value);
@@ -238,6 +238,17 @@ namespace Caja.Interfaces
                     && prod.MovimientoDetalle.Any(p => !p.Movimiento.Turno.Cerrado)) //esta usado en algún movimiento de algún turno abierto
                 {
                     e.ErrorText = "No puede cambiar el Estado a un producto que tiene movimientos en un Turno Abierto";
+                    e.Valid = false;
+                }
+            }
+
+            //validando imágen
+            if (view.FocusedColumn.FieldName == "Imagen" && e.Value != null)
+            {
+                var imagen = ImagenHelper.GetImageFromBytes((byte[])e.Value);
+                if (imagen.Width > 2000 || imagen.Height > 2000)
+                {
+                    e.ErrorText = "Imágen no debe exceder de 2000 x 2000 pixels";
                     e.Valid = false;
                 }
             }
@@ -601,8 +612,26 @@ namespace Caja.Interfaces
             }
         }
 
+
         #endregion
 
+        private void GridView_CalcRowHeight(object sender, RowHeightEventArgs e)
+        {
+            if (!(sender is GridView view)) return;
 
+            // Obtener el valor de la columna de imagen
+            var imageValue = view.GetRowCellValue(e.RowHandle, "Imagen");
+
+            if (imageValue != null)
+            {
+                // Si hay un valor (no nulo), establecer un alto fijo
+                e.RowHeight = 115; // Altura fija en píxeles
+            }
+            else
+            {
+                // Si no hay valor, usar el alto por defecto
+                e.RowHeight = -1; // Altura calculada automáticamente
+            }
+        }
     }
 }

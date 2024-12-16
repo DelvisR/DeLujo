@@ -1,0 +1,133 @@
+﻿@page "/cart"
+@using System.Globalization
+@using CajaMenu.Data
+@using MenuCartApp.Models
+@inject Blazored.LocalStorage.ILocalStorageService LocalStorage
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+
+<style type="text/css">
+    .headerContainer {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: baseline;
+    }
+</style>
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="pa-4">
+    <div class="headerContainer mb-4">
+        <MudIconButton Icon="@Icons.Material.Filled.Close" OnClick="@(()=> OnClose.InvokeAsync())" />
+        <MudText Typo="Typo.h4" Align="Align.Center" Color="Color.Primary" Style="flex: 1; padding-right: 24px;">
+            Carrito <MudIcon Icon="@Icons.Material.Filled.ShoppingCart" Color="Color.Primary"/>
+        </MudText>
+    </div>
+    @if (!isLoaded)
+    {
+        <MudProgressCircular Color="Color.Default" Indeterminate="true"/>
+    }
+    else if (CartItems == null || !CartItems.Any())
+    {
+        <MudAlert Severity="Severity.Info">El carrito está vacío.</MudAlert>
+    }
+    else
+    {
+        <MudList T="CartItem" Dense="true">
+            @foreach (var item in CartItems)
+            {
+                <MudListItem>
+                    <MudCard Elevation="0" Class="mb-2">
+                        <MudCardContent>
+                            <div class="d-flex justify-space-between align-center">
+                                <MudText Typo="Typo.body1">@item.ProductName</MudText>
+                                <MudText Typo="Typo.body2">$@((item.Price * item.Quantity).ToString("N2", cultureInfo))</MudText>
+                            </div>
+                            <div class="d-flex justify-space-between align-center mt-2">
+                                <div class="d-flex align-center">
+                                    <MudIconButton Icon="@Icons.Material.Filled.Remove" Size="Size.Medium" OnClick="@(() => UpdateQuantity(item, -1))"/>
+                                    <MudText Class="mx-2">@item.Quantity</MudText>
+                                    <MudIconButton Icon="@Icons.Material.Filled.Add" Size="Size.Medium" OnClick="@(() => UpdateQuantity(item, 1))"/>
+                                </div>
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Medium" OnClick="@(() => RemoveItem(item))"/>
+                            </div>
+                        </MudCardContent>
+                    </MudCard>
+                </MudListItem>
+            }
+        </MudList>
+
+        <MudDivider Class="my-4"/>
+        <MudText Typo="Typo.h6" Align="Align.Right" Class="mb-4">
+            Total: $@CartItems.Sum(i => i.Price * i.Quantity).ToString("F2")
+        </MudText>
+        <div class="d-flex flex-wrap justify-content-evenly gap-2">
+            <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="SendCart">Enviar Cuenta</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Error" OnClick="ClearCart">Vaciar Carrito</MudButton>
+        </div>
+    }
+</MudContainer>
+
+@code {
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public List<CartItem> CartItems { get; set; }
+    private bool isLoaded = false;
+    private CultureInfo cultureInfo = new CultureInfo("en-US");
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            isLoaded = true;
+            StateHasChanged();
+        }
+    }
+
+    private async Task UpdateQuantity(CartItem item, int change)
+    {
+        item.Quantity += change;
+        if (item.Quantity <= 0)
+        {
+            await RemoveItem(item);
+        }
+        else
+        {
+            await SaveCart();
+        }
+    }
+
+    private async Task RemoveItem(CartItem item)
+    {
+        CartItems.Remove(item);
+        await SaveCart();
+    }
+
+    private async Task ClearCart()
+    {
+        CartItems.Clear();
+        await SaveCart();
+        Snackbar.Add("El carrito ha sido vaciado", Severity.Success);
+        await OnClose.InvokeAsync();
+    }
+
+    private async Task SaveCart()
+    {
+        await LocalStorage.SetItemAsync("cart", CartItems);
+        StateHasChanged();
+    }
+
+    private async Task SendCart()
+    {
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true };
+        var dialog = DialogService.Show<SendCartDialog>("Enviar Cuenta", options);
+        var result = await dialog.Result;
+        if (!result.Canceled)
+        {
+            var cartModel = result.Data as SendCartModel;
+            Snackbar.Add("Funcionalidad no implementada aún", Severity.Info);
+            ClearCart();
+        }
+        
+    }
+}

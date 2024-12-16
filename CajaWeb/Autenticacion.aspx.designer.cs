@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace CajaWeb {
-    
-    
-    public partial class Autenticacion {
-        
+namespace CajaWeb
+{
+
+
+    public partial class Autenticacion
+    {
+
         /// <summary>
         /// form1 control.
         /// </summary>
@@ -20,25 +22,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
-        
-        /// <summary>
-        /// RadScriptManager1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Telerik.Web.UI.RadScriptManager RadScriptManager1;
-        
-        /// <summary>
-        /// RadCodeBlock1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Telerik.Web.UI.RadCodeBlock RadCodeBlock1;
-        
+
         /// <summary>
         /// pcLogin control.
         /// </summary>
@@ -47,7 +31,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxPopupControl pcLogin;
-        
+
         /// <summary>
         /// PanelContainer control.
         /// </summary>
@@ -56,7 +40,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxPanel PanelContainer;
-        
+
         /// <summary>
         /// lblUsername1 control.
         /// </summary>
@@ -65,7 +49,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxLabel lblUsername1;
-        
+
         /// <summary>
         /// tbLogin control.
         /// </summary>
@@ -74,7 +58,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxTextBox tbLogin;
-        
+
         /// <summary>
         /// lblPass1 control.
         /// </summary>
@@ -83,7 +67,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxLabel lblPass1;
-        
+
         /// <summary>
         /// tbPassword control.
         /// </summary>
@@ -92,7 +76,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxTextBox tbPassword;
-        
+
         /// <summary>
         /// CajaLabel control.
         /// </summary>
@@ -101,7 +85,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxLabel CajaLabel;
-        
+
         /// <summary>
         /// TurnoLabel control.
         /// </summary>
@@ -110,7 +94,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxLabel TurnoLabel;
-        
+
         /// <summary>
         /// CmbCaja control.
         /// </summary>
@@ -119,7 +103,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxComboBox CmbCaja;
-        
+
         /// <summary>
         /// CmbTurno control.
         /// </summary>
@@ -128,7 +112,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxComboBox CmbTurno;
-        
+
         /// <summary>
         /// btOK control.
         /// </summary>
@@ -137,7 +121,7 @@ namespace CajaWeb {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxButton btOK;
-        
+
         /// <summary>
         /// CajasLinqDataSource control.
         /// </summary>

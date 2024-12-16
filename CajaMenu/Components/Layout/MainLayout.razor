@@ -1,0 +1,127 @@
+﻿@using Blazored.LocalStorage
+@using CajaMenu.Components.Pages
+@using CajaMenu.Data
+@inherits LayoutComponentBase
+@inject ILocalStorageService LocalStorage
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
+
+<style type="text/css">
+    .appBarStyle {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+    .appToolBarStyle {
+        flex: 1;
+        justify-content: space-between;
+    }
+    .mainLayotStyle {
+        display: block;
+        box-sizing: border-box;
+        overflow: scroll;
+    }
+
+
+  
+</style>
+
+<MudThemeProvider @bind-IsDarkMode="@_isDarkMode" />
+<MudDialogProvider />
+<MudSnackbarProvider />
+<MudPopoverProvider />
+
+<MudLayout Class="mainLayotStyle">
+    <MudAppBar Elevation="1" Style="height: 65px;" Class="appBarStyle" ToolBarClass="appToolBarStyle">
+        <MudText Typo="Typo.h5" Class="ml-3">MenuCartApp</MudText>
+        <MudSpacer />
+        <MudToggleIconButton @bind-Toggled="@_isDarkMode"
+                             Icon="@Icons.Material.Filled.LightMode"
+                             Color="@Color.Warning"
+                             Title="Modo Claro"
+                             ToggledIcon="@Icons.Material.Filled.DarkMode"
+                             ToggledColor="@Color.Info"
+                             ToggledTitle="Modo Oscuro" />
+        <MudBadge Content="@cartItemCount" Color="Color.Secondary" Overlap="true" Bordered="true">
+            <MudIconButton id="cart-icon" Icon="@Icons.Material.Filled.ShoppingCart" Color="Color.Inherit" Edge="Edge.End" 
+                           Style="transition: transform 0.2s ease;"  OnClick="OpenCartDrawer" />
+        </MudBadge>
+    </MudAppBar>
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.Large" Class="my-4">
+            @Body
+        </MudContainer>
+
+    </MudMainContent>
+    <MudDrawer @bind-Open="@_cartDrawerOpen" Anchor="Anchor.Right" Elevation="3" Variant="@DrawerVariant.Temporary" Overlay="true" Width="355px"
+               Style="border-radius: 20px 0px 0px 20px;">
+        <Cart OnClose="CloseCartDrawer" CartItems="cartItems" />
+    </MudDrawer>
+</MudLayout>
+
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
+</div>
+
+@code {
+    private bool _isDarkMode;
+    private bool _cartDrawerOpen = false;
+    private int cartItemCount = 0;
+    private List<CartItem> cartItems = new List<CartItem>();
+    private bool _previousIsDarkMode;
+
+    private async Task LoadCart()
+    {
+        cartItems = await LocalStorage.GetItemAsync<List<CartItem>>("cart") ?? new List<CartItem>();
+    }
+
+    private async Task UpdateCartItemCount()
+    {
+        var cart = await LocalStorage.GetItemAsync<List<CartItem>>("cart") ?? new List<CartItem>();
+        cartItemCount = cart.Sum(item => item.Quantity);
+        StateHasChanged();
+    }
+
+    private async void OpenCartDrawer()
+    {
+
+        await LoadCart();
+        _cartDrawerOpen = true;
+        StateHasChanged();
+    }
+
+    private async void CloseCartDrawer()
+    {
+        _cartDrawerOpen = false;
+        await UpdateCartItemCount();
+        StateHasChanged();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _isDarkMode = await LocalStorage.GetItemAsync<bool>("darkMode");
+            _previousIsDarkMode = _isDarkMode;
+            await JSRuntime.InvokeVoidAsync("window.addEventListener", "resize", DotNetObjectReference.Create(this));
+
+        }
+
+        if (_isDarkMode!= _previousIsDarkMode)
+        {
+            await LocalStorage.SetItemAsync("darkMode", _isDarkMode);
+            _previousIsDarkMode = _isDarkMode;
+        }
+
+        await UpdateCartItemCount();
+        
+
+    }
+
+
+}
+
+

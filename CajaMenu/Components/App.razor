@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style type="text/css">
+        :root {
+            --mud-palette-primary: #052e5d;
+        }
+
+        .mud-table-head .header-centered th {
+            text-align: center;
+        }
+        body {
+            display: block;
+            box-sizing: border-box;
+        }
+    </style>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <base href="/"/>
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css"/>
+    <link rel="stylesheet" href="app.css"/>
+    <link href="d:\angel\proyectos\vs\menucartapp\components\layout\mainlayout.razor.css" rel="stylesheet" />
+    <link rel="stylesheet" href="MenuCartApp.styles.css"/>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet"/>
+    <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet"/>
+    <link rel="icon" type="image/png" href="favicon.png"/>
+    <HeadOutlet @rendermode="InteractiveServer"/>
+</head>
+
+<body>
+    <Routes @rendermode="InteractiveServer" />
+    <script src="_framework/blazor.web.js"></script>
+    <script src="_content/MudBlazor/MudBlazor.min.js"></script>
+    <script src="js/smoothScroll.js"></script>
+    <script src="js/cartanimation.js"></script>
+</body>
+
+</html>

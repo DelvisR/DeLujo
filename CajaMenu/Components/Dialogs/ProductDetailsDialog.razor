@@ -1,0 +1,179 @@
+﻿@using System.Globalization
+@using CajaMenu.Data
+@using CajaMenu.Services
+@inject IProductService ProductService
+@inject Blazored.LocalStorage.ILocalStorageService LocalStorage
+@inject ISnackbar Snackbar
+@inject IJSRuntime JSRuntime
+
+<style type="text/css">
+    .shadow {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ajusta el desplazamiento, el desenfoque y la opacidad según sea necesario */
+        border-radius: 4px; /* Bordes redondeados opcionales */
+        padding: 10px; /* Añadir un poco de espacio interno */
+        background-color: #fff; /* Fondo blanco para resaltar el sombreado */
+    }
+    .dialog-content-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        width: 100%;
+    }
+
+    .image-container {
+        flex: none; /* Ocupa aproximadamente el 60% del ancho */
+        height: 39vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .product-info-container {
+        flex: none; /* Ocupa aproximadamente el 40% del ancho */
+        height: 32vh;
+        padding: 9px; /* Ajusta el espacio interno según tus necesidades */
+        width: 100%;
+    }
+
+    .quantity-selector {
+        display: flex;
+        gap: 8px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .quantity-display {
+        min-width: 48px;
+        text-align: center;
+        font-size: 1.1rem;
+        font-weight: 500;
+        padding: 4px 8px;
+        border-radius: 4px;
+    }
+
+    .quantity-label {
+        font-size: 0.875rem;
+        margin-bottom: 4px;
+    }
+
+    .quantity-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+</style>
+
+<MudDialog>
+    <DialogContent>
+        <div class="dialog-content-container">
+            <!-- Sección para la imagen (60% del ancho) -->
+            <div class="image-container">
+                <MudImage Src=@($"/images/{product?.Name}.png") 
+                          Alt="@product?.Name"
+                          Elevation="25"
+                          Class="rounded-lg"
+                          ObjectFit="ObjectFit.Cover"
+                          Style="height: 100%; width: 100%;" />
+            </div>
+            
+            <!-- Sección para la información del producto (40% del ancho) -->
+            <div class="product-info-container">
+                <MudContainer Style="height: 100%; display: flex; flex-direction: column; justify-content: space-around;">
+                    <MudText Typo="Typo.h4" Class="mb-2">@product?.Name</MudText>
+                    <MudText Typo="Typo.body1" Class="mb-2">@product?.Description</MudText>
+                    <MudText Typo="Typo.h6" Color="Color.Primary" Class="mb-2">
+                        $@((product?.Price * quantity).ToString().ToString(cultureInfo))
+                    </MudText>
+                    <div class="quantity-selector">
+                        <div class="quantity-label">Seleccionar Cantidad:</div>
+                        <div class="quantity-controls">
+                            <MudIconButton Icon="@Icons.Material.Filled.Remove" 
+                                           Color="Color.Primary" 
+                                           Disabled="@(quantity <= 1)"
+                                           Size="Size.Large"
+                                           OnClick="@(() => UpdateQuantity(-1))" />
+                            <div class="quantity-display">
+                                @quantity
+                            </div>
+                            <MudIconButton Icon="@Icons.Material.Filled.Add" 
+                                           Color="Color.Primary"
+                                           Size="Size.Large"
+                                           OnClick="@(() => UpdateQuantity(1))" />
+                        </div>
+                    </div>
+                </MudContainer>
+            </div>
+        </div>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel" Variant="Variant.Outlined" Color="Color.Error">Cancelar</MudButton>
+        <MudButton id="@($"dialog-add-to-cart-{ProductId}")"
+                   Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   OnClick="AddToCart">
+            Agregar al carrito
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] MudDialogInstance MudDialog { get; set; }
+    [Parameter] public int ProductId { get; set; }
+    private Product product;
+    private int quantity = 1;
+    private CultureInfo cultureInfo = new CultureInfo("en-US");
+
+    protected override void OnInitialized()
+    {
+        product = ProductService.GetProductById(ProductId);
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private void UpdateQuantity(int change)
+    {
+        var newQuantity = quantity + change;
+        if (newQuantity >= 1)
+        {
+            quantity = newQuantity;
+        }
+    }
+
+    private async Task AddToCart()
+    {
+        if (product != null && quantity > 0)
+        {
+            var cart = await LocalStorage.GetItemAsync<List<CartItem>>("cart") ?? new List<CartItem>();
+            var existingItem = cart.FirstOrDefault(i => i.ProductId == product.Id);
+
+            if (existingItem != null)
+            {
+                existingItem.Quantity += quantity;
+            }
+            else
+            {
+                cart.Add(new CartItem
+                {
+                    ProductId = product.Id,
+                    ProductName = product.Name,
+                    Price = product.Price,
+                    Quantity = quantity
+                });
+            }
+
+            await LocalStorage.SetItemAsync("cart", cart);
+            await JSRuntime.InvokeVoidAsync("animateAddToCart", 
+                $"dialog-add-to-cart-{ProductId}", 
+                "cart-icon", 
+                $"/images/{product.Name}.png");
+            
+            Snackbar.Add("Producto agregado al carrito", Severity.Success, config =>
+            {
+                config.VisibleStateDuration = 1000;
+            });
+            MudDialog.Close(DialogResult.Ok(true));
+        }
+    }
+}

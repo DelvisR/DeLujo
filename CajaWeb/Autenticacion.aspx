@@ -6,10 +6,21 @@
 <head runat="server">
     <title>Autenticación</title>
     <link href="Css/ModalWindow.css" rel="stylesheet" type="text/css" />
+    
+    <script type="text/javascript">
+        window.onload = function () {
+            pcLogin.Initialize();
+            pcLogin.Show();
+        }
+
+        function OnCajaChanged(cmbCaja) {
+            cmbTurno.PerformCallback(cmbCaja.GetValue().toString());
+        }
+    </script>
 </head>
 <body>
     <form id="form1" runat="server">
-    <telerik:RadScriptManager ID="RadScriptManager1" runat="server">
+    <%--<telerik:RadScriptManager ID="RadScriptManager1" runat="server">
         <Scripts>
             <asp:ScriptReference Assembly="Telerik.Web.UI" Name="Telerik.Web.UI.Common.Core.js"></asp:ScriptReference>
             <asp:ScriptReference Assembly="Telerik.Web.UI" Name="Telerik.Web.UI.Common.jQuery.js"></asp:ScriptReference>
@@ -31,7 +42,7 @@
         }
 
         // ]]> 
-    </script></telerik:RadCodeBlock>
+    </script></telerik:RadCodeBlock>--%>
     <div>
         <dx:ASPxPopupControl ID="pcLogin" runat="server" CloseAction="None" Modal="True"
         PopupHorizontalAlign="WindowCenter" PopupVerticalAlign="WindowCenter" ClientInstanceName="pcLogin"
