@@ -1,5 +1,8 @@
-﻿@page "/"
+﻿@page "/menu/{cajaId:int}"
+
+@attribute [StreamRendering]
 @using System.Globalization
+@using CajaMenu.Components.Layout
 @using CajaMenu.Data
 @using CajaMenu.Services
 @inject IProductService ProductService
@@ -7,6 +10,7 @@
 @inject IJSRuntime JSRuntime
 @inject Blazored.LocalStorage.ILocalStorageService LocalStorage
 @inject ISnackbar Snackbar
+@layout MainLayout
 
 <style>
     .containerStyle {
@@ -15,6 +19,13 @@
         align-content: center;
         flex-wrap: wrap;
         padding: 0 !important;
+        overflow: auto;
+        scrollbar-width: none; 
+        -ms-overflow-style: none;
+    }
+
+        .containerStyle::-webkit-scrollbar {
+        display: none; 
     }
 
     .gridMenuProductsContainer {
@@ -74,6 +85,17 @@
         left: 0;
         right: 0;
         z-index: 1000;
+        transition: transform 0.3s ease-in-out;
+    }
+    .sticky-nav.hidden {
+        transform: translateY(-100%);
+    }
+    /* .sticky-nav {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        z-index: 1000;
         background-color: inherit;
         backdrop-filter: blur(1000px);
         box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -81,22 +103,21 @@
         transition: transform 0.3s ease-in-out;
         display: flex;
         flex-wrap: nowrap;
-        justify-content: space-around; /* Changed from space-around to flex-start */
-        scrollbar-width: none; /* Hide scrollbar for Firefox */
-        -ms-overflow-style: none; /* Hide scrollbar for IE and Edge */
+        justify-content: space-around;
+        scrollbar-width: none; 
+        -ms-overflow-style: none; 
     }
 
         .sticky-nav::-webkit-scrollbar {
-            display: none; /* Hide scrollbar for Chrome, Safari, and Opera */
+            display: none; 
         }
 
         .sticky-nav.hidden {
             transform: translateY(-100%);
-        }
+        } */
 
     .category-section {
         scroll-margin-top: 65px;
-        
     }
 
     .category-button {
@@ -179,26 +200,30 @@
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4 containerStyle">
     <div @ref="infoRef" class="mt-1 mb-8" style="width: 100%;">
         <MudStack AlignItems="AlignItems.Center" Wrap="Wrap.Wrap" Class="shadow" Style="background: unset;">
-            <MudImage Src="/images/SnackBar.png" Alt="Valhalla Bar" Class="rounded-lg" Style="width: 100%; height: 100%;" ObjectFit="ObjectFit.Cover" />
-            <MudText Typo="Typo.h4" Class="mt-4">Snack Bar</MudText>
-            <MudText Typo="Typo.body1" Align="Align.Center">BAR Y RESTAURANTE DE TAPAS 🍽️ 🍻</MudText>
-            <MudText Typo="Typo.body2" Align="Align.Center">Síguenos en Instagram: @("@Instagram")</MudText>
-            <MudText Typo="Typo.body2" Align="Align.Center">Horarios: 👉 De 4pm-2:30am Todos los días</MudText>
-            <MudText Typo="Typo.body2" Align="Align.Center">📍 Provincia, Municipio</MudText>
-            <div>
+            <MudImage Src="/images/WWMenu.png" Alt="Waka Waka" Class="rounded-lg" Style="width: 100%; height: 100%;" ObjectFit="ObjectFit.Fill" />
+            <MudText Typo="Typo.h4" Class="mt-4">Waka Waka</MudText>
+            <MudText Typo="Typo.body1" Align="Align.Center">🍔 ☕ 🍺 CAFETERÍA - RESTAURANTE 🍴🍕 🍟</MudText>
+            <MudText Typo="Typo.body2" Align="Align.Center">
+                Síguenos en Instagram: 
+                <span style="text-decoration: underline;">
+                <a href="https://www.instagram.com/waka_waka.cu" target="_blank">waka_waka.cu</a>
+                </span>
+            </MudText>
+            <MudText Typo="Typo.body2" Align="Align.Center">⏰ De 8:00am-11.00pm Todos los días</MudText>
+            <MudText Typo="Typo.body2" Align="Align.Center">☎️ 72064327 | 56955480</MudText>
+@*             <div>
                 <MudRating ReadOnly="true" SelectedValue="4" />
                 <MudText Typo="Typo.caption">4.6 (11 reseñas) · CUP ($$ - $$$)</MudText>
-            </div>
+            </div> *@
         </MudStack>
     </div>
 
-    <div @ref="navRef" class="sticky-nav @(isNavVisible ? "" : "hidden")">
+    @*  <div @ref="navRef" class="sticky-nav @(isNavVisible ? "" : "hidden")">
         <div class="d-flex flex-nowrap py-2 px-4">
             @foreach (var category in categories)
             {
                 <div @ref="@(categoryRefs[category])" style="display: inline-block;">
-                    <MudLink Href="@($"#{category.Replace(" ", "")}")"
-                             Class="@($"category-button {(currentCategory.Replace(" ", "").Equals(category.Replace(" ", ""), StringComparison.OrdinalIgnoreCase) ? "active" : "")}")"
+                    <MudLink Class="@($"category-button {(currentCategory.Replace(" ", "").Equals(category.Replace(" ", ""), StringComparison.OrdinalIgnoreCase) ? "active" : "")}")"
                              OnClick="@(() => ScrollToCategory(category))">
                         @category
                     </MudLink>
@@ -206,6 +231,17 @@
 
             }
         </div>
+    </div> *@
+    <div @ref="navRef" class="sticky-nav @(isNavVisible ? "" : "hidden")">
+
+        <MudTabs @ref="tabsRef" Elevation="2" Rounded="true" Outlined="true" MaxHeight="40" MinimumTabWidth="45px" AlwaysShowScrollButtons="false" 
+                 bind-ActivePanelIndex="activePanel">
+            @foreach (var category in categories)
+            {
+                    <MudTabPanel OnClick="@(() => ScrollToCategory(category))" Text="@category" />
+            }
+        </MudTabs>
+        
     </div>
 
     <div style="width: 100%;">
@@ -213,59 +249,75 @@
             @foreach (var category in categories)
             {
                 <div class="menu-section category-section shadow" id="@category.Replace(" ", "")" style="background: unset;">
-                    <MudText Typo="Typo.h5" Class="mb-4" >@category</MudText>
+                    <MudText Typo="Typo.h5" Class="mb-4">@category</MudText>
                         <div class="gridMenuProductsContainer">
                             @foreach (var product in products.Where(p => p.Category == category))
-                        {
-                            <MudCard Class="product-card" @onclick="@(() => ViewProductDetails(product.Id))">
-                                <MudCardMedia Image=@($"/images/{product.Name}.png") Class="product-image" />
-                                <MudCardContent Class="product-content">
-                                    <MudText Typo="Typo.h6" Class="reduceFont" Style="--original-font-size: 1.25rem; font-size: 1.25rem;">@product.Name</MudText>
+                             {
+                            @* <Virtualize Items="@products.Where(p => p.Category == category).ToList()" Context="product"> *@
+                                <MudCard Class="product-card" @onclick="@(() => ViewProductDetails(product.Id))">
+
+                                    <MudCardContent Class="product-content">
+                                    <MudImage Id="@($"image-{product.Id}")" Class="product-image lazy-load" ObjectFit="ObjectFit.Fill" data-caja-id="@CajaId" data-product-id="@product.Id" src="placeholder-image.png" />
+                                        <MudText Typo="Typo.h6" Class="reduceFont" Style="--original-font-size: 1.25rem; font-size: 1.25rem;">@product.Name</MudText>
                                         <MudText Typo="Typo.body2" Class="product-description">@product.Description</MudText>
                                         <MudSpacer />
                                         <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
-                                            <MudText Typo="Typo.body1" Class="mt-2">$@product.Price.ToString("N2",cultureInfo)</MudText>
-                                            <MudIconButton id="@($"add-to-cart-{product.Id}")"
-                                                           Icon="@Icons.Material.Filled.AddShoppingCart"
-                                                           Color="Color.Success"
-                                                           Size="Size.Medium"
-                                                           OnClick="@(() => AddToCart(product, $"add-to-cart-{product.Id}"))" />
+                                            <MudText Typo="Typo.body1" Class="mt-2">$@product.Price.ToString("N2", cultureInfo)</MudText>
+                                            @if (_showCart)
+                                            {
+                                                <MudIconButton id="@($"add-to-cart-{product.Id}")"
+                                                               Icon="@Icons.Material.Filled.AddShoppingCart"
+                                                               Color="Color.Success"
+                                                               Size="Size.Medium"
+                                                               OnClick="@(() => AddToCart(product, $"add-to-cart-{product.Id}"))" />
+                                            }
                                         </div>
                                     </MudCardContent>
                                 </MudCard>
-                        }
+                            @* </Virtualize> *@
+                            }
+                        </div>
                     </div>
-                </div>
             }
         </div>
+
     </div>
 </MudContainer>
 
 @code {
+    [CascadingParameter] 
+    public bool _showCart { get; set; }
     private List<Product> products;
     private List<string> categories;
     private string currentCategory = "";
     private ElementReference navRef;
     private ElementReference infoRef;
+    private MudTabs tabsRef;
+    private int activePanel;
     private bool isNavVisible = false;
-    private Dictionary<string, ElementReference> categoryRefs = new Dictionary<string, ElementReference>();
+    [Parameter]
+    public int CajaId { get; set; }
+    // private Dictionary<string, ElementReference> categoryRefs = new Dictionary<string, ElementReference>();
     private CultureInfo cultureInfo = new CultureInfo("en-US");
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        products = ProductService.GetProducts();
-        categories = ProductService.GetCategories();
-        foreach (var category in categories)
-        {
-            categoryRefs[category] = new ElementReference();
-        }
+        categories = ProductService.GetCategories(CajaId);
+        products = ProductService.GetProducts(CajaId);
+
+        // foreach (var category in categories)
+        // {
+        //     categoryRefs[category] = new ElementReference();
+        // }
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
+            await LocalStorage.SetItemAsync("CajaId", CajaId);
             await JSRuntime.InvokeVoidAsync("observeNavigation", DotNetObjectReference.Create(this), navRef, infoRef);
+            await JSRuntime.InvokeVoidAsync("lazyLoadImages", ".lazy-load");
         }
     }
 
@@ -297,7 +349,7 @@
 
     private async Task ViewProductDetails(int productId)
     {
-        var parameters = new DialogParameters { ["ProductId"] = productId };
+        var parameters = new DialogParameters { ["ProductId"] = productId, ["_showCart"] = _showCart, ["cajaId"] = CajaId };
         var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true };
         var dialog = DialogService.Show<ProductDetailsDialog>("Detalles del Producto", parameters, options);
         var result = await dialog.Result;
@@ -312,13 +364,29 @@
     public async Task UpdateCurrentCategory(string category)
     {
         currentCategory = category;
-        StateHasChanged();
-        if (categoryRefs.TryGetValue(category, out var elementRef))
+        // Crear una lista sin espacios para comparación
+        var trimmedCategories = categories.Select(c => c.Replace(" ", "")).ToList();
+        // Crear la categoría sin espacios
+        var trimmedCategory = category.Replace(" ", "");
+        // Obtener el índice de la categoría activa sin espacios
+        var index = trimmedCategories.IndexOf(trimmedCategory);
+        if (index != -1 && tabsRef != null)
         {
-            await JSRuntime.InvokeVoidAsync("scrollActiveCategoryIntoView", navRef, elementRef);
+            tabsRef.ActivePanelIndex = index;
+            activePanel=index;
         }
+        StateHasChanged();
     }
-
+    // [JSInvokable]
+    // public async Task UpdateCurrentCategory(string category)
+    // {
+    //     currentCategory = category;
+    //     StateHasChanged();
+    //     if (categoryRefs.TryGetValue(category, out var elementRef))
+    //     {
+    //         await JSRuntime.InvokeVoidAsync("scrollActiveCategoryIntoView", navRef, elementRef);
+    //     }
+    // }
     [JSInvokable]
     public void UpdateNavVisibility(bool isVisible)
     {

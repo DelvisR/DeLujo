@@ -68,20 +68,20 @@
         <elementListCompartment Id="8c6dcb75-3f6a-4e4c-9ab2-d037901deb2f" absoluteBounds="6.5150000005960464, 4.33500000089407, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="bd90c798-2bcf-426e-828b-14f9096e18b7" isExpanded="false" absoluteBounds="0.75, 10, 2, 0.45000000000000284">
+    <classShape Id="bd90c798-2bcf-426e-828b-14f9096e18b7" isExpanded="false" absoluteBounds="0.75, 10, 2, 0.45">
       <DataClassMoniker Name="/CajaDataContext/UnidadMedida" />
       <nestedChildShapes>
         <elementListCompartment Id="ccd7ac88-7527-46d2-b256-98ceb20b0d47" absoluteBounds="0.76500000059604645, 10.46000000089407, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(8.25 : 18.25); (8.875 : 17.625); (8.875 : 15.825); (9 : 15.7)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 18.25); (8.37857443490112 : 18.1214255650989 : JumpStart); (8.49642556509888 : 18.0035744349011 : JumpEnd); (8.875 : 17.625); (8.875 : 15.825); (9 : 15.7)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/MonedaBilleteMenudo/MonedaBilleteMenudo_DeclaracionEfectivo" />
       <nodes>
         <classShapeMoniker Id="d985efdd-1257-4f68-a2c0-ebdde409ba4a" />
         <classShapeMoniker Id="73acf1b8-3656-418c-b781-d79ef7425838" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.96875 : 1.325); (8.96875 : 4.35625); (10.0729134166667 : 4.35625 : JumpStart); (10.2395800833333 : 4.35625 : JumpEnd); (10.5885412916667 : 4.35625 : JumpStart); (10.7552079583333 : 4.35625 : JumpEnd); (11.1041691666667 : 4.35625 : JumpStart); (11.2708358333333 : 4.35625 : JumpEnd); (11.7916666666667 : 4.35625 : JumpStart); (11.9583333333333 : 4.35625 : JumpEnd); (12.1666666666667 : 4.35625 : JumpStart); (12.3333333333333 : 4.35625 : JumpEnd); (12.5 : 4.35625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.96875 : 1.325); (8.96875 : 4.35625); (9.59635116666667 : 4.35625 : JumpStart); (9.76301783333333 : 4.35625 : JumpEnd); (10.0885396666667 : 4.35625 : JumpStart); (10.2552063333333 : 4.35625 : JumpEnd); (11.0729166666667 : 4.35625 : JumpStart); (11.2395833333333 : 4.35625 : JumpEnd); (11.7916666666667 : 4.35625 : JumpStart); (11.9583333333333 : 4.35625 : JumpEnd); (12.1666666666667 : 4.35625 : JumpStart); (12.3333333333333 : 4.35625 : JumpEnd); (12.5 : 4.35625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Rol/Rol_UsuarioRol" />
       <nodes>
         <classShapeMoniker Id="b0b1daf3-7447-4150-b3fa-837357d06049" />
@@ -102,21 +102,21 @@
         <classShapeMoniker Id="d985efdd-1257-4f68-a2c0-ebdde409ba4a" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.40625 : 4.325); (8.40625 : 13.475); (8.43229166666667 : 13.475 : JumpStart); (8.98958333333333 : 13.475 : JumpEnd); (9 : 13.475)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.3749975 : 4.325); (8.3749975 : 13.475); (8.43229166666667 : 13.475 : JumpStart); (8.98958333333333 : 13.475 : JumpEnd); (9 : 13.475)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/TipoMoneda/TipoMoneda_ExtraccionEfectivo" />
       <nodes>
         <classShapeMoniker Id="0bdfc04e-688a-4411-9c19-b41ab9c60ea1" />
         <classShapeMoniker Id="78becf78-458a-4e2c-9ed3-35f1a83ea046" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(7.88615384615385 : 4.325); (7.88615384615385 : 5.25); (8.32291666666667 : 5.25 : JumpStart); (8.48958333333333 : 5.25 : JumpEnd); (8.5 : 5.25); (8.5 : 12.5437495); (8.57291666666667 : 12.5437495 : JumpStart); (9.03645833333333 : 12.5437495 : JumpEnd); (12 : 12.5437495)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(7.468748 : 4.325); (7.468748 : 5.375); (8.29166416666667 : 5.375 : JumpStart); (8.45833083333333 : 5.375 : JumpEnd); (8.5 : 5.375); (8.5 : 12.5437495); (8.57291666666667 : 12.5437495 : JumpStart); (9.03645833333333 : 12.5437495 : JumpEnd); (12 : 12.5437495)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/TipoMoneda/TipoMoneda_FondoCambio" />
       <nodes>
         <classShapeMoniker Id="0bdfc04e-688a-4411-9c19-b41ab9c60ea1" />
         <classShapeMoniker Id="e4f44ab3-9e05-42a1-a294-f01787dfe780" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(6.5 : 4.325); (6.125 : 4.7); (6 : 4.7); (6 : 18); (6.25 : 18.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(6.953122 : 4.325); (6.953122 : 5.25); (7.38541466666667 : 5.25 : JumpStart); (7.55208133333333 : 5.25 : JumpEnd); (8.4375 : 5.25); (8.4375 : 18.506252); (8.25 : 18.506252)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/TipoMoneda/TipoMoneda_MonedaBilleteMenudo" />
       <nodes>
         <classShapeMoniker Id="0bdfc04e-688a-4411-9c19-b41ab9c60ea1" />
@@ -129,7 +129,7 @@
         <elementListCompartment Id="47c693f0-4545-4b54-af05-144f2da47016" absoluteBounds="9.2650000005960464, 4.21000000089407, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(2.75 : 10.41875); (4.43229316666667 : 10.41875 : JumpStart); (4.59895983333333 : 10.41875 : JumpEnd); (4.92447991666667 : 10.41875 : JumpStart); (5.09114658333333 : 10.41875 : JumpEnd); (5.54166666666667 : 10.41875 : JumpStart); (5.77083333333333 : 10.41875 : JumpEnd); (5.91666666666667 : 10.41875 : JumpStart); (6.27083333333333 : 10.41875 : JumpEnd); (8.32291666666667 : 10.41875 : JumpStart); (8.97916666666667 : 10.41875 : JumpEnd); (11.1875025 : 10.41875); (11.1875025 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.75 : 10.41875); (3.04166666666667 : 10.41875 : JumpStart); (3.36458333333333 : 10.41875 : JumpEnd); (3.85416916666662 : 10.41875 : JumpStart); (4.02083583333329 : 10.41875 : JumpEnd); (4.07292041666665 : 10.41875 : JumpStart); (4.23958708333331 : 10.41875 : JumpEnd); (4.77604604166666 : 10.41875 : JumpStart); (4.94271270833332 : 10.41875 : JumpEnd); (5.54166666666667 : 10.41875 : JumpStart); (5.77083333333333 : 10.41875 : JumpEnd); (5.88541666666667 : 10.41875 : JumpStart); (6.17708333333333 : 10.41875 : JumpEnd); (8.29166416666667 : 10.41875 : JumpStart); (8.70833333333333 : 10.41875 : JumpEnd); (8.74910836323253 : 10.41875 : JumpStart); (8.97916666666667 : 10.41875 : JumpEnd); (11.15625 : 10.41875); (11.15625 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/UnidadMedida/UnidadMedida_ProductoConformador" />
       <nodes>
         <classShapeMoniker Id="bd90c798-2bcf-426e-828b-14f9096e18b7" />
@@ -148,7 +148,7 @@
         <elementListCompartment Id="5067a4cf-d9e3-4d38-ab1c-2e54fe15a65a" absoluteBounds="8.7650000005960464, 6.33500000089407, 1.9700000000000002, 3.9031168619791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(10.75 : 6.09999999962747); (11.1041691666667 : 6.09999999962747 : JumpStart); (11.2708358333333 : 6.09999999962747 : JumpEnd); (11.5 : 6.09999999962747)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(10.75 : 6.09999999962747); (11.0729166666667 : 6.09999999962747 : JumpStart); (11.2395833333333 : 6.09999999962747 : JumpEnd); (11.5 : 6.09999999962747)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/MenuItem/MenuItem_Permiso" />
       <nodes>
         <classShapeMoniker Id="cff44f10-c9ce-42fc-b819-945c1ff7a005" />
@@ -168,21 +168,21 @@
         <elementListCompartment Id="4fa1f554-0ca6-4f71-95a6-fa511bedf8ac" absoluteBounds="6.2650000005960464, 12.71000000089407, 1.9700000000000002, 4.4800211588541661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(8.23892307743938 : 12.7); (8.33952265201449 : 12.7752589338675 : JumpStart); (8.47297734798551 : 12.8750969121176 : JumpEnd); (8.625 : 12.98882565066); (8.625 : 14.9637646876542); (8.6548628473584 : 14.9861052001515 : JumpStart); (8.79663424670876 : 15.0921649365505 : JumpEnd); (9.00761438461539 : 15.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.23892307743938 : 12.7); (8.30827015201449 : 12.7518788167982 : JumpStart); (8.50422734798551 : 12.8984751589272 : JumpEnd); (8.625 : 12.98882565066); (8.625 : 14.9637646876542); (8.6548628473584 : 14.9861052001515 : JumpStart); (8.79663424670876 : 15.0921649365505 : JumpEnd); (9.00761438461539 : 15.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Caja/Caja_DeclaracionEfectivo" />
       <nodes>
         <classShapeMoniker Id="b3a137c1-d0cb-4c67-bb5c-f99042262ddd" />
         <classShapeMoniker Id="73acf1b8-3656-418c-b781-d79ef7425838" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25000000050799 : 12.7); (8.33904958369461 : 12.7653030277144 : JumpStart); (8.47345041630539 : 12.8638636383624 : JumpEnd); (8.58904958369461 : 12.9486363611719 : JumpStart); (8.97345041630539 : 13.2305303052774 : JumpEnd); (9 : 13.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25000000050799 : 12.7); (8.30779708369461 : 12.7423845276989 : JumpStart); (8.50470041630539 : 12.8867803050446 : JumpEnd); (8.58904958369461 : 12.9486363611719 : JumpStart); (8.97345041630539 : 13.2305303052774 : JumpEnd); (9 : 13.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Caja/Caja_ExtraccionEfectivo" />
       <nodes>
         <classShapeMoniker Id="b3a137c1-d0cb-4c67-bb5c-f99042262ddd" />
         <classShapeMoniker Id="78becf78-458a-4e2c-9ed3-35f1a83ea046" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 12.5124975); (8.32291666666667 : 12.5124975 : JumpStart); (8.48958333333333 : 12.5124975 : JumpEnd); (8.57291666666667 : 12.5124975 : JumpStart); (9.03645833333333 : 12.5124975 : JumpEnd); (12 : 12.5124975)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 12.5124975); (8.29166416666667 : 12.5124975 : JumpStart); (8.52083333333333 : 12.5124975 : JumpEnd); (8.57291666666667 : 12.5124975 : JumpStart); (9.03645833333333 : 12.5124975 : JumpEnd); (12 : 12.5124975)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Caja/Caja_FondoCambio" />
       <nodes>
         <classShapeMoniker Id="b3a137c1-d0cb-4c67-bb5c-f99042262ddd" />
@@ -204,59 +204,59 @@
     <classShape Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" isExpanded="false" absoluteBounds="3.5, 9.5, 2, 0.45">
       <DataClassMoniker Name="/CajaDataContext/Producto" />
       <nestedChildShapes>
-        <elementListCompartment Id="add539a5-151e-474e-8dc0-0c8b2af55bf3" absoluteBounds="3.5150000000000006, 9.96, 1.9700000000000002, 3.9031168619791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="add539a5-151e-474e-8dc0-0c8b2af55bf3" absoluteBounds="3.5150000000000006, 9.96, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(5.5 : 9.741015); (5.60416666666667 : 9.741015 : JumpStart); (5.77083333333333 : 9.741015 : JumpEnd); (6.0625 : 9.741015); (6.0625 : 4.575); (6.16666666666667 : 4.57499999999999 : JumpStart); (6.33333333333334 : 4.575 : JumpEnd); (7.80282051282052 : 4.57499999999999 : JumpStart); (7.96948717948718 : 4.575 : JumpEnd); (8.32291666666667 : 4.57499999999999 : JumpStart); (8.48958333333333 : 4.575 : JumpEnd); (8.66666666666666 : 4.57499999999999 : JumpStart); (8.83333333333333 : 4.575 : JumpEnd); (10.15624675 : 4.575); (10.15624675 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 9.756252); (5.75 : 9.756252); (5.75 : 4.575); (5.76041666666667 : 4.57499999999999 : JumpStart); (5.92708333333333 : 4.575 : JumpEnd); (6.86978866666667 : 4.57499999999999 : JumpStart); (7.03645533333333 : 4.575 : JumpEnd); (7.38541466666667 : 4.57499999999999 : JumpStart); (7.55208133333333 : 4.575 : JumpEnd); (8.29166416666667 : 4.57499999999999 : JumpStart); (8.45833083333333 : 4.575 : JumpEnd); (8.66666666666666 : 4.57499999999999 : JumpStart); (8.83333333333333 : 4.575 : JumpEnd); (9.59635116666667 : 4.57499999999999 : JumpStart); (9.76301783333333 : 4.575 : JumpEnd); (10.171873 : 4.575); (10.171873 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_ProductoConformador" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
         <classShapeMoniker Id="fb9a7279-7889-4dd6-9622-584cc901d045" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 9.6052705); (5.60416666666667 : 9.6052705 : JumpStart); (5.92708208333333 : 9.6052705 : JumpEnd); (5.9375 : 9.6052705); (5.9375 : 4.825); (5.97916666666667 : 4.82499999999999 : JumpStart); (6.14583333333333 : 4.825 : JumpEnd); (7.80282051282052 : 4.82499999999999 : JumpStart); (7.96948717948718 : 4.825 : JumpEnd); (8.32291666666667 : 4.82499999999999 : JumpStart); (8.48958333333333 : 4.825 : JumpEnd); (8.66666666666667 : 4.82499999999999 : JumpStart); (8.95833333333333 : 4.825 : JumpEnd); (10.671874625 : 4.825); (10.671874625 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 9.628126); (5.625 : 9.628126); (5.625 : 4.7); (5.66666666666667 : 4.69999999999999 : JumpStart); (5.92708333333333 : 4.7 : JumpEnd); (6.86978866666667 : 4.69999999999999 : JumpStart); (7.03645533333333 : 4.7 : JumpEnd); (7.38541466666667 : 4.69999999999999 : JumpStart); (7.55208133333333 : 4.7 : JumpEnd); (8.29166416666667 : 4.69999999999999 : JumpStart); (8.45833083333333 : 4.7 : JumpEnd); (8.66666666666667 : 4.69999999999999 : JumpStart); (8.83333333333333 : 4.7 : JumpEnd); (9.6796845 : 4.7); (9.6796845 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_ProductoConformador1" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
         <classShapeMoniker Id="fb9a7279-7889-4dd6-9622-584cc901d045" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 9.5); (5.62857443490112 : 9.37142556509888 : JumpStart); (5.74642556509888 : 9.25357443490112 : JumpEnd); (5.78482318490112 : 9.21517681509888 : JumpStart); (6.24642556509888 : 8.75357443490112 : JumpEnd); (6.25 : 8.75); (6.25 : 7.95)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(5.5 : 9.5); (5.56607443490112 : 9.43392556509888 : JumpStart); (5.80892556509888 : 9.19107443490112 : JumpEnd); (5.875 : 9.125); (5.875 : 8.325); (5.90982443490112 : 8.29017556509888 : JumpStart); (6.09017556509888 : 8.10982443490112 : JumpEnd); (6.25 : 7.95)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_Inventario" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
         <classShapeMoniker Id="5ecfd635-f809-4a2f-aba1-1dc7d3f28d92" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 9.9080075); (5.60416666666667 : 9.9080075 : JumpStart); (5.77083333333333 : 9.9080075 : JumpEnd); (5.91666666666667 : 9.9080075 : JumpStart); (6.20833333333333 : 9.9080075 : JumpEnd); (6.25 : 9.9080075)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 9.7249995); (5.60416666666667 : 9.7249995 : JumpStart); (6.17708333333333 : 9.7249995 : JumpEnd); (6.1875 : 9.7249995); (6.1875 : 9.75988661538462); (6.25 : 9.75988661538462)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_ProductoArea" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
         <classShapeMoniker Id="b6d038d9-6744-480a-b3a6-1ca7890e9af8" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(4.23803302884615 : 9.5); (4.23803302884615 : 8.882810625); (5.60416666666667 : 8.882810625 : JumpStart); (6.39583333333333 : 8.882810625 : JumpEnd); (8.32291666666667 : 8.882810625 : JumpStart); (8.64583333333333 : 8.882810625 : JumpEnd); (9.91666666666667 : 8.882810625 : JumpStart); (10.0833333333333 : 8.882810625 : JumpEnd); (11.1041691666667 : 8.882810625 : JumpStart); (11.2708358333333 : 8.882810625 : JumpEnd); (11.75 : 8.882810625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(3.960938125 : 9.5); (3.960938125 : 8.94002601213212); (4.50650697916667 : 8.94002601213212 : JumpStart); (4.67317364583333 : 8.94002601213212 : JumpEnd); (5.54166666666667 : 8.94002601213211 : JumpStart); (6.36458333333333 : 8.94002601213212 : JumpEnd); (8.29166416666667 : 8.94002601213211 : JumpStart); (8.64583333333333 : 8.94002601213212 : JumpEnd); (9.91666666666667 : 8.94002601213212 : JumpStart); (10.0833333333333 : 8.94002601213212 : JumpEnd); (11.0729166666667 : 8.94002601213212 : JumpStart); (11.2395833333333 : 8.94002601213212 : JumpEnd); (11.75 : 8.94002601213212)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_MovimientoDetalle" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
         <classShapeMoniker Id="2e6bf61b-3616-4caf-b9ad-d489d01ce821" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(4.63830204326923 : 9.5); (4.63830204326923 : 8.9789053125); (5.60416666666667 : 8.9789053125 : JumpStart); (6.39583333333333 : 8.9789053125 : JumpEnd); (8.32291666666667 : 8.9789053125 : JumpStart); (8.64583333333333 : 8.9789053125 : JumpEnd); (9.91666666666667 : 8.9789053125 : JumpStart); (10.0833333333333 : 8.9789053125 : JumpEnd); (11.1041691666667 : 8.9789053125 : JumpStart); (11.2708358333333 : 8.9789053125 : JumpEnd); (11.75 : 8.9789053125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.1289021875 : 9.5); (5.1289021875 : 9.0437475); (5.54166666666667 : 9.04374749999999 : JumpStart); (6.36458333333333 : 9.0437475 : JumpEnd); (8.29166416666667 : 9.0437475 : JumpStart); (8.64583333333333 : 9.0437475 : JumpEnd); (9.91666666666667 : 9.0437475 : JumpStart); (10.0833333333333 : 9.0437475 : JumpEnd); (11.0729166666667 : 9.0437475 : JumpStart); (11.2395833333333 : 9.0437475 : JumpEnd); (11.75 : 9.0437475)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_MovimientoDetalle1" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
         <classShapeMoniker Id="2e6bf61b-3616-4caf-b9ad-d489d01ce821" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75000000000001 : 9.45); (3.5 : 9.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(2.75000000000001 : 9.45); (3.04185123684528 : 9.46945674912302 : JumpStart); (3.36439876315472 : 9.49095991754365 : JumpEnd); (3.5 : 9.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Categoria/Categoria_Producto" />
       <nodes>
         <classShapeMoniker Id="652219fb-eccd-4997-a4cd-ec0f96cc3301" />
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75 : 10); (3.49999999999999 : 9.95)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(2.75 : 10); (3.04185123684528 : 9.98054325087698 : JumpStart); (3.36439876315472 : 9.95904008245635 : JumpEnd); (3.49999999999999 : 9.95)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/UnidadMedida/UnidadMedida_Producto" />
       <nodes>
         <classShapeMoniker Id="bd90c798-2bcf-426e-828b-14f9096e18b7" />
@@ -269,21 +269,21 @@
         <elementListCompartment Id="616b12f4-bd27-420a-af59-2db25e442b01" absoluteBounds="6.2650000000000006, 14.71, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(8.25 : 14.7); (8.58904958367869 : 14.9486363613644 : JumpStart); (8.79151936602542 : 15.097114201752 : JumpEnd); (9 : 15.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 14.7); (8.37029958367869 : 14.7882196946977 : JumpStart); (8.50470041632131 : 14.8867803053023 : JumpEnd); (8.58904958367869 : 14.9486363613644 : JumpStart); (8.79151936602542 : 15.097114201752 : JumpEnd); (9 : 15.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Turno/Turno_DeclaracionEfectivo" />
       <nodes>
         <classShapeMoniker Id="12179c4d-3f57-494a-bbff-d97d1e89a0b4" />
         <classShapeMoniker Id="73acf1b8-3656-418c-b781-d79ef7425838" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 14.25); (8.44842458367869 : 14.1044886386356 : JumpStart); (8.72345041632131 : 13.902803028031 : JumpEnd); (8.77654958367869 : 13.8638636386356 : JumpStart); (8.97345041632131 : 13.7194696946977 : JumpEnd); (9 : 13.7)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 14.25); (8.37029958367869 : 14.1617803053023 : JumpStart); (8.72345041632131 : 13.902803028031 : JumpEnd); (8.77654958367869 : 13.8638636386356 : JumpStart); (8.97345041632131 : 13.7194696946977 : JumpEnd); (9 : 13.7)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Turno/Turno_ExtraccionEfectivo" />
       <nodes>
         <classShapeMoniker Id="12179c4d-3f57-494a-bbff-d97d1e89a0b4" />
         <classShapeMoniker Id="78becf78-458a-4e2c-9ed3-35f1a83ea046" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 14.475); (8.54166666666667 : 14.475 : JumpStart); (8.73958333333333 : 14.475 : JumpEnd); (8.76041666666667 : 14.475 : JumpStart); (8.98958333333333 : 14.475 : JumpEnd); (11.75 : 14.475); (11.75 : 14); (12.4166671666667 : 14 : JumpStart); (12.5833338333333 : 14 : JumpEnd); (13 : 14); (13 : 12.7)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 14.475); (8.35416666666667 : 14.475 : JumpStart); (8.52083333333333 : 14.475 : JumpEnd); (8.54166666666667 : 14.475 : JumpStart); (8.73958333333333 : 14.475 : JumpEnd); (8.76041666666667 : 14.475 : JumpStart); (8.98958333333333 : 14.475 : JumpEnd); (11.75 : 14.475); (11.75 : 14); (12.4166671666667 : 14 : JumpStart); (12.5833338333333 : 14 : JumpEnd); (13 : 14); (13 : 12.7)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Turno/Turno_FondoCambio" />
       <nodes>
         <classShapeMoniker Id="12179c4d-3f57-494a-bbff-d97d1e89a0b4" />
@@ -308,14 +308,14 @@
         <elementListCompartment Id="d0e8b505-8305-4998-8590-09749037d18c" absoluteBounds="9.015, 12.335, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(8.25 : 12.3499967501863); (8.625 : 12.3499967501863); (8.625 : 12.1); (8.82291666666667 : 12.1 : JumpStart); (8.98958333333333 : 12.1 : JumpEnd); (9 : 12.1)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 12.3499967501863); (8.29166416666667 : 12.3499967501863 : JumpStart); (8.58333333333333 : 12.3499967501863 : JumpEnd); (8.625 : 12.3499967501863); (8.625 : 12.1); (8.63541666666667 : 12.1 : JumpStart); (8.98958333333333 : 12.1 : JumpEnd); (9 : 12.1)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Caja/Caja_ProductoAreaCaja" />
       <nodes>
         <classShapeMoniker Id="b3a137c1-d0cb-4c67-bb5c-f99042262ddd" />
         <classShapeMoniker Id="b5f09000-a6c3-4e12-a6c1-9daaa234a0d0" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 9.95); (8.34732443490112 : 10.0473244349011 : JumpStart); (8.55892556509888 : 10.2589255650989 : JumpEnd); (8.625 : 10.325); (8.625 : 11.5); (8.65982443490112 : 11.5348244349011 : JumpStart); (8.77767556509888 : 11.6526755650989 : JumpEnd); (8.78482443490112 : 11.6598244349011 : JumpStart); (8.96517556509888 : 11.8401755650989 : JumpEnd); (9 : 11.875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 9.95); (8.31607193490112 : 10.0160719349011 : JumpStart); (8.55892556509888 : 10.2589255650989 : JumpEnd); (8.625 : 10.325); (8.625 : 11.5); (8.65982443490112 : 11.5348244349011 : JumpStart); (8.77767556509888 : 11.6526755650989 : JumpEnd); (8.78482443490112 : 11.6598244349011 : JumpStart); (8.96517556509888 : 11.8401755650989 : JumpEnd); (9 : 11.875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/ProductoArea/ProductoArea_ProductoAreaCaja" />
       <nodes>
         <classShapeMoniker Id="b6d038d9-6744-480a-b3a6-1ca7890e9af8" />
@@ -335,7 +335,7 @@
         <classShapeMoniker Id="eeeb03c4-6765-4c9e-9276-a1139f13646c" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 14.6923836153846); (8.59732443490112 : 15.0397080502857 : JumpStart); (8.71517556509888 : 15.1575591804835 : JumpEnd); (8.78125 : 15.2236336153846); (8.78125 : 16.40625); (9 : 16.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 14.6923836153846); (8.37857443490112 : 14.8209580502857 : JumpStart); (8.49642556509888 : 14.9388091804835 : JumpEnd); (8.59732443490112 : 15.0397080502857 : JumpStart); (8.71517556509888 : 15.1575591804835 : JumpEnd); (8.78125 : 15.2236336153846); (8.78125 : 16.40625); (8.81607443490112 : 16.4410744349011 : JumpStart); (8.93392556509888 : 16.5589255650989 : JumpEnd); (9 : 16.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Turno/Turno_MovimientoDetalleReal" />
       <nodes>
         <classShapeMoniker Id="12179c4d-3f57-494a-bbff-d97d1e89a0b4" />
@@ -372,77 +372,77 @@
         <elementListCompartment Id="0df1446d-a3ca-4033-accc-1e72afe8ca3d" absoluteBounds="3.5150000000000006, 5.9600000000000009, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(8.25 : 11.225); (8.32291666666667 : 11.225 : JumpStart); (9.03645833333333 : 11.225 : JumpEnd); (9.11979166666667 : 11.225 : JumpStart); (9.28645833333333 : 11.225 : JumpEnd); (12.9517263589744 : 11.225 : JumpStart); (13.118393025641 : 11.225 : JumpEnd); (14.28125 : 11.225); (14.28125 : 4.45)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 11.225); (8.29166416666667 : 11.225 : JumpStart); (9.11458333333333 : 11.225 : JumpEnd); (9.11979166666667 : 11.225 : JumpStart); (9.28645833333333 : 11.225 : JumpEnd); (12.9517263589744 : 11.225 : JumpStart); (13.118393025641 : 11.225 : JumpEnd); (14.28125 : 11.225); (14.28125 : 4.45)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Usuario/Usuario_UsuarioRol" />
       <nodes>
         <classShapeMoniker Id="828c8255-c3f2-446b-b1fd-1fc554ad05fe" />
         <classShapeMoniker Id="95fdadb1-f6bb-47b3-9b56-ed2a248cf3dc" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(11 : 9.875); (11.1305074059407 : 9.73579210026513 : JumpStart); (11.2444975940593 : 9.6142025662153 : JumpEnd); (11.7499999996508 : 9.075)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(11 : 9.875); (11.0992549059407 : 9.76912810028065 : JumpStart); (11.2132450940593 : 9.64753856623082 : JumpEnd); (11.7499999996508 : 9.075)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Movimiento/Movimiento_MovimientoDetalle" />
       <nodes>
         <classShapeMoniker Id="f287aadf-3ad3-4985-97bb-20ffaba2ba51" />
         <classShapeMoniker Id="2e6bf61b-3616-4caf-b9ad-d489d01ce821" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.24273076961533 : 12.25); (8.34732443490112 : 12.1454063347142 : JumpStart); (8.55892556509888 : 11.9338052045164 : JumpEnd); (8.59732443490112 : 11.8954063347142 : JumpStart); (8.77767556509888 : 11.7150552045164 : JumpEnd); (8.78125 : 11.7114807696153); (8.78125 : 10.5168269230769); (9 : 10.1623076923077)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(7.82146153846154 : 12.25); (8.29886606291213 : 12.03749051982 : JumpStart); (9.02925643708787 : 11.712368174314 : JumpEnd); (9.03125 : 11.7114807696153); (9.03125 : 10.5168269230769); (9.01595392315619 : 10.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Caja/Caja_Movimiento" />
       <nodes>
         <classShapeMoniker Id="b3a137c1-d0cb-4c67-bb5c-f99042262ddd" />
         <classShapeMoniker Id="f287aadf-3ad3-4985-97bb-20ffaba2ba51" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 15.5076143846154); (8.59732443490112 : 15.1602899497143 : JumpStart); (8.71517556509888 : 15.0424388195165 : JumpEnd); (8.84375 : 14.9138643846154); (8.84375 : 10.4772324633846); (9.008999 : 10.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 15.5076143846154); (8.37857443490112 : 15.3790399497143 : JumpStart); (8.49642556509888 : 15.2611888195165 : JumpEnd); (8.59732443490112 : 15.1602899497143 : JumpStart); (8.71517556509888 : 15.0424388195165 : JumpEnd); (8.84375 : 14.9138643846154); (8.84375 : 10.4772324633846); (9.008999 : 10.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/ClienteSuministrador/ClienteSuministrador_Movimiento" />
       <nodes>
         <classShapeMoniker Id="e09a688f-7b9b-4f1b-9492-70242dbe7cd8" />
         <classShapeMoniker Id="f287aadf-3ad3-4985-97bb-20ffaba2ba51" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 15.5221528461538); (8.59732443490112 : 15.1748284112527 : JumpStart); (8.71517556509888 : 15.0569772810549 : JumpEnd); (8.90625 : 14.8659028461538); (8.90625 : 10.4139155639763); (9.00276823076923 : 10.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 15.5221528461538); (8.37857443490112 : 15.3935784112527 : JumpStart); (8.49642556509888 : 15.2757272810549 : JumpEnd); (8.59732443490112 : 15.1748284112527 : JumpStart); (8.71517556509888 : 15.0569772810549 : JumpEnd); (8.90625 : 14.8659028461538); (8.90625 : 10.4139155639763); (9.00276823076923 : 10.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/ClienteSuministrador/ClienteSuministrador_Movimiento1" />
       <nodes>
         <classShapeMoniker Id="e09a688f-7b9b-4f1b-9492-70242dbe7cd8" />
         <classShapeMoniker Id="f287aadf-3ad3-4985-97bb-20ffaba2ba51" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.23892307692308 : 14.25); (8.44889756664913 : 14.0929178258058 : JumpStart); (8.69172743335087 : 13.9112565036587 : JumpEnd); (8.71875 : 13.8910408882899); (8.71875 : 10.5806346153846); (9 : 10.0968846153846)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.23892307692308 : 14.25); (8.37077256664913 : 14.1513632344596 : JumpStart); (8.69172743335087 : 13.9112565036587 : JumpEnd); (8.71875 : 13.8910408882899); (8.71875 : 10.5806346153846); (9 : 10.2370769230769)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Turno/Turno_Movimiento" />
       <nodes>
         <classShapeMoniker Id="12179c4d-3f57-494a-bbff-d97d1e89a0b4" />
         <classShapeMoniker Id="f287aadf-3ad3-4985-97bb-20ffaba2ba51" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 16.6471528461538); (8.65625 : 16.2409028461538); (8.65625 : 10.66875); (9 : 10.0314615384615)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 16.6471528461538); (8.37857443490112 : 16.5185784112527 : JumpStart); (8.49642556509888 : 16.4007272810549 : JumpEnd); (8.65625 : 16.2409028461538); (8.65625 : 10.66875); (9 : 10.181)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/ProductoProceso/ProductoProceso_Movimiento" />
       <nodes>
         <classShapeMoniker Id="10dbd50b-dea9-4d0e-aa88-1e93a2eddc4f" />
         <classShapeMoniker Id="f287aadf-3ad3-4985-97bb-20ffaba2ba51" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(4.5156265 : 9.95); (4.5156265 : 16.9398453125); (5.91666666666667 : 16.9398453125 : JumpStart); (6.08333333333333 : 16.9398453125 : JumpEnd); (6.25 : 16.9398453125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(3.93750249999996 : 9.95); (3.93750249999996 : 16.85); (6.25 : 16.85)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_ProductoProceso" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
         <classShapeMoniker Id="10dbd50b-dea9-4d0e-aa88-1e93a2eddc4f" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.00781325 : 9.95); (5.00781325 : 16.75117015625); (5.91666666666667 : 16.75117015625 : JumpStart); (6.08333333333333 : 16.75117015625 : JumpEnd); (6.25 : 16.75117015625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(4.15625374999998 : 9.95); (4.15625374999998 : 16.7062475); (6.25 : 16.7062475)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_ProductoProceso1" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
         <classShapeMoniker Id="10dbd50b-dea9-4d0e-aa88-1e93a2eddc4f" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 5.95); (5.62857443490112 : 6.07857443490112 : JumpStart); (5.74642556509888 : 6.19642556509888 : JumpEnd); (5.75357193490112 : 6.20357193490112 : JumpStart); (6.18392556509888 : 6.63392556509888 : JumpEnd); (6.1875 : 6.6375); (6.1875 : 10.9371548461538); (6.25034515384615 : 11)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(5.5 : 5.92784515384616); (5.56607443490112 : 5.99391958874728 : JumpStart); (5.90267556509888 : 6.33052071894504 : JumpEnd); (5.96875 : 6.39659515384616); (5.96875 : 10.7184048461538); (6.03482443490112 : 10.784479281055 : JumpStart); (6.15267556509888 : 10.9023304112527 : JumpEnd); (6.25034515384615 : 11)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/UsuarioCargo/UsuarioCargo_Usuario" />
       <nodes>
         <classShapeMoniker Id="83c73327-4fd0-47ea-8365-6fd9700d51c4" />
         <classShapeMoniker Id="828c8255-c3f2-446b-b1fd-1fc554ad05fe" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 11); (8.34430882114607 : 10.9151220609685 : JumpStart); (8.56194117885393 : 10.7192529390315 : JumpEnd); (8.56305882114607 : 10.7182470609685 : JumpStart); (8.68694117885393 : 10.6067529390315 : JumpEnd); (9 : 10.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 11); (8.31305632114607 : 10.9432493109685 : JumpStart); (8.56194117885393 : 10.7192529390315 : JumpEnd); (8.56305882114607 : 10.7182470609685 : JumpStart); (8.78443592307257 : 10.5190076692347 : JumpEnd); (9 : 10.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Usuario/Usuario_Movimiento" />
       <nodes>
         <classShapeMoniker Id="828c8255-c3f2-446b-b1fd-1fc554ad05fe" />
@@ -455,14 +455,14 @@
         <elementListCompartment Id="73b8c4c4-b5be-49d2-8e04-018fbe607f3a" absoluteBounds="12.015, 14.71, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(8.25 : 12.6844220765763); (8.35898756482015 : 12.8426940017622 : JumpStart); (8.45351243517985 : 12.979963177695 : JumpEnd); (8.515625 : 13.0701631489352); (8.515625 : 14.3625005); (8.54166666666667 : 14.3625005 : JumpStart); (8.73958333333333 : 14.3625005 : JumpEnd); (8.76041666666667 : 14.3625005 : JumpStart); (8.98958333333333 : 14.3625005 : JumpEnd); (11.6666666666667 : 14.3625005 : JumpStart); (11.8333333333333 : 14.3625005 : JumpEnd); (12 : 14.3625005)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 12.6844220765763); (8.32773506482015 : 12.7973090686275 : JumpStart); (8.48476243517985 : 13.0253444803254 : JumpEnd); (8.515625 : 13.0701631489352); (8.515625 : 14.3625005); (8.54166666666667 : 14.3625005 : JumpStart); (8.73958333333333 : 14.3625005 : JumpEnd); (8.76041666666667 : 14.3625005 : JumpStart); (8.98958333333333 : 14.3625005 : JumpEnd); (11.6666666666667 : 14.3625005 : JumpStart); (11.8333333333333 : 14.3625005 : JumpEnd); (12 : 14.3625005)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Caja/Caja_PedidoDeMateriasPrimas" />
       <nodes>
         <classShapeMoniker Id="b3a137c1-d0cb-4c67-bb5c-f99042262ddd" />
         <classShapeMoniker Id="8323648c-a56c-4105-96d0-363c3111c34f" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 9.876755); (5.625 : 9.876755); (5.625 : 13.875); (5.91666666666667 : 13.875 : JumpStart); (6.08333333333333 : 13.875 : JumpEnd); (8.43229166666667 : 13.875 : JumpStart); (8.98958333333333 : 13.875 : JumpEnd); (12.5000005 : 13.875); (12.5000005 : 14.25)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 9.915631); (5.625 : 9.915631); (5.625 : 13.875); (8.35416666666667 : 13.875 : JumpStart); (8.98958333333333 : 13.875 : JumpEnd); (12.5000005 : 13.875); (12.5000005 : 14.25)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_PedidoDeMateriasPrimas" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
@@ -475,14 +475,14 @@
         <elementListCompartment Id="6e4c292c-0118-41d9-9ad3-aa19e5c393a9" absoluteBounds="14.765, 9.085, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(3.86901651442308 : 9.5); (3.86901651442308 : 8.4375); (4.35483420272436 : 8.4375 : JumpStart); (4.52150086939103 : 8.4375 : JumpEnd); (4.89273272435897 : 8.4375 : JumpStart); (5.05939939102564 : 8.4375 : JumpEnd); (5.60416666666667 : 8.4375 : JumpStart); (6.33333333333333 : 8.4375 : JumpEnd); (8.32291666666667 : 8.4375 : JumpStart); (8.64583333333333 : 8.4375 : JumpEnd); (9.91666666666667 : 8.4375 : JumpStart); (10.0833333333333 : 8.4375 : JumpEnd); (11.1041691666667 : 8.4375 : JumpStart); (11.2708358333333 : 8.4375 : JumpEnd); (13.9166666666667 : 8.4375 : JumpStart); (14.0833333333333 : 8.4375 : JumpEnd); (14.1979166666667 : 8.4375 : JumpStart); (14.3645833333333 : 8.4375 : JumpEnd); (14.5 : 8.4375); (14.5 : 8.88488661538462); (14.75 : 8.88488661538462)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(4.5898403125 : 9.5); (4.5898403125 : 8.4375); (4.73697604166667 : 8.4375 : JumpStart); (4.90364270833333 : 8.4375 : JumpEnd); (5.54166666666667 : 8.4375 : JumpStart); (6.23958333333333 : 8.4375 : JumpEnd); (8.29166416666667 : 8.4375 : JumpStart); (8.64583333333333 : 8.4375 : JumpEnd); (9.91666666666667 : 8.4375 : JumpStart); (10.0833333333333 : 8.4375 : JumpEnd); (11.0729166666667 : 8.4375 : JumpStart); (11.2395833333333 : 8.4375 : JumpEnd); (13.9166666666667 : 8.4375 : JumpStart); (14.0833333333333 : 8.4375 : JumpEnd); (14.1979166666667 : 8.4375 : JumpStart); (14.3645833333333 : 8.4375 : JumpEnd); (14.5 : 8.4375); (14.5 : 8.88488661538462); (14.75 : 8.88488661538462)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_MovimientoDetalleFijo" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
         <classShapeMoniker Id="d578e9cf-b28c-46df-9ac0-64bd15c7c948" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 9.636523); (5.625 : 9.636523); (5.625 : 9.325); (5.76041541666667 : 9.325 : JumpStart); (6.39583333333333 : 9.325 : JumpEnd); (8.32291666666667 : 9.325 : JumpStart); (8.64583333333333 : 9.325 : JumpEnd); (9.91666666666667 : 9.325 : JumpStart); (10.0833333333333 : 9.325 : JumpEnd); (11.1041691666667 : 9.325 : JumpStart); (11.2708358333333 : 9.325 : JumpEnd); (11.4322916664266 : 9.325 : JumpStart); (11.5989583330933 : 9.325 : JumpEnd); (13.9166666666667 : 9.325 : JumpStart); (14.3645833333333 : 9.325 : JumpEnd); (14.4322916666667 : 9.325 : JumpStart); (14.5989583333333 : 9.325 : JumpEnd); (15.781252 : 9.325); (15.781252 : 9.075)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 9.531253); (5.5625 : 9.531253); (5.5625 : 9.325); (5.59166666666667 : 9.325 : JumpStart); (6.36458333333333 : 9.325 : JumpEnd); (8.29166416666667 : 9.325 : JumpStart); (8.64583333333333 : 9.325 : JumpEnd); (9.91666666666667 : 9.325 : JumpStart); (10.0833333333333 : 9.325 : JumpEnd); (11.0729166666667 : 9.325 : JumpStart); (11.2395833333333 : 9.325 : JumpEnd); (11.4322916664266 : 9.325 : JumpStart); (11.5989583330933 : 9.325 : JumpEnd); (13.9166666666667 : 9.325 : JumpStart); (14.3645833333333 : 9.325 : JumpEnd); (14.4322916666667 : 9.325 : JumpStart); (14.5989583333333 : 9.325 : JumpEnd); (15.781252 : 9.325); (15.781252 : 9.075)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_MovimientoDetalleFijo1" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
@@ -502,21 +502,21 @@
         <classShapeMoniker Id="d578e9cf-b28c-46df-9ac0-64bd15c7c948" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 12.2721528464897); (8.34732443490112 : 12.1748284115886 : JumpStart); (8.55892556509888 : 11.9632272813908 : JumpEnd); (8.59732443490112 : 11.9248284115886 : JumpStart); (8.77767556509888 : 11.7444772813908 : JumpEnd); (8.78482443490112 : 11.7373284115886 : JumpStart); (9.01205056509888 : 11.5101022813908 : JumpEnd); (9.203125 : 11.3190278464897); (9.203125 : 10.95); (11.3826143846154 : 10.95); (12.0076143846154 : 10.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 12.2721528464897); (8.31607193490112 : 12.2060809115886 : JumpStart); (8.55892556509888 : 11.9632272813908 : JumpEnd); (8.59732443490112 : 11.9248284115886 : JumpStart); (8.77767556509888 : 11.7444772813908 : JumpEnd); (8.78482443490112 : 11.7373284115886 : JumpStart); (9.09017556509888 : 11.4319772813908 : JumpEnd); (9.203125 : 11.3190278464897); (9.203125 : 10.95); (11.3826143846154 : 10.95); (11.7679681743687 : 10.5646462102467 : JumpStart); (11.8858193045665 : 10.4467950800489 : JumpEnd); (12.0076143846154 : 10.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Caja/Caja_MovimientoFijo" />
       <nodes>
         <classShapeMoniker Id="b3a137c1-d0cb-4c67-bb5c-f99042262ddd" />
         <classShapeMoniker Id="d2358567-d6e1-498c-b66d-79af846681e9" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 14.2655759230769); (8.44889756664912 : 14.1167804086697 : JumpStart); (8.72297743335087 : 13.911740923061 : JumpEnd); (8.77702256664912 : 13.8713096923235 : JumpStart); (8.91047743335088 : 13.7714719422918 : JumpEnd); (8.953125 : 13.7395672451923); (8.953125 : 10.7); (11.6177307692308 : 10.7); (12 : 10.0345769230769)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 14.2655759230769); (8.37077256664912 : 14.1752258173235 : JumpStart); (8.72297743335088 : 13.911740923061 : JumpEnd); (8.77702256664912 : 13.8713096923235 : JumpStart); (8.91047743335088 : 13.7714719422918 : JumpEnd); (8.953125 : 13.7395672451923); (8.953125 : 11.075); (9.11979166666667 : 11.075 : JumpStart); (9.28645833333333 : 11.075 : JumpEnd); (11.6177307692308 : 11.075); (12 : 10.0345769230769)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Turno/Turno_MovimientoFijo" />
       <nodes>
         <classShapeMoniker Id="12179c4d-3f57-494a-bbff-d97d1e89a0b4" />
         <classShapeMoniker Id="d2358567-d6e1-498c-b66d-79af846681e9" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 11.3687525); (8.32291666666667 : 11.3687525 : JumpStart); (9.03645833333333 : 11.3687525 : JumpEnd); (13.0350596923077 : 11.3687525); (13.0350596923077 : 10.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 11.3687525); (8.29166416666667 : 11.3687525 : JumpStart); (9.11458333333333 : 11.3687525 : JumpEnd); (13.0350596923077 : 11.3687525); (13.0350596923077 : 10.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Usuario/Usuario_MovimientoFijo" />
       <nodes>
         <classShapeMoniker Id="828c8255-c3f2-446b-b1fd-1fc554ad05fe" />
@@ -529,84 +529,84 @@
         <elementListCompartment Id="c88b2cd4-4911-402c-81ed-d35459c1d192" absoluteBounds="3.5150000005960464, 7.96000000089407, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(5.5 : 7.6937475); (5.60416666666667 : 7.6937475 : JumpStart); (6.14583333333333 : 7.6937475 : JumpEnd); (6.25 : 7.6937475)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 7.68267007692308); (5.54166666666667 : 7.68267007692307 : JumpStart); (6.05208333333333 : 7.68267007692308 : JumpEnd); (6.25 : 7.68267007692308)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_Inventario" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="5ecfd635-f809-4a2f-aba1-1dc7d3f28d92" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.48338461538462 : 7.95); (5.62857443490112 : 8.0951898195165 : JumpStart); (6.12142556509888 : 8.58804094971426 : JumpEnd); (6.125 : 8.59161538461538); (6.125 : 12.125); (6.25 : 12.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(5.48338461538462 : 7.95); (5.56607443490112 : 8.0326898195165 : JumpStart); (5.90267556509888 : 8.36929094971426 : JumpEnd); (5.90982443490112 : 8.3764398195165 : JumpStart); (6.02767556509888 : 8.49429094971426 : JumpEnd); (6.09375 : 8.56036538461538); (6.09375 : 12.0861356153846); (6.25761438461538 : 12.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_Caja" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="b3a137c1-d0cb-4c67-bb5c-f99042262ddd" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.49446153846154 : 7.95); (5.62857443490112 : 8.08411289643958 : JumpStart); (6.12142556509888 : 8.57696402663734 : JumpEnd); (6.12857443490112 : 8.58411289643958 : JumpStart); (6.24642556509888 : 8.70196402663734 : JumpEnd); (6.3125 : 8.76803846153846); (6.3125 : 9.55488561538462); (6.25761438461538 : 9.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(5.48892307692308 : 7.95); (5.56607443490112 : 8.02715135797804 : JumpStart); (5.90267556509888 : 8.3637524881758 : JumpEnd); (5.90982443490112 : 8.37090135797804 : JumpStart); (6.02767556509888 : 8.4887524881758 : JumpEnd); (6.28125 : 8.74232692307692); (6.28125 : 9.52363561538462); (6.25761438461538 : 9.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_ProductoArea" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="b6d038d9-6744-480a-b3a6-1ca7890e9af8" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.48892307692308 : 7.95); (5.62857443490112 : 8.08965135797804 : JumpStart); (6.12142556509888 : 8.5825024881758 : JumpEnd); (6.12857443490112 : 8.58965135797804 : JumpStart); (6.24642556509888 : 8.7075024881758 : JumpEnd); (6.3125 : 8.77357692307692); (6.3125 : 9.56976923076923); (6.25 : 9.50726923076923)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(5.49446153846154 : 7.95); (5.56607443490112 : 8.02161289643958 : JumpStart); (5.90267556509888 : 8.35821402663734 : JumpEnd); (5.90982443490112 : 8.36536289643958 : JumpStart); (6.02767556509888 : 8.48321402663734 : JumpEnd); (6.21875 : 8.67428846153846); (6.21875 : 9.47601923076923); (6.25 : 9.50726923076923)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_ProductoArea1" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="b6d038d9-6744-480a-b3a6-1ca7890e9af8" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(4.43816753605769 : 7.95); (4.43816753605769 : 8.7867159375); (5.60416666666667 : 8.7867159375 : JumpStart); (6.27083333333333 : 8.7867159375 : JumpEnd); (8.32291666666667 : 8.7867159375 : JumpStart); (8.64583333333333 : 8.7867159375 : JumpEnd); (9.91666666666667 : 8.7867159375 : JumpStart); (10.0833333333333 : 8.7867159375 : JumpEnd); (11.1041691666667 : 8.7867159375 : JumpStart); (11.2708358333333 : 8.7867159375 : JumpEnd); (11.75 : 8.7867159375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(4.35937125 : 7.95); (4.35937125 : 8.68488473959319); (4.50650697916667 : 8.68488473959319 : JumpStart); (4.67317364583333 : 8.68488473959319 : JumpEnd); (4.73697604166667 : 8.68488473959319 : JumpStart); (4.90364270833333 : 8.68488473959319 : JumpEnd); (5.54166666666667 : 8.68488473959319 : JumpStart); (6.17708333333333 : 8.68488473959319 : JumpEnd); (8.29166416666667 : 8.68488473959319 : JumpStart); (8.64583333333333 : 8.68488473959319 : JumpEnd); (9.91666666666667 : 8.68488473959319 : JumpStart); (10.0833333333333 : 8.68488473959319 : JumpEnd); (11.0729166666667 : 8.68488473959319 : JumpStart); (11.2395833333333 : 8.68488473959319 : JumpEnd); (11.75 : 8.68488473959319)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_MovimientoDetalle" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="2e6bf61b-3616-4caf-b9ad-d489d01ce821" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(4.97606605769231 : 7.95); (4.97606605769231 : 8.69062125); (5.60416666666667 : 8.69062125 : JumpStart); (6.31841612179487 : 8.69062125 : JumpEnd); (8.32291666666667 : 8.69062125 : JumpStart); (8.64583333333333 : 8.69062125 : JumpEnd); (9.91666666666667 : 8.69062125 : JumpStart); (10.0833333333333 : 8.69062125 : JumpEnd); (11.1041691666667 : 8.69062125 : JumpStart); (11.2708358333333 : 8.69062125 : JumpEnd); (11.75 : 8.69062125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(4.820309375 : 7.95); (4.820309375 : 8.80505202426423); (5.54166666666667 : 8.80505202426423 : JumpStart); (6.30208333333333 : 8.80505202426423 : JumpEnd); (8.29166416666667 : 8.80505202426423 : JumpStart); (8.64583333333333 : 8.80505202426423 : JumpEnd); (9.91666666666667 : 8.80505202426423 : JumpStart); (10.0833333333333 : 8.80505202426423 : JumpEnd); (11.0729166666667 : 8.80505202426423 : JumpStart); (11.2395833333333 : 8.80505202426423 : JumpEnd); (11.75 : 8.80505202426423)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_MovimientoDetalle1" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="2e6bf61b-3616-4caf-b9ad-d489d01ce821" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 7.94446053846154); (5.66178946153846 : 8.10625); (5.66666666666667 : 8.10625 : JumpStart); (6.33333333333333 : 8.10625 : JumpEnd); (8.32291666666667 : 8.10625 : JumpStart); (8.64583333333333 : 8.10625 : JumpEnd); (10 : 8.10625); (10 : 9.875)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 7.92784515384615); (5.56607443490112 : 7.99391958874727 : JumpStart); (5.74642556509888 : 8.17427071894503 : JumpEnd); (5.80340484615385 : 8.23125); (5.88541666666667 : 8.23125 : JumpStart); (6.23958333333333 : 8.23125 : JumpEnd); (8.29166416666667 : 8.23125 : JumpStart); (8.64583333333333 : 8.23125 : JumpEnd); (10 : 8.23125); (10 : 9.875)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_Movimiento" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="f287aadf-3ad3-4985-97bb-20ffaba2ba51" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 7.95); (5.62857443490112 : 8.07857443490112 : JumpStart); (5.74642556509888 : 8.19642556509888 : JumpEnd); (5.75 : 8.2); (5.76041541666667 : 8.2 : JumpStart); (6.33333333333333 : 8.2 : JumpEnd); (8.32291666666667 : 8.2 : JumpStart); (8.64583333333333 : 8.2 : JumpEnd); (10 : 8.2); (10 : 9.875)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 7.95); (5.56607443490112 : 8.01607443490112 : JumpStart); (5.87142556509888 : 8.32142556509888 : JumpEnd); (5.875 : 8.325); (5.88541666666667 : 8.325 : JumpStart); (6.23958333333333 : 8.325 : JumpEnd); (8.29166416666667 : 8.325 : JumpStart); (8.64583333333333 : 8.325 : JumpEnd); (10 : 8.325); (10 : 9.875)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_Movimiento1" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="f287aadf-3ad3-4985-97bb-20ffaba2ba51" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.49602216322174 : 7.95); (5.40625 : 8.325); (5.40625 : 8.03125); (5.48130128205128 : 8.03125 : JumpStart); (6.27083333333333 : 8.03125 : JumpEnd); (8.32291666666667 : 8.03125 : JumpStart); (8.64583333333333 : 8.03125 : JumpEnd); (11.1041691666667 : 8.03125 : JumpStart); (11.2708358333333 : 8.03125 : JumpEnd); (13.9166666666667 : 8.03125 : JumpStart); (14.0833333333333 : 8.03125 : JumpEnd); (14.1638643846154 : 8.03125); (14.2223244349011 : 8.08971005028573 : JumpStart); (14.3401755650989 : 8.20756118048349 : JumpEnd); (14.7576143846154 : 8.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(5.5 : 7.93892207692308); (5.56607443490112 : 8.0049965118242 : JumpStart); (5.90267556509888 : 8.34159764202195 : JumpEnd); (5.90982443490112 : 8.3487465118242 : JumpStart); (6.02767556509888 : 8.46659764202195 : JumpEnd); (6.15625 : 8.59517207692308); (6.15625 : 8.125); (8.29166416666667 : 8.125 : JumpStart); (8.64583333333333 : 8.125 : JumpEnd); (11.0729166666667 : 8.125 : JumpStart); (11.2395833333333 : 8.125 : JumpEnd); (13.9166666666667 : 8.125 : JumpStart); (14.0833333333333 : 8.125 : JumpEnd); (14.2576143846154 : 8.125); (14.7576143846154 : 8.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_MovimientoDetalleFijo" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="d578e9cf-b28c-46df-9ac0-64bd15c7c948" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.4964133137332 : 7.95); (5.43191887320267 : 8.14919903720028 : JumpStart); (5.38058112679733 : 8.30776200126125 : JumpEnd); (5.375 : 8.325); (5.375 : 8.25); (5.60416666666667 : 8.25 : JumpStart); (6.33333333333333 : 8.25 : JumpEnd); (8.32291666666667 : 8.25 : JumpStart); (8.64583333333333 : 8.25 : JumpEnd); (9.91666666666667 : 8.25 : JumpStart); (10.0833333333333 : 8.25 : JumpEnd); (11.1041691666667 : 8.25 : JumpStart); (11.2708358333333 : 8.25 : JumpEnd); (13.9166666666667 : 8.25 : JumpStart); (14.0833333333333 : 8.25 : JumpEnd); (14.1979166666667 : 8.25 : JumpStart); (14.3645833333333 : 8.25 : JumpEnd); (14.3677307692308 : 8.25); (14.75 : 8.63226923076923)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(5.5 : 7.93338361538461); (5.56607443490112 : 7.99945805028573 : JumpStart); (5.90267556509888 : 8.33605918048349 : JumpEnd); (5.90982443490112 : 8.34320805028573 : JumpStart); (6.02767556509888 : 8.46105918048349 : JumpEnd); (6.03125 : 8.46463361538461); (6.03125 : 8.0625); (6.05416666666667 : 8.0625 : JumpStart); (6.22083333333334 : 8.0625 : JumpEnd); (8.29166416666667 : 8.0625 : JumpStart); (8.64583333333333 : 8.0625 : JumpEnd); (11.0729166666667 : 8.0625 : JumpStart); (11.2395833333333 : 8.0625 : JumpEnd); (13.9166666666667 : 8.0625 : JumpStart); (14.0833333333333 : 8.0625 : JumpEnd); (14.1802307692308 : 8.0625); (14.2223244349011 : 8.10459366567035 : JumpStart); (14.3401755650989 : 8.22244479586811 : JumpEnd); (14.75 : 8.63226923076923)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_MovimientoDetalleFijo1" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="d578e9cf-b28c-46df-9ac0-64bd15c7c948" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 7.56562175); (5.75 : 7.56562175); (5.75 : 8.5); (5.76041541666667 : 8.5 : JumpStart); (6.33333333333333 : 8.5 : JumpEnd); (8.32291666666667 : 8.5 : JumpStart); (8.64583333333333 : 8.5 : JumpEnd); (9.91666666666667 : 8.5 : JumpStart); (10.0833333333333 : 8.5 : JumpEnd); (11.1041691666667 : 8.5 : JumpStart); (11.2708358333333 : 8.5 : JumpEnd); (13.9166666666667 : 8.5 : JumpStart); (14.0833333333333 : 8.5 : JumpEnd); (14.125 : 8.5); (14.125 : 9.75); (13 : 9.75); (13 : 9.875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 7.80525761538462); (5.54166666666667 : 7.80525761538461 : JumpStart); (5.77083333333333 : 7.80525761538462 : JumpEnd); (5.8125 : 7.80525761538462); (5.8125 : 8.5); (5.88541666666667 : 8.5 : JumpStart); (6.23958333333333 : 8.5 : JumpEnd); (8.29166416666667 : 8.5 : JumpStart); (8.64583333333333 : 8.5 : JumpEnd); (9.91666666666667 : 8.5 : JumpStart); (10.0833333333333 : 8.5 : JumpEnd); (11.0729166666667 : 8.5 : JumpStart); (11.2395833333333 : 8.5 : JumpEnd); (13.9166666666667 : 8.5 : JumpStart); (14.0833333333333 : 8.5 : JumpEnd); (14.125 : 8.5); (14.125 : 9.75); (13 : 9.75); (13 : 9.875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_MovimientoFijo" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="d2358567-d6e1-498c-b66d-79af846681e9" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75 : 7.725); (3.5 : 7.725)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.75 : 7.6937475); (3.5 : 7.6937475)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/TipoArea/TipoArea_Area" />
       <nodes>
         <classShapeMoniker Id="766192a7-e242-4af5-85f8-d9beecd64236" />
@@ -619,14 +619,14 @@
         <elementListCompartment Id="44132188-e66b-48d7-824d-0eed3ca1593a" absoluteBounds="6.2650000000000006, 5.9600000000000009, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(5.49273076923077 : 7.5); (5.62857443490112 : 7.36415633432965 : JumpStart); (5.74642556509888 : 7.24630520413189 : JumpEnd); (5.75357193490112 : 7.23915883432965 : JumpStart); (6.12142556509888 : 6.87130520413189 : JumpEnd); (6.125 : 6.86773076923077); (6.125 : 6.075); (6.25 : 5.95)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(5.49273076923077 : 7.5); (5.56607443490112 : 7.42665633432965 : JumpStart); (5.90267556509888 : 7.09005520413189 : JumpEnd); (5.90982443490112 : 7.08290633432965 : JumpStart); (6.02767556509888 : 6.96505520413189 : JumpEnd); (6.125 : 6.86773076923077); (6.125 : 6.075); (6.25 : 5.95)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_Trabajadores" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="8aa97189-c3dc-4745-924c-ae95aeca22f6" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 5.6937475); (5.60416666666667 : 5.6937475 : JumpStart); (6.14583333333333 : 5.6937475 : JumpEnd); (6.25 : 5.6937475)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(5.5 : 5.68267007692308); (5.54166666666667 : 5.68267007692308 : JumpStart); (5.92708333333333 : 5.68267007692308 : JumpEnd); (6.25 : 5.68267007692308)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/UsuarioCargo/UsuarioCargo_Trabajadores" />
       <nodes>
         <classShapeMoniker Id="83c73327-4fd0-47ea-8365-6fd9700d51c4" />
@@ -645,7 +645,7 @@
         <elementListCompartment Id="6a58ac99-254b-46ba-a52d-49fedbb71f6d" absoluteBounds="9.265, 19.585, 1.9700000000000002, 3.3262125651041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(8.25 : 14.5836918076923); (11.15625 : 14.5836918076923); (11.15625 : 19.125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.25 : 14.5836918076923); (8.35416666666667 : 14.5836918076923 : JumpStart); (8.52083333333333 : 14.5836918076923 : JumpEnd); (8.54166666666667 : 14.5836918076923 : JumpStart); (8.73958333333333 : 14.5836918076923 : JumpEnd); (8.76041666666667 : 14.5836918076923 : JumpStart); (8.98958333333333 : 14.5836918076923 : JumpEnd); (11.15625 : 14.5836918076923); (11.15625 : 19.125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/Turno/Turno_IPV" />
       <nodes>
         <classShapeMoniker Id="12179c4d-3f57-494a-bbff-d97d1e89a0b4" />
@@ -664,14 +664,14 @@
         <elementListCompartment Id="4e0ed0b9-429c-44fe-89bc-876a844c2e98" absoluteBounds="18.515, 6.335, 1.9700000000000002, 8.3260498046875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(5.5 : 7.50761438461538); (5.62857443490112 : 7.37903994971426 : JumpStart); (5.74642556509888 : 7.26118881951651 : JumpEnd); (5.75357193490112 : 7.25404244971426 : JumpStart); (5.87142306509888 : 7.1361913195165 : JumpEnd); (5.88261438461538 : 7.125); (5.91666666666667 : 7.125 : JumpStart); (6.27083333333333 : 7.125 : JumpEnd); (8.32291666666667 : 7.125 : JumpStart); (8.64583333333333 : 7.125 : JumpEnd); (11.1041691666667 : 7.125 : JumpStart); (11.2708358333333 : 7.125 : JumpEnd); (13.9166666666667 : 7.125 : JumpStart); (14.0833333333333 : 7.125 : JumpEnd); (14.1979166666667 : 7.125 : JumpStart); (14.3645833333333 : 7.125 : JumpEnd); (19.5 : 7.125); (19.5 : 6.325)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 7.50761438461538); (5.56607443490112 : 7.44153994971426 : JumpStart); (5.84017556509888 : 7.16743881951651 : JumpEnd); (5.88261438461538 : 7.125); (5.88541666666667 : 7.125 : JumpStart); (6.05208333333333 : 7.125 : JumpEnd); (8.29166416666667 : 7.125 : JumpStart); (8.64583333333333 : 7.125 : JumpEnd); (11.0729166666667 : 7.125 : JumpStart); (11.2395833333333 : 7.125 : JumpEnd); (13.9166666666667 : 7.125 : JumpStart); (14.0833333333333 : 7.125 : JumpEnd); (14.1979166666667 : 7.125 : JumpStart); (14.3645833333333 : 7.125 : JumpEnd); (19.5 : 7.125); (19.5 : 6.325)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_Configuracion" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="d0968c47-94b5-4515-b47a-b4d314f67f56" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.5 : 4.325); (8.69107443490112 : 4.51607443490112 : JumpStart); (8.80892556509888 : 4.63392556509888 : JumpEnd); (8.875 : 4.7); (8.875 : 5.5); (11.1041691666667 : 5.5 : JumpStart); (11.2708358333333 : 5.5 : JumpEnd); (11.7916666666667 : 5.5 : JumpStart); (11.9583333333333 : 5.5 : JumpEnd); (12.1666666666667 : 5.5 : JumpStart); (12.3333333333333 : 5.5 : JumpEnd); (14.1979166666667 : 5.5 : JumpStart); (14.3645833333333 : 5.5 : JumpEnd); (18.1253451538462 : 5.5); (18.5003451538462 : 5.875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.5 : 4.325); (8.69107443490112 : 4.51607443490112 : JumpStart); (8.80892556509888 : 4.63392556509888 : JumpEnd); (8.875 : 4.7); (8.875 : 5.5); (11.0729166666667 : 5.5 : JumpStart); (11.2395833333333 : 5.5 : JumpEnd); (11.7916666666667 : 5.5 : JumpStart); (11.9583333333333 : 5.5 : JumpEnd); (12.1666666666667 : 5.5 : JumpStart); (12.3333333333333 : 5.5 : JumpEnd); (14.1979166666667 : 5.5 : JumpStart); (14.3645833333333 : 5.5 : JumpEnd); (18.1253451538462 : 5.5); (18.5003451538462 : 5.875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/CajaDataContext/TipoMoneda/TipoMoneda_Configuracion" />
       <nodes>
         <classShapeMoniker Id="0bdfc04e-688a-4411-9c19-b41ab9c60ea1" />
@@ -690,21 +690,21 @@
         <elementListCompartment Id="f8c4af19-1ac7-423d-982c-afaa5c1fc55f" absoluteBounds="3.89, 4.21, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(5.5 : 7.81633478846154); (5.60416666666667 : 7.81633478846154 : JumpStart); (5.77083333333333 : 7.81633478846154 : JumpEnd); (5.8124975 : 7.81633478846154); (5.8124975 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 7.53505969230769); (5.54166666666667 : 7.53505969230769 : JumpStart); (5.77083333333333 : 7.53505969230769 : JumpEnd); (5.78125 : 7.53505969230769); (5.78125 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Area/Area_Provision" />
       <nodes>
         <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
         <classShapeMoniker Id="b1904af7-a6a9-4403-b918-407a7a980b6c" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(6.25 : 12.5062525); (6.08333333333333 : 12.5062525 : JumpStart); (5.91666666666667 : 12.5062525 : JumpEnd); (5.6875 : 12.5062525); (5.6875 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(6.25 : 12.5062525); (5.6875 : 12.5062525); (5.6875 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Caja/Caja_Provision" />
       <nodes>
         <classShapeMoniker Id="b3a137c1-d0cb-4c67-bb5c-f99042262ddd" />
         <classShapeMoniker Id="b1904af7-a6a9-4403-b918-407a7a980b6c" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 9.7722675); (5.60416666666667 : 9.7722675 : JumpStart); (5.77083333333333 : 9.7722675 : JumpEnd); (5.84374875 : 9.7722675); (5.84374875 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 9.8843785); (5.60416666666667 : 9.8843785 : JumpStart); (5.77083333333333 : 9.8843785 : JumpEnd); (5.84375 : 9.8843785); (5.84375 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/Producto/Producto_Provision" />
       <nodes>
         <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
@@ -723,7 +723,7 @@
         <elementListCompartment Id="21039d49-fe60-4384-baf0-dce842068754" absoluteBounds="6.265, 2.71, 1.9700000000000002, 4.2877197265625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(7.25 : 2.7); (7.25 : 3.625); (8.75 : 3.625); (8.75 : 5); (8.5625 : 5); (8.5625 : 10.1); (9 : 10.1)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(7.25 : 2.7); (7.25 : 3.625); (8.75 : 3.625); (8.75 : 5); (8.5625 : 5); (8.5625 : 9.956248); (9 : 9.956248)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/CajaDataContext/TipoMovimiento/TipoMovimiento_Movimiento" />
       <nodes>
         <classShapeMoniker Id="5e51d7df-8eaa-43aa-9d78-d71173c33e03" />
@@ -756,6 +756,40 @@
       <nodes>
         <classShapeMoniker Id="5e51d7df-8eaa-43aa-9d78-d71173c33e03" />
         <classShapeMoniker Id="5e51d7df-8eaa-43aa-9d78-d71173c33e03" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="a5e4cd45-f7cd-4fc4-8e68-b056ce63bbb6" isExpanded="false" absoluteBounds="0.75, 10.875, 2, 0.45">
+      <DataClassMoniker Name="/CajaDataContext/CartaMenu" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0f257f8d-01a7-47fa-8138-9c6cac2f5297" absoluteBounds="0.76499999999999968, 11.335, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(3.50761438461538 : 7.95); (3.125 : 8.10535302768599); (3.125 : 10.730353027686); (2.75 : 10.8826143846154)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/CajaDataContext/Area/Area_CartaMenu" />
+      <nodes>
+        <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
+        <classShapeMoniker Id="a5e4cd45-f7cd-4fc4-8e68-b056ce63bbb6" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.52215284615385 : 7.95); (3.28125 : 8.0478138513161); (3.28125 : 10.6563448831747); (2.74273076923077 : 10.875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/CajaDataContext/Area/Area_CartaMenu1" />
+      <nodes>
+        <classShapeMoniker Id="b10ca6b6-02fe-47e2-985b-3a510de47497" />
+        <classShapeMoniker Id="a5e4cd45-f7cd-4fc4-8e68-b056ce63bbb6" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(6.25 : 12.2572692307692); (5.875 : 11.8822692307692); (5.875 : 11.1350591923077); (5.77083333333333 : 11.1350591923077 : JumpStart); (5.54166666666667 : 11.1350591923077 : JumpEnd); (4.23958708333331 : 11.1350591923077 : JumpStart); (4.07292041666665 : 11.1350591923077 : JumpEnd); (4.02083583333329 : 11.1350591923077 : JumpStart); (3.85416916666662 : 11.1350591923077 : JumpEnd); (2.75 : 11.1350591923077)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/CajaDataContext/Caja/Caja_CartaMenu" />
+      <nodes>
+        <classShapeMoniker Id="b3a137c1-d0cb-4c67-bb5c-f99042262ddd" />
+        <classShapeMoniker Id="a5e4cd45-f7cd-4fc4-8e68-b056ce63bbb6" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.85937937499999 : 9.95); (4.85937937499999 : 11.0088367884615); (4.23958708333331 : 11.0088367884615 : JumpStart); (4.07292041666665 : 11.0088367884615 : JumpEnd); (4.02083583333329 : 11.0088367884615 : JumpStart); (3.85416916666662 : 11.0088367884615 : JumpEnd); (2.75 : 11.0088367884615)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/CajaDataContext/Producto/Producto_CartaMenu" />
+      <nodes>
+        <classShapeMoniker Id="6c2983ba-fc43-4c85-9e78-9712b5d96893" />
+        <classShapeMoniker Id="a5e4cd45-f7cd-4fc4-8e68-b056ce63bbb6" />
       </nodes>
     </associationConnector>
   </nestedChildShapes>

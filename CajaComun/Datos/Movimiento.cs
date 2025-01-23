@@ -129,7 +129,7 @@ namespace CajaComun.Datos
         public static (int, string) ObtenerUltimoMovimientoPendiente(CajaDataContext dc)
         {
             var turno = AppHelper.ObtenerTurnoActual();
-            var fecha = turno != null ? turno.FechaInicio : AppHelper.ObtenerFechaServerSql(dc);
+            var fecha = turno?.FechaInicio ?? AppHelper.ObtenerFechaServerSql(dc);
             var subEncabezado = "P" + fecha.ToString("yy");
 
             var prenumero = dc.Movimiento.Where(w => w.EstadoRegistro != (byte)CajaComun.EstadoRegistro.Activo

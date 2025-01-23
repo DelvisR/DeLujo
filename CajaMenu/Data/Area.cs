@@ -65,6 +65,10 @@ public partial class Area
 
     public virtual ICollection<Caja> Caja { get; set; } = new List<Caja>();
 
+    public virtual ICollection<CartaMenu> CartaMenuArea { get; set; } = new List<CartaMenu>();
+
+    public virtual ICollection<CartaMenu> CartaMenuAreaSolicitud { get; set; } = new List<CartaMenu>();
+
     public virtual ICollection<Configuracion> Configuracion { get; set; } = new List<Configuracion>();
 
     public virtual ICollection<Inventario> Inventario { get; set; } = new List<Inventario>();

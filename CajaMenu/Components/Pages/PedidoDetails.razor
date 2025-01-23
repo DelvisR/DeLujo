@@ -1,0 +1,168 @@
+﻿@page "/orders/detail"
+@using CajaMenu.Crosscutting
+
+@inject ISnackbar Snackbar
+@inject IConfigService ConfigService
+@inject IProductService ProductService
+@inject IMovimientoService MovimientoService
+
+<style type="text/css">
+    .headerContainer {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: baseline;
+    }
+</style>
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="pa-4" Style="overflow: auto;">
+        <MudList T="CartItem" Dense="true">
+            @foreach (var item in Movement.MovimientoDetalle)
+            {
+                <MudListItem>
+                    <MudCard Elevation="0" Class="mb-2">
+                        <MudCardContent>
+                            <div class="d-flex justify-space-between align-center" style="gap: 5px;">
+                                <MudText Typo="Typo.body1">@item.ProductName</MudText>
+                                    <MudText Typo="Typo.body2">$@((item.Precio * item.CantidadProducto).ToString("N2", cultureInfo))</MudText>
+                                </div>
+                                <div class="d-flex justify-space-between align-center mt-2">
+                                    <div class="d-flex align-center">
+                                        <MudIconButton Icon="@Icons.Material.Filled.Remove" Size="Size.Medium" OnClick="@(() => UpdateQuantity(item, -1))" />
+                                    <MudText Class="mx-2">@item.CantidadProducto.ToString("N0", cultureInfo)</MudText>
+                                        <MudIconButton Icon="@Icons.Material.Filled.Add" Size="Size.Medium" OnClick="@(() => UpdateQuantity(item, 1))" />
+                                    </div>
+                                    <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Medium" OnClick="@(() => RemoveItem(item))" />
+                                </div>
+                            </MudCardContent>
+                        </MudCard>
+                    </MudListItem>
+            }
+        </MudList>
+        @if (!string.IsNullOrEmpty(Movement.Notas))
+        {
+            <MudDivider Class="my-4" />
+            <MudCard Elevation="0" Class="mb-2">
+                <MudCardContent>
+                    <MudText Typo="Typo.subtitle2">@Movement.Notas</MudText>
+                </MudCardContent>
+            </MudCard>
+        }
+        <MudDivider Class="my-4" />
+        @if (ServicePercent > 0)
+        {
+            var cuenta = Movement.MovimientoDetalle.Sum(i => i.Precio * i.CantidadProducto);
+            var servicio = Config != null ? (cuenta * ServicePercent / 100).Round(Config.RedondearPropina) : cuenta * ServicePercent / 100;
+            var total = Config != null ? (cuenta + servicio).Round(Config.RedondearEfectivo) : cuenta + servicio;
+            <MudText Typo="Typo.h6" Align="Align.Right" Class="mb-4">
+                Cuenta: $@cuenta.ToString("N2", cultureInfo)
+            </MudText>
+
+            <MudText Typo="Typo.h6" Align="Align.Right" Class="mb-4">
+                Servicio (@(ServicePercent.ToString("0.##", cultureInfo))%): $@servicio.ToString("N2", cultureInfo)
+            </MudText>
+
+            <MudText Typo="Typo.h6" Align="Align.Right" Class="mb-4">
+                Total: $@total.ToString("N2", cultureInfo)
+            </MudText>
+        }
+        else
+        {
+            var cuenta = Movement.MovimientoDetalle.Sum(i => i.Precio * i.CantidadProducto);
+            var total = Config != null ? (cuenta).Round(Config.RedondearEfectivo) : cuenta;
+            <MudText Typo="Typo.h6" Align="Align.Right" Class="mb-4">
+                Total: $@total.ToString("N2", cultureInfo)
+            </MudText>
+
+        }
+    <MudGrid Spacing="5" Justify="Justify.Center" Style="padding: 5px;">
+        <MudItem xs="6">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Save" FullWidth="true">Guardar</MudButton>
+
+        </MudItem>
+        <MudItem xs="6">
+            <MudButton Variant="Variant.Outlined" OnClick="Cancel" FullWidth="true">Cerrar</MudButton>
+
+        </MudItem>
+        <MudItem xs="12">
+            <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="() => GenerateVale(Movement.MovimientoId)" FullWidth="true">
+                Generar Vale
+            </MudButton>
+
+        </MudItem>
+    </MudGrid>
+        
+</MudContainer>
+@code {
+    [CascadingParameter] MudDialogInstance MudDialog { get; set; }
+    [Parameter] public ClientMovimiento Movement { get; set; }
+    
+    private bool isLoaded = false;
+    private CultureInfo cultureInfo = new CultureInfo("en-US");
+
+    private decimal ServicePercent;
+    private Configuracion? Config { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            isLoaded = true;
+            StateHasChanged();
+            ServicePercent = ProductService.GetServicePercent(Movement.CajaId ?? 0);
+            Config = await ConfigService.GetConfig();
+        }
+    }
+
+    private async Task UpdateQuantity(ClientMovimientoDetalle item, int change)
+    {
+        item.CantidadProducto += change;
+
+        if (item.CantidadProducto <= 0)
+        {
+             RemoveItem(item);
+        }
+        
+    }
+
+    private void RemoveItem(ClientMovimientoDetalle item)
+    {
+        Movement.MovimientoDetalle.Remove(item);
+    }
+
+    private async Task Save()
+    {
+        await MovimientoService.UpdateMovementDetails(Movement.MovimientoId,Movement.MovimientoDetalle);
+        Close();
+    }
+
+    private void Cancel()
+    {
+        MudDialog.Close(DialogResult.Cancel());
+    }
+
+    private void Close()
+    {
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+
+    private async Task GenerateVale(int movementId)
+    {
+        var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
+
+        var result = await MovimientoService.AproveMovement(movementId, userLogin.Id);
+
+        if (result)
+        {
+            Snackbar.Add("Movimiento enviado", Severity.Success);
+            Close();
+        }
+        else
+        {
+            Snackbar.Add("Movimiento no encontrado en los Pedidos", Severity.Warning);
+        }
+    }
+    
+}

@@ -63,18 +63,21 @@
         justify-content: center;
         gap: 8px;
     }
+    .action-class {
+        padding-bottom: 15px !important;
+    }
 </style>
 
-<MudDialog>
+<MudDialog ActionsClass="action-class">
     <DialogContent>
         <div class="dialog-content-container">
             <!-- Sección para la imagen (60% del ancho) -->
             <div class="image-container">
-                <MudImage Src=@($"/images/{product?.Name}.png") 
+                <MudImage Src="@($"data:image/jpeg;base64,{product.Image}")"
                           Alt="@product?.Name"
                           Elevation="25"
                           Class="rounded-lg"
-                          ObjectFit="ObjectFit.Cover"
+                          ObjectFit="ObjectFit.Fill"
                           Style="height: 100%; width: 100%;" />
             </div>
             
@@ -86,28 +89,34 @@
                     <MudText Typo="Typo.h6" Color="Color.Primary" Class="mb-2">
                         $@((product?.Price * quantity).ToString().ToString(cultureInfo))
                     </MudText>
-                    <div class="quantity-selector">
-                        <div class="quantity-label">Seleccionar Cantidad:</div>
-                        <div class="quantity-controls">
-                            <MudIconButton Icon="@Icons.Material.Filled.Remove" 
-                                           Color="Color.Primary" 
-                                           Disabled="@(quantity <= 1)"
-                                           Size="Size.Large"
-                                           OnClick="@(() => UpdateQuantity(-1))" />
-                            <div class="quantity-display">
-                                @quantity
+                    @if (_showCart)
+                    {
+                        <div class="quantity-selector">
+                            <div class="quantity-label">Seleccionar Cantidad:</div>
+                            <div class="quantity-controls">
+                                <MudIconButton Icon="@Icons.Material.Filled.Remove" 
+                                               Color="Color.Primary" 
+                                               Disabled="@(quantity <= 1)"
+                                               Size="Size.Large"
+                                               OnClick="@(() => UpdateQuantity(-1))" />
+                                <div class="quantity-display">
+                                    @quantity
+                                </div>
+                                <MudIconButton Icon="@Icons.Material.Filled.Add" 
+                                               Color="Color.Primary"
+                                               Size="Size.Large"
+                                               OnClick="@(() => UpdateQuantity(1))" />
                             </div>
-                            <MudIconButton Icon="@Icons.Material.Filled.Add" 
-                                           Color="Color.Primary"
-                                           Size="Size.Large"
-                                           OnClick="@(() => UpdateQuantity(1))" />
                         </div>
-                    </div>
+                    }
                 </MudContainer>
             </div>
         </div>
     </DialogContent>
+    
     <DialogActions>
+    @if (_showCart)
+    {
         <MudButton OnClick="Cancel" Variant="Variant.Outlined" Color="Color.Error">Cancelar</MudButton>
         <MudButton id="@($"dialog-add-to-cart-{ProductId}")"
                    Variant="Variant.Filled"
@@ -115,19 +124,23 @@
                    OnClick="AddToCart">
             Agregar al carrito
         </MudButton>
+    }
     </DialogActions>
+    
 </MudDialog>
 
 @code {
     [CascadingParameter] MudDialogInstance MudDialog { get; set; }
     [Parameter] public int ProductId { get; set; }
-    private Product product;
+    [Parameter] public bool _showCart { get; set; }
+    [Parameter] public int cajaId { get; set; }
+    private Product? product;
     private int quantity = 1;
     private CultureInfo cultureInfo = new CultureInfo("en-US");
 
     protected override void OnInitialized()
     {
-        product = ProductService.GetProductById(ProductId);
+        product = ProductService.GetProductById(cajaId, ProductId);
     }
 
     private void Cancel() => MudDialog.Cancel();

@@ -1,10 +1,11 @@
-﻿@using MenuCartApp.Models
+﻿
 <MudDialog>
     <DialogContent>
         <MudText Typo="Typo.h6" Align="Align.Center">Ingrese sus datos</MudText>
         <MudForm @ref="Form" Model="CartModel">
-            <MudTextField  Label="Nombre" @bind-Value="CartModel.Nombre" For="@(() => CartModel.Nombre)" Class="pb-2"/>
-            <MudNumericField  Label="# de Mesa" @bind-Value="CartModel.MesaNumero" For="@(() => CartModel.MesaNumero)" Min="1" InputMode="InputMode.numeric"/>
+            <MudTextField Label="Nombre" @bind-Value="CartModel.Nombre" For="@(() => CartModel.Nombre)" Class="pb-10" MaxLength="20" />
+            <MudTextField Label="Notas" @bind-Value="CartModel.Comentario" For="@(() => CartModel.Comentario)" Placeholder="Especificación del pedido. Ejemplo: Sabor del helado" Class="pb-2" />
+            @* <MudNumericField  Label="# de Mesa" @bind-Value="CartModel.MesaNumero" For="@(() => CartModel.MesaNumero)" Min="1" InputMode="InputMode.numeric"/> *@
             
         </MudForm>
     </DialogContent>

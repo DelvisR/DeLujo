@@ -246,9 +246,9 @@ namespace Caja.Interfaces
             if (view.FocusedColumn.FieldName == "Imagen" && e.Value != null)
             {
                 var imagen = ImagenHelper.GetImageFromBytes((byte[])e.Value);
-                if (imagen.Width > 2000 || imagen.Height > 2000)
+                if (imagen.Width > 450 || imagen.Height > 450)
                 {
-                    e.ErrorText = "Imágen no debe exceder de 2000 x 2000 pixels";
+                    e.ErrorText = "Imágen no debe exceder de 450 x 450 pixels";
                     e.Valid = false;
                 }
             }

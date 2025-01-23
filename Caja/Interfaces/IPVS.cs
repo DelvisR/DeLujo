@@ -168,11 +168,13 @@ namespace Caja.Interfaces
 
                 //Elimino vales vacíos
                 var movimientosPendientes = dc.Movimiento.Where(w => (w.Turno.Cerrado && (w.EstadoRegistro == (byte)EstadoRegistro.Pendiente || w.EstadoRegistro == (byte)EstadoRegistro.Modificado))
-                                                                     || (w.TurnoId == _turno.TurnoId && w.EstadoRegistro == (byte)EstadoRegistro.Pendiente));
+                                                                     || (w.TurnoId == _turno.TurnoId &&
+                                                                         (w.EstadoRegistro == (byte)EstadoRegistro.Pendiente || (w.EstadoRegistro == (byte)EstadoRegistro.Borrado && w.CreadoPorUsuarioId == -1))));
                 dc.Movimiento.DeleteAllOnSubmit(movimientosPendientes.Where(s => !s.MovimientoDetalle.Any())); //Borro los movimientos pendientes sin detalles
-                                                                                                               //Elimino lógico los que no están vacíos
-                foreach (var movimientosPendiente in movimientosPendientes.Where(s => s.MovimientoDetalle.Any()))
-                    movimientosPendiente.EstadoRegistro = (byte)EstadoRegistro.Borrado;
+
+                ////Elimino lógico los que no están vacíos
+                //foreach (var movimientosPendiente in movimientosPendientes.Where(s => s.CreadoPorUsuarioId != -1 && s.MovimientoDetalle.Any()))
+                //    movimientosPendiente.EstadoRegistro = (byte)EstadoRegistro.Borrado;
 
                 dc.SubmitChanges();
 

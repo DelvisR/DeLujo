@@ -176,6 +176,7 @@ namespace Caja.Interfaces
             this.RolesgridView.Appearance.VertLine.Options.UseBackColor = true;
             this.RolesgridView.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
             this.colRolId});
+            this.RolesgridView.DetailHeight = 431;
             this.RolesgridView.GridControl = this.UsuarioGridControl;
             this.RolesgridView.Name = "RolesgridView";
             this.RolesgridView.OptionsCustomization.AllowGroup = false;
@@ -193,10 +194,11 @@ namespace Caja.Interfaces
             this.colRolId.Caption = "Rol";
             this.colRolId.ColumnEdit = this.RolRepositoryItemLookUpEdit;
             this.colRolId.FieldName = "RolId";
+            this.colRolId.MinWidth = 27;
             this.colRolId.Name = "colRolId";
             this.colRolId.Visible = true;
             this.colRolId.VisibleIndex = 0;
-            this.colRolId.Width = 929;
+            this.colRolId.Width = 1239;
             // 
             // RolRepositoryItemLookUpEdit
             // 
@@ -208,8 +210,8 @@ namespace Caja.Interfaces
             this.RolRepositoryItemLookUpEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.RolRepositoryItemLookUpEdit.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Nombre", "Rol", 76, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near),
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Descripcion", "Descripción", 64, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near)});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Nombre", "Rol", 101, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Descripcion", "Descripción", 85, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.RolRepositoryItemLookUpEdit.DataSource = this.rolBindingSource;
             this.RolRepositoryItemLookUpEdit.DisplayMember = "Nombre";
             this.RolRepositoryItemLookUpEdit.Name = "RolRepositoryItemLookUpEdit";
@@ -228,14 +230,17 @@ namespace Caja.Interfaces
             | System.Windows.Forms.AnchorStyles.Right)));
             this.UsuarioGridControl.DataSource = this.usuarioBindingSource;
             this.UsuarioGridControl.DContext = null;
+            this.UsuarioGridControl.EmbeddedNavigator.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             gridLevelNode1.LevelTemplate = this.RolesgridView;
             gridLevelNode1.RelationName = "UsuarioRol";
             this.UsuarioGridControl.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
             gridLevelNode1});
-            this.UsuarioGridControl.Location = new System.Drawing.Point(12, 12);
+            this.UsuarioGridControl.Location = new System.Drawing.Point(16, 14);
             this.UsuarioGridControl.MainView = this.UsuarioGridView;
-            this.UsuarioGridControl.MaximumSize = new System.Drawing.Size(800, 500);
+            this.UsuarioGridControl.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.UsuarioGridControl.MaximumSize = new System.Drawing.Size(1067, 615);
             this.UsuarioGridControl.MostrarBotonEliminarEnViews = "UsuarioGridView,RolesgridView";
+            this.UsuarioGridControl.MostrarBotonImprimirEnViews = null;
             this.UsuarioGridControl.Name = "UsuarioGridControl";
             this.UsuarioGridControl.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemTextEdit1,
@@ -244,7 +249,7 @@ namespace Caja.Interfaces
             this.repositoryItemTextEdit3,
             this.RolRepositoryItemLookUpEdit});
             this.UsuarioGridControl.ShowOnlyPredefinedDetails = true;
-            this.UsuarioGridControl.Size = new System.Drawing.Size(788, 453);
+            this.UsuarioGridControl.Size = new System.Drawing.Size(1051, 559);
             this.UsuarioGridControl.TabIndex = 1;
             this.UsuarioGridControl.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.UsuarioGridView,
@@ -391,6 +396,7 @@ namespace Caja.Interfaces
             this.colNombreUsuario,
             this.colPassword,
             this.colEstadoRegistro});
+            this.UsuarioGridView.DetailHeight = 431;
             this.UsuarioGridView.GridControl = this.UsuarioGridControl;
             this.UsuarioGridView.Name = "UsuarioGridView";
             this.UsuarioGridView.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.False;
@@ -410,18 +416,20 @@ namespace Caja.Interfaces
             this.UsuarioGridView.InitNewRow += new DevExpress.XtraGrid.Views.Grid.InitNewRowEventHandler(this.UsuarioGridView_InitNewRow);
             this.UsuarioGridView.CellValueChanged += new DevExpress.XtraGrid.Views.Base.CellValueChangedEventHandler(this.UsuarioGridView_CellValueChanged);
             this.UsuarioGridView.ValidateRow += new DevExpress.XtraGrid.Views.Base.ValidateRowEventHandler(this.UsuarioGridView_ValidateRow);
+            this.UsuarioGridView.CustomUnboundColumnData += new DevExpress.XtraGrid.Views.Base.CustomColumnDataEventHandler(this.UsuarioGridView_CustomUnboundColumnData);
             // 
             // colNombreCompleto
             // 
             this.colNombreCompleto.Caption = "Nombre y Apellidos";
             this.colNombreCompleto.ColumnEdit = this.repositoryItemTextEdit1;
             this.colNombreCompleto.FieldName = "NombreCompleto";
+            this.colNombreCompleto.MinWidth = 27;
             this.colNombreCompleto.Name = "colNombreCompleto";
             this.colNombreCompleto.OptionsColumn.AllowSize = false;
             this.colNombreCompleto.ToolTip = "Nombres y Apellidos del usuario";
             this.colNombreCompleto.Visible = true;
             this.colNombreCompleto.VisibleIndex = 0;
-            this.colNombreCompleto.Width = 496;
+            this.colNombreCompleto.Width = 661;
             // 
             // repositoryItemTextEdit1
             // 
@@ -433,12 +441,13 @@ namespace Caja.Interfaces
             this.colNombreUsuario.Caption = "Usuario";
             this.colNombreUsuario.ColumnEdit = this.repositoryItemTextEdit2;
             this.colNombreUsuario.FieldName = "NombreUsuario";
+            this.colNombreUsuario.MinWidth = 27;
             this.colNombreUsuario.Name = "colNombreUsuario";
             this.colNombreUsuario.OptionsColumn.AllowSize = false;
             this.colNombreUsuario.ToolTip = "Nombre corto para dicho usuario";
             this.colNombreUsuario.Visible = true;
             this.colNombreUsuario.VisibleIndex = 1;
-            this.colNombreUsuario.Width = 302;
+            this.colNombreUsuario.Width = 403;
             // 
             // repositoryItemTextEdit2
             // 
@@ -450,12 +459,13 @@ namespace Caja.Interfaces
             this.colPassword.Caption = "Contraseña";
             this.colPassword.ColumnEdit = this.repositoryItemTextEdit3;
             this.colPassword.FieldName = "Password";
+            this.colPassword.MinWidth = 27;
             this.colPassword.Name = "colPassword";
             this.colPassword.OptionsColumn.AllowSize = false;
             this.colPassword.ToolTip = "Contraseña del usuario";
             this.colPassword.Visible = true;
             this.colPassword.VisibleIndex = 2;
-            this.colPassword.Width = 234;
+            this.colPassword.Width = 312;
             // 
             // repositoryItemTextEdit3
             // 
@@ -468,13 +478,14 @@ namespace Caja.Interfaces
             this.colEstadoRegistro.Caption = "Estado";
             this.colEstadoRegistro.ColumnEdit = this.repositoryItemLookUpEdit1;
             this.colEstadoRegistro.FieldName = "EstadoRegistro";
-            this.colEstadoRegistro.MaxWidth = 150;
+            this.colEstadoRegistro.MaxWidth = 200;
+            this.colEstadoRegistro.MinWidth = 27;
             this.colEstadoRegistro.Name = "colEstadoRegistro";
             this.colEstadoRegistro.OptionsColumn.AllowSize = false;
             this.colEstadoRegistro.ToolTip = "Estado del usuario";
             this.colEstadoRegistro.Visible = true;
             this.colEstadoRegistro.VisibleIndex = 3;
-            this.colEstadoRegistro.Width = 113;
+            this.colEstadoRegistro.Width = 151;
             // 
             // repositoryItemLookUpEdit1
             // 
@@ -484,12 +495,12 @@ namespace Caja.Interfaces
             this.repositoryItemLookUpEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.repositoryItemLookUpEdit1.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor")});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Value", "Valor", 27, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.repositoryItemLookUpEdit1.DataSource = this.EnumeradoEstadobindingSource;
             this.repositoryItemLookUpEdit1.DisplayMember = "Value";
             this.repositoryItemLookUpEdit1.Name = "repositoryItemLookUpEdit1";
             this.repositoryItemLookUpEdit1.NullText = "";
-            this.repositoryItemLookUpEdit1.PopupFormMinSize = new System.Drawing.Size(100, 0);
+            this.repositoryItemLookUpEdit1.PopupFormMinSize = new System.Drawing.Size(133, 0);
             this.repositoryItemLookUpEdit1.PopupSizeable = false;
             this.repositoryItemLookUpEdit1.ShowHeader = false;
             this.repositoryItemLookUpEdit1.ValueMember = "Key";
@@ -499,9 +510,10 @@ namespace Caja.Interfaces
             this.layoutControl1.Controls.Add(this.UsuarioGridControl);
             this.layoutControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.layoutControl1.Location = new System.Drawing.Point(0, 0);
+            this.layoutControl1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.layoutControl1.Name = "layoutControl1";
             this.layoutControl1.Root = this.layoutControlGroup1;
-            this.layoutControl1.Size = new System.Drawing.Size(812, 477);
+            this.layoutControl1.Size = new System.Drawing.Size(1083, 587);
             this.layoutControl1.TabIndex = 2;
             this.layoutControl1.Text = "layoutControl1";
             // 
@@ -512,10 +524,8 @@ namespace Caja.Interfaces
             this.layoutControlGroup1.GroupBordersVisible = false;
             this.layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] {
             this.layoutControlItem1});
-            this.layoutControlGroup1.Location = new System.Drawing.Point(0, 0);
             this.layoutControlGroup1.Name = "layoutControlGroup1";
-            this.layoutControlGroup1.Size = new System.Drawing.Size(812, 477);
-            this.layoutControlGroup1.Text = "layoutControlGroup1";
+            this.layoutControlGroup1.Size = new System.Drawing.Size(1083, 587);
             this.layoutControlGroup1.TextVisible = false;
             // 
             // layoutControlItem1
@@ -525,21 +535,20 @@ namespace Caja.Interfaces
             this.layoutControlItem1.CustomizationFormText = "layoutControlItem1";
             this.layoutControlItem1.FillControlToClientArea = false;
             this.layoutControlItem1.Location = new System.Drawing.Point(0, 0);
-            this.layoutControlItem1.MinSize = new System.Drawing.Size(24, 24);
+            this.layoutControlItem1.MinSize = new System.Drawing.Size(32, 30);
             this.layoutControlItem1.Name = "layoutControlItem1";
-            this.layoutControlItem1.Size = new System.Drawing.Size(792, 457);
+            this.layoutControlItem1.Size = new System.Drawing.Size(1057, 563);
             this.layoutControlItem1.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            this.layoutControlItem1.Text = "layoutControlItem1";
             this.layoutControlItem1.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem1.TextToControlDistance = 0;
             this.layoutControlItem1.TextVisible = false;
             // 
             // Usuarios
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(812, 477);
+            this.ClientSize = new System.Drawing.Size(1083, 587);
             this.Controls.Add(this.layoutControl1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "Usuarios";

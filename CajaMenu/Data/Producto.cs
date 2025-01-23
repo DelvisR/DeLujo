@@ -51,6 +51,8 @@ public partial class Producto
 
     public byte[] Version { get; set; } = null!;
 
+    public virtual ICollection<CartaMenu> CartaMenu { get; set; } = new List<CartaMenu>();
+
     public virtual Categoria Categoria { get; set; } = null!;
 
     public virtual ICollection<Inventario> Inventario { get; set; } = new List<Inventario>();

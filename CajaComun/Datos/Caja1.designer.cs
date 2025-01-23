@@ -153,10 +153,13 @@ namespace CajaComun.Datos
     partial void InsertTipoMovimiento(TipoMovimiento instance);
     partial void UpdateTipoMovimiento(TipoMovimiento instance);
     partial void DeleteTipoMovimiento(TipoMovimiento instance);
+    partial void InsertCartaMenu(CartaMenu instance);
+    partial void UpdateCartaMenu(CartaMenu instance);
+    partial void DeleteCartaMenu(CartaMenu instance);
     #endregion
 		
 		public CajaDataContext() : 
-				base(global::CajaComun.Properties.Settings.Default.DeLujoConnectionString, mappingSource)
+				base(global::CajaComun.Properties.Settings.Default.WakaConnectionString1, mappingSource)
 		{
 			OnCreated();
 		}
@@ -518,6 +521,14 @@ namespace CajaComun.Datos
 			get
 			{
 				return this.GetTable<TipoMovimiento>();
+			}
+		}
+		
+		public System.Data.Linq.Table<CartaMenu> CartaMenu
+		{
+			get
+			{
+				return this.GetTable<CartaMenu>();
 			}
 		}
 	}
@@ -6493,6 +6504,8 @@ namespace CajaComun.Datos
 		
 		private EntitySet<Provision> _Provision;
 		
+		private EntitySet<CartaMenu> _CartaMenu;
+		
 		private EntityRef<Area> _Area;
 		
     #region Extensibility Method Definitions
@@ -6554,6 +6567,7 @@ namespace CajaComun.Datos
 			this._Movimiento = new EntitySet<Movimiento>(new Action<Movimiento>(this.attach_Movimiento), new Action<Movimiento>(this.detach_Movimiento));
 			this._MovimientoFijo = new EntitySet<MovimientoFijo>(new Action<MovimientoFijo>(this.attach_MovimientoFijo), new Action<MovimientoFijo>(this.detach_MovimientoFijo));
 			this._Provision = new EntitySet<Provision>(new Action<Provision>(this.attach_Provision), new Action<Provision>(this.detach_Provision));
+			this._CartaMenu = new EntitySet<CartaMenu>(new Action<CartaMenu>(this.attach_CartaMenu), new Action<CartaMenu>(this.detach_CartaMenu));
 			this._Area = default(EntityRef<Area>);
 			OnCreated();
 		}
@@ -7093,6 +7107,19 @@ namespace CajaComun.Datos
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Caja_CartaMenu", Storage="_CartaMenu", ThisKey="CajaId", OtherKey="CajaId")]
+		public EntitySet<CartaMenu> CartaMenu
+		{
+			get
+			{
+				return this._CartaMenu;
+			}
+			set
+			{
+				this._CartaMenu.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Area_Caja", Storage="_Area", ThisKey="AreaId", OtherKey="AreaId", IsForeignKey=true)]
 		public Area Area
 		{
@@ -7226,6 +7253,18 @@ namespace CajaComun.Datos
 		}
 		
 		private void detach_Provision(Provision entity)
+		{
+			this.SendPropertyChanging();
+			entity.Caja = null;
+		}
+		
+		private void attach_CartaMenu(CartaMenu entity)
+		{
+			this.SendPropertyChanging();
+			entity.Caja = this;
+		}
+		
+		private void detach_CartaMenu(CartaMenu entity)
 		{
 			this.SendPropertyChanging();
 			entity.Caja = null;
@@ -8452,6 +8491,8 @@ namespace CajaComun.Datos
 		
 		private EntitySet<Provision> _Provision;
 		
+		private EntitySet<CartaMenu> _CartaMenu;
+		
 		private EntityRef<Categoria> _Categoria;
 		
 		private EntityRef<UnidadMedida> _UnidadMedida;
@@ -8515,6 +8556,7 @@ namespace CajaComun.Datos
 			this._MovimientoDetalleFijo = new EntitySet<MovimientoDetalleFijo>(new Action<MovimientoDetalleFijo>(this.attach_MovimientoDetalleFijo), new Action<MovimientoDetalleFijo>(this.detach_MovimientoDetalleFijo));
 			this._MovimientoDetalleFijo1 = new EntitySet<MovimientoDetalleFijo>(new Action<MovimientoDetalleFijo>(this.attach_MovimientoDetalleFijo1), new Action<MovimientoDetalleFijo>(this.detach_MovimientoDetalleFijo1));
 			this._Provision = new EntitySet<Provision>(new Action<Provision>(this.attach_Provision), new Action<Provision>(this.detach_Provision));
+			this._CartaMenu = new EntitySet<CartaMenu>(new Action<CartaMenu>(this.attach_CartaMenu), new Action<CartaMenu>(this.detach_CartaMenu));
 			this._Categoria = default(EntityRef<Categoria>);
 			this._UnidadMedida = default(EntityRef<UnidadMedida>);
 			OnCreated();
@@ -9071,6 +9113,19 @@ namespace CajaComun.Datos
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Producto_CartaMenu", Storage="_CartaMenu", ThisKey="ProductoId", OtherKey="ProductoId")]
+		public EntitySet<CartaMenu> CartaMenu
+		{
+			get
+			{
+				return this._CartaMenu;
+			}
+			set
+			{
+				this._CartaMenu.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Categoria_Producto", Storage="_Categoria", ThisKey="CategoriaId", OtherKey="CategoriaId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public Categoria Categoria
 		{
@@ -9286,6 +9341,18 @@ namespace CajaComun.Datos
 		}
 		
 		private void detach_Provision(Provision entity)
+		{
+			this.SendPropertyChanging();
+			entity.Producto = null;
+		}
+		
+		private void attach_CartaMenu(CartaMenu entity)
+		{
+			this.SendPropertyChanging();
+			entity.Producto = this;
+		}
+		
+		private void detach_CartaMenu(CartaMenu entity)
 		{
 			this.SendPropertyChanging();
 			entity.Producto = null;
@@ -15853,6 +15920,10 @@ namespace CajaComun.Datos
 		
 		private EntitySet<Provision> _Provision;
 		
+		private EntitySet<CartaMenu> _CartaMenu;
+		
+		private EntitySet<CartaMenu> _CartaMenu1;
+		
 		private EntityRef<TipoArea> _TipoArea;
 		
     #region Extensibility Method Definitions
@@ -15917,6 +15988,8 @@ namespace CajaComun.Datos
 			this._Trabajadores = new EntitySet<Trabajadores>(new Action<Trabajadores>(this.attach_Trabajadores), new Action<Trabajadores>(this.detach_Trabajadores));
 			this._Configuracion = new EntitySet<Configuracion>(new Action<Configuracion>(this.attach_Configuracion), new Action<Configuracion>(this.detach_Configuracion));
 			this._Provision = new EntitySet<Provision>(new Action<Provision>(this.attach_Provision), new Action<Provision>(this.detach_Provision));
+			this._CartaMenu = new EntitySet<CartaMenu>(new Action<CartaMenu>(this.attach_CartaMenu), new Action<CartaMenu>(this.detach_CartaMenu));
+			this._CartaMenu1 = new EntitySet<CartaMenu>(new Action<CartaMenu>(this.attach_CartaMenu1), new Action<CartaMenu>(this.detach_CartaMenu1));
 			this._TipoArea = default(EntityRef<TipoArea>);
 			OnCreated();
 		}
@@ -16507,6 +16580,32 @@ namespace CajaComun.Datos
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Area_CartaMenu", Storage="_CartaMenu", ThisKey="AreaId", OtherKey="AreaId")]
+		public EntitySet<CartaMenu> CartaMenu
+		{
+			get
+			{
+				return this._CartaMenu;
+			}
+			set
+			{
+				this._CartaMenu.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Area_CartaMenu1", Storage="_CartaMenu1", ThisKey="AreaId", OtherKey="AreaSolicitudId")]
+		public EntitySet<CartaMenu> CartaMenu1
+		{
+			get
+			{
+				return this._CartaMenu1;
+			}
+			set
+			{
+				this._CartaMenu1.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TipoArea_Area", Storage="_TipoArea", ThisKey="TipoAreaId", OtherKey="TipoAreaId", IsForeignKey=true)]
 		public TipoArea TipoArea
 		{
@@ -16727,6 +16826,30 @@ namespace CajaComun.Datos
 		{
 			this.SendPropertyChanging();
 			entity.Area = null;
+		}
+		
+		private void attach_CartaMenu(CartaMenu entity)
+		{
+			this.SendPropertyChanging();
+			entity.Area = this;
+		}
+		
+		private void detach_CartaMenu(CartaMenu entity)
+		{
+			this.SendPropertyChanging();
+			entity.Area = null;
+		}
+		
+		private void attach_CartaMenu1(CartaMenu entity)
+		{
+			this.SendPropertyChanging();
+			entity.AreaSolicitud = this;
+		}
+		
+		private void detach_CartaMenu1(CartaMenu entity)
+		{
+			this.SendPropertyChanging();
+			entity.AreaSolicitud = null;
 		}
 	}
 	
@@ -20756,6 +20879,544 @@ namespace CajaComun.Datos
 		{
 			this.SendPropertyChanging();
 			entity.MovimientoContrario = null;
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.CartaMenu")]
+	public partial class CartaMenu : LINQEntityBase, INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _CartaMenuId;
+		
+		private int _CajaId;
+		
+		private int _AreaId;
+		
+		private int _AreaSolicitudId;
+		
+		private int _ProductoId;
+		
+		private decimal _Costo;
+		
+		private bool _TieneExistencia;
+		
+		private bool _Mostrar;
+		
+		private byte _EstadoRegistro;
+		
+		private System.DateTime _FechaCreado;
+		
+		private int _CreadoPorUsuarioId;
+		
+		private System.DateTime _FechaModificado;
+		
+		private int _ModificadoPorUsuarioId;
+		
+		private System.Data.Linq.Binary _Version;
+		
+		private EntityRef<Area> _Area;
+		
+		private EntityRef<Area> _AreaSolicitud;
+		
+		private EntityRef<Caja> _Caja;
+		
+		private EntityRef<Producto> _Producto;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnCartaMenuIdChanging(int value);
+    partial void OnCartaMenuIdChanged();
+    partial void OnCajaIdChanging(int value);
+    partial void OnCajaIdChanged();
+    partial void OnAreaIdChanging(int value);
+    partial void OnAreaIdChanged();
+    partial void OnAreaSolicitudIdChanging(int value);
+    partial void OnAreaSolicitudIdChanged();
+    partial void OnProductoIdChanging(int value);
+    partial void OnProductoIdChanged();
+    partial void OnCostoChanging(decimal value);
+    partial void OnCostoChanged();
+    partial void OnTieneExistenciaChanging(bool value);
+    partial void OnTieneExistenciaChanged();
+    partial void OnMostrarChanging(bool value);
+    partial void OnMostrarChanged();
+    partial void OnEstadoRegistroChanging(byte value);
+    partial void OnEstadoRegistroChanged();
+    partial void OnFechaCreadoChanging(System.DateTime value);
+    partial void OnFechaCreadoChanged();
+    partial void OnCreadoPorUsuarioIdChanging(int value);
+    partial void OnCreadoPorUsuarioIdChanged();
+    partial void OnFechaModificadoChanging(System.DateTime value);
+    partial void OnFechaModificadoChanged();
+    partial void OnModificadoPorUsuarioIdChanging(int value);
+    partial void OnModificadoPorUsuarioIdChanged();
+    partial void OnVersionChanging(System.Data.Linq.Binary value);
+    partial void OnVersionChanged();
+    #endregion
+		
+		public CartaMenu()
+		{
+			this._Area = default(EntityRef<Area>);
+			this._AreaSolicitud = default(EntityRef<Area>);
+			this._Caja = default(EntityRef<Caja>);
+			this._Producto = default(EntityRef<Producto>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CartaMenuId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true, UpdateCheck=UpdateCheck.Never)]
+		public int CartaMenuId
+		{
+			get
+			{
+				return this._CartaMenuId;
+			}
+			set
+			{
+				if ((this._CartaMenuId != value))
+				{
+					this.OnCartaMenuIdChanging(value);
+					this.SendPropertyChanging();
+					this._CartaMenuId = value;
+					this.SendPropertyChanged("CartaMenuId");
+					this.OnCartaMenuIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CajaId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public int CajaId
+		{
+			get
+			{
+				return this._CajaId;
+			}
+			set
+			{
+				if ((this._CajaId != value))
+				{
+					if (this._Caja.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnCajaIdChanging(value);
+					this.SendPropertyChanging();
+					this._CajaId = value;
+					this.SendPropertyChanged("CajaId");
+					this.OnCajaIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AreaId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public int AreaId
+		{
+			get
+			{
+				return this._AreaId;
+			}
+			set
+			{
+				if ((this._AreaId != value))
+				{
+					if (this._Area.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnAreaIdChanging(value);
+					this.SendPropertyChanging();
+					this._AreaId = value;
+					this.SendPropertyChanged("AreaId");
+					this.OnAreaIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AreaSolicitudId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public int AreaSolicitudId
+		{
+			get
+			{
+				return this._AreaSolicitudId;
+			}
+			set
+			{
+				if ((this._AreaSolicitudId != value))
+				{
+					if (this._AreaSolicitud.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnAreaSolicitudIdChanging(value);
+					this.SendPropertyChanging();
+					this._AreaSolicitudId = value;
+					this.SendPropertyChanged("AreaSolicitudId");
+					this.OnAreaSolicitudIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProductoId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public int ProductoId
+		{
+			get
+			{
+				return this._ProductoId;
+			}
+			set
+			{
+				if ((this._ProductoId != value))
+				{
+					if (this._Producto.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnProductoIdChanging(value);
+					this.SendPropertyChanging();
+					this._ProductoId = value;
+					this.SendPropertyChanged("ProductoId");
+					this.OnProductoIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Costo", DbType="Decimal(13,5) NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public decimal Costo
+		{
+			get
+			{
+				return this._Costo;
+			}
+			set
+			{
+				if ((this._Costo != value))
+				{
+					this.OnCostoChanging(value);
+					this.SendPropertyChanging();
+					this._Costo = value;
+					this.SendPropertyChanged("Costo");
+					this.OnCostoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TieneExistencia", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool TieneExistencia
+		{
+			get
+			{
+				return this._TieneExistencia;
+			}
+			set
+			{
+				if ((this._TieneExistencia != value))
+				{
+					this.OnTieneExistenciaChanging(value);
+					this.SendPropertyChanging();
+					this._TieneExistencia = value;
+					this.SendPropertyChanged("TieneExistencia");
+					this.OnTieneExistenciaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Mostrar", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool Mostrar
+		{
+			get
+			{
+				return this._Mostrar;
+			}
+			set
+			{
+				if ((this._Mostrar != value))
+				{
+					this.OnMostrarChanging(value);
+					this.SendPropertyChanging();
+					this._Mostrar = value;
+					this.SendPropertyChanged("Mostrar");
+					this.OnMostrarChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EstadoRegistro", DbType="TinyInt NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public byte EstadoRegistro
+		{
+			get
+			{
+				return this._EstadoRegistro;
+			}
+			set
+			{
+				if ((this._EstadoRegistro != value))
+				{
+					this.OnEstadoRegistroChanging(value);
+					this.SendPropertyChanging();
+					this._EstadoRegistro = value;
+					this.SendPropertyChanged("EstadoRegistro");
+					this.OnEstadoRegistroChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FechaCreado", DbType="DateTime NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public System.DateTime FechaCreado
+		{
+			get
+			{
+				return this._FechaCreado;
+			}
+			set
+			{
+				if ((this._FechaCreado != value))
+				{
+					this.OnFechaCreadoChanging(value);
+					this.SendPropertyChanging();
+					this._FechaCreado = value;
+					this.SendPropertyChanged("FechaCreado");
+					this.OnFechaCreadoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreadoPorUsuarioId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public int CreadoPorUsuarioId
+		{
+			get
+			{
+				return this._CreadoPorUsuarioId;
+			}
+			set
+			{
+				if ((this._CreadoPorUsuarioId != value))
+				{
+					this.OnCreadoPorUsuarioIdChanging(value);
+					this.SendPropertyChanging();
+					this._CreadoPorUsuarioId = value;
+					this.SendPropertyChanged("CreadoPorUsuarioId");
+					this.OnCreadoPorUsuarioIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FechaModificado", DbType="DateTime NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public System.DateTime FechaModificado
+		{
+			get
+			{
+				return this._FechaModificado;
+			}
+			set
+			{
+				if ((this._FechaModificado != value))
+				{
+					this.OnFechaModificadoChanging(value);
+					this.SendPropertyChanging();
+					this._FechaModificado = value;
+					this.SendPropertyChanged("FechaModificado");
+					this.OnFechaModificadoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ModificadoPorUsuarioId", DbType="Int NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public int ModificadoPorUsuarioId
+		{
+			get
+			{
+				return this._ModificadoPorUsuarioId;
+			}
+			set
+			{
+				if ((this._ModificadoPorUsuarioId != value))
+				{
+					this.OnModificadoPorUsuarioIdChanging(value);
+					this.SendPropertyChanging();
+					this._ModificadoPorUsuarioId = value;
+					this.SendPropertyChanged("ModificadoPorUsuarioId");
+					this.OnModificadoPorUsuarioIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Version", AutoSync=AutoSync.Always, DbType="rowversion NOT NULL", CanBeNull=false, IsDbGenerated=true, IsVersion=true, UpdateCheck=UpdateCheck.Never)]
+		public System.Data.Linq.Binary Version
+		{
+			get
+			{
+				return this._Version;
+			}
+			set
+			{
+				if ((this._Version != value))
+				{
+					this.OnVersionChanging(value);
+					this.SendPropertyChanging();
+					this._Version = value;
+					this.SendPropertyChanged("Version");
+					this.OnVersionChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Area_CartaMenu", Storage="_Area", ThisKey="AreaId", OtherKey="AreaId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
+		public Area Area
+		{
+			get
+			{
+				return this._Area.Entity;
+			}
+			set
+			{
+				Area previousValue = this._Area.Entity;
+				if (((previousValue != value) 
+							|| (this._Area.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Area.Entity = null;
+						previousValue.CartaMenu.Remove(this);
+					}
+					this._Area.Entity = value;
+					if ((value != null))
+					{
+						value.CartaMenu.Add(this);
+						this._AreaId = value.AreaId;
+					}
+					else
+					{
+						this._AreaId = default(int);
+					}
+					this.SendPropertyChanged("Area");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Area_CartaMenu1", Storage="_AreaSolicitud", ThisKey="AreaSolicitudId", OtherKey="AreaId", IsForeignKey=true)]
+		public Area AreaSolicitud
+		{
+			get
+			{
+				return this._AreaSolicitud.Entity;
+			}
+			set
+			{
+				Area previousValue = this._AreaSolicitud.Entity;
+				if (((previousValue != value) 
+							|| (this._AreaSolicitud.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._AreaSolicitud.Entity = null;
+						previousValue.CartaMenu1.Remove(this);
+					}
+					this._AreaSolicitud.Entity = value;
+					if ((value != null))
+					{
+						value.CartaMenu1.Add(this);
+						this._AreaSolicitudId = value.AreaId;
+					}
+					else
+					{
+						this._AreaSolicitudId = default(int);
+					}
+					this.SendPropertyChanged("AreaSolicitud");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Caja_CartaMenu", Storage="_Caja", ThisKey="CajaId", OtherKey="CajaId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
+		public Caja Caja
+		{
+			get
+			{
+				return this._Caja.Entity;
+			}
+			set
+			{
+				Caja previousValue = this._Caja.Entity;
+				if (((previousValue != value) 
+							|| (this._Caja.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Caja.Entity = null;
+						previousValue.CartaMenu.Remove(this);
+					}
+					this._Caja.Entity = value;
+					if ((value != null))
+					{
+						value.CartaMenu.Add(this);
+						this._CajaId = value.CajaId;
+					}
+					else
+					{
+						this._CajaId = default(int);
+					}
+					this.SendPropertyChanged("Caja");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Producto_CartaMenu", Storage="_Producto", ThisKey="ProductoId", OtherKey="ProductoId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
+		public Producto Producto
+		{
+			get
+			{
+				return this._Producto.Entity;
+			}
+			set
+			{
+				Producto previousValue = this._Producto.Entity;
+				if (((previousValue != value) 
+							|| (this._Producto.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Producto.Entity = null;
+						previousValue.CartaMenu.Remove(this);
+					}
+					this._Producto.Entity = value;
+					if ((value != null))
+					{
+						value.CartaMenu.Add(this);
+						this._ProductoId = value.ProductoId;
+					}
+					else
+					{
+						this._ProductoId = default(int);
+					}
+					this.SendPropertyChanged("Producto");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
 		}
 	}
 }

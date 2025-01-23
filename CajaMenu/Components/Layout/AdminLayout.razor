@@ -1,0 +1,97 @@
+﻿@using CajaMenu.Data
+@inherits LayoutComponentBase
+@inject ILocalStorageService LocalStorage
+@inject IConfigService ConfigService
+<style type="text/css">
+    .appBarStyle {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .appToolBarStyle {
+        flex: 1;
+        justify-content: space-between;
+    }
+
+    .mainLayotStyle {
+        display: block;
+        box-sizing: border-box;
+        overflow: auto;
+    }
+
+</style>
+
+<div class="page">
+    <main>
+        <MudThemeProvider @bind-IsDarkMode="@_isDarkMode" />
+        <MudDialogProvider />
+        <MudSnackbarProvider />
+        <MudPopoverProvider />
+
+        <MudLayout Class="mainLayotStyle" Style="height: 100%;">
+            <MudAppBar Elevation="1" Style="height: 65px;" Class="appBarStyle" ToolBarClass="appToolBarStyle">
+                <MudText Typo="Typo.h5" Class="ml-3">@(Config != null ? Config.NombreCentro : "Menu")</MudText>
+                <MudSpacer />
+                <MudToggleIconButton @bind-Toggled="@_isDarkMode"
+                                     Icon="@Icons.Material.Filled.LightMode"
+                                     Color="@Color.Warning"
+                                     Title="Modo Claro"
+                                     ToggledIcon="@Icons.Material.Filled.DarkMode"
+                                     ToggledColor="@Color.Info"
+                                     ToggledTitle="Modo Oscuro" />
+
+
+            </MudAppBar>
+            <MudMainContent>
+                @Body
+            </MudMainContent>
+        </MudLayout>
+    </main>
+</div>
+
+@code {
+    private bool _isDarkMode;
+    private bool _cartDrawerOpen = false;
+    private int cartItemCount = 0;
+    private List<CartItem> cartItems = new List<CartItem>();
+    private bool _previousIsDarkMode;
+
+    private Configuracion? Config { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Config = await ConfigService.GetConfig();
+    }
+
+    protected override void OnInitialized()
+    {
+        var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
+        if (userLogin == null || string.IsNullOrEmpty(userLogin.Username))
+        {
+            _userSession.SetUserData("d", "d");
+
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _isDarkMode = await LocalStorage.GetItemAsync<bool>("darkMode");
+            _previousIsDarkMode = _isDarkMode;
+
+        }
+
+        if (_isDarkMode != _previousIsDarkMode)
+        {
+            await LocalStorage.SetItemAsync("darkMode", _isDarkMode);
+            _previousIsDarkMode = _isDarkMode;
+        }
+
+
+
+    }
+
+
+}

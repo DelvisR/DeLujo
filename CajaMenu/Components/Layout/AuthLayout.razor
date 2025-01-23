@@ -1,0 +1,31 @@
+﻿@inherits LayoutComponentBase
+
+<MudThemeProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+<MudPopoverProvider />
+
+<MudLayout Style="height: 100%; background-image: url(/images/WWMenu.png);background-size: cover;
+                  background-position: center;background-repeat: no-repeat;">
+    <MudAppBar Elevation="0" Color="Color.Transparent">
+        <MudContainer>
+
+            <MudSpacer />
+        </MudContainer>
+    </MudAppBar>
+    <MudMainContent>
+        @Body
+    </MudMainContent>
+</MudLayout>
+@code
+{
+    protected override void OnInitialized()
+    {
+        var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
+        if (userLogin == null || string.IsNullOrEmpty(userLogin.Username))
+        {
+            _userSession.SetUserData("d", "d");
+
+        }
+    }
+}

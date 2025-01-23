@@ -92,7 +92,7 @@
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
   </PropertyGroup>
   <PropertyGroup>
-    <SignAssembly>false</SignAssembly>
+    <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <PropertyGroup>
     <DelaySign>false</DelaySign>
@@ -385,6 +385,12 @@
     </Compile>
     <Compile Include="Interfaces\CodigoBarra.Designer.cs">
       <DependentUpon>CodigoBarra.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Interfaces\CartaMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Interfaces\CartaMenu.Designer.cs">
+      <DependentUpon>CartaMenu.cs</DependentUpon>
     </Compile>
     <Compile Include="Interfaces\PagoSalario.cs">
       <SubType>Form</SubType>
@@ -717,6 +723,9 @@
     <EmbeddedResource Include="Interfaces\CodigoBarra.resx">
       <DependentUpon>CodigoBarra.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Interfaces\CartaMenu.resx">
+      <DependentUpon>CartaMenu.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Interfaces\PagoSalario.resx">
       <DependentUpon>PagoSalario.cs</DependentUpon>
     </EmbeddedResource>
@@ -901,6 +910,7 @@
     <None Include="Properties\DataSources\Caja.Datos.Usuario.datasource" />
     <None Include="Properties\DataSources\Caja.Herramientas.Ventas.datasource" />
     <None Include="Properties\DataSources\Caja.Informes.InformePrecio.datasource" />
+    <None Include="Properties\DataSources\CajaComun.Datos.CartaMenu.datasource" />
     <None Include="Properties\DataSources\CajaComun.Datos.MovimientoDetalleFijo.datasource" />
     <None Include="Properties\DataSources\CajaComun.Datos.MovimientoFijo.datasource" />
     <None Include="Properties\DataSources\CajaComun.Datos.Trabajadores.datasource" />

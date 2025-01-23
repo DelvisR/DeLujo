@@ -6,6 +6,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Linq;
+using System.Data.Linq.Mapping;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -830,6 +831,84 @@ namespace CajaComun
 
                 //Reseteo los Identity a todas las tablas vacías
                 dc.ExecuteCommand("EXEC sp_MSForEachTable 'IF OBJECTPROPERTY(object_id(''?''), ''TableHasIdentity'') = 1 AND (SELECT COUNT(*) FROM ?) = 0 DBCC CHECKIDENT(''?'', RESEED, 0)'");
+            }
+        }
+
+        private static bool EventTypeFilter(System.Reflection.PropertyInfo p)
+        {
+            var attribute = Attribute.GetCustomAttribute(p,
+                typeof(AssociationAttribute)) as AssociationAttribute;
+
+            if (attribute == null) return true;
+            if (attribute.IsForeignKey == false) return true;
+
+            return false;
+        }
+
+        private static object GetPropertyValue(object o)
+        {
+            if (o == null)
+                return DBNull.Value;
+            return o;
+        }
+
+        public static void BulkInsertAll<T>(this System.Data.Linq.DataContext dataContext, IEnumerable<T> entities)
+        {
+            var tableName = "";
+            try
+            {
+                entities = entities.ToArray();
+
+                var cs = dataContext.Connection.ConnectionString;
+                var conn = new SqlConnection(cs);
+
+                conn.Open();
+
+                var t = typeof(T);
+
+                var tableAttribute = (TableAttribute)t.GetCustomAttributes(typeof(TableAttribute), false).Single();
+
+                tableName = tableAttribute.Name.Replace("dbo.", "");
+
+                var bulkCopy = new SqlBulkCopy(conn)
+                {
+                    DestinationTableName = tableAttribute.Name
+                };
+
+                var properties = t.GetProperties().Where(EventTypeFilter).ToArray();
+                var table = new System.Data.DataTable();
+
+                foreach (var property in properties)
+                {
+                    var propertyType = property.PropertyType;
+
+                    if (propertyType.IsGenericType && propertyType.GetGenericTypeDefinition() == typeof(Nullable<>))
+                    {
+                        propertyType = Nullable.GetUnderlyingType(propertyType);
+                    }
+
+                    table.Columns.Add(new System.Data.DataColumn(property.Name, propertyType));
+                }
+
+                foreach (var entity in entities)
+                {
+                    table.Rows.Add(properties.Select(property => GetPropertyValue(property.GetValue(entity, null)))
+                        .ToArray());
+                }
+
+                SeguridadTabla.BloquearTabla(tableName);
+
+                bulkCopy.WriteToServer(table);
+                conn.Close();
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex);
+                throw;
+            }
+            finally
+            {
+                SeguridadTabla.DesbloquearTabla(tableName);
             }
         }
     }

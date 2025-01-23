@@ -1,12 +1,12 @@
-﻿using System;
-using System.Windows.Forms;
-using CajaComun;
+﻿using CajaComun;
 using CajaComun.Datos;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using System;
 using System.Linq;
+using System.Windows.Forms;
 
 namespace Caja.Interfaces
 {
@@ -108,10 +108,20 @@ namespace Caja.Interfaces
             var detailView = UsuarioGridControl.FocusedView as ColumnView;
 
             if (detailView.FocusedRowHandle == GridControl.NewItemRowHandle) return;
-            
+
             var editor = sender as LookUpEdit;
             //Fuerzo a Refrezcar la relación con MenuItem, de lo contrario da error LINQ ERROR
             ((UsuarioRol)detailView.GetFocusedRow()).Rol = (Rol)editor.GetSelectedDataRow();
+        }
+
+        private void UsuarioGridView_CustomUnboundColumnData(object sender, CustomColumnDataEventArgs e)
+        {
+            if (e.Column.FieldName == "Borrar" && e.IsGetData && e.Value == null)
+            {
+                //Elimino boton de eliminar si es usuario no visible
+                if ((sender as GridView).GetRowHandle(e.ListSourceRowIndex) >= 0 && (e.Row as Usuario).EstadoRegistro == (byte)EstadoRegistro.NoVisible)
+                    e.Value = false;
+            }
         }
     }
 }

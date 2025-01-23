@@ -23,7 +23,8 @@ namespace CajaComun.Datos
             {
                 return (from componente in producto.Componentes.Where(s => s.ProductoPrimario.EstadoRegistro == (byte)EstadoRegistro.Activo && !s.ProductoPrimario.NoInventariado).ObtenerComponentes(dc, area)
                         let inventario = componente.Key.Inventario.FirstOrDefault(s => s.AreaId == area.AreaId)
-                        select inventario != null ? inventario.Cantidad / componente.Value : 0).Min();
+                        select inventario != null && componente.Value > 0 ? inventario.Cantidad / componente.Value : 0)
+                    .DefaultIfEmpty(0).Min();
             }
         }
 

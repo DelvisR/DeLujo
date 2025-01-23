@@ -1,0 +1,228 @@
+﻿@page "/orders"
+@using MudBlazor
+@using System.Globalization
+@using CajaMenu.States
+
+@inject IMovimientoService MovimientoService
+@inject IDialogService DialogService
+@inject IProductService ProductService
+@inject ISnackbar Snackbar
+
+<style type="text/css">
+
+    .order-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        cursor: pointer;
+    }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+    @@media (max-width: 600px) {
+        .mud-container {
+            padding: 8px !important;
+        }
+
+        .mud-card-content {
+            padding: 12px !important;
+        }
+
+        .mud-typography-h4 {
+            font-size: 1.5rem !important;
+        }
+
+        .mud-typography-h6 {
+            font-size: 1rem !important;
+        }
+
+        .mud-typography-body2 {
+            font-size: 0.75rem !important;
+        }
+    }
+</style>
+
+<AuthorizeView Context="Auth">
+    <Authorized>
+        <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+            <div class="d-flex flex-column">
+                <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-4">Pedidos Pendientes</MudText>
+                <MudGrid Class="mb-5">
+                    <MudItem xs="6" Class="d-flex justify-content-center">
+                        <MudTooltip Text="Actualizar Pedidos">
+                            <MudButton StartIcon="@Icons.Material.Filled.Refresh" Color="Color.Primary" Size="Size.Medium" OnClick="RefreshOrders">Pedidos</MudButton>
+                        </MudTooltip>
+                    </MudItem>
+                    <MudItem xs="6" Class="d-flex justify-content-center">
+                        <MudTooltip Text="Actualizar Menú">
+                            <MudButton StartIcon="@Icons.Material.Filled.Refresh" Color="Color.Secondary" Size="Size.Medium" OnClick="RefreshMenu">Menu</MudButton>
+                        </MudTooltip>
+                    </MudItem>
+                </MudGrid>
+                @if (!movements.Any())
+                {
+                    <MudCard Class="rounded-lg">
+                        <MudCardContent Class="d-flex flex-column align-center pa-8">
+                            <MudIcon Icon="@Icons.Material.Filled.Receipt" Color="Color.Default" Size="Size.Large" Class="mb-4" />
+                            <MudText Typo="Typo.h6" Align="Align.Center">No hay pedidos activos</MudText>
+                            <MudText Typo="Typo.body2" Align="Align.Center" Color="Color.Secondary" Class="mt-2">
+                                Los pedidos aparecerán aquí cuando se realice alguno
+                            </MudText>
+                        </MudCardContent>
+                    </MudCard>
+                }
+                else
+                {
+                    <MudGrid>
+                        @foreach (var mov in movements)
+                        {
+                            <MudItem xs="12" md="6">
+                                <MudCard Elevation="2"
+                                         Class="rounded-lg mb-4 order-card"
+                                         @onclick="() => ShowOrderDetails(mov.MovimientoId)">
+                                    <MudCardContent>
+                                        <div class="d-flex justify-space-between align-center flex-wrap gap-2">
+                                            <div class="d-flex align-center gap-3">
+                                                <MudAvatar Color="Color.Primary" Size="Size.Medium">
+                                                    @mov.Documento[0]
+                                                </MudAvatar>
+                                                <div>
+                                                    <MudText Typo="Typo.subtitle1" Class="mb-0">@mov.Documento</MudText>
+                                                        <MudText Typo="Typo.body2" Color="Color.Secondary">
+                                                            @mov.FechaCreado.ToString("dd MMM yyyy hh:mm tt", cultureInfo)
+                                                    </MudText>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex flex-row justify-content-center">
+                                                <div class="d-flex flex-column align-center">
+                                                    <MudText Typo="Typo.h6" Color="Color.Primary">
+                                                        @mov.MovimientoDetalle.Sum(s => s.Precio * s.CantidadProducto).ToString("C", cultureInfo)
+                                                    </MudText>
+                                                    <MudChip T="string"
+                                                             Size="Size.Small"
+                                                             Color="Color.Secondary"
+                                                             Class="mt-1">
+                                                        @mov.MovimientoDetalle.Count productos
+                                                    </MudChip>
+                                                </div>
+                                                <div class="d-flex flex-column justify-center">
+                                                    <MudMenu Icon="@Icons.Material.Filled.MoreVert" ActivationEvent="@MouseEvent.MouseOver" AnchorOrigin="Origin.BottomCenter" TransformOrigin="Origin.TopLeft"
+                                                             AriaLabel="Open user menu">
+                                                        <MudMenuItem>
+                                                            <MudTooltip Text="Aprobar Movimiento">
+                                                                <MudButton EndIcon="@Icons.Material.Filled.Check" Color="Color.Primary" Size="Size.Medium" OnClick="() => SendMovement(mov.MovimientoId)">Aprobar</MudButton>
+                                                            </MudTooltip>
+                                                        </MudMenuItem>
+                                                        <MudMenuItem>
+                                                            <MudTooltip Text="Cancelar Movimiento">
+                                                                <MudButton EndIcon="@Icons.Material.Filled.DeleteForever" Color="Color.Error" Size="Size.Medium" OnClick="() => CancelMovement(mov.MovimientoId)">Eliminar</MudButton>
+                                                            </MudTooltip>
+                                                        </MudMenuItem>
+                                                    </MudMenu>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </MudCardContent>
+                                    @* <MudCardActions Class="d-flex flex-wrap justify-content-evenly gap-2">
+                            <MudTooltip Text="Aprobar Movimiento">
+                            <MudIconButton Icon="@Icons.Material.Filled.Send" Color="Color.Primary" Size="Size.Medium" OnClick="() => SendMovement(mov.MovimientoId)"/>
+                            </MudTooltip>
+                            <MudTooltip Text="Cancelar Movimiento">
+                            <MudIconButton Icon="@Icons.Material.Filled.DeleteForever" Color="Color.Primary" Size="Size.Medium" OnClick="() => CancelMovement(mov.MovimientoId)" />
+                            </MudTooltip>
+                            </MudCardActions> *@
+                                </MudCard>
+                            </MudItem>
+                        }
+                    </MudGrid>
+                }
+            </div>
+        </MudContainer>
+    </Authorized>
+    <NotAuthorized>
+        <RedirectToLogin />
+    </NotAuthorized>
+</AuthorizeView>
+
+
+
+@code {
+    private List<ClientMovimiento> movements { get; set; } = new List<ClientMovimiento>();
+
+    private CultureInfo cultureInfo = new CultureInfo("en-US");
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadMovements();
+    }
+
+    private async Task LoadMovements()
+    {
+        var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
+        if (userLogin != null)
+        {
+            var user = LoginState.UserLogins.FirstOrDefault(s => s.UserId == userLogin.Id);
+            if (user != null)
+            {
+
+                movements = await MovimientoService.GetMovementWithDetails(int.Parse(user.Caja));
+            }
+        }
+
+    }
+
+    private async Task ShowOrderDetails(int orderId)
+    {
+        var parameters = new DialogParameters { ["Movement"] = movements.First(s => s.MovimientoId == orderId) };
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true, CloseOnEscapeKey = true };
+        var dialog = DialogService.Show<PedidoDetails>("Detalles del Pedido", parameters, options);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+            await LoadMovements();
+    }
+
+    private async Task RefreshOrders(MouseEventArgs obj)
+    {
+        await LoadMovements();
+    }
+
+    private void RefreshMenu(MouseEventArgs obj)
+    {
+        ProductService.RefreshMenuData(1);
+    }
+
+    private async Task SendMovement(int movementId)
+    {
+        var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
+
+        var result = await MovimientoService.AproveMovement(movementId, userLogin.Id);
+        if (result)
+        {
+            Snackbar.Add("Movimiento enviado", Severity.Success);
+            await LoadMovements();
+        }
+        else
+        {
+            Snackbar.Add("Movimiento no encontrado en los Pedidos", Severity.Warning);
+        }
+    }
+
+    private async Task CancelMovement(int movementId)
+    {
+        var result = await MovimientoService.CancelMovement(movementId);
+        if (result)
+        {
+            Snackbar.Add("Solicitud eliminada!!!", Severity.Success);
+            await LoadMovements();
+        }
+        else
+        {
+            Snackbar.Add("Solicitud no encontrada en los Pedidos", Severity.Warning);
+        }
+    }
+
+}

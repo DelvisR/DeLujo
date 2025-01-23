@@ -1,0 +1,117 @@
+﻿@page "/login"
+@using CajaMenu.States
+
+@layout AuthLayout
+
+<MudContainer Class="d-flex justify-center align-center" Style="height: 90vh;">
+    <MudCard Class="p-4" Style="min-width: 200px; max-width: 400px; width: 350px;">
+        <h3 class="text-center">Login</h3>
+        <EditForm Model="@LoginModel" OnValidSubmit="@HandleLogin" >
+            <DataAnnotationsValidator/>
+            <MudCard>
+                <MudCardContent Style="display: flex;flex-direction: column;gap: 10px; padding: 10px!important;">
+                    <MudTextField @bind-Value="LoginModel.Username" Label="Usuario"  For="@(() => LoginModel.Username)" />
+                    <MudTextField @bind-Value="LoginModel.Password" Label="Contraseña" InputType="InputType.Password"  For="@(() => LoginModel.Password)" />
+                    <MudSelect ValueChanged="(string value) => CajaChanged(value)" Value="LoginModel.Caja" Label="Caja" Style="width: 100%"  For="@(() => LoginModel.Caja)">
+                        @foreach (var caja in Cajas)
+                        {
+                            <MudSelectItem Value="@caja.CajaId">@caja.Descripcion</MudSelectItem>
+                        }
+                    </MudSelect>
+                    <MudSelect ValueChanged="(string value) => TurnoChanged(value)" Value="LoginModel.Turno" Label="Turno" Style="width: 100%" For="@(() => LoginModel.Turno)">
+                        @foreach (var turno in Turnos)
+                        {
+                            <MudSelectItem Value="@turno.TurnoId">@turno.Descripcion</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudCardContent>
+                <MudCardActions Style="justify-content: end;">
+                    <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Class="mt-4">Iniciar Sesión</MudButton>
+                </MudCardActions>
+            </MudCard>
+           
+        </EditForm>
+    </MudCard>
+</MudContainer>
+
+@code {
+    
+    private Models.UserLogin LoginModel = new Models.UserLogin
+    {
+    };
+    private IEnumerable<CajaDropdown> Cajas { get; set; } = Enumerable.Empty<CajaDropdown>();
+    private IEnumerable<TurnoDropdown> Turnos { get; set; } = Enumerable.Empty<TurnoDropdown>();
+    public MudSelect<string> CajaSelectElement { get; set; }
+    public MudSelect<string> TurnoSelectElement { get; set; }
+    public bool IsAuth;
+    private LoginResponse Authresponse;
+    
+
+    protected override async Task OnInitializedAsync()
+    {
+        var customAuthStateProvider = (CustomAuthenticationStateProvider)AuthenticationStateProvider;
+        var authState = await customAuthStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+
+        if (user.Identity != null && user.Identity.IsAuthenticated)
+        {
+            // Redirige al usuario a la página de inicio o al panel de control, por ejemplo.
+            navigation.NavigateTo("/orders", forceLoad: true);
+        }
+        Cajas = await CajaMenuService.GetCajasAsync();
+        Turnos = await CajaMenuService.GetTurnosAsync();
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (IsAuth)
+        {
+            _userSession.SetUserData("LoginResponse", Authresponse);
+            
+            var customAuthStateProvider = authStateProvider;
+            customAuthStateProvider.CheckStates();
+            IsAuth = false;
+            navigation.NavigateTo("/orders", true);
+        }
+    }
+
+    private async Task HandleLogin()
+    {
+        var response = await AuthService.Login(LoginModel.Username, LoginModel.Password);
+        if (response!=null)
+        {
+            var customAuthStateProvider = authStateProvider;
+            if (!response.Roles.Any())
+            {
+                response.Roles = new List<string> { "none" };
+            }
+
+            await customAuthStateProvider.UpdateAuthenticationState(response);
+            
+            IsAuth = true;
+            Authresponse = response;
+            LoginState.UserLogins.Add(new UserLogged
+            {
+                Caja = LoginModel.Caja,
+                Turno = LoginModel.Turno,
+                Username = LoginModel.Username,
+                UserId= response.Id
+            });
+        }
+        else
+        {
+            snackbar.Add("Error al Iniciar Sesión. Credenciales Incorrectas", Severity.Error);
+        }
+    }
+
+
+    private void CajaChanged(string value)
+    {
+        LoginModel.Caja=value;
+    }
+    private void TurnoChanged(string value)
+    {
+        LoginModel.Turno = value;
+    }
+
+}

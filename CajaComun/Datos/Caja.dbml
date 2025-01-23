@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="Waka" Class="CajaDataContext" EntityBase="LINQEntityBase" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=DeLujo;Persist Security Info=True;User ID=delujo" SettingsObjectName="CajaComun.Properties.Settings" SettingsPropertyName="DeLujoConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=Waka;User ID=artex;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False" SettingsObjectName="CajaComun.Properties.Settings" SettingsPropertyName="WakaConnectionString1" Provider="System.Data.SqlClient" />
   <Table Name="dbo.UsuarioRol" Member="UsuarioRol">
     <Type Name="UsuarioRol">
       <Column Name="UsuarioRolId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
@@ -297,6 +297,7 @@
       <Association Name="Caja_PedidoDeMateriasPrimas" Member="PedidoDeMateriasPrimas" ThisKey="CajaId" OtherKey="CajaId" Type="PedidoDeMateriasPrimas" />
       <Association Name="Caja_MovimientoFijo" Member="MovimientoFijo" ThisKey="CajaId" OtherKey="CajaId" Type="MovimientoFijo" />
       <Association Name="Caja_Provision" Member="Provision" ThisKey="CajaId" OtherKey="CajaId" Type="Provision" />
+      <Association Name="Caja_CartaMenu" Member="CartaMenu" ThisKey="CajaId" OtherKey="CajaId" Type="CartaMenu" />
       <Association Name="Area_Caja" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
     </Type>
   </Table>
@@ -352,7 +353,7 @@
       <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
       <Column Name="CategoriaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="Codigo" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
-	    <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="Abreviatura" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
       <Column Name="Descripcion" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
       <Column Name="UnidadMedidaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
@@ -381,6 +382,7 @@
       <Association Name="Producto_MovimientoDetalleFijo" Member="MovimientoDetalleFijo" ThisKey="ProductoId" OtherKey="ProductoId" Type="MovimientoDetalleFijo" />
       <Association Name="Producto_MovimientoDetalleFijo1" Member="MovimientoDetalleFijo1" ThisKey="ProductoId" OtherKey="ProductoDestinoId" Type="MovimientoDetalleFijo" />
       <Association Name="Producto_Provision" Member="Provision" ThisKey="ProductoId" OtherKey="ProductoId" Type="Provision" />
+      <Association Name="Producto_CartaMenu" Member="CartaMenu" ThisKey="ProductoId" OtherKey="ProductoId" Type="CartaMenu" />
       <Association Name="Categoria_Producto" Member="Categoria" ThisKey="CategoriaId" OtherKey="CategoriaId" Type="Categoria" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
       <Association Name="UnidadMedida_Producto" Member="UnidadMedida" ThisKey="UnidadMedidaId" OtherKey="UnidadMedidaId" Type="UnidadMedida" IsForeignKey="true" />
     </Type>
@@ -707,6 +709,8 @@
       <Association Name="Area_Trabajadores" Member="Trabajadores" ThisKey="AreaId" OtherKey="AreaId" Type="Trabajadores" />
       <Association Name="Area_Configuracion" Member="Configuracion" ThisKey="AreaId" OtherKey="AreaId" Type="Configuracion" />
       <Association Name="Area_Provision" Member="Provision" ThisKey="AreaId" OtherKey="AreaId" Type="Provision" />
+      <Association Name="Area_CartaMenu" Member="CartaMenu" ThisKey="AreaId" OtherKey="AreaId" Type="CartaMenu" />
+      <Association Name="Area_CartaMenu1" Member="CartaMenu1" ThisKey="AreaId" OtherKey="AreaSolicitudId" Type="CartaMenu" />
       <Association Name="TipoArea_Area" Member="TipoArea" ThisKey="TipoAreaId" OtherKey="TipoAreaId" Type="TipoArea" IsForeignKey="true" />
     </Type>
   </Table>
@@ -889,6 +893,28 @@
       <Association Name="TipoMovimiento_Configuracion1" Member="Configuracion1" ThisKey="TipoMovimientoId" OtherKey="TipoMovimientoProvisionId" Type="Configuracion" />
       <Association Name="TipoMovimiento_TipoMovimiento" Member="TipoMovimientoContrario" Storage="_TipoMovimiento2" ThisKey="TipoMovimientoId" OtherKey="MovimientoContrarioId" Type="TipoMovimiento" />
       <Association Name="TipoMovimiento_TipoMovimiento" Member="MovimientoContrario" Storage="_TipoMovimiento1" ThisKey="MovimientoContrarioId" OtherKey="TipoMovimientoId" Type="TipoMovimiento" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.CartaMenu" Member="CartaMenu">
+    <Type Name="CartaMenu">
+      <Column Name="CartaMenuId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="AreaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="AreaSolicitudId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Costo" Type="System.Decimal" DbType="Decimal(13,5) NOT NULL" CanBeNull="false" />
+      <Column Name="TieneExistencia" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Mostrar" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Area_CartaMenu" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+      <Association Name="Area_CartaMenu1" Member="AreaSolicitud" ThisKey="AreaSolicitudId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
+      <Association Name="Caja_CartaMenu" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+      <Association Name="Producto_CartaMenu" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
 </Database>

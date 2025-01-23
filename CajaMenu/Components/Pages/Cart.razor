@@ -1,10 +1,12 @@
 ﻿@page "/cart"
-@using System.Globalization
-@using CajaMenu.Data
-@using MenuCartApp.Models
+@using CajaMenu.Crosscutting
+
 @inject Blazored.LocalStorage.ILocalStorageService LocalStorage
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
+@inject IConfigService ConfigService
+@inject IProductService ProductService
+@inject IMovimientoService MovimientoService
 
 <style type="text/css">
     .headerContainer {
@@ -40,7 +42,7 @@
                 <MudListItem>
                     <MudCard Elevation="0" Class="mb-2">
                         <MudCardContent>
-                            <div class="d-flex justify-space-between align-center">
+                            <div class="d-flex justify-space-between align-center" style="gap: 5px;">
                                 <MudText Typo="Typo.body1">@item.ProductName</MudText>
                                 <MudText Typo="Typo.body2">$@((item.Price * item.Quantity).ToString("N2", cultureInfo))</MudText>
                             </div>
@@ -59,9 +61,31 @@
         </MudList>
 
         <MudDivider Class="my-4"/>
-        <MudText Typo="Typo.h6" Align="Align.Right" Class="mb-4">
-            Total: $@CartItems.Sum(i => i.Price * i.Quantity).ToString("F2")
-        </MudText>
+        @if (ServicePercent > 0)
+        {
+            var cuenta = CartItems.Sum(i => i.Price * i.Quantity);
+            var servicio = Config != null ? (cuenta * ServicePercent / 100).Round(Config.RedondearPropina) : cuenta * ServicePercent / 100;
+            var total = Config != null ? (cuenta + servicio).Round(Config.RedondearEfectivo) : cuenta + servicio;
+            <MudText Typo="Typo.h6" Align="Align.Right" Class="mb-4">
+                Cuenta: $@cuenta.ToString("N2", cultureInfo)
+            </MudText>
+            
+            <MudText Typo="Typo.h6" Align="Align.Right" Class="mb-4">
+                Servicio (@(ServicePercent.ToString("0.##", cultureInfo))%): $@servicio.ToString("N2", cultureInfo)
+            </MudText>
+            
+            <MudText Typo="Typo.h6" Align="Align.Right" Class="mb-4">
+                Total: $@total.ToString("N2", cultureInfo)
+            </MudText>
+        }
+        else
+        {
+            var cuenta = CartItems.Sum(i => i.Price * i.Quantity);
+            var total = Config != null ? (cuenta).Round(Config.RedondearEfectivo) : cuenta;
+            <MudText Typo="Typo.h6" Align="Align.Right" Class="mb-4">
+                Total: $@total.ToString("N2", cultureInfo)
+            </MudText>
+        }
         <div class="d-flex flex-wrap justify-content-evenly gap-2">
             <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="SendCart">Enviar Cuenta</MudButton>
             <MudButton Variant="Variant.Outlined" Color="Color.Error" OnClick="ClearCart">Vaciar Carrito</MudButton>
@@ -72,8 +96,12 @@
 @code {
     [Parameter] public EventCallback OnClose { get; set; }
     [Parameter] public List<CartItem> CartItems { get; set; }
+    private int CajaId { get; set; }
     private bool isLoaded = false;
     private CultureInfo cultureInfo = new CultureInfo("en-US");
+
+    private decimal ServicePercent;
+    private Configuracion? Config { get; set; }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -81,6 +109,9 @@
         {
             isLoaded = true;
             StateHasChanged();
+            CajaId = await LocalStorage.GetItemAsync<int>("CajaId");
+            ServicePercent = ProductService.GetServicePercent(CajaId);
+            Config = await ConfigService.GetConfig();
         }
     }
 
@@ -120,13 +151,23 @@
     private async Task SendCart()
     {
         var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true };
-        var dialog = DialogService.Show<SendCartDialog>("Enviar Cuenta", options);
+        var dialog = await DialogService.ShowAsync<SendCartDialog>("Enviar Cuenta", options);
         var result = await dialog.Result;
         if (!result.Canceled)
         {
             var cartModel = result.Data as SendCartModel;
-            Snackbar.Add("Funcionalidad no implementada aún", Severity.Info);
-            ClearCart();
+            var request= await MovimientoService.SetMovementWithDetails(cartModel, CartItems, CajaId);
+            if (request)
+            {
+                Snackbar.Add("Cuenta enviada", Severity.Success);
+                await ClearCart();
+            }
+            else
+            {
+                Snackbar.Add("Error del Sistema, Contacte con algún Empleado", Severity.Error);
+
+            }
+            
         }
         
     }

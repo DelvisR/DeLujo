@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace CajaMenu.Data;
 
@@ -22,6 +20,8 @@ public partial class ApplicationDbContext : DbContext
     public virtual DbSet<Bitacora> Bitacora { get; set; }
 
     public virtual DbSet<Caja> Caja { get; set; }
+
+    public virtual DbSet<CartaMenu> CartaMenu { get; set; }
 
     public virtual DbSet<Categoria> Categoria { get; set; }
 
@@ -222,6 +222,41 @@ public partial class ApplicationDbContext : DbContext
                 .HasForeignKey(d => d.AreaId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Caja_Area");
+        });
+
+        modelBuilder.Entity<CartaMenu>(entity =>
+        {
+            entity.Property(e => e.Costo).HasColumnType("decimal(13, 5)");
+            entity.Property(e => e.EstadoRegistro)
+                .HasDefaultValue((byte)1)
+                .HasComment("Activo = 1, Borrado = 2, Inactivo = 3, Modificado = 4, Pendiente = 5, NoVisible=6");
+            entity.Property(e => e.FechaCreado)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.FechaModificado)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.Mostrar).HasDefaultValue(true);
+            entity.Property(e => e.Version)
+                .IsRowVersion()
+                .IsConcurrencyToken();
+
+            entity.HasOne(d => d.Area).WithMany(p => p.CartaMenuArea)
+                .HasForeignKey(d => d.AreaId)
+                .HasConstraintName("FK_CartaMenu_Area");
+
+            entity.HasOne(d => d.AreaSolicitud).WithMany(p => p.CartaMenuAreaSolicitud)
+                .HasForeignKey(d => d.AreaSolicitudId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CartaMenu_AreaSolicitud");
+
+            entity.HasOne(d => d.Caja).WithMany(p => p.CartaMenu)
+                .HasForeignKey(d => d.CajaId)
+                .HasConstraintName("FK_CartaMenu_Caja");
+
+            entity.HasOne(d => d.Producto).WithMany(p => p.CartaMenu)
+                .HasForeignKey(d => d.ProductoId)
+                .HasConstraintName("FK_CartaMenu_Producto");
         });
 
         modelBuilder.Entity<Categoria>(entity =>
@@ -761,7 +796,7 @@ public partial class ApplicationDbContext : DbContext
             entity.Property(e => e.Categoria).HasMaxLength(25);
             entity.Property(e => e.Costo).HasColumnType("decimal(13, 5)");
             entity.Property(e => e.Documento).HasMaxLength(50);
-            entity.Property(e => e.Envia).HasMaxLength(50);
+            entity.Property(e => e.Envia).HasMaxLength(100);
             entity.Property(e => e.EstadoRegistro)
                 .HasDefaultValue((byte)1)
                 .HasComment("Activo = 1, Borrado = 2, Inactivo = 3, Modificado = 4, Pendiente = 5, NoVisible=6");
@@ -778,7 +813,7 @@ public partial class ApplicationDbContext : DbContext
             entity.Property(e => e.Operacion).HasMaxLength(25);
             entity.Property(e => e.Precio).HasColumnType("decimal(13, 5)");
             entity.Property(e => e.Producto).HasMaxLength(25);
-            entity.Property(e => e.Recibe).HasMaxLength(50);
+            entity.Property(e => e.Recibe).HasMaxLength(100);
             entity.Property(e => e.TipoMovimiento).HasMaxLength(50);
             entity.Property(e => e.Turno).HasMaxLength(100);
             entity.Property(e => e.Um)
