@@ -144,10 +144,9 @@ namespace CajaMenu.Services
                 return false;
             }
 
-            if (clientMovimientoDetalles.Any())
+            if (!clientMovimientoDetalles.Any())
             {
-                movimiento.EstadoRegistro = (byte)EstadoRegistro.Inactivo;
-                movimiento.MovimientoDetalle = new List<MovimientoDetalle>();
+                context.Movimiento.Remove(movimiento);
             }
             else
             {
@@ -220,7 +219,7 @@ namespace CajaMenu.Services
                 return false;
             }
 
-            movimiento.EstadoRegistro = (byte)EstadoRegistro.Inactivo;
+            context.Movimiento.Remove(movimiento);
             await context.SaveChangesAsync();
             return true;
         }

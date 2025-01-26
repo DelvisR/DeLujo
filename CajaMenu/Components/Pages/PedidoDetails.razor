@@ -110,9 +110,9 @@
         if (firstRender)
         {
             isLoaded = true;
-            StateHasChanged();
             ServicePercent = ProductService.GetServicePercent(Movement.CajaId ?? 0);
             Config = await ConfigService.GetConfig();
+            StateHasChanged();
         }
     }
 

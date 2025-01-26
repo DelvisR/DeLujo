@@ -5,7 +5,7 @@
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 @inject IConfigService ConfigService
-@inject IProductService ProductService
+
 @inject IMovimientoService MovimientoService
 
 <style type="text/css">
@@ -87,8 +87,8 @@
             </MudText>
         }
         <div class="d-flex flex-wrap justify-content-evenly gap-2">
-            <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="SendCart">Enviar Cuenta</MudButton>
             <MudButton Variant="Variant.Outlined" Color="Color.Error" OnClick="ClearCart">Vaciar Carrito</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="SendCart">Enviar Cuenta</MudButton>
         </div>
     }
 </MudContainer>
@@ -96,11 +96,11 @@
 @code {
     [Parameter] public EventCallback OnClose { get; set; }
     [Parameter] public List<CartItem> CartItems { get; set; }
-    private int CajaId { get; set; }
+    [Parameter] public int CajaId { get; set; }
     private bool isLoaded = false;
     private CultureInfo cultureInfo = new CultureInfo("en-US");
 
-    private decimal ServicePercent;
+    [Parameter] public decimal ServicePercent { get; set; }
     private Configuracion? Config { get; set; }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -109,8 +109,7 @@
         {
             isLoaded = true;
             StateHasChanged();
-            CajaId = await LocalStorage.GetItemAsync<int>("CajaId");
-            ServicePercent = ProductService.GetServicePercent(CajaId);
+            
             Config = await ConfigService.GetConfig();
         }
     }

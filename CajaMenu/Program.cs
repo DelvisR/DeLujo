@@ -12,10 +12,17 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.WebHost.UseKestrel(options =>
 {
+    // Configura los protocolos HTTP/1.1 y HTTP/2
     options.ConfigureEndpointDefaults(endpointOptions =>
     {
         endpointOptions.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http1AndHttp2;
     });
+
+    //// Escuchar en todas las interfaces en el puerto 443 con HTTPS
+    //options.ListenAnyIP(443, listenOptions =>
+    //{
+    //    listenOptions.UseHttps(); // Habilita HTTPS
+    //});
 });
 
 // Configurar para que la aplicación pueda ejecutarse como servicio

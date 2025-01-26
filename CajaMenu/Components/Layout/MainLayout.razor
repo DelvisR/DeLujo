@@ -4,6 +4,7 @@
 @inherits LayoutComponentBase
 @inject IConfigService ConfigService
 @inject IConfiguration Configuration
+@inject IProductService ProductService
 
 <style type="text/css">
     .appBarStyle {
@@ -65,7 +66,7 @@
     {
         <MudDrawer @bind-Open="@_cartDrawerOpen" Anchor="Anchor.Right" Elevation="3" Variant="@DrawerVariant.Temporary" Overlay="true" Width="355px"
                    Style="border-radius: 20px 0px 0px 20px;">
-            <Cart OnClose="CloseCartDrawer" CartItems="cartItems" />
+            <Cart OnClose="CloseCartDrawer" CartItems="cartItems" CajaId="CajaId" ServicePercent="ServicePercent"/>
         </MudDrawer>
     }
     
@@ -85,6 +86,9 @@
     private List<CartItem> cartItems = new List<CartItem>();
     private bool _previousIsDarkMode;
     public bool _showCart { get; set; }
+    private decimal ServicePercent { get; set; }
+    private int CajaId { get; set; }
+
 
     private Configuracion Config { get; set; }
 
@@ -98,6 +102,8 @@
     private async Task LoadCart()
     {
         cartItems = await LocalStorage.GetItemAsync<List<CartItem>>("cart") ?? new List<CartItem>();
+        CajaId = await LocalStorage.GetItemAsync<int>("CajaId");
+        ServicePercent = ProductService.GetServicePercent(CajaId);
     }
 
     private async Task UpdateCartItemCount()
