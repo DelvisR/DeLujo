@@ -10,6 +10,20 @@ using MudBlazor.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.UseKestrel(options =>
+{
+    options.ConfigureEndpointDefaults(endpointOptions =>
+    {
+        endpointOptions.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http1AndHttp2;
+    });
+});
+
+// Configurar para que la aplicación pueda ejecutarse como servicio
+if (Environment.UserInteractive == false)
+{
+    builder.Host.UseWindowsService();
+}
+
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
@@ -19,10 +33,8 @@ builder.Services.AddSession(options =>
 });
 
 // Add services to the container.
-
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IUserSession, UserSession>();
-
 builder.Services.AddAuthorizationCore();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme);
 
@@ -30,8 +42,6 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddSingleton<IProductService, ProductService>();
-
-
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<CustomAuthenticationStateProvider>();
 builder.Services.AddScoped<AuthenticationStateProvider, CustomAuthenticationStateProvider>();
@@ -45,16 +55,12 @@ builder.Services.AddRazorComponents()
 
 // Add controller services
 builder.Services.AddControllersWithViews();
-
-
 builder.Services.AddBlazoredLocalStorage();
 builder.Services.AddMudServices(config =>
 {
     config.SnackbarConfiguration.PositionClass = Defaults.Classes.Position.BottomLeft;
     config.SnackbarConfiguration.VisibleStateDuration = 1000;
 });
-
-
 
 builder.Services.AddCors(options =>
 {
@@ -63,25 +69,22 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 app.UseSession();
-// Configure the HTTP request pipeline.
 
+// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseCors("AllowAll");
 app.UseCookiePolicy();
-
 app.UseStaticFiles();
 app.UseRouting();
 
 // Map controller routes
 app.MapControllers();
-
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseAntiforgery();
@@ -90,7 +93,4 @@ app.UseAntiforgery();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
-
-
 app.Run();
-
