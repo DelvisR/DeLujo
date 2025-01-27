@@ -111,17 +111,15 @@
                                                              AriaLabel="Open user menu">
                                                         <MudMenuItem>
                                                             <MudTooltip Text="Aprobar Movimiento">
-                                                                <MudButton EndIcon="@Icons.Material.Filled.Check" Color="Color.Primary" Size="Size.Medium" OnClick="() => SendMovement(mov.MovimientoId)">Aprobar</MudButton>
+                                                                <MudButton EndIcon="@Icons.Material.Filled.Check" Color="Color.Primary" Size="Size.Medium" OnClick="() => ConfirmSendMovement(mov.MovimientoId)">Aprobar</MudButton>
                                                             </MudTooltip>
                                                         </MudMenuItem>
                                                         <MudMenuItem>
                                                             <MudTooltip Text="Cancelar Movimiento">
-                                                                <MudButton EndIcon="@Icons.Material.Filled.DeleteForever" Color="Color.Error" Size="Size.Medium" OnClick="() => CancelMovement(mov.MovimientoId)">Eliminar</MudButton>
+                                                                <MudButton EndIcon="@Icons.Material.Filled.DeleteForever" Color="Color.Error" Size="Size.Medium" OnClick="() => ConfirmCancelMovement(mov.MovimientoId)">Eliminar</MudButton>
                                                             </MudTooltip>
                                                         </MudMenuItem>
                                                     </MudMenu>
-
-
                                                 </div>
                                             </div>
                                         </div>
@@ -193,6 +191,48 @@
     private void RefreshMenu(MouseEventArgs obj)
     {
         ProductService.RefreshMenuData(1);
+    }
+
+    private async Task ConfirmSendMovement(int movementId)
+    {
+        var parameters = new DialogParameters
+        {
+            { "ContentText", "¿Estás seguro de que deseas aprobar la solicitud?" },
+            { "ButtonCancelText", "Cancelar" },
+            { "ButtonConfirmText", "Aprobar" },
+            { "Color", Color.Primary }
+        };
+
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
+
+        var dialog = DialogService.Show<ConfirmationDialog>("Confirmar Aprobación", parameters, options);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+        {
+            await SendMovement(movementId);
+        }
+    }
+
+    private async Task ConfirmCancelMovement(int movementId)
+    {
+        var parameters = new DialogParameters
+        {
+            { "ContentText", "¿Estás seguro de que deseas eliminar la solicitud?" },
+            { "ButtonConfirmText", "Eliminar" },
+            { "ButtonCancelText", "Cancelar" },
+            { "Color", Color.Primary }
+        };
+
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
+
+        var dialog = DialogService.Show<ConfirmationDialog>("Confirmar Cancelación", parameters, options);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+        {
+            await CancelMovement(movementId);
+        }
     }
 
     private async Task SendMovement(int movementId)

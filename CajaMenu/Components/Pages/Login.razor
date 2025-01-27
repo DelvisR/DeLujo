@@ -93,6 +93,8 @@
             LoginState.UserLogins.Add(new UserLogged
             {
                 Caja = LoginModel.Caja,
+                NombreCaja = Cajas.FirstOrDefault(s => s.CajaId == LoginModel.Caja).BdDescripcion,
+                NombreTurno = Turnos.FirstOrDefault(s => s.TurnoId == LoginModel.Turno).Descripcion,
                 Turno = LoginModel.Turno,
                 Username = LoginModel.Username,
                 UserId= response.Id

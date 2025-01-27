@@ -1,4 +1,5 @@
 ﻿@using CajaMenu.Data
+@using CajaMenu.States
 @inherits LayoutComponentBase
 @inject ILocalStorageService LocalStorage
 @inject IConfigService ConfigService
@@ -20,6 +21,31 @@
         overflow: auto;
     }
 
+    .footerStyle {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        background-color: var(--mud-palette-background-grey);
+        border-top: 1px solid var(--mud-palette-divider);
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        z-index: 1000;
+    }
+
+    .footerContent {
+        display: flex;
+        gap: 20px; 
+        align-items: center;
+    }
+
+    .footerText {
+        white-space: nowrap; /* Evita el salto de línea */
+        overflow: hidden; /* Oculta el texto que no cabe */
+        text-overflow: ellipsis; /* Muestra puntos suspensivos (...) cuando el texto no cabe */
+        max-width: 38vw;
+    }
 </style>
 
 <div class="page">
@@ -40,12 +66,39 @@
                                      ToggledIcon="@Icons.Material.Filled.DarkMode"
                                      ToggledColor="@Color.Info"
                                      ToggledTitle="Modo Oscuro" />
-
+                <AuthorizeView Context="Auth">
+                    <Authorized>
+                        <MudIconButton Icon="@Icons.Material.TwoTone.Logout" aria-label="log-out" OnClick="Logout" />
+                    </Authorized>
+                    <NotAuthorized>
+                        <MudIconButton Icon="@Icons.Material.TwoTone.Login" aria-label="log-in" OnClick="NavigateToLogin" />
+                    </NotAuthorized>
+                </AuthorizeView>
+                
 
             </MudAppBar>
-            <MudMainContent>
+            <MudMainContent Style="flex: 1; overflow-y: auto; padding-bottom: 60px;">
                 @Body
             </MudMainContent>
+            <footer class="footerStyle">
+
+                <AuthorizeView Context="Auth">
+                    <Authorized>
+                        <div class="footerContent">
+                            @{
+                                var userLogged = LoginState.UserLogins.FirstOrDefault();
+                            }
+                            @if (userLogged != null)
+                            {
+
+                                <MudAvatar Size="Size.Small" Style="max-width: 20vw" Color="Color.Primary">@userLogged.Username</MudAvatar>
+                                <MudText Typo="Typo.body2" Class="footerText">@($"Caja: {userLogged.NombreCaja}")</MudText>
+                                <MudText Typo="Typo.body2" Class="footerText">@($"Turno: {userLogged.NombreTurno}")</MudText>
+                            }
+                        </div>
+                    </Authorized>
+                </AuthorizeView>
+            </footer>
         </MudLayout>
     </main>
 </div>
@@ -56,6 +109,7 @@
     private int cartItemCount = 0;
     private List<CartItem> cartItems = new List<CartItem>();
     private bool _previousIsDarkMode;
+    private LoginResponse _userLogin { get; set; }
 
     private Configuracion? Config { get; set; }
 
@@ -66,8 +120,8 @@
 
     protected override void OnInitialized()
     {
-        var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
-        if (userLogin == null || string.IsNullOrEmpty(userLogin.Username))
+        _userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
+        if (_userLogin == null || string.IsNullOrEmpty(_userLogin.Username))
         {
             _userSession.SetUserData("d", "d");
 
@@ -89,9 +143,22 @@
             _previousIsDarkMode = _isDarkMode;
         }
 
+    }
+    private async Task Logout()
+    {
+        var authStateProvider = (CustomAuthenticationStateProvider)AuthenticationStateProvider;
+        authStateProvider.MarkUserAsLoggedOut();
 
-
+        LoginState.UserLogins.RemoveAll(s => s.UserId == _userLogin.Id);
+        _userLogin = null;
+        _userSession.ClearUserData("LoginResponse");
+        
+        navigation.NavigateTo("/login", forceLoad: true);
     }
 
+    private void NavigateToLogin()
+    {
+        navigation.NavigateTo("/login");
+    }
 
 }

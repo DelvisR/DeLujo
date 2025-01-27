@@ -27,7 +27,8 @@ namespace CajaMenu.Services
                 .Select(c => new CajaDropdown
                 {
                     CajaId = c.CajaId.ToString(),
-                    Descripcion = $"{c.NoCaja} - {c.Descripcion}"
+                    Descripcion = $"{c.NoCaja} - {c.Descripcion}",
+                    BdDescripcion = c.Descripcion
                 })
                 .ToListAsync();
         }

@@ -44,6 +44,7 @@ namespace CajaMenu.Services
         }
 
 
+
         private string HashPassword(string password)
         {
             // Implementación básica de hash. En producción, usa una biblioteca como BCrypt
