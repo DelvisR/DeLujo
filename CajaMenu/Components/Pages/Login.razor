@@ -77,7 +77,7 @@
 
     private async Task HandleLogin()
     {
-        var response = await AuthService.Login(LoginModel.Username, LoginModel.Password);
+        var response = await AuthService.Login(LoginModel.Username, LoginModel.Password, int.Parse(LoginModel.Caja), int.Parse(LoginModel.Turno));
         if (response!=null)
         {
             var customAuthStateProvider = authStateProvider;
@@ -90,15 +90,16 @@
             
             IsAuth = true;
             Authresponse = response;
+           
             LoginState.UserLogins.Add(new UserLogged
-            {
-                Caja = LoginModel.Caja,
-                NombreCaja = Cajas.FirstOrDefault(s => s.CajaId == LoginModel.Caja).BdDescripcion,
-                NombreTurno = Turnos.FirstOrDefault(s => s.TurnoId == LoginModel.Turno).Descripcion,
-                Turno = LoginModel.Turno,
-                Username = LoginModel.Username,
-                UserId= response.Id
-            });
+                {
+                    Caja = LoginModel.Caja,
+                    NombreCaja = Cajas.FirstOrDefault(s => s.CajaId == LoginModel.Caja).BdDescripcion,
+                    NombreTurno = Turnos.FirstOrDefault(s => s.TurnoId == LoginModel.Turno).Descripcion,
+                    Turno = LoginModel.Turno,
+                    Username = LoginModel.Username,
+                    UserId = response.Id
+                });
         }
         else
         {

@@ -8,7 +8,7 @@ namespace CajaMenu.Services
 {
     public interface IAuthService
     {
-        Task<LoginResponse> Login(string username, string password);
+        Task<LoginResponse> Login(string username, string password, int cajaId, int turnoId);
 
     }
     public class AuthService : IAuthService
@@ -20,7 +20,7 @@ namespace CajaMenu.Services
             _context = context;
         }
 
-        public async Task<LoginResponse> Login(string username, string password)
+        public async Task<LoginResponse> Login(string username, string password, int cajaId, int turnoId)
         {
             var user = _context.Usuario.Include(s => s.UsuarioRol).ThenInclude(s => s.Rol).FirstOrDefault(s => (s.EstadoRegistro == (byte)EstadoRegistro.Activo || s.EstadoRegistro == (byte)EstadoRegistro.NoVisible) && s.NombreUsuario.ToUpper() == username.ToUpper());
 
@@ -35,7 +35,9 @@ namespace CajaMenu.Services
                         Id = user.UsuarioId,
                         Username = user.NombreCompleto,
                         Roles = user.UsuarioRol.Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Activo)
-                            .Select(s => s.Rol.Nombre).ToList()
+                            .Select(s => s.Rol.Nombre).ToList(),
+                        CajaId = cajaId,
+                        TurnoId = turnoId
                     };
                 }
             }

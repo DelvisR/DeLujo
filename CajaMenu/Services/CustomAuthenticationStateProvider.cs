@@ -1,15 +1,17 @@
 ﻿
 using CajaMenu.Models;
+using CajaMenu.States;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.Authorization;
 using System.Security.Claims;
 
 namespace CajaMenu.Services
 {
-    public class CustomAuthenticationStateProvider(IUserSession userSession) : AuthenticationStateProvider
+    public class CustomAuthenticationStateProvider(IUserSession userSession, ICajaMenuService cajaMenuService) : AuthenticationStateProvider
     {
         private readonly IUserSession _userSession = userSession;
         private readonly ClaimsPrincipal anonymous = new(new ClaimsIdentity());
+        private readonly ICajaMenuService _cajaMenuService = cajaMenuService;
 
         public override async Task<AuthenticationState> GetAuthenticationStateAsync()
         {
@@ -19,8 +21,16 @@ namespace CajaMenu.Services
                 var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
                 if (userLogin != null && !string.IsNullOrEmpty(userLogin.Username))
                 {
-                    var identity = ClaimsIdentity(userLogin);
-                    return await Task.FromResult(new AuthenticationState(new ClaimsPrincipal(identity)));
+                    var turnos = await _cajaMenuService.GetTurnosAsync();
+                    var list = new HashSet<string>(turnos.Select(s => s.TurnoId));
+                    LoginState.UserLogins.RemoveAll(s => !list.Contains(s.Turno));
+                    if (turnos.FirstOrDefault(s => s.TurnoId == userLogin.TurnoId.ToString()) != null)
+                    {
+                        var identity = ClaimsIdentity(userLogin);
+                        return await Task.FromResult(new AuthenticationState(new ClaimsPrincipal(identity)));
+                    }
+                    _userSession.ClearUserData("LoginResponse");
+
                 }
                 // Devolver el estado de autenticación
                 return await Task.FromResult(new AuthenticationState(anonymous));
