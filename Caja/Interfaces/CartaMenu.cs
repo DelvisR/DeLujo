@@ -1,7 +1,10 @@
-﻿using CajaComun;
+﻿using Caja.Informes;
+using CajaComun;
 using CajaComun.Datos;
 using CajaComunWin.Herramientas;
+using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
+using DevExpress.XtraReports.UI;
 using System;
 using System.Linq;
 using System.Windows.Forms;
@@ -29,8 +32,10 @@ namespace Caja.Interfaces
 
         private void CajaLookUpEdit_EditValueChanged(object sender, EventArgs e)
         {
+            Cursor = Cursors.WaitCursor;
             RefrescarData();
             GenerarButton.Enabled = true;
+            Cursor = Cursors.Default;
         }
 
         private void GenerarButton_Click(object sender, EventArgs e)
@@ -89,7 +94,7 @@ namespace Caja.Interfaces
                                               && s.NoInventariado && !s.ProductoArea.Any())
                     .Select(s => new
                     {
-                        AreaId = caja.AreaId,
+                        caja.AreaId,
                         AreaSolicitudId = caja.AreaId,
                         s.ProductoId,
                         Costo = s.PrecioCosto,
@@ -108,7 +113,7 @@ namespace Caja.Interfaces
                         Mostrar = s.TieneExistencia
                     }).ToList();
 
-                CajaComun.DataHelper.ActualizarCamposControl(ds);
+                DataHelper.ActualizarCamposControl(ds);
 
                 try
                 {
@@ -135,6 +140,20 @@ namespace Caja.Interfaces
                 .ThenBy(s => s.AreaSolicitud.NombreArea).ThenBy(s => s.Producto.Categoria.Descripcion)
                 .ThenBy(s => s.Producto.Nombre);
             CartaMenuGridView.BestFitColumns();
+        }
+
+        private void PreciosSimpleButton_Click(object sender, EventArgs e)
+        {
+            var report = new MenuXtraReport("Listado Oficial de Precios");
+            var printTool = new ReportPrintTool(report);
+            printTool.ShowRibbonPreviewDialog(this, UserLookAndFeel.Default);
+        }
+
+        private void MenuSimpleButton_Click(object sender, EventArgs e)
+        {
+            var report = new MenuXtraReport("Menú");
+            var printTool = new ReportPrintTool(report);
+            printTool.ShowRibbonPreviewDialog(this, UserLookAndFeel.Default);
         }
     }
 }
