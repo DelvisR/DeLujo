@@ -32,7 +32,9 @@ namespace Caja.Informes
             {
             this.components = new System.ComponentModel.Container();
             DevExpress.XtraReports.Parameters.DynamicListLookUpSettings dynamicListLookUpSettings1 = new DevExpress.XtraReports.Parameters.DynamicListLookUpSettings();
+            DevExpress.XtraReports.Parameters.DynamicListLookUpSettings dynamicListLookUpSettings2 = new DevExpress.XtraReports.Parameters.DynamicListLookUpSettings();
             this.AreaBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.CajaBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.xrTable1 = new DevExpress.XtraReports.UI.XRTable();
             this.xrTableRow1 = new DevExpress.XtraReports.UI.XRTableRow();
             this.xrTableCell2 = new DevExpress.XtraReports.UI.XRTableCell();
@@ -57,7 +59,9 @@ namespace Caja.Informes
             this.groupHeaderBand1 = new DevExpress.XtraReports.UI.GroupHeaderBand();
             this.Imagen = new DevExpress.XtraReports.UI.CalculatedField();
             this.Compuestos = new DevExpress.XtraReports.Parameters.Parameter();
+            this.Caja = new DevExpress.XtraReports.Parameters.Parameter();
             ((System.ComponentModel.ISupportInitialize)(this.AreaBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.CajaBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable2)).BeginInit();
@@ -157,6 +161,14 @@ namespace Caja.Informes
             this.PHxrLine.StylePriority.UseBorderDashStyle = false;
             this.PHxrLine.StylePriority.UseBorderWidth = false;
             this.PHxrLine.StylePriority.UseForeColor = false;
+            // 
+            // AreaBindingSource
+            // 
+            this.AreaBindingSource.AllowNew = false;
+            // 
+            // CajaBindingSource
+            // 
+            this.CajaBindingSource.AllowNew = false;
             // 
             // xrTable1
             // 
@@ -434,6 +446,21 @@ namespace Caja.Informes
             this.Compuestos.Type = typeof(bool);
             this.Compuestos.ValueInfo = "True";
             // 
+            // Caja
+            // 
+            this.Caja.Description = "Caja";
+            this.Caja.MultiValue = true;
+            this.Caja.Name = "Caja";
+            this.Caja.SelectAllValues = true;
+            this.Caja.Type = typeof(int);
+            dynamicListLookUpSettings2.DataMember = null;
+            dynamicListLookUpSettings2.DataSource = this.CajaBindingSource;
+            dynamicListLookUpSettings2.DisplayMember = "Caja";
+            dynamicListLookUpSettings2.FilterString = null;
+            dynamicListLookUpSettings2.SortMember = null;
+            dynamicListLookUpSettings2.ValueMember = "CajaId";
+            this.Caja.ValueSourceSettings = dynamicListLookUpSettings2;
+            // 
             // MenuXtraReport
             // 
             this.Bands.AddRange(new DevExpress.XtraReports.UI.Band[] {
@@ -449,15 +476,19 @@ namespace Caja.Informes
             this.CalculatedFields.AddRange(new DevExpress.XtraReports.UI.CalculatedField[] {
             this.Imagen});
             this.ComponentStorage.AddRange(new System.ComponentModel.IComponent[] {
-            this.AreaBindingSource});
+            this.AreaBindingSource,
+            this.CajaBindingSource});
             this.DataSource = this.MenubindingSource;
-            this.FilterString = "[AreaId] In (?Area)";
+            this.FilterString = "[AreaId] In (?Area) And [CajaId] In (?Caja)";
             this.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
             this.Margins = new System.Drawing.Printing.Margins(99, 40, 40, 40);
             this.ParameterPanelLayoutItems.AddRange(new DevExpress.XtraReports.Parameters.ParameterPanelLayoutItem[] {
+            new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.Caja, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.Area, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
-            new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.MostrarCategorias, DevExpress.XtraReports.Parameters.Orientation.Horizontal)});
+            new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.MostrarCategorias, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
+            new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.Compuestos, DevExpress.XtraReports.Parameters.Orientation.Horizontal)});
             this.Parameters.AddRange(new DevExpress.XtraReports.Parameters.Parameter[] {
+            this.Caja,
             this.Area,
             this.MostrarCategorias,
             this.Compuestos});
@@ -475,6 +506,7 @@ namespace Caja.Informes
             this.Controls.SetChildIndex(this.TopMargin, 0);
             this.Controls.SetChildIndex(this.Detail, 0);
             ((System.ComponentModel.ISupportInitialize)(this.AreaBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.CajaBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable2)).EndInit();
@@ -511,5 +543,7 @@ namespace Caja.Informes
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell1;
         private DevExpress.XtraReports.UI.CalculatedField Imagen;
         private DevExpress.XtraReports.Parameters.Parameter Compuestos;
+        private DevExpress.XtraReports.Parameters.Parameter Caja;
+        private System.Windows.Forms.BindingSource CajaBindingSource;
     }
     }

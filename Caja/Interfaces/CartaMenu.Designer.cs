@@ -47,19 +47,23 @@ namespace Caja.Interfaces
             this.colTieneExistencia = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colMostrar = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemCheckEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
-            this.radPanel1 = new Telerik.WinControls.UI.RadPanel();
-            this.GenerarButton = new DevExpress.XtraEditors.SimpleButton();
-            this.cajaLabel = new DevExpress.XtraEditors.LabelControl();
-            this.CajaLookUpEdit = new DevExpress.XtraEditors.LookUpEdit();
             this.cajaBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.MenuSimpleButton = new DevExpress.XtraEditors.SimpleButton();
+            this.separatorControl1 = new DevExpress.XtraEditors.SeparatorControl();
+            this.PreciosSimpleButton = new DevExpress.XtraEditors.SimpleButton();
+            this.GenerarButton = new DevExpress.XtraEditors.SimpleButton();
+            this.CajaLookUpEdit = new DevExpress.XtraEditors.LookUpEdit();
+            this.cajaLabel = new DevExpress.XtraEditors.LabelControl();
             ((System.ComponentModel.ISupportInitialize)(this.CartaMenuBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CartaMenuGridControl)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CartaMenuGridView)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEdit1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radPanel1)).BeginInit();
-            this.radPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.CajaLookUpEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cajaBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
+            this.panelControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.separatorControl1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.CajaLookUpEdit.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // CartaMenuBindingSource
@@ -83,7 +87,7 @@ namespace Caja.Interfaces
             this.CartaMenuGridControl.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.repositoryItemCheckEdit1});
             this.CartaMenuGridControl.ShowOnlyPredefinedDetails = true;
-            this.CartaMenuGridControl.Size = new System.Drawing.Size(1455, 524);
+            this.CartaMenuGridControl.Size = new System.Drawing.Size(1337, 524);
             this.CartaMenuGridControl.TabIndex = 1;
             this.CartaMenuGridControl.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.CartaMenuGridView});
@@ -391,22 +395,65 @@ namespace Caja.Interfaces
             this.repositoryItemCheckEdit1.AutoHeight = false;
             this.repositoryItemCheckEdit1.Name = "repositoryItemCheckEdit1";
             // 
-            // radPanel1
+            // cajaBindingSource
             // 
-            this.radPanel1.Controls.Add(this.GenerarButton);
-            this.radPanel1.Controls.Add(this.cajaLabel);
-            this.radPanel1.Controls.Add(this.CajaLookUpEdit);
-            this.radPanel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.radPanel1.Location = new System.Drawing.Point(0, 0);
-            this.radPanel1.Margin = new System.Windows.Forms.Padding(19, 19, 19, 19);
-            this.radPanel1.MaximumSize = new System.Drawing.Size(0, 128);
-            this.radPanel1.Name = "radPanel1";
+            this.cajaBindingSource.DataSource = typeof(CajaComun.Datos.Caja);
             // 
+            // panelControl1
             // 
+            this.panelControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panelControl1.Controls.Add(this.MenuSimpleButton);
+            this.panelControl1.Controls.Add(this.separatorControl1);
+            this.panelControl1.Controls.Add(this.PreciosSimpleButton);
+            this.panelControl1.Controls.Add(this.GenerarButton);
+            this.panelControl1.Controls.Add(this.CajaLookUpEdit);
+            this.panelControl1.Controls.Add(this.cajaLabel);
+            this.panelControl1.Location = new System.Drawing.Point(0, 0);
+            this.panelControl1.Name = "panelControl1";
+            this.panelControl1.Size = new System.Drawing.Size(1337, 54);
+            this.panelControl1.TabIndex = 3;
             // 
-            this.radPanel1.RootElement.MaxSize = new System.Drawing.Size(0, 128);
-            this.radPanel1.Size = new System.Drawing.Size(1455, 52);
-            this.radPanel1.TabIndex = 2;
+            // MenuSimpleButton
+            // 
+            this.MenuSimpleButton.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.MenuSimpleButton.Appearance.Options.UseFont = true;
+            this.MenuSimpleButton.Dock = System.Windows.Forms.DockStyle.Right;
+            this.MenuSimpleButton.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("MenuSimpleButton.ImageOptions.Image")));
+            this.MenuSimpleButton.ImageOptions.SvgImageSize = new System.Drawing.Size(20, 20);
+            this.MenuSimpleButton.Location = new System.Drawing.Point(1043, 2);
+            this.MenuSimpleButton.Margin = new System.Windows.Forms.Padding(12);
+            this.MenuSimpleButton.Name = "MenuSimpleButton";
+            this.MenuSimpleButton.Size = new System.Drawing.Size(120, 50);
+            this.MenuSimpleButton.TabIndex = 2;
+            this.MenuSimpleButton.Text = "Menú";
+            this.MenuSimpleButton.ToolTip = "Mostrar Carta Menú";
+            this.MenuSimpleButton.Click += new System.EventHandler(this.MenuSimpleButton_Click);
+            // 
+            // separatorControl1
+            // 
+            this.separatorControl1.Dock = System.Windows.Forms.DockStyle.Right;
+            this.separatorControl1.LineOrientation = System.Windows.Forms.Orientation.Vertical;
+            this.separatorControl1.Location = new System.Drawing.Point(1163, 2);
+            this.separatorControl1.Name = "separatorControl1";
+            this.separatorControl1.Size = new System.Drawing.Size(38, 50);
+            this.separatorControl1.TabIndex = 3;
+            // 
+            // PreciosSimpleButton
+            // 
+            this.PreciosSimpleButton.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.PreciosSimpleButton.Appearance.Options.UseFont = true;
+            this.PreciosSimpleButton.Dock = System.Windows.Forms.DockStyle.Right;
+            this.PreciosSimpleButton.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("PreciosSimpleButton.ImageOptions.Image")));
+            this.PreciosSimpleButton.ImageOptions.SvgImageSize = new System.Drawing.Size(20, 20);
+            this.PreciosSimpleButton.Location = new System.Drawing.Point(1201, 2);
+            this.PreciosSimpleButton.Margin = new System.Windows.Forms.Padding(12);
+            this.PreciosSimpleButton.Name = "PreciosSimpleButton";
+            this.PreciosSimpleButton.Size = new System.Drawing.Size(134, 50);
+            this.PreciosSimpleButton.TabIndex = 3;
+            this.PreciosSimpleButton.Text = "Precios";
+            this.PreciosSimpleButton.ToolTip = "Mostrar Listado Oficial de Precios";
+            this.PreciosSimpleButton.Click += new System.EventHandler(this.PreciosSimpleButton_Click);
             // 
             // GenerarButton
             // 
@@ -415,56 +462,52 @@ namespace Caja.Interfaces
             this.GenerarButton.Enabled = false;
             this.GenerarButton.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("GenerarButton.ImageOptions.SvgImage")));
             this.GenerarButton.ImageOptions.SvgImageSize = new System.Drawing.Size(20, 20);
-            this.GenerarButton.Location = new System.Drawing.Point(539, 14);
-            this.GenerarButton.Margin = new System.Windows.Forms.Padding(8, 8, 8, 8);
+            this.GenerarButton.Location = new System.Drawing.Point(526, 2);
+            this.GenerarButton.Margin = new System.Windows.Forms.Padding(12);
             this.GenerarButton.Name = "GenerarButton";
-            this.GenerarButton.Size = new System.Drawing.Size(125, 30);
-            this.GenerarButton.TabIndex = 2;
-            this.GenerarButton.Text = "  Generar";
+            this.GenerarButton.Size = new System.Drawing.Size(119, 50);
+            this.GenerarButton.TabIndex = 1;
+            this.GenerarButton.Text = "Generar";
             this.GenerarButton.ToolTip = "Refresca la lista de productos para la Caja Seleccionada";
             this.GenerarButton.Click += new System.EventHandler(this.GenerarButton_Click);
             // 
-            // cajaLabel
-            // 
-            this.cajaLabel.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cajaLabel.Appearance.Options.UseFont = true;
-            this.cajaLabel.Location = new System.Drawing.Point(38, 19);
-            this.cajaLabel.Margin = new System.Windows.Forms.Padding(15, 15, 15, 15);
-            this.cajaLabel.Name = "cajaLabel";
-            this.cajaLabel.Size = new System.Drawing.Size(47, 24);
-            this.cajaLabel.TabIndex = 1;
-            this.cajaLabel.Text = "Caja:";
-            // 
             // CajaLookUpEdit
             // 
-            this.CajaLookUpEdit.Location = new System.Drawing.Point(99, 14);
-            this.CajaLookUpEdit.Margin = new System.Windows.Forms.Padding(15, 15, 15, 15);
+            this.CajaLookUpEdit.Location = new System.Drawing.Point(69, 14);
+            this.CajaLookUpEdit.Margin = new System.Windows.Forms.Padding(24);
             this.CajaLookUpEdit.Name = "CajaLookUpEdit";
             this.CajaLookUpEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CajaLookUpEdit.Properties.Appearance.Options.UseFont = true;
             this.CajaLookUpEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.CajaLookUpEdit.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("NoCaja", "No Caja", 212, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default),
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Descripcion", "Descripción", 290, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("NoCaja", "No Caja", 331, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Descripcion", "Descripción", 452, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
             this.CajaLookUpEdit.Properties.DataSource = this.cajaBindingSource;
             this.CajaLookUpEdit.Properties.DisplayMember = "Descripcion";
             this.CajaLookUpEdit.Properties.NullText = "";
             this.CajaLookUpEdit.Properties.ValueMember = "CajaId";
-            this.CajaLookUpEdit.Size = new System.Drawing.Size(432, 30);
+            this.CajaLookUpEdit.Size = new System.Drawing.Size(440, 30);
             this.CajaLookUpEdit.TabIndex = 0;
             this.CajaLookUpEdit.EditValueChanged += new System.EventHandler(this.CajaLookUpEdit_EditValueChanged);
             // 
-            // cajaBindingSource
+            // cajaLabel
             // 
-            this.cajaBindingSource.DataSource = typeof(CajaComun.Datos.Caja);
+            this.cajaLabel.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cajaLabel.Appearance.Options.UseFont = true;
+            this.cajaLabel.Location = new System.Drawing.Point(17, 17);
+            this.cajaLabel.Margin = new System.Windows.Forms.Padding(24);
+            this.cajaLabel.Name = "cajaLabel";
+            this.cajaLabel.Size = new System.Drawing.Size(47, 24);
+            this.cajaLabel.TabIndex = 2;
+            this.cajaLabel.Text = "Caja:";
             // 
             // CartaMenu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1455, 587);
-            this.Controls.Add(this.radPanel1);
+            this.ClientSize = new System.Drawing.Size(1337, 587);
+            this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.CartaMenuGridControl);
             this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
@@ -477,11 +520,12 @@ namespace Caja.Interfaces
             ((System.ComponentModel.ISupportInitialize)(this.CartaMenuGridControl)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.CartaMenuGridView)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEdit1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radPanel1)).EndInit();
-            this.radPanel1.ResumeLayout(false);
-            this.radPanel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.CajaLookUpEdit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cajaBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
+            this.panelControl1.ResumeLayout(false);
+            this.panelControl1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.separatorControl1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.CajaLookUpEdit.Properties)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -502,10 +546,13 @@ namespace Caja.Interfaces
         private DevExpress.XtraGrid.Columns.GridColumn colTieneExistencia;
         private DevExpress.XtraGrid.Columns.GridColumn colMostrar;
         private DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit repositoryItemCheckEdit1;
-        private Telerik.WinControls.UI.RadPanel radPanel1;
-        private DevExpress.XtraEditors.LabelControl cajaLabel;
-        private DevExpress.XtraEditors.LookUpEdit CajaLookUpEdit;
         private System.Windows.Forms.BindingSource cajaBindingSource;
+        private DevExpress.XtraEditors.PanelControl panelControl1;
+        private DevExpress.XtraEditors.LookUpEdit CajaLookUpEdit;
+        private DevExpress.XtraEditors.LabelControl cajaLabel;
+        private DevExpress.XtraEditors.SimpleButton PreciosSimpleButton;
         private DevExpress.XtraEditors.SimpleButton GenerarButton;
+        private DevExpress.XtraEditors.SimpleButton MenuSimpleButton;
+        private DevExpress.XtraEditors.SeparatorControl separatorControl1;
     }
 }

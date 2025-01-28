@@ -1,4 +1,6 @@
-﻿using CajaMenu.Data;
+﻿using CajaMenu.Crosscutting;
+using CajaMenu.Data;
+using CajaMenu.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace CajaMenu.Services;
@@ -34,7 +36,7 @@ public class ProductService(IServiceProvider serviceProvider) : IProductService
         if (caja != null)
         {
             _product = context.CartaMenu.Where(s => s.CajaId == cajaId && s.Mostrar)
-                .Include(s => s.Producto).ThenInclude(s => s.Categoria).Include(s => s.Caja).ToList();
+                .Include(s => s.Producto).ThenInclude(s => s.Categoria).Include(s => s.Caja).Include(s => s.Area).ToList();
         }
     }
 
@@ -58,14 +60,15 @@ public class ProductService(IServiceProvider serviceProvider) : IProductService
         if (!_product.Any())
             GetMenuData(cajaId);
 
-        return _product.Select(m => new Product
+        return _product.Select(s => new Product
         {
-            Id = m.Producto.ProductoId,
-            Name = m.Producto.Nombre,
-            CategoryId = m.Producto.CategoriaId,
-            Category = m.Producto.Categoria.Nombre,
-            Description = m.Producto.Descripcion,
-            Price = m.Producto.PrecioVenta
+            Id = s.Producto.ProductoId,
+            Name = s.Producto.Nombre,
+            CategoryId = s.Producto.CategoriaId,
+            Category = s.Producto.Categoria.Nombre,
+            Description = s.Producto.Descripcion,
+            Price = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Round((byte)TipoRedondeo.Superior),
+            //Price = s.Producto.PrecioVenta
 
         }).ToList();
     }
@@ -81,7 +84,8 @@ public class ProductService(IServiceProvider serviceProvider) : IProductService
                 CategoryId = pv.Producto.CategoriaId,
                 Category = pv.Producto.Categoria.Nombre,
                 Description = pv.Producto.Descripcion,
-                Price = pv.Producto.PrecioVenta,
+                // Price = pv.Producto.PrecioVenta,
+                Price = pv.Producto.Topado ? pv.Producto.PrecioVenta : pv.Producto.PrecioVenta + Convert.ToDecimal(pv.Producto.PrecioVenta * pv.Area.PorcientoPagar / 100).Round((byte)TipoRedondeo.Superior),
                 Image = pv.Producto.Imagen != null ? Convert.ToBase64String(pv.Producto.Imagen) : DefaultImage
             };
         return null;
