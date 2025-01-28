@@ -239,29 +239,56 @@
     {
         var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
 
-        var result = await MovimientoService.AproveMovement(movementId, userLogin.Id);
-        if (result)
+        try
         {
-            Snackbar.Add("Movimiento enviado", Severity.Success);
-            await LoadMovements();
+            var result = await MovimientoService.AproveMovement(movementId, userLogin.Id);
+            if (result)
+            {
+                Snackbar.Add("Movimiento enviado", Severity.Success);
+                await LoadMovements();
+            }
+            else
+            {
+                Snackbar.Add("Movimiento no encontrado en los Pedidos", Severity.Warning);
+            }
         }
-        else
+        catch (TurnoCerradoException ex)
         {
-            Snackbar.Add("Movimiento no encontrado en los Pedidos", Severity.Warning);
+            Snackbar.Add(ex.Message, Severity.Error);
+            navigation.NavigateTo("/login");
+
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+
         }
     }
 
     private async Task CancelMovement(int movementId)
     {
-        var result = await MovimientoService.CancelMovement(movementId);
-        if (result)
+        try
         {
-            Snackbar.Add("Solicitud eliminada!!!", Severity.Success);
-            await LoadMovements();
+            var result = await MovimientoService.CancelMovement(movementId);
+            if (result)
+            {
+                Snackbar.Add("Solicitud eliminada!!!", Severity.Success);
+                await LoadMovements();
+            }
+            else
+            {
+                Snackbar.Add("Solicitud no encontrada en los Pedidos", Severity.Warning);
+            }
         }
-        else
+        catch (TurnoCerradoException ex)
         {
-            Snackbar.Add("Solicitud no encontrada en los Pedidos", Severity.Warning);
+            Snackbar.Add(ex.Message, Severity.Error);
+            navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+
         }
     }
 

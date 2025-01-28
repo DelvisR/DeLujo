@@ -12,7 +12,7 @@ namespace CajaMenu.Data
             if (turno == null) return;
 
             if (turno is { Cerrado: true })
-                throw new CajaException("No se pueden realizar operaciones en un Turno cerrado.");
+                throw new TurnoCerradoException("No se pueden realizar operaciones en un Turno cerrado.");
 
             if (state != EntityState.Deleted)
             {

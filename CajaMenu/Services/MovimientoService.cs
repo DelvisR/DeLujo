@@ -36,6 +36,8 @@ namespace CajaMenu.Services
                         PrecioCosto = md.PrecioCosto,
                         ProductoId = md.ProductoId,
                         ProductName = md.Producto.Nombre,
+                        AreaId = md.AreaId,
+                        AreaSolicitudId = md.AreaSolicitudId
                     }).ToList(),
                     MovimientoId = m.MovimientoId,
                     Documento = m.Documento,
@@ -150,31 +152,22 @@ namespace CajaMenu.Services
             }
             else
             {
-                foreach (var detalle in clientMovimientoDetalles)
+                movimiento.FechaModificado = DateTime.Now;
+                context.MovimientoDetalle.RemoveRange(movimiento.MovimientoDetalle);
+                context.MovimientoDetalle.AddRange(clientMovimientoDetalles.Select(s => new MovimientoDetalle
                 {
-                    var movimientoDetalle = movimiento.MovimientoDetalle
-                        .FirstOrDefault(md => md.MovimientoDetalleId == detalle.MovimientoDetalleId);
+                    ProductoId = s.ProductoId,
+                    ProductoDestinoId = s.ProductoId,
+                    Precio = s.Precio,
+                    CantidadProducto = s.CantidadProducto,
+                    PrecioCosto = s.PrecioCosto,
+                    AreaId = s.AreaId,
+                    AreaSolicitudId = s.AreaSolicitudId,
+                    CreadoPorUsuarioId = -1,
+                    ModificadoPorUsuarioId = -1,
+                    MovimientoId = movimiento.MovimientoId
+                }));
 
-                    if (movimientoDetalle != null)
-                    {
-                        // Actualizar el MovimientoDetalle existente
-                        movimientoDetalle.Precio = detalle.Precio;
-                        movimientoDetalle.CantidadProducto = detalle.CantidadProducto;
-                        movimientoDetalle.PrecioCosto = detalle.PrecioCosto;
-                    }
-                    else
-                    {
-                        // Agregar un nuevo MovimientoDetalle si no existe
-                        movimiento.MovimientoDetalle.Add(new MovimientoDetalle
-                        {
-                            ProductoId = detalle.ProductoId,
-                            Precio = detalle.Precio,
-                            CantidadProducto = detalle.CantidadProducto,
-                            PrecioCosto = detalle.PrecioCosto,
-                            MovimientoId = movimientoId
-                        });
-                    }
-                }
             }
 
 
@@ -245,6 +238,8 @@ namespace CajaMenu.Services
     {
         public int MovimientoDetalleId { get; set; }
         public int ProductoId { get; set; }
+        public int AreaId { get; set; }
+        public int AreaSolicitudId { get; set; }
         public string ProductName { get; set; }
         public decimal PrecioCosto { get; set; }
         public decimal Precio { get; set; }

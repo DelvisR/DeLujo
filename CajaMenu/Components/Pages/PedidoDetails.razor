@@ -134,8 +134,32 @@
 
     private async Task Save()
     {
-        await MovimientoService.UpdateMovementDetails(Movement.MovimientoId,Movement.MovimientoDetalle);
-        Close();
+        try
+        {
+            var response=await MovimientoService.UpdateMovementDetails(Movement.MovimientoId, Movement.MovimientoDetalle);
+            if (response)
+            {
+                Snackbar.Add("Guardado", Severity.Success);
+
+            }
+            else
+            {
+                Snackbar.Add("Error al Guardar", Severity.Error);
+
+            }
+            Close();
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+
+        }
+       
     }
 
     private void Cancel()
@@ -152,16 +176,29 @@
     {
         var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
 
-        var result = await MovimientoService.AproveMovement(movementId, userLogin.Id);
+        try
+        {
+            var result = await MovimientoService.AproveMovement(movementId, userLogin.Id);
 
-        if (result)
-        {
-            Snackbar.Add("Movimiento enviado", Severity.Success);
-            Close();
+            if (result)
+            {
+                Snackbar.Add("Movimiento enviado", Severity.Success);
+                Close();
+            }
+            else
+            {
+                Snackbar.Add("Movimiento no encontrado en los Pedidos", Severity.Warning);
+            }
         }
-        else
+        catch (TurnoCerradoException ex)
         {
-            Snackbar.Add("Movimiento no encontrado en los Pedidos", Severity.Warning);
+            Snackbar.Add(ex.Message, Severity.Error);
+            navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+
         }
     }
     

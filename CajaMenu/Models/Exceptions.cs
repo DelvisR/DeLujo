@@ -24,3 +24,26 @@ public class CajaException : Exception
     {
     }
 }
+
+[Serializable]
+public class TurnoCerradoException : Exception
+{
+    public TurnoCerradoException()
+    {
+    }
+
+    public TurnoCerradoException(string message)
+        : base(message)
+    {
+    }
+
+    public TurnoCerradoException(string message, Exception innerException)
+        : base(message, innerException)
+    {
+    }
+
+    protected TurnoCerradoException(SerializationInfo info, StreamingContext context)
+        : base(info, context)
+    {
+    }
+}
