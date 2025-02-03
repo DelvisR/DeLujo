@@ -154,7 +154,10 @@ namespace CajaComun
         PkZip = 1,
         None = 0
     }
-
+    /// <summary>
+    /// Lima, Comprimir fichero sin encriptat
+    /// </summary>
+    
     public static class CompressHelper
     {
         const string zipPassword = "adGhXnWhmfxHSHpyFMmf7Wn5WlkQDr2+J8LoPwlUwkMy29H+WaqTBMrvNKxgs+vDhIdzd4MSFOafJwjXMekw8A==";
@@ -165,6 +168,19 @@ namespace CajaComun
             {
                 archive.EncryptionType = (EncryptionType)(int)encryptCompressType;
                 archive.Password = zipPassword;
+                foreach (var folder in pathFoldes)
+                {
+                    archive.AddDirectory(folder, "/");
+                }
+                archive.Save(destinationPathFile);
+            }
+        }
+        public static void ArchiveDirectorysSinEncripta(string destinationPathFile, string[] pathFoldes, EncryptCompressType encryptCompressType = EncryptCompressType.Aes128)
+        {
+            using (var archive = new ZipArchive())
+            {
+                //archive.EncryptionType = (EncryptionType)(int)encryptCompressType;
+                //archive.Password = zipPassword;
                 foreach (var folder in pathFoldes)
                 {
                     archive.AddDirectory(folder, "/");

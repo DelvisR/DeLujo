@@ -9,6 +9,7 @@ using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Text;
+using static Caja.Herramientas.EncriptaDesencripta;
 using TipoFichero = CajaComun.TipoFichero;
 
 namespace Caja.Herramientas
@@ -17,6 +18,7 @@ namespace Caja.Herramientas
     {
 
         #region Comun
+       
         /// <summary>
         /// Genera el ficheroZip la informacion del ficheroZip para que descargue el cliente
         /// </summary>
@@ -31,7 +33,20 @@ namespace Caja.Herramientas
 
             return new FileInfo(archivoZipInfo);
         }
+        /// <summary>
+        /// LIma Generar Fichero salva sin encriptar
+        /// </summary>
+        /// <param name="directorioTemporalSalvas"></param>
+        /// <param name="tipoFichero"></param>
+        /// <returns></returns>
+        private static FileInfo GenerarFicheroComprimidoSalvarSinEnciptar(string directorioTemporalSalvas, TipoFichero tipoFichero)
+        {
+            var archivoZipInfo = directorioTemporalSalvas + tipoFichero + "_" + DateTime.Now.ToString("dd_MM_yyyy-HH_mm") + ".zip";
 
+            CompressHelper.ArchiveDirectorysSinEncripta(archivoZipInfo, new[] { directorioTemporalSalvas });
+
+            return new FileInfo(archivoZipInfo);
+        }
         private static void ChequearInformacion(IReadOnlyCollection<ImportExport> movimientos)
         {
             using (var dc = new CajaDataContext())
@@ -519,7 +534,112 @@ namespace Caja.Herramientas
         #endregion
 
         #region Transferencias
+        /// <summary>
+        /// lima
+        /// </summary>
+        /// <param name="nombreTabla"></param>
+        /// <param name="caminoFichero"></param>
+        /// <param name="Obtener los datos de los productos a exportar para el teléfono"></param>
+        private static FileInfo SalvarFicheroTelefono(string caminoFichero, TipoFichero tipoFichero)
+        {
+            string destino;
+            var directorioTemporal = AppHelper.CrearDirectorioTemporal();
+            
+            using (var contexto = new SqlConnection(DataHelper.ObtenerCadenaConexion()))
+            {
+                contexto.Open();
 
+                var sqlText = "SELECT [CategoriaId],[Nombre],[Descripcion],[OrdenMenu] FROM [Categoria]";
+                var nombreTabla = "Categoria";
+                var orden = 1;
+                for (int i = 1; i < 3; i++)
+                {
+                    orden = i;
+                    using (var comando = new SqlCommand(sqlText, contexto))
+                    {
+                        using (var tabla = new DataTable(nombreTabla))
+                        {
+                            using (var lector = comando.ExecuteReader())
+                            {
+                                tabla.Load(lector);
+
+                                tabla.TableName = nombreTabla;
+
+                                using (var datosTabla = new StringWriter())
+                                {
+                                    tabla.WriteXml(datosTabla, XmlWriteMode.WriteSchema);
+
+                                 //   var datosCifrados = StringHelper.CompressString(datosTabla.ToString());
+
+                                    var nombreFichero = $"{orden.ToString().PadLeft(4, '0')}_{nombreTabla}";
+
+                                    File.WriteAllText($"{caminoFichero}{nombreFichero}", datosTabla.ToString(), Encoding.UTF8);
+
+                                    datosTabla.Close();
+                                    datosTabla.Flush();
+                                }
+                                lector.Close();
+                            }
+                                ;
+                        }
+                    }
+                    
+                    sqlText = "SELECT [ProductoId],[CategoriaId],[Codigo],[Nombre],[Abreviatura],[Descripcion],[UnidadMedidaId],[PrecioCosto],[PrecioVenta]  FROM [Producto] ";
+                    nombreTabla = "Producto";
+                   
+                }
+                contexto.Close();
+            }
+            var infoFichero = GenerarFicheroComprimidoSalvarSinEnciptar(caminoFichero, tipoFichero);
+            return infoFichero;
+
+        }
+
+        /// <summary>
+        /// Lima
+        /// </summary>
+        /// <param name="caminoExporta"></param>
+        /// 
+        public static void ExportarTelefono(string caminoExporta)
+        {
+            var directorioTemporal = AppHelper.CrearDirectorioTemporal();
+            
+            try
+            {
+                var ficheroComprimidoNomencladores = SalvarFicheroTelefono(directorioTemporal, TipoFichero.ParaTeléfono);
+                var destino = Path.Combine(caminoExporta, ficheroComprimidoNomencladores.Name);
+                ficheroComprimidoNomencladores.CopyTo(destino, true);
+                //    var tablaExporta = SqlHelper.ObtenerTablasNomencladoresEnOrden();
+
+                //    var ficheroComprimidoNomencladores =
+                //                ObtenerFicheroSalva(directorioTemporal, tablaExporta, TipoFichero.Nomencladores);
+
+                //    string destino;
+
+                //    if (ficheroComprimidoNomencladores != null)
+                //    {
+                //        destino = Path.Combine(caminoExporta, ficheroComprimidoNomencladores.Name);
+
+                //        ficheroComprimidoNomencladores.CopyTo(destino, true);
+                //    }
+
+                 AppHelper.VaciarDirectorio(directorioTemporal);
+
+                //    var obtenerFicheroTransferencias = ObtenerFicheroTransferencias(directorioTemporal, transferencias);
+
+                //    if (obtenerFicheroTransferencias == null) return;
+
+                //    destino = Path.Combine(caminoExporta, obtenerFicheroTransferencias.Name);
+
+                //    obtenerFicheroTransferencias.CopyTo(destino, true);
+
+                DataHelper.EscribirBitacora(OperacionesDatos.Adicionar, "Se realizó una Exportación para teléfono");
+            }
+            finally
+            {
+                AppHelper.EliminarDirectorioTemporal(directorioTemporal);
+            }
+        }
         public static void ExportarTransferencias(string caminoExporta, List<int> transferencias)
         {
             var directorioTemporal = AppHelper.CrearDirectorioTemporal();

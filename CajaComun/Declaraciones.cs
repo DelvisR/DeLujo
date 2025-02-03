@@ -200,7 +200,8 @@ namespace CajaComun
     {
         Nomencladores,
         Ventas,
-        Transferencias
+        Transferencias,
+        ParaTeléfono
     }
 
     public enum PagoSegun : byte
