@@ -34,7 +34,7 @@ namespace Caja.Interfaces
 
             if (!baseUrl.EndsWith("/")) baseUrl += "/";
 
-            var textToEncode = baseUrl + CajaLookUpEdit.EditValue;
+            var textToEncode = baseUrl + "menu/" + CajaLookUpEdit.EditValue;
 
             QRCodeGenerator qrGenerator = new QRCodeGenerator();
             QRCodeData qrCodeData = qrGenerator.CreateQrCode(textToEncode, QRCodeGenerator.ECCLevel.Q);
