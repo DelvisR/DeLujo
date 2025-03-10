@@ -43,8 +43,12 @@ namespace Caja.Interfaces
             // Crear el código QR como un bitmap
             qrCodeImage = qrCode.GetGraphic(25);
 
+            var logoConf = dc.Configuracion.FirstOrDefault()?.Logo;
+
             // Cargar el logotipo
-            System.Drawing.Bitmap logo = Properties.Resources.WakaWaka;
+            System.Drawing.Bitmap logo = logoConf == null
+                ? Properties.Resources.DeLujo
+                : ImagenHelper.ByteArrayToBitmap(logoConf);
 
             // Calcular las dimensiones y la posición del logotipo
             int logoX = (qrCodeImage.Width - logo.Width) / 2;
@@ -61,7 +65,9 @@ namespace Caja.Interfaces
 
         private void ExportButton_Click(object sender, EventArgs e)
         {
-            ExportxtraSaveFileDialog.FileName = $"WakaWakaQR-Caja-{CajaLookUpEdit.Text}.png";
+            var negocio = dc.Configuracion.FirstOrDefault()?.NombreCentro ?? "DeLujo";
+
+            ExportxtraSaveFileDialog.FileName = $"{negocio}-QR-Caja-{CajaLookUpEdit.Text}.png";
 
             if (ExportxtraSaveFileDialog.ShowDialog(this) != DialogResult.OK) return;
 
