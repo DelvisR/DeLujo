@@ -246,6 +246,16 @@ namespace CajaComun
             return new Bitmap(stream);
         }
 
+        public static Bitmap ByteArrayToBitmap(byte[] byteArray)
+        {
+            using (var ms = new MemoryStream(byteArray))
+            {
+                // Crea un Bitmap desde el MemoryStream
+                var bitmap = new Bitmap(ms);
+                return bitmap;
+            }
+        }
+
         public static Image GetImageFromBytes(byte[] bytes)
         {
             if (bytes == null || bytes.Length == 0)
@@ -1622,9 +1632,10 @@ namespace CajaComun
                 var bd = DataHelper.ObtenerCatalogo();
                 //dc.ExecuteCommand("CHECKPOINT"); //Aseguro que todas las páginas de datos en cache se salven a la BD.
                 //dc.ExecuteCommand(String.Format("DBCC SHRINKDATABASE({0})", bd)); //Reduzco tamaño de la BD
-                var archivo = Path.Combine(CaminoSalva(), FicheroDeSalva(text));
+                var archivo = Path.Combine(CaminoSalva(), FicheroDeSalva(text)).Replace("'", "`");
                 //dc.ExecuteCommand(String.Format("BACKUP DATABASE {0} TO DISK= '{1}' WITH FORMAT;", bd, archivo));
-                dc.ExecuteCommand(String.Format("BACKUP DATABASE {0} TO DISK= '{1}' WITH NOFORMAT, INIT,  NAME = N'DeLujo-Full Database Backup', SKIP, NOREWIND, NOUNLOAD, STATS = 10;", bd, archivo));
+                var query = $"BACKUP DATABASE {bd} TO DISK= '{archivo}' WITH NOFORMAT, INIT,  NAME = 'DeLujo-Full Database Backup', SKIP, NOREWIND, NOUNLOAD, STATS = 10;";
+                dc.ExecuteCommand(query);
 
                 DataHelper.EscribirBitacora(OperacionesDatos.Otros, "Se realizó una Salva de la Base de Datos en el fichero: " + archivo);
             }
