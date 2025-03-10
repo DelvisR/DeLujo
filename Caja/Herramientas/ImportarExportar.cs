@@ -18,7 +18,7 @@ namespace Caja.Herramientas
     {
 
         #region Comun
-       
+
         /// <summary>
         /// Genera el ficheroZip la informacion del ficheroZip para que descargue el cliente
         /// </summary>
@@ -530,7 +530,37 @@ namespace Caja.Herramientas
                 AppHelper.EliminarDirectorioTemporal(directorioTemporal);
             }
         }
+        /// <summary>
+        /// Lima, importar las ventas generadas en el telefono
+        /// </summary>
+        /// <param name="ficheroZip"></param>
+        /// <exception cref="CajaException"></exception>
+        public static void ImportarVentasTelefono(string ficheroZip, int usuarioId, int areaId, int tipoMovId)
+        {
+            var directorioTemporal = AppHelper.CrearDirectorioTemporal();
 
+            try
+            {
+                CompressHelper.ExtractZipFileWithPassword(ficheroZip, directorioTemporal);
+
+                var ficherosImportar = Directory.GetFiles(directorioTemporal);
+
+                if (ficherosImportar.Length == 0 || !ficherosImportar[0].Contains("Resumen_Ventas"))
+                    throw new CajaException("El fichero Zip seleccionado no tiene información de ventas.");
+
+                var contenido = StringHelper.DeCompressString(File.ReadAllText(ficherosImportar[0], Encoding.UTF8));
+
+                var movimientos = JsonConvert.DeserializeObject<List<DetalleImportTelefono>>(contenido);
+
+               Movimiento.CrearMovimientosDesdeImportacionTelefono(movimientos, areaId,usuarioId,tipoMovId);
+
+                DataHelper.EscribirBitacora(OperacionesDatos.Adicionar, "Se realizó una Importación de Ventas desde un fichero de teléfono");
+            }
+            finally
+            {
+                AppHelper.EliminarDirectorioTemporal(directorioTemporal);
+            }
+        }
         #endregion
 
         #region Transferencias
@@ -549,10 +579,10 @@ namespace Caja.Herramientas
             {
                 contexto.Open();
 
-                var sqlText = "SELECT [CategoriaId],[Nombre],[Descripcion],[OrdenMenu] FROM [Categoria]";
-                var nombreTabla = "Categoria";
+                var sqlText = "SELECT dbo.Producto.CategoriaId, dbo.Categoria.Nombre, dbo.Producto.Codigo, dbo.Producto.Nombre AS Expr1, dbo.Producto.Abreviatura, dbo.Producto.PrecioCosto, dbo.Producto.PrecioVenta FROM dbo.Categoria INNER JOIN dbo.Producto ON dbo.Categoria.CategoriaId = dbo.Producto.CategoriaId";
+                var nombreTabla = "Producto";
                 var orden = 1;
-                for (int i = 1; i < 3; i++)
+                for (int i = 1; i < 2; i++)
                 {
                     orden = i;
                     using (var comando = new SqlCommand(sqlText, contexto))
@@ -584,8 +614,8 @@ namespace Caja.Herramientas
                         }
                     }
                     
-                    sqlText = "SELECT [ProductoId],[CategoriaId],[Codigo],[Nombre],[Abreviatura],[Descripcion],[UnidadMedidaId],[PrecioCosto],[PrecioVenta]  FROM [Producto] ";
-                    nombreTabla = "Producto";
+                    //sqlText = "SELECT [ProductoId],[CategoriaId],[Codigo],[Nombre],[Abreviatura],[Descripcion],[UnidadMedidaId],[PrecioCosto],[PrecioVenta]  FROM [Producto] ";
+                    //nombreTabla = "Producto";
                    
                 }
                 contexto.Close();

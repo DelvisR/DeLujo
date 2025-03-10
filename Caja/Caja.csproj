@@ -203,6 +203,7 @@
     <Reference Include="System.Core">
       <Private>False</Private>
     </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data.Linq">
       <Private>False</Private>
     </Reference>
@@ -301,6 +302,11 @@
     </Compile>
     <Compile Include="Controles\WaitDialog.cs">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DeLujoDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DeLujoDataSet.xsd</DependentUpon>
     </Compile>
     <Compile Include="Herramientas\Declaraciones.cs" />
     <Compile Include="Herramientas\EncriptaDesencripta.cs" />
@@ -903,6 +909,17 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="DeLujo.snk" />
+    <None Include="DeLujoDataSet.xsc">
+      <DependentUpon>DeLujoDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="DeLujoDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DeLujoDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DeLujoDataSet.xss">
+      <DependentUpon>DeLujoDataSet.xsd</DependentUpon>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\DataSources\Caja.Datos.Actualizacion.datasource" />
