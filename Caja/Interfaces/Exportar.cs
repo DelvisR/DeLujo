@@ -54,6 +54,10 @@ namespace Caja.Interfaces
                             var transferencias = TurnosCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Cast<int>().ToList();
                             ImportarExportar.ExportarTransferencias(caminoExporta, transferencias);
                             break;
+                        case TipoFichero.ParaTeléfono:
+                            var telefono = TurnosCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Cast<int>().ToList();
+                            ImportarExportar.ExportarTelefono(caminoExporta);
+                            break;
                         default:
                             throw new ArgumentOutOfRangeException();
                     }
