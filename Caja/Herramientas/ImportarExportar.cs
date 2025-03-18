@@ -41,9 +41,10 @@ namespace Caja.Herramientas
         /// <returns></returns>
         private static FileInfo GenerarFicheroComprimidoSalvarSinEnciptar(string directorioTemporalSalvas, TipoFichero tipoFichero)
         {
-            var archivoZipInfo = directorioTemporalSalvas + tipoFichero + "_" + DateTime.Now.ToString("dd_MM_yyyy-HH_mm") + ".zip";
+            var archivoZipInfo = directorioTemporalSalvas + tipoFichero + "_" + DateTime.Now.ToString("dd_MM_yyyy-HH_mm") + ".dat";
 
-            CompressHelper.ArchiveDirectorysSinEncripta(archivoZipInfo, new[] { directorioTemporalSalvas });
+            
+           // CompressHelper.ArchiveDirectorysSinEncripta(archivoZipInfo, new[] { directorioTemporalSalvas });
 
             return new FileInfo(archivoZipInfo);
         }
@@ -574,13 +575,18 @@ namespace Caja.Herramientas
         {
             string destino;
             var directorioTemporal = AppHelper.CrearDirectorioTemporal();
-            
+            var nombreFichero = "001_Producto";
             using (var contexto = new SqlConnection(DataHelper.ObtenerCadenaConexion()))
             {
                 contexto.Open();
 
-                var sqlText = "SELECT dbo.Producto.CategoriaId, dbo.Categoria.Nombre, dbo.Producto.Codigo, dbo.Producto.Nombre AS Expr1, dbo.Producto.Abreviatura, dbo.Producto.PrecioCosto, dbo.Producto.PrecioVenta FROM dbo.Categoria INNER JOIN dbo.Producto ON dbo.Categoria.CategoriaId = dbo.Producto.CategoriaId";
-                var nombreTabla = "Producto";
+                /// var sqlText = "SELECT dbo.Producto.CategoriaId, dbo.Categoria.Nombre, dbo.Producto.Codigo, dbo.Producto.Nombre AS Expr1, dbo.Producto.Abreviatura, dbo.Producto.PrecioCosto, dbo.Producto.PrecioVenta FROM dbo.Categoria INNER JOIN dbo.Producto ON dbo.Categoria.CategoriaId = dbo.Producto.CategoriaId";
+                var sqlText = "SELECT dbo.Producto.CategoriaId, dbo.Categoria.Nombre, dbo.Producto.ProductoId, dbo.Producto.Nombre AS NomProducto, dbo.Producto.PrecioVenta, dbo.Inventario.Cantidad" +
+                    " FROM  dbo.Producto INNER JOIN dbo.Inventario ON dbo.Producto.ProductoId = dbo.Inventario.ProductoId INNER JOIN dbo.Categoria ON dbo.Producto.CategoriaId = dbo.Categoria.CategoriaId " +
+                    " WHERE  (dbo.Producto.ParaLaVenta = 1) " +
+                    " ORDER BY dbo.Categoria.Nombre, NomProducto";
+                var nombreTabla = "Producto.xml";
+                
                 var orden = 1;
                 for (int i = 1; i < 2; i++)
                 {
@@ -601,10 +607,10 @@ namespace Caja.Herramientas
 
                                  //   var datosCifrados = StringHelper.CompressString(datosTabla.ToString());
 
-                                    var nombreFichero = $"{orden.ToString().PadLeft(4, '0')}_{nombreTabla}";
+                                    nombreFichero = $"{orden.ToString().PadLeft(4, '0')}_{nombreTabla}";
 
                                     File.WriteAllText($"{caminoFichero}{nombreFichero}", datosTabla.ToString(), Encoding.UTF8);
-
+                                
                                     datosTabla.Close();
                                     datosTabla.Flush();
                                 }
@@ -613,14 +619,14 @@ namespace Caja.Herramientas
                                 ;
                         }
                     }
-                    
+
                     //sqlText = "SELECT [ProductoId],[CategoriaId],[Codigo],[Nombre],[Abreviatura],[Descripcion],[UnidadMedidaId],[PrecioCosto],[PrecioVenta]  FROM [Producto] ";
                     //nombreTabla = "Producto";
-                   
+
                 }
                 contexto.Close();
             }
-            var infoFichero = GenerarFicheroComprimidoSalvarSinEnciptar(caminoFichero, tipoFichero);
+            var infoFichero =  new  FileInfo(caminoFichero+nombreFichero);// GenerarFicheroComprimidoSalvarSinEnciptar(caminoFichero, tipoFichero);
             return infoFichero;
 
         }
