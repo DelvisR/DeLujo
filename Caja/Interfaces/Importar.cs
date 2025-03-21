@@ -164,8 +164,11 @@ namespace Caja.Interfaces
             // esto es para la importación de movimientos desde el teléfono
             UsuLabel.Visible=AreaLabel.Visible=MovLabel.Visible = seleccion.Equals(TipoFichero.ParaTeléfono);
             UsuLookUpEdit.Visible= AreaLookUpEdit.Visible= MovLookUpEdit.Visible = seleccion.Equals(TipoFichero.ParaTeléfono);
-            
-            
+            if (seleccion.Equals(TipoFichero.ParaTeléfono))
+                ImportarxtraOpenFileDialog.Filter= @"Ficheros xml (*.xml)|*.xml";
+            else
+                ImportarxtraOpenFileDialog.Filter = @"Ficheros comprimidos (*.zip)|*.zip";
+
         }
 
     }

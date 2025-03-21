@@ -542,14 +542,15 @@ namespace Caja.Herramientas
 
             try
             {
-                CompressHelper.ExtractZipFileWithPassword(ficheroZip, directorioTemporal);
+                //CompressHelper.ExtractZipFileWithPassword(ficheroZip, directorioTemporal);
+                var ficherosImportar = new FileInfo(ficheroZip);
+                //infoFichero.CopyTo(directorioTemporal,true);
+                //var ficherosImportar = Directory.GetFiles(directorioTemporal);
+                
+                if (ficherosImportar.Length == 0 || !ficherosImportar.Name.Contains("ventas"))
+                    throw new CajaException("El fichero xml seleccionado no tiene información de ventas.");
 
-                var ficherosImportar = Directory.GetFiles(directorioTemporal);
-
-                if (ficherosImportar.Length == 0 || !ficherosImportar[0].Contains("Resumen_Ventas"))
-                    throw new CajaException("El fichero Zip seleccionado no tiene información de ventas.");
-
-                var contenido = StringHelper.DeCompressString(File.ReadAllText(ficherosImportar[0], Encoding.UTF8));
+                var contenido = StringHelper.DeCompressString(File.ReadAllText(ficherosImportar.Name, Encoding.UTF8));
 
                 var movimientos = JsonConvert.DeserializeObject<List<DetalleImportTelefono>>(contenido);
 
