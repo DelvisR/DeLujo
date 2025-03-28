@@ -77,6 +77,8 @@ public partial class Caja
 
     public virtual ICollection<CartaMenu> CartaMenu { get; set; } = new List<CartaMenu>();
 
+    public virtual ICollection<CartaMenuConfiguracion> CartaMenuConfiguracion { get; set; } = new List<CartaMenuConfiguracion>();
+
     public virtual ICollection<DeclaracionEfectivo> DeclaracionEfectivo { get; set; } = new List<DeclaracionEfectivo>();
 
     public virtual ICollection<ExtraccionEfectivo> ExtraccionEfectivo { get; set; } = new List<ExtraccionEfectivo>();

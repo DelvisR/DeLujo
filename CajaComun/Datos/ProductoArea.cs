@@ -4,15 +4,9 @@ namespace CajaComun.Datos
 {
     public partial class ProductoArea
     {
-        public decimal Cantidad
-        {
-            get
-            {
-                return Producto.ObtenerCantidad(Area);
-                //return (from componente in Producto.Componentes let inventario = componente.ProductoPrimario.Inventario.FirstOrDefault(s => s.AreaId == AreaId) select inventario != null ? inventario.Cantidad / componente.Cantidad : 0).Min();
-            }
-        }
+        public decimal Cantidad => Producto.ObtenerCantidad(Area);
 
+        //return (from componente in Producto.Componentes let inventario = componente.ProductoPrimario.Inventario.FirstOrDefault(s => s.AreaId == AreaId) select inventario != null ? inventario.Cantidad / componente.Cantidad : 0).Min();
         public decimal Costo
         {
             get

@@ -1,29 +1,35 @@
-﻿using System;
-using System.Data.Linq;
-using System.Linq;
-using System.Windows.Forms;
-using Caja.Controles;
-using Caja.Herramientas;
-using CajaComun;
+﻿using CajaComun;
 using CajaComun.Datos;
 using DevExpress.XtraGrid.Views.Grid;
+using System;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace Caja.Interfaces
 {
     public partial class ClienteSuministradores : Form
     {
-        private CajaDataContext dc = new CajaDataContext();
+        private readonly CajaDataContext _dc;
 
         public ClienteSuministradores()
         {
             InitializeComponent();
+
+            _dc = new CajaDataContext();
+        }
+
+        public ClienteSuministradores(CajaDataContext dc)
+        {
+            InitializeComponent();
+
+            _dc = dc;
         }
 
         private void ClienteSuministradores_Load(object sender, EventArgs e)
         {
-            ClienteSuministradoresGridControl.DContext = dc;
+            ClienteSuministradoresGridControl.DContext = _dc;
 
-            ClienteSuministradoresBindingSource.DataSource = dc.ClienteSuministrador;
+            ClienteSuministradoresBindingSource.DataSource = _dc.ClienteSuministrador.OrderByDescending(s => s.FechaCreado);
             EnumeradoEstadobindingSource.DataSource = Enumerado.EnumToList("CajaComun.EstadoRegistro", true);
             EnumeradoTipoClientesuministradorBindingSource.DataSource = Enumerado.EnumToList("CajaComun.TipoClienteSuministrador", true);
         }
@@ -35,7 +41,7 @@ namespace Caja.Interfaces
             if (view.FocusedColumn.FieldName == "Codigo")
             {
                 var edit = view.ActiveEditor;
-                if (e.Value != null && !e.Value.Equals(edit.OldEditValue) && dc.ClienteSuministrador.Any(s => s.Codigo.Equals(e.Value)))
+                if (e.Value != null && !e.Value.Equals(edit.OldEditValue) && _dc.ClienteSuministrador.Any(s => s.Codigo.Equals(e.Value)))
                 {
                     e.ErrorText = "Ya existe ese Código de Entidad";
                     e.Valid = false;
@@ -76,6 +82,12 @@ namespace Caja.Interfaces
             view.SetFocusedRowCellValue("Tipo", 3);
         }
 
- 
+        private void ClienteSuministradores_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (ActiveForm != null && !ActiveForm.Validate())
+                e.Cancel = true;
+            else
+                ClienteSuministradoresGridControl.SalvarDatos();
+        }
     }
 }

@@ -11,16 +11,18 @@ public partial class ClienteSuministrador
 
     public string Nombre { get; set; } = null!;
 
-    public string Identificacion { get; set; } = null!;
+    public string? Identificacion { get; set; }
 
     /// <summary>
     /// 1-Cliente, 2-Suministrador, 3-Ambos
     /// </summary>
     public byte Tipo { get; set; }
 
-    public decimal CantidadAcumulada { get; set; }
+    public decimal? CantidadAcumulada { get; set; }
 
     public string? Direccion { get; set; }
+
+    public string? Telefono { get; set; }
 
     /// <summary>
     /// Activo = 1, Borrado = 2, Inactivo = 3, Modificado = 4, Pendiente = 5, NoVisible=6

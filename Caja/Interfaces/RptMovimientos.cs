@@ -1,15 +1,13 @@
-﻿using System;
-using System.Drawing;
-using System.Linq;
-using System.Windows.Forms;
-using Caja.Controles;
-using Caja.Herramientas;
+﻿using Caja.Herramientas;
 using CajaComun;
 using CajaComun.Datos;
 using CajaComunWin.Herramientas;
-using DevExpress.Utils;
 using DevExpress.Utils.Menu;
 using DevExpress.XtraPivotGrid;
+using System;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 using Globales = Caja.Herramientas.Globales;
 using Movimiento = CajaComun.Datos.Movimiento;
 
@@ -18,6 +16,7 @@ namespace Caja.Interfaces
     public partial class RptMovimientos : Form
     {
         private CajaDataContext dc = new CajaDataContext();
+        private Configuracion configuracion;
 
         public RptMovimientos()
         {
@@ -25,6 +24,7 @@ namespace Caja.Interfaces
 
             MovimientoLayoutMRUEdit.PivotControl = MovimientoPivotGridControl;
             MovimientoLayoutMRUEdit.DContext = dc;
+            configuracion = dc.Configuracion.FirstOrDefault();
         }
 
         private static readonly String[] Estado = { "", "Confirmado", "Borrado", "Inactivo", "Sin Confirmar", "Pendiente", "Otro" };
@@ -282,7 +282,7 @@ namespace Caja.Interfaces
         void ImprimirFactura(string nFactura)
         {
             var mov = dc.Movimiento.FirstOrDefault(s => s.NoFactura == nFactura);
-            if (mov != null) DevExpressHelper.ImprimirFactura(this, mov);
+            if (mov != null) DevExpressHelper.ImprimirFactura(this, mov, configuracion.FacturaModeloBasico);
         }
     }
 }

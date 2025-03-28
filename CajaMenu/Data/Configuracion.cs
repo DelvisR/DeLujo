@@ -101,6 +101,10 @@ public partial class Configuracion
 
     public string? FacturaNit { get; set; }
 
+    public string? FacturaOtros { get; set; }
+
+    public bool FacturaModeloBasico { get; set; }
+
     /// <summary>
     /// Activo = 1, Borrado = 2, Inactivo = 3, Modificado = 4, Pendiente = 5, NoVisible=6
     /// </summary>

@@ -228,7 +228,7 @@ namespace Caja.Interfaces
                 {
                     Movimiento.HacerEfectivoMovimientos(turnoId, null, movimientoId);
                     var mov = new CajaDataContext().Movimiento.FirstOrDefault(m => m.MovimientoId == valeActual.MovimientoId);
-                    DevExpressHelper.ImprimirFactura(this, mov);
+                    DevExpressHelper.ImprimirFactura(this, mov, configuracion.FacturaModeloBasico);
                 }
                 else if (configuracion.ProcesarMovimientoAlMomento)
                 {

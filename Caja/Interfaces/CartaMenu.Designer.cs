@@ -49,6 +49,7 @@ namespace Caja.Interfaces
             this.repositoryItemCheckEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
             this.cajaBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.ConfiguracionButton = new DevExpress.XtraEditors.SimpleButton();
             this.MenuSimpleButton = new DevExpress.XtraEditors.SimpleButton();
             this.separatorControl1 = new DevExpress.XtraEditors.SeparatorControl();
             this.PreciosSimpleButton = new DevExpress.XtraEditors.SimpleButton();
@@ -403,6 +404,7 @@ namespace Caja.Interfaces
             // 
             this.panelControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.panelControl1.Controls.Add(this.ConfiguracionButton);
             this.panelControl1.Controls.Add(this.MenuSimpleButton);
             this.panelControl1.Controls.Add(this.separatorControl1);
             this.panelControl1.Controls.Add(this.PreciosSimpleButton);
@@ -413,6 +415,22 @@ namespace Caja.Interfaces
             this.panelControl1.Name = "panelControl1";
             this.panelControl1.Size = new System.Drawing.Size(1337, 54);
             this.panelControl1.TabIndex = 3;
+            // 
+            // ConfiguracionButton
+            // 
+            this.ConfiguracionButton.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ConfiguracionButton.Appearance.Options.UseFont = true;
+            this.ConfiguracionButton.Enabled = false;
+            this.ConfiguracionButton.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("ConfiguracionButton.ImageOptions.Image")));
+            this.ConfiguracionButton.ImageOptions.SvgImageSize = new System.Drawing.Size(20, 20);
+            this.ConfiguracionButton.Location = new System.Drawing.Point(699, 2);
+            this.ConfiguracionButton.Margin = new System.Windows.Forms.Padding(12);
+            this.ConfiguracionButton.Name = "ConfiguracionButton";
+            this.ConfiguracionButton.Size = new System.Drawing.Size(190, 50);
+            this.ConfiguracionButton.TabIndex = 4;
+            this.ConfiguracionButton.Text = "Configuración";
+            this.ConfiguracionButton.ToolTip = "Refresca la lista de productos para la Caja Seleccionada";
+            this.ConfiguracionButton.Click += new System.EventHandler(this.ConfiguracionButton_Click);
             // 
             // MenuSimpleButton
             // 
@@ -554,5 +572,6 @@ namespace Caja.Interfaces
         private DevExpress.XtraEditors.SimpleButton GenerarButton;
         private DevExpress.XtraEditors.SimpleButton MenuSimpleButton;
         private DevExpress.XtraEditors.SeparatorControl separatorControl1;
+        private DevExpress.XtraEditors.SimpleButton ConfiguracionButton;
     }
 }

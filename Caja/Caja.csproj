@@ -31,7 +31,7 @@
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>false</MapFileExtensions>
     <OpenBrowserOnPublish>false</OpenBrowserOnPublish>
-    <ApplicationRevision>60</ApplicationRevision>
+    <ApplicationRevision>62</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -314,6 +314,12 @@
     <Compile Include="Informes\CodigoBarraXtraReport.Designer.cs">
       <DependentUpon>CodigoBarraXtraReport.cs</DependentUpon>
     </Compile>
+    <Compile Include="Informes\FacturaTemplate1XtraReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Informes\FacturaTemplate1XtraReport.Designer.cs">
+      <DependentUpon>FacturaTemplate1XtraReport.cs</DependentUpon>
+    </Compile>
     <Compile Include="Informes\FacturaXtraReport.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -367,6 +373,12 @@
     </Compile>
     <Compile Include="Interfaces\AreaProductosConformados.Designer.cs">
       <DependentUpon>AreaProductosConformados.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Interfaces\CartaMenuConfiguracion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Interfaces\CartaMenuConfiguracion.Designer.cs">
+      <DependentUpon>CartaMenuConfiguracion.cs</DependentUpon>
     </Compile>
     <Compile Include="Interfaces\Deudas.cs">
       <SubType>Form</SubType>
@@ -702,6 +714,9 @@
     <EmbeddedResource Include="Informes\CodigoBarraXtraReport.resx">
       <DependentUpon>CodigoBarraXtraReport.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Informes\FacturaTemplate1XtraReport.resx">
+      <DependentUpon>FacturaTemplate1XtraReport.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Informes\FacturaXtraReport.resx">
       <DependentUpon>FacturaXtraReport.cs</DependentUpon>
     </EmbeddedResource>
@@ -728,6 +743,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Interfaces\AreaProductosConformados.resx">
       <DependentUpon>AreaProductosConformados.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Interfaces\CartaMenuConfiguracion.resx">
+      <DependentUpon>CartaMenuConfiguracion.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Interfaces\Deudas.resx">
       <DependentUpon>Deudas.cs</DependentUpon>

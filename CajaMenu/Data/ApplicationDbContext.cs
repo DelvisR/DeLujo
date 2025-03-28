@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
 
 namespace CajaMenu.Data;
 
@@ -22,6 +24,8 @@ public partial class ApplicationDbContext : DbContext
     public virtual DbSet<Caja> Caja { get; set; }
 
     public virtual DbSet<CartaMenu> CartaMenu { get; set; }
+
+    public virtual DbSet<CartaMenuConfiguracion> CartaMenuConfiguracion { get; set; }
 
     public virtual DbSet<Categoria> Categoria { get; set; }
 
@@ -259,6 +263,37 @@ public partial class ApplicationDbContext : DbContext
                 .HasConstraintName("FK_CartaMenu_Producto");
         });
 
+        modelBuilder.Entity<CartaMenuConfiguracion>(entity =>
+        {
+            entity.HasKey(e => e.CartaMenuConfId);
+
+            entity.Property(e => e.EstadoRegistro)
+                .HasDefaultValue((byte)1)
+                .HasComment("Activo = 1, Borrado = 2, Inactivo = 3, Modificado = 4, Pendiente = 5, NoVisible=6");
+            entity.Property(e => e.FechaCreado)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.FechaModificado)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.Horario)
+                .HasMaxLength(100)
+                .HasDefaultValueSql("((0))");
+            entity.Property(e => e.Siguenos).HasMaxLength(100);
+            entity.Property(e => e.SubTitulo).HasMaxLength(40);
+            entity.Property(e => e.Telefono)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("((0))");
+            entity.Property(e => e.Titulo).HasMaxLength(20);
+            entity.Property(e => e.Version)
+                .IsRowVersion()
+                .IsConcurrencyToken();
+
+            entity.HasOne(d => d.Caja).WithMany(p => p.CartaMenuConfiguracion)
+                .HasForeignKey(d => d.CajaId)
+                .HasConstraintName("FK_CartaMenuConfiguracion_Caja");
+        });
+
         modelBuilder.Entity<Categoria>(entity =>
         {
             entity.Property(e => e.EstadoRegistro)
@@ -279,9 +314,11 @@ public partial class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<ClienteSuministrador>(entity =>
         {
-            entity.Property(e => e.CantidadAcumulada).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.CantidadAcumulada)
+                .HasDefaultValue(0m)
+                .HasColumnType("decimal(18, 2)");
             entity.Property(e => e.Codigo)
-                .HasMaxLength(10)
+                .HasMaxLength(11)
                 .HasDefaultValueSql("((0))");
             entity.Property(e => e.Direccion).HasMaxLength(500);
             entity.Property(e => e.EstadoRegistro)
@@ -295,6 +332,7 @@ public partial class ApplicationDbContext : DbContext
                 .HasColumnType("datetime");
             entity.Property(e => e.Identificacion).HasMaxLength(20);
             entity.Property(e => e.Nombre).HasMaxLength(100);
+            entity.Property(e => e.Telefono).HasMaxLength(15);
             entity.Property(e => e.Tipo)
                 .HasDefaultValue((byte)3)
                 .HasComment("1-Cliente, 2-Suministrador, 3-Ambos");
@@ -321,9 +359,11 @@ public partial class ApplicationDbContext : DbContext
             entity.Property(e => e.FacturaCuentaBancariaNumero).HasMaxLength(50);
             entity.Property(e => e.FacturaDireccion).HasMaxLength(300);
             entity.Property(e => e.FacturaEncabezado).HasMaxLength(300);
+            entity.Property(e => e.FacturaModeloBasico).HasDefaultValue(true);
             entity.Property(e => e.FacturaNit)
                 .HasMaxLength(50)
                 .HasColumnName("FacturaNIT");
+            entity.Property(e => e.FacturaOtros).HasMaxLength(150);
             entity.Property(e => e.FacturaTelefono).HasMaxLength(50);
             entity.Property(e => e.FechaCreado)
                 .HasDefaultValueSql("(getdate())")

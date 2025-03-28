@@ -49,12 +49,14 @@
             this.repositoryItemSpinEdit3 = new DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit();
             this.repositoryItemTextEdit100 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.repositoryItemTextEdit50 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.repositoryItemMemoEdit150 = new DevExpress.XtraEditors.Repository.RepositoryItemMemoEdit();
             this.Centro = new DevExpress.XtraVerticalGrid.Rows.CategoryRow();
             this.rowNombreCentro = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowLema = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowLogo = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowDireccion = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowTelefono = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
+            this.rowNivelSuperior = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.Vale = new DevExpress.XtraVerticalGrid.Rows.CategoryRow();
             this.rowPieVale = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowMovimientoVenta = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
@@ -88,7 +90,8 @@
             this.rowFacturaCuentaBancariaNumero = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowFacturaTelefono = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowFacturaNIT = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
-            this.rowNivelSuperior = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
+            this.rowFacturaOtros = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
+            this.rowFacturaModeloBasico = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoTipoRedondeoBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ConfiguracionVGridControl)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.configuracionBindingSource)).BeginInit();
@@ -108,6 +111,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEdit3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit100)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit50)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemMemoEdit150)).BeginInit();
             this.SuspendLayout();
             // 
             // ConfiguracionVGridControl
@@ -194,7 +198,8 @@
             this.repositoryItemTextEdit300,
             this.repositoryItemSpinEdit3,
             this.repositoryItemTextEdit100,
-            this.repositoryItemTextEdit50});
+            this.repositoryItemTextEdit50,
+            this.repositoryItemMemoEdit150});
             this.ConfiguracionVGridControl.RowHeaderWidth = 111;
             this.ConfiguracionVGridControl.Rows.AddRange(new DevExpress.XtraVerticalGrid.Rows.BaseRow[] {
             this.Centro,
@@ -381,6 +386,12 @@
             this.repositoryItemTextEdit50.MaxLength = 50;
             this.repositoryItemTextEdit50.Name = "repositoryItemTextEdit50";
             // 
+            // repositoryItemMemoEdit150
+            // 
+            this.repositoryItemMemoEdit150.AllowHtmlDraw = DevExpress.Utils.DefaultBoolean.True;
+            this.repositoryItemMemoEdit150.MaxLength = 150;
+            this.repositoryItemMemoEdit150.Name = "repositoryItemMemoEdit150";
+            // 
             // Centro
             // 
             this.Centro.ChildRows.AddRange(new DevExpress.XtraVerticalGrid.Rows.BaseRow[] {
@@ -438,6 +449,13 @@
             this.rowTelefono.Properties.FieldName = "Telefono";
             this.rowTelefono.Properties.RowEdit = this.Len200repositoryItemTextEdit;
             this.rowTelefono.Properties.ToolTip = "Teléfono del Centro";
+            // 
+            // rowNivelSuperior
+            // 
+            this.rowNivelSuperior.Name = "rowNivelSuperior";
+            this.rowNivelSuperior.Properties.Caption = "Nivel Superior";
+            this.rowNivelSuperior.Properties.FieldName = "NivelSuperior";
+            this.rowNivelSuperior.Properties.ToolTip = "Si es el Sistema Superior o un subordinado";
             // 
             // Vale
             // 
@@ -676,7 +694,9 @@
             this.rowFacturaCuentaBancariaNombre,
             this.rowFacturaCuentaBancariaNumero,
             this.rowFacturaTelefono,
-            this.rowFacturaNIT});
+            this.rowFacturaNIT,
+            this.rowFacturaOtros,
+            this.rowFacturaModeloBasico});
             this.Factura.Name = "Factura";
             this.Factura.Properties.Caption = "Datos Factura";
             // 
@@ -725,12 +745,19 @@
             this.rowFacturaNIT.Properties.FieldName = "FacturaNIT";
             this.rowFacturaNIT.Properties.RowEdit = this.repositoryItemTextEdit50;
             // 
-            // rowNivelSuperior
+            // rowFacturaOtros
             // 
-            this.rowNivelSuperior.Name = "rowNivelSuperior";
-            this.rowNivelSuperior.Properties.Caption = "Nivel Superior";
-            this.rowNivelSuperior.Properties.FieldName = "NivelSuperior";
-            this.rowNivelSuperior.Properties.ToolTip = "Si es el Sistema Superior o un subordinado";
+            this.rowFacturaOtros.Name = "rowFacturaOtros";
+            this.rowFacturaOtros.Properties.Caption = "Otros Datos";
+            this.rowFacturaOtros.Properties.FieldName = "FacturaOtros";
+            this.rowFacturaOtros.Properties.RowEdit = this.repositoryItemMemoEdit150;
+            // 
+            // rowFacturaModeloBasico
+            // 
+            this.rowFacturaModeloBasico.Name = "rowFacturaModeloBasico";
+            this.rowFacturaModeloBasico.Properties.Caption = "Modelo de Factura Básico";
+            this.rowFacturaModeloBasico.Properties.FieldName = "FacturaModeloBasico";
+            this.rowFacturaModeloBasico.Properties.ToolTip = "Si se usa el modelo estandar de factura o el informal";
             // 
             // Configuraciones
             // 
@@ -763,6 +790,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEdit3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit100)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit50)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemMemoEdit150)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -828,5 +856,8 @@
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowFacturaTelefono;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowFacturaNIT;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowNivelSuperior;
+        private DevExpress.XtraVerticalGrid.Rows.EditorRow rowFacturaOtros;
+        private DevExpress.XtraEditors.Repository.RepositoryItemMemoEdit repositoryItemMemoEdit150;
+        private DevExpress.XtraVerticalGrid.Rows.EditorRow rowFacturaModeloBasico;
     }
 }

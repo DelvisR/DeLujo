@@ -1,4 +1,7 @@
-﻿namespace CajaMenu.Data;
+﻿using System;
+using System.Collections.Generic;
+
+namespace CajaMenu.Data;
 
 public partial class Movimiento
 {

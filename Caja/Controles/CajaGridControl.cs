@@ -227,7 +227,7 @@ namespace Caja.Controles
             }
         }
 
-        void SalvarDatos()
+        public void SalvarDatos()
         {
             if (DContext != null)
                 try

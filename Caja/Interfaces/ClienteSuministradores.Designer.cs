@@ -36,28 +36,32 @@ namespace Caja.Interfaces
             this.ClienteSuministradoresGridControl = new Caja.Controles.CajaGridControl();
             this.ClienteSuministradoresGridView = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colCodigo = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.repositoryItemTextEdit3 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.repositoryItemTextEdit10 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.colNombre = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.repositoryItemTextEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.repositoryItemTextEdit100 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.colDireccion = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.repositoryItemTextEdit4 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.repositoryItemTextEdit500 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.colIdentificacion = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.repositoryItemTextEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
+            this.repositoryItemTextEdit20 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.colTipoClienteSuministrador = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemLookUpEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.EnumeradoTipoClientesuministradorBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.colTelefono = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.repositoryItemTextEdit15 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.colEstadoRegistro = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemLookUpEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
+            this.colFechaCreado = new DevExpress.XtraGrid.Columns.GridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.ClienteSuministradoresBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoEstadobindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ClienteSuministradoresGridControl)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ClienteSuministradoresGridView)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit10)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit100)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit500)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit20)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoTipoClientesuministradorBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit15)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -79,12 +83,13 @@ namespace Caja.Interfaces
             this.ClienteSuministradoresGridControl.MostrarBotonImprimirEnViews = null;
             this.ClienteSuministradoresGridControl.Name = "ClienteSuministradoresGridControl";
             this.ClienteSuministradoresGridControl.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
-            this.repositoryItemTextEdit1,
-            this.repositoryItemTextEdit2,
+            this.repositoryItemTextEdit100,
+            this.repositoryItemTextEdit20,
             this.repositoryItemLookUpEdit1,
             this.repositoryItemLookUpEdit2,
-            this.repositoryItemTextEdit3,
-            this.repositoryItemTextEdit4});
+            this.repositoryItemTextEdit10,
+            this.repositoryItemTextEdit500,
+            this.repositoryItemTextEdit15});
             this.ClienteSuministradoresGridControl.ShowOnlyPredefinedDetails = true;
             this.ClienteSuministradoresGridControl.Size = new System.Drawing.Size(1360, 587);
             this.ClienteSuministradoresGridControl.TabIndex = 1;
@@ -229,7 +234,9 @@ namespace Caja.Interfaces
             this.colDireccion,
             this.colIdentificacion,
             this.colTipoClienteSuministrador,
-            this.colEstadoRegistro});
+            this.colTelefono,
+            this.colEstadoRegistro,
+            this.colFechaCreado});
             this.ClienteSuministradoresGridView.DetailHeight = 431;
             this.ClienteSuministradoresGridView.GridControl = this.ClienteSuministradoresGridControl;
             this.ClienteSuministradoresGridView.Name = "ClienteSuministradoresGridView";
@@ -241,9 +248,11 @@ namespace Caja.Interfaces
             this.ClienteSuministradoresGridView.OptionsNavigation.EnterMoveNextColumn = true;
             this.ClienteSuministradoresGridView.OptionsView.EnableAppearanceEvenRow = true;
             this.ClienteSuministradoresGridView.OptionsView.EnableAppearanceOddRow = true;
-            this.ClienteSuministradoresGridView.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Bottom;
+            this.ClienteSuministradoresGridView.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Top;
             this.ClienteSuministradoresGridView.OptionsView.RowAutoHeight = true;
             this.ClienteSuministradoresGridView.OptionsView.ShowGroupPanel = false;
+            this.ClienteSuministradoresGridView.SortInfo.AddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[] {
+            new DevExpress.XtraGrid.Columns.GridColumnSortInfo(this.colFechaCreado, DevExpress.Data.ColumnSortOrder.Descending)});
             this.ClienteSuministradoresGridView.InitNewRow += new DevExpress.XtraGrid.Views.Grid.InitNewRowEventHandler(this.CSgridView_InitNewRow);
             this.ClienteSuministradoresGridView.ValidateRow += new DevExpress.XtraGrid.Views.Base.ValidateRowEventHandler(this.CSgridView_ValidateRow);
             this.ClienteSuministradoresGridView.ValidatingEditor += new DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventHandler(this.ClienteSuministradoresGridView_ValidatingEditor);
@@ -251,57 +260,57 @@ namespace Caja.Interfaces
             // colCodigo
             // 
             this.colCodigo.Caption = "Código";
-            this.colCodigo.ColumnEdit = this.repositoryItemTextEdit3;
+            this.colCodigo.ColumnEdit = this.repositoryItemTextEdit10;
             this.colCodigo.FieldName = "Codigo";
             this.colCodigo.MinWidth = 27;
             this.colCodigo.Name = "colCodigo";
             this.colCodigo.Visible = true;
             this.colCodigo.VisibleIndex = 0;
-            this.colCodigo.Width = 95;
+            this.colCodigo.Width = 109;
             // 
-            // repositoryItemTextEdit3
+            // repositoryItemTextEdit10
             // 
-            this.repositoryItemTextEdit3.AutoHeight = false;
-            this.repositoryItemTextEdit3.MaxLength = 10;
-            this.repositoryItemTextEdit3.Name = "repositoryItemTextEdit3";
+            this.repositoryItemTextEdit10.AutoHeight = false;
+            this.repositoryItemTextEdit10.MaxLength = 10;
+            this.repositoryItemTextEdit10.Name = "repositoryItemTextEdit10";
             // 
             // colNombre
             // 
-            this.colNombre.ColumnEdit = this.repositoryItemTextEdit1;
+            this.colNombre.ColumnEdit = this.repositoryItemTextEdit100;
             this.colNombre.FieldName = "Nombre";
             this.colNombre.MinWidth = 27;
             this.colNombre.Name = "colNombre";
             this.colNombre.ToolTip = "Nombre y Apellidos";
             this.colNombre.Visible = true;
             this.colNombre.VisibleIndex = 1;
-            this.colNombre.Width = 376;
+            this.colNombre.Width = 433;
             // 
-            // repositoryItemTextEdit1
+            // repositoryItemTextEdit100
             // 
-            this.repositoryItemTextEdit1.MaxLength = 100;
-            this.repositoryItemTextEdit1.Name = "repositoryItemTextEdit1";
+            this.repositoryItemTextEdit100.MaxLength = 100;
+            this.repositoryItemTextEdit100.Name = "repositoryItemTextEdit100";
             // 
             // colDireccion
             // 
             this.colDireccion.Caption = "Dirección";
-            this.colDireccion.ColumnEdit = this.repositoryItemTextEdit4;
+            this.colDireccion.ColumnEdit = this.repositoryItemTextEdit500;
             this.colDireccion.FieldName = "Direccion";
             this.colDireccion.MinWidth = 25;
             this.colDireccion.Name = "colDireccion";
             this.colDireccion.Visible = true;
-            this.colDireccion.VisibleIndex = 4;
-            this.colDireccion.Width = 412;
+            this.colDireccion.VisibleIndex = 5;
+            this.colDireccion.Width = 433;
             // 
-            // repositoryItemTextEdit4
+            // repositoryItemTextEdit500
             // 
-            this.repositoryItemTextEdit4.AutoHeight = false;
-            this.repositoryItemTextEdit4.MaxLength = 500;
-            this.repositoryItemTextEdit4.Name = "repositoryItemTextEdit4";
+            this.repositoryItemTextEdit500.AutoHeight = false;
+            this.repositoryItemTextEdit500.MaxLength = 500;
+            this.repositoryItemTextEdit500.Name = "repositoryItemTextEdit500";
             // 
             // colIdentificacion
             // 
             this.colIdentificacion.Caption = "Identificación";
-            this.colIdentificacion.ColumnEdit = this.repositoryItemTextEdit2;
+            this.colIdentificacion.ColumnEdit = this.repositoryItemTextEdit20;
             this.colIdentificacion.FieldName = "Identificacion";
             this.colIdentificacion.MaxWidth = 333;
             this.colIdentificacion.MinWidth = 27;
@@ -309,12 +318,12 @@ namespace Caja.Interfaces
             this.colIdentificacion.ToolTip = "Identificación del Cliente o Suministrador (CI)";
             this.colIdentificacion.Visible = true;
             this.colIdentificacion.VisibleIndex = 2;
-            this.colIdentificacion.Width = 204;
+            this.colIdentificacion.Width = 234;
             // 
-            // repositoryItemTextEdit2
+            // repositoryItemTextEdit20
             // 
-            this.repositoryItemTextEdit2.MaxLength = 20;
-            this.repositoryItemTextEdit2.Name = "repositoryItemTextEdit2";
+            this.repositoryItemTextEdit20.MaxLength = 20;
+            this.repositoryItemTextEdit20.Name = "repositoryItemTextEdit20";
             // 
             // colTipoClienteSuministrador
             // 
@@ -326,7 +335,7 @@ namespace Caja.Interfaces
             this.colTipoClienteSuministrador.OptionsColumn.AllowSize = false;
             this.colTipoClienteSuministrador.Visible = true;
             this.colTipoClienteSuministrador.VisibleIndex = 3;
-            this.colTipoClienteSuministrador.Width = 159;
+            this.colTipoClienteSuministrador.Width = 183;
             // 
             // repositoryItemLookUpEdit2
             // 
@@ -347,6 +356,23 @@ namespace Caja.Interfaces
             this.repositoryItemLookUpEdit2.ShowHeader = false;
             this.repositoryItemLookUpEdit2.ValueMember = "Key";
             // 
+            // colTelefono
+            // 
+            this.colTelefono.Caption = "Teléfono";
+            this.colTelefono.ColumnEdit = this.repositoryItemTextEdit15;
+            this.colTelefono.FieldName = "Telefono";
+            this.colTelefono.MinWidth = 25;
+            this.colTelefono.Name = "colTelefono";
+            this.colTelefono.Visible = true;
+            this.colTelefono.VisibleIndex = 4;
+            this.colTelefono.Width = 156;
+            // 
+            // repositoryItemTextEdit15
+            // 
+            this.repositoryItemTextEdit15.AutoHeight = false;
+            this.repositoryItemTextEdit15.MaxLength = 15;
+            this.repositoryItemTextEdit15.Name = "repositoryItemTextEdit15";
+            // 
             // colEstadoRegistro
             // 
             this.colEstadoRegistro.Caption = "Estado";
@@ -358,8 +384,8 @@ namespace Caja.Interfaces
             this.colEstadoRegistro.OptionsColumn.AllowSize = false;
             this.colEstadoRegistro.ToolTip = "Estado del Cliente o Suministrador";
             this.colEstadoRegistro.Visible = true;
-            this.colEstadoRegistro.VisibleIndex = 5;
-            this.colEstadoRegistro.Width = 84;
+            this.colEstadoRegistro.VisibleIndex = 6;
+            this.colEstadoRegistro.Width = 92;
             // 
             // repositoryItemLookUpEdit1
             // 
@@ -381,6 +407,13 @@ namespace Caja.Interfaces
             this.repositoryItemLookUpEdit1.ShowHeader = false;
             this.repositoryItemLookUpEdit1.ValueMember = "Key";
             // 
+            // colFechaCreado
+            // 
+            this.colFechaCreado.FieldName = "FechaCreado";
+            this.colFechaCreado.MinWidth = 25;
+            this.colFechaCreado.Name = "colFechaCreado";
+            this.colFechaCreado.Width = 94;
+            // 
             // ClienteSuministradores
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -393,17 +426,19 @@ namespace Caja.Interfaces
             this.Name = "ClienteSuministradores";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Clientes y/o Suministrdores";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ClienteSuministradores_FormClosing);
             this.Load += new System.EventHandler(this.ClienteSuministradores_Load);
             ((System.ComponentModel.ISupportInitialize)(this.ClienteSuministradoresBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoEstadobindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ClienteSuministradoresGridControl)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ClienteSuministradoresGridView)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit10)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit100)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit500)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit20)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoTipoClientesuministradorBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemTextEdit15)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEdit1)).EndInit();
             this.ResumeLayout(false);
 
@@ -416,17 +451,20 @@ namespace Caja.Interfaces
         private CajaGridControl ClienteSuministradoresGridControl;
         private DevExpress.XtraGrid.Views.Grid.GridView ClienteSuministradoresGridView;
         private DevExpress.XtraGrid.Columns.GridColumn colNombre;
-        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit1;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit100;
         private DevExpress.XtraGrid.Columns.GridColumn colIdentificacion;
-        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit2;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit20;
         private DevExpress.XtraGrid.Columns.GridColumn colEstadoRegistro;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repositoryItemLookUpEdit1;
         private System.Windows.Forms.BindingSource EnumeradoTipoClientesuministradorBindingSource;
         private DevExpress.XtraGrid.Columns.GridColumn colTipoClienteSuministrador;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repositoryItemLookUpEdit2;
         private DevExpress.XtraGrid.Columns.GridColumn colCodigo;
-        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit3;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit10;
         private DevExpress.XtraGrid.Columns.GridColumn colDireccion;
-        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit4;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit500;
+        private DevExpress.XtraGrid.Columns.GridColumn colTelefono;
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit15;
+        private DevExpress.XtraGrid.Columns.GridColumn colFechaCreado;
     }
 }

@@ -89,8 +89,7 @@
     private decimal ServicePercent { get; set; }
     private int CajaId { get; set; }
 
-
-    private Configuracion Config { get; set; }
+    private Configuracion? Config { get; set; }
 
     protected override async Task OnParametersSetAsync()
     {

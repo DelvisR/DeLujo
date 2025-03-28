@@ -167,9 +167,7 @@ namespace Caja.Interfaces
         //Lleno el editor de Envia o Recibe en dependencia del Tipo de Movimiento
         private void MovGridView_ShownEditor(object sender, EventArgs e)
         {
-            var view = sender as GridView;
-
-            if ((view.FocusedColumn.FieldName == "EnviaId" || view.FocusedColumn.FieldName == "RecibeId") && view.ActiveEditor is SearchLookUpEdit)
+            if (sender is GridView view && (view.FocusedColumn.FieldName == "EnviaId" || view.FocusedColumn.FieldName == "RecibeId") && view.ActiveEditor is SearchLookUpEdit)
             {
                 var editor = (SearchLookUpEdit)view.ActiveEditor;
 
@@ -181,6 +179,8 @@ namespace Caja.Interfaces
                     tipoMovimiento = ((Movimiento)view.GetRow(view.FocusedRowHandle)).TipoMovimiento;
 
                 if (tipoMovimiento == null) return;
+
+                editor.Properties.ShowAddNewButton = !Movimiento.EsArea(tipoMovimiento, view.FocusedColumn.FieldName);
 
                 editor.Properties.DataSource = Movimiento.EsArea(tipoMovimiento, view.FocusedColumn.FieldName)
                     ? new BindingSource(areas.Select(t => new ComboData { Id = t.AreaId, Codigo = t.Codigo, Nombre = t.NombreArea }).ToList(), "")
@@ -262,6 +262,19 @@ namespace Caja.Interfaces
             }
         }
 
+        private void EnviaRecibeItemSearchLookUpEditOnAddNewValue(object sender, AddNewValueEventArgs e)
+        {
+            var searchLookUpEdit = sender as SearchLookUpEdit;
+
+            var sForm = new ClienteSuministradores(dc) { Owner = this };
+            sForm.ShowDialog();
+            sForm.Dispose();
+            entidades = dc.ClienteSuministrador.Where(p => p.EstadoRegistro == (byte)EstadoRegistro.Activo).OrderByDescending(o => o.FechaCreado).ToList();
+            searchLookUpEdit.Properties.DataSource = null;
+            searchLookUpEdit.Properties.DataSource = new BindingSource(entidades.Select(t => new ComboData { Id = t.ClienteSuministradorId, Codigo = t.Codigo, Nombre = t.Nombre }).ToList(), "");
+
+        }
+
         //Cuando se cambia el IdRecibe o Envía hay que cambiarle al detalle el area
         private void EnviaRecibeItemSearchLookUpEdit_EditValueChanged(object sender, EventArgs e)
         {
@@ -272,16 +285,23 @@ namespace Caja.Interfaces
             var movimiento = MovGridView.GetFocusedRow() as Movimiento;
 
             //Fuerzo a Refrezcar la relación con Area/Suministrador, de lo contrario da error (LINQ ERROR)
-            if (MovGridView.FocusedColumn.FieldName == "EnviaId")
-                if (Movimiento.EsArea(movimiento.TipoMovimiento, MovGridView.FocusedColumn.FieldName))
-                    movimiento.AreaEnvia = areas.SingleOrDefault(s => s.AreaId == (int)editor.EditValue);
+            if (editor.EditValue != null)
+            {
+                if (MovGridView.FocusedColumn.FieldName == "EnviaId")
+                {
+                    if (Movimiento.EsArea(movimiento.TipoMovimiento, MovGridView.FocusedColumn.FieldName))
+                        movimiento.AreaEnvia = areas.SingleOrDefault(s => s.AreaId == (int)editor.EditValue);
+                    else
+                        movimiento.ClienteSuministradorEnvia = entidades.SingleOrDefault(s => s.ClienteSuministradorId == (int)editor.EditValue);
+                }
                 else
-                    movimiento.ClienteSuministradorEnvia = entidades.SingleOrDefault(s => s.ClienteSuministradorId == (int)editor.EditValue);
-            else
-                if (Movimiento.EsArea(movimiento.TipoMovimiento, MovGridView.FocusedColumn.FieldName))
-                movimiento.AreaRecibe = areas.SingleOrDefault(s => s.AreaId == (int)editor.EditValue);
-            else
-                movimiento.ClienteSuministradorRecibe = entidades.SingleOrDefault(s => s.ClienteSuministradorId == (int)editor.EditValue);
+                {
+                    if (Movimiento.EsArea(movimiento.TipoMovimiento, MovGridView.FocusedColumn.FieldName))
+                        movimiento.AreaRecibe = areas.SingleOrDefault(s => s.AreaId == (int)editor.EditValue);
+                    else
+                        movimiento.ClienteSuministradorRecibe = entidades.SingleOrDefault(s => s.ClienteSuministradorId == (int)editor.EditValue);
+                }
+            }
 
             var campoDetalle = movimiento.TipoMovimiento.TipoOperacion == (int)TipoOperacion.Entrada ? "RecibeId" : "EnviaId";
 
@@ -643,7 +663,7 @@ namespace Caja.Interfaces
                 {
                     var mov = _dc.Movimiento.FirstOrDefault(m => m.MovimientoId == movimiento);
                     if (mov.NoFactura != null)
-                        DevExpressHelper.ImprimirFactura(this, mov);
+                        DevExpressHelper.ImprimirFactura(this, mov, configuracion.FacturaModeloBasico);
                 }
             }
         }

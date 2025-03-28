@@ -841,6 +841,8 @@ namespace Caja.Interfaces
             this.EnviaRecibeItemSearchLookUpEdit.PopupView = this.RecibegridView;
             this.EnviaRecibeItemSearchLookUpEdit.ShowFooter = false;
             this.EnviaRecibeItemSearchLookUpEdit.ValueMember = "Id";
+            this.EnviaRecibeItemSearchLookUpEdit.ShowAddNewButton = true;
+            this.EnviaRecibeItemSearchLookUpEdit.AddNewValue += EnviaRecibeItemSearchLookUpEditOnAddNewValue;
             this.EnviaRecibeItemSearchLookUpEdit.EditValueChanged += new System.EventHandler(this.EnviaRecibeItemSearchLookUpEdit_EditValueChanged);
             // 
             // RecibegridView

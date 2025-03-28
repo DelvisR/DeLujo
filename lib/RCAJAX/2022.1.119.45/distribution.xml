@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Distribution xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Version>2022.1.119.45</Version>
+  <Trial>false</Trial>
+  <Dependencies>
+    <Project>2d07843d-8dac-4722-a427-7bd461d2fb32</Project>
+    <Project>cf0ead84-b797-49da-b729-eb1be125b2be</Project>
+    <Project>652b85cb-9e5a-4c75-9a3e-ac9154d49d2a</Project>
+    <Project>1522203a-f17e-45a3-9459-bb9ca6f1ee21</Project>
+    <Project>9107651d-505b-42d1-a8a8-f092bfa0b5f4</Project>
+    <Project>97600c1b-ecdc-4ca1-a009-a1b37ba904d1</Project>
+    <Project>751455ca-e012-410a-86c0-934818102aef</Project>
+    <Project>18f74a69-8ea4-425d-84ca-b0245666e2a1</Project>
+    <Project>b90efa23-bb97-4aca-9662-9ca6d9929139</Project>
+    <Project>e14585c0-18cd-4bd6-bb4f-e4224b5dc6e8</Project>
+    <Project>c7161c2c-81cf-4894-80a4-e6e3dee1a4bf</Project>
+    <Project>7ad41651-70e7-4ace-874f-b9168985c700</Project>
+  </Dependencies>
+</Distribution>

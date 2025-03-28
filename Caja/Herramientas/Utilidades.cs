@@ -22,6 +22,7 @@ using System.Reflection;
 using System.Windows.Forms;
 using Telerik.WinControls.UI;
 using Telerik.WinControls.UI.Localization;
+using XtraReportBase = Caja.Informes.XtraReportBase;
 
 namespace Caja.Herramientas
 {
@@ -864,9 +865,9 @@ namespace Caja.Herramientas
             printTool.ShowRibbonPreviewDialog(owner, UserLookAndFeel.Default);
         }
 
-        public static void ImprimirFactura(IWin32Window owner, Movimiento movimiento)
+        public static void ImprimirFactura(IWin32Window owner, Movimiento movimiento, bool modeloBasico)
         {
-            var facturaRpt = new FacturaXtraReport(movimiento);
+            var facturaRpt = modeloBasico ? (XtraReportBase)new FacturaXtraReport(movimiento) : (XtraReportBase)new FacturaTemplate1XtraReport(movimiento);
 
             var printTool = new ReportPrintTool(facturaRpt);
 

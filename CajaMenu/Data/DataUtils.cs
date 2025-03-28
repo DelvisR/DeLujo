@@ -38,7 +38,8 @@ public static class DataUtils
     {
         return (from componente in producto.ProductoConformadorComponente.Where(s => s.Producto is { EstadoRegistro: (byte)Estados.Activo, NoInventariado: false }).ObtenerComponentes(dc, area)
                 let inventario = componente.Key.Inventario.FirstOrDefault(s => s.AreaId == area.AreaId)
-                select inventario != null ? inventario.Cantidad / componente.Value : 0).Min();
+                select inventario != null && componente.Value > 0 ? inventario.Cantidad / componente.Value : 0)
+            .DefaultIfEmpty(0).Min();
     }
 
     public static decimal CantidadSegunComponentes(this ProductoArea productoArea, ApplicationDbContext dc)

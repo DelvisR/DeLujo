@@ -40,6 +40,7 @@
       <Column Name="Tipo" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
       <Column Name="CantidadAcumulada" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
       <Column Name="Direccion" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
       <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
       <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
       <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
@@ -298,6 +299,7 @@
       <Association Name="Caja_MovimientoFijo" Member="MovimientoFijo" ThisKey="CajaId" OtherKey="CajaId" Type="MovimientoFijo" />
       <Association Name="Caja_Provision" Member="Provision" ThisKey="CajaId" OtherKey="CajaId" Type="Provision" />
       <Association Name="Caja_CartaMenu" Member="CartaMenu" ThisKey="CajaId" OtherKey="CajaId" Type="CartaMenu" />
+      <Association Name="Caja_CartaMenuConfiguracion" Member="CartaMenuConfiguracion" ThisKey="CajaId" OtherKey="CajaId" Type="CartaMenuConfiguracion" />
       <Association Name="Area_Caja" Member="Area" ThisKey="AreaId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
     </Type>
   </Table>
@@ -808,6 +810,8 @@
       <Column Name="FacturaCuentaBancariaNumero" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="FacturaTelefono" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
       <Column Name="FacturaNIT" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="FacturaOtros" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="FacturaModeloBasico" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
       <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
       <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
@@ -915,6 +919,25 @@
       <Association Name="Area_CartaMenu1" Member="AreaSolicitud" ThisKey="AreaSolicitudId" OtherKey="AreaId" Type="Area" IsForeignKey="true" />
       <Association Name="Caja_CartaMenu" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
       <Association Name="Producto_CartaMenu" Member="Producto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.CartaMenuConfiguracion" Member="CartaMenuConfiguracion">
+    <Type Name="CartaMenuConfiguracion">
+      <Column Name="CartaMenuConfId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CajaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Imagen" Type="System.Byte[]" DbType="VarBinary(MAX)" CanBeNull="true" />
+      <Column Name="Titulo" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="SubTitulo" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="Siguenos" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Horario" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FechaModificado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Caja_CartaMenuConfiguracion" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
 </Database>

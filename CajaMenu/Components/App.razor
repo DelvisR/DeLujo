@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+﻿@inject IConfigService ConfigService
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <title>W-Menu</title>
+    <title>@Config?.NombreCentro Menú</title>
     <style type="text/css">
         :root {
             --mud-palette-primary: #052e5d;
@@ -25,7 +26,7 @@
     <link rel="stylesheet" href="MenuCartApp.styles.css"/>
     <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet"/>
     <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet"/>
-    <link rel="icon" type="image/png" href="favicon.png"/>
+    <link rel="icon" type="image/png" href="@Icon" />
     <HeadOutlet/>
 </head>
 
@@ -38,3 +39,14 @@
 </body>
 
 </html>
+@code {
+    private Configuracion? Config { get; set; }
+    private string Icon { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Config = await ConfigService.GetConfig();
+        Icon = Config?.Logo != null ? $"data:image/jpeg;base64,{Convert.ToBase64String(Config.Logo)}" : "favicon.png";
+    }
+
+}

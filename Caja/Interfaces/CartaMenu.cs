@@ -35,6 +35,7 @@ namespace Caja.Interfaces
             Cursor = Cursors.WaitCursor;
             RefrescarData();
             GenerarButton.Enabled = true;
+            ConfiguracionButton.Enabled = true;
             Cursor = Cursors.Default;
         }
 
@@ -154,6 +155,13 @@ namespace Caja.Interfaces
             var report = new MenuXtraReport("Menú");
             var printTool = new ReportPrintTool(report);
             printTool.ShowRibbonPreviewDialog(this, UserLookAndFeel.Default);
+        }
+
+        private void ConfiguracionButton_Click(object sender, EventArgs e)
+        {
+            var confFrm = new CartaMenuConfiguracion((int)CajaLookUpEdit.EditValue) { Owner = this };
+            confFrm.ShowDialog();
+            confFrm.Dispose();
         }
     }
 }
