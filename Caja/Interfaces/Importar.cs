@@ -9,21 +9,29 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using static DevExpress.Utils.Drawing.Helpers.NativeMethods;
+using Telerik.WinControls.UI;
 using Globales = Caja.Herramientas.Globales;
+using System.Linq.Dynamic;
 
 namespace Caja.Interfaces
 {
     public partial class Importar : Form
     {
         private List<ImportExport> _movimientosEnFichero = new List<ImportExport>();
+        private CajaDataContext dc = Globales.PantallaPrincipal.dc;
 
         public Importar()
         {
             InitializeComponent();
 
             TipoComboBoxEdit.Properties.Items.AddRange(Enumerado.EnumToList("CajaComun.TipoFichero", true).Select(s => s.Value).ToList());
-
             ImportarxtraOpenFileDialog.Filter = @"Ficheros comprimidos (*.zip)|*.zip";
+            //Lima
+            // esto es para la importación de movimientos desde el teléfono
+            usuarioBindingSource.DataSource = dc.Usuario.Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Activo);
+            AreaBindingSource.DataSource = dc.Area.Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Activo);
+            MovBindingSource.DataSource = dc.TipoMovimiento.Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Activo);
         }
 
         private void ExportarRadButton_Click(object sender, EventArgs e)
@@ -68,6 +76,12 @@ namespace Caja.Interfaces
                             var transferencias = MovsCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Cast<string>().ToList();
                             var movs = _movimientosEnFichero.Where(s => transferencias.Contains(s.NoMovimiento)).ToList();
                             ImportarExportar.ImportarTransferencias(movs);
+                            break;
+                        case TipoFichero.ParaTeléfono:
+                            var areaid = AreaLookUpEdit.GetColumnValue("AreaId").ToString();
+                            var Usuid = UsuLookUpEdit.GetColumnValue("UsuarioId").ToString();
+                            var TipoMid = MovLookUpEdit.GetColumnValue("TipoMovimientoId").ToString();
+                            ImportarExportar.ImportarVentasTelefono(PathButtonEdit.Text, int.Parse(Usuid), int.Parse(areaid), int.Parse(TipoMid));
                             break;
                         default:
                             throw new ArgumentOutOfRangeException();
@@ -147,6 +161,17 @@ namespace Caja.Interfaces
             var seleccion = Enum.Parse(typeof(TipoFichero), TipoComboBoxEdit.SelectedItem.ToString());
 
             MovsLabel.Visible = MovsCheckedComboBoxEdit.Visible = seleccion.Equals(TipoFichero.Transferencias);
+            // esto es para la importación de movimientos desde el teléfono
+            UsuLabel.Visible=AreaLabel.Visible=MovLabel.Visible = seleccion.Equals(TipoFichero.ParaTeléfono);
+            UsuLookUpEdit.Visible= AreaLookUpEdit.Visible= MovLookUpEdit.Visible = seleccion.Equals(TipoFichero.ParaTeléfono);
+            if (seleccion.Equals(TipoFichero.ParaTeléfono))
+                ImportarxtraOpenFileDialog.Filter= @"Ficheros xml (*.xml)|*.xml";
+            else
+                ImportarxtraOpenFileDialog.Filter = @"Ficheros comprimidos (*.zip)|*.zip";
+
         }
+
     }
 }
+
+

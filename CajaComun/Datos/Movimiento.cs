@@ -588,6 +588,57 @@ namespace CajaComun.Datos
                 dc.SubmitChanges();
             }
         }
+        /// <summary>
+        /// Lima, importar los detalles de los movimientos, hechos en el teléfono.
+        /// solo traigo los productos vendidos, cero aki la cabeza del movimiento
+        /// </summary>
+        /// <param name="movimientos"></param>
+        /// <param name="areaid"></param>
+        /// <param name="usuID"></param>
+        /// <param name="TipoMovId"></param>
+        public static void CrearMovimientosDesdeImportacionTelefono(List<DetalleImportTelefono> movimientos, int areaid,int usuID, int TipoMovId)
+        {
+            using (var dc = new CajaDataContext())
+            {
+                var fecMov = DateHelper.ObtenerFechaTurnoHoraActual(dc, AppHelper.ObtenerTurnoActual());
+                var NoMov = "Sa"+areaid.ToString()+fecMov.Year.ToString().Substring(3,2)+fecMov.Month.ToString()+fecMov.Day;
+               
+                    var movimiento = new Movimiento
+                    {
+                        TurnoId = AppHelper.ObtenerTurnoActual().TurnoId,
+                        TipoMovimientoId = TipoMovId,
+                        FechaMovimiento = DateHelper.ObtenerFechaTurnoHoraActual(dc, AppHelper.ObtenerTurnoActual()),
+                        Documento = NoMov,
+                        EnviaId = areaid,
+                        RecibeId = areaid,
+                        Propina = 0,
+                        Descuento = 0,
+                        EstadoRegistro = (byte)CajaComun.EstadoRegistro.Modificado,
+                        ModificadoPorUsuarioId=usuID
+                    };
+                foreach (var mov in movimientos)
+                {
+                    var detalles = movimientos.Select(d => new MovimientoDetalle
+                    {
+                        AreaId = areaid,
+                        AreaSolicitudId = areaid,
+                        ProductoId = d.ProductoId,
+                        ProductoDestinoId = d.ProductoId,
+                        PrecioCosto = d.PrecioCosto,
+                        PrecioCostoAnterior = d.PrecioCosto,
+                        Precio = d.Precio,
+                        CantidadProducto = d.Cantidad,
+                        CantidadInventario = d.Cantidad
+                    });
+
+                    movimiento.MovimientoDetalle.AddRange(detalles);
+                }
+                dc.Movimiento.InsertOnSubmit(movimiento);
+               
+
+                dc.SubmitChanges();
+            }
+        }
     }
 
     [Serializable]
@@ -609,6 +660,15 @@ namespace CajaComun.Datos
     {
         public int AreaId { get; set; }
         public int AreaSolicitudId { get; set; }
+        public int ProductoId { get; set; }
+        public decimal PrecioCosto { get; set; }
+        public decimal Precio { get; set; }
+        public decimal Cantidad { get; set; }
+    }
+    [Serializable]
+    public class DetalleImportTelefono
+    {
+        public int AreaId { get; set; }
         public int ProductoId { get; set; }
         public decimal PrecioCosto { get; set; }
         public decimal Precio { get; set; }
