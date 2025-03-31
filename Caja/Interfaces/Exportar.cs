@@ -11,23 +11,35 @@ using Globales = Caja.Herramientas.Globales;
 
 namespace Caja.Interfaces
 {
+
     public partial class Exportar : Form
     {
+        private CajaDataContext dc = Globales.PantallaPrincipal.dc;
+
         public Exportar()
         {
             InitializeComponent();
 
             TipoComboBoxEdit.Properties.Items.AddRange(Enumerado.EnumToList("CajaComun.TipoFichero", true).Select(s => s.Value).ToList());
 
+            cajasBindingSource.DataSource = dc.Caja.Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Activo)
+                .Select(s => new { s.CajaId, s.NoCaja, s.Descripcion, s.Area.NombreArea });
         }
 
         private void ExportarRadButton_Click(object sender, EventArgs e)
         {
             var seleccion = Enum.Parse(typeof(TipoFichero), TipoComboBoxEdit.SelectedItem.ToString());
 
-            if ((seleccion.Equals(TipoFichero.Ventas) || seleccion.Equals(TipoFichero.Transferencias)) && !TurnosCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Any())
+            if ((seleccion.Equals(TipoFichero.Ventas) || seleccion.Equals(TipoFichero.Transferencias)) && !OpcionCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Any())
             {
                 XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "¡¡ Debe seleccionar al menos un Elemento para exportar !!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (seleccion.Equals(TipoFichero.Teléfono) && CajaLookUpEdit.EditValue == null)
+            {
+                XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), "¡¡ Debe seleccionar una Caja para exportar !!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                CajaLookUpEdit.Focus();
                 return;
             }
 
@@ -38,7 +50,6 @@ namespace Caja.Interfaces
 
             try
             {
-
                 using (new Wait(Globales.PantallaPrincipal, "Exportando Información", "Por favor espere...", true))
                 {
                     switch (seleccion)
@@ -47,16 +58,15 @@ namespace Caja.Interfaces
                             ImportarExportar.ExportarNomencladores(caminoExporta);
                             break;
                         case TipoFichero.Ventas:
-                            var turnos = TurnosCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Cast<int>().ToList();
+                            var turnos = OpcionCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Cast<int>().ToList();
                             ImportarExportar.ExportarVentas(caminoExporta, turnos);
                             break;
                         case TipoFichero.Transferencias:
-                            var transferencias = TurnosCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Cast<int>().ToList();
+                            var transferencias = OpcionCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Cast<int>().ToList();
                             ImportarExportar.ExportarTransferencias(caminoExporta, transferencias);
                             break;
-                        case TipoFichero.ParaTeléfono:
-                            var telefono = TurnosCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Cast<int>().ToList();
-                            ImportarExportar.ExportarTelefono(caminoExporta);
+                        case TipoFichero.Teléfono:
+                            ImportarExportar.ExportarTelefono(caminoExporta, (int)CajaLookUpEdit.EditValue, CajaLookUpEdit.Text);
                             break;
                         default:
                             throw new ArgumentOutOfRangeException();
@@ -76,13 +86,15 @@ namespace Caja.Interfaces
         {
             var seleccion = Enum.Parse(typeof(TipoFichero), TipoComboBoxEdit.SelectedItem.ToString());
 
-            TurnoLabel.Visible = TurnosCheckedComboBoxEdit.Visible = seleccion.Equals(TipoFichero.Ventas) || seleccion.Equals(TipoFichero.Transferencias);
+            OpcionLabel.Visible = OpcionCheckedComboBoxEdit.Visible = seleccion.Equals(TipoFichero.Ventas) || seleccion.Equals(TipoFichero.Transferencias);
 
-            if (TurnoLabel.Visible)
+            cajaLabel.Visible = CajaLookUpEdit.Visible = seleccion.Equals(TipoFichero.Teléfono);
+
+            if (OpcionLabel.Visible)
             {
-                TurnoLabel.Text = seleccion.Equals(TipoFichero.Ventas) ? "Turnos:" : "Transfs:";
+                OpcionLabel.Text = seleccion.Equals(TipoFichero.Ventas) ? "Turnos:" : "Transfs:";
 
-                TurnosCheckedComboBoxEdit.Properties.DataSource = seleccion.Equals(TipoFichero.Ventas)
+                OpcionCheckedComboBoxEdit.Properties.DataSource = seleccion.Equals(TipoFichero.Ventas)
                    ? new CajaDataContext().Turno.Where(s => s.Cerrado)
                        .OrderByDescending(s => s.FechaInicio).ToList()
                        .Select(s => new
@@ -101,9 +113,9 @@ namespace Caja.Interfaces
                            Descripcion = $"{s.NoMovimiento} ({s.FechaMovimiento:dd/MM/yyyy h:mm t}) Envía: {s.AreaEnvia.Abreviatura}, Recibe: {s.AreaRecibe.Abreviatura}"
                        });
 
-                TurnosCheckedComboBoxEdit.Refresh();
+                OpcionCheckedComboBoxEdit.Refresh();
 
-                TurnosCheckedComboBoxEdit.Properties.PopupFormSize = new Size(seleccion.Equals(TipoFichero.Transferencias) ? 550 : 0, 0);
+                OpcionCheckedComboBoxEdit.Properties.PopupFormSize = new Size(seleccion.Equals(TipoFichero.Transferencias) ? 550 : 0, 0);
             }
         }
     }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Data.Linq;
 using System.Linq;
@@ -550,15 +551,19 @@ namespace CajaComun.Datos
 
         public static void CrearMovimientosDesdeImportacion(List<ImportExport> movimientos)
         {
+            var turnoActual = AppHelper.ObtenerTurnoActual();
+
             using (var dc = new CajaDataContext())
             {
+                var fechaMov = DateHelper.ObtenerFechaTurnoHoraActual(dc, turnoActual);
+
                 foreach (var m in movimientos)
                 {
                     var movimiento = new Movimiento
                     {
-                        TurnoId = AppHelper.ObtenerTurnoActual().TurnoId,
+                        TurnoId = turnoActual.TurnoId,
                         TipoMovimientoId = m.TipoMovimientoId,
-                        FechaMovimiento = DateHelper.ObtenerFechaTurnoHoraActual(dc, AppHelper.ObtenerTurnoActual()),
+                        FechaMovimiento = fechaMov,
                         Documento = m.Documento,
                         EnviaId = m.EnviaId,
                         RecibeId = (int)m.RecibeId,
@@ -588,53 +593,60 @@ namespace CajaComun.Datos
                 dc.SubmitChanges();
             }
         }
+
         /// <summary>
         /// Lima, importar los detalles de los movimientos, hechos en el teléfono.
-        /// solo traigo los productos vendidos, cero aki la cabeza del movimiento
+        /// solo traigo los productos vendidos, creo aki la cabeza del movimiento
         /// </summary>
-        /// <param name="movimientos"></param>
+        /// <param name="ventas"></param>
         /// <param name="areaid"></param>
-        /// <param name="usuID"></param>
-        /// <param name="TipoMovId"></param>
-        public static void CrearMovimientosDesdeImportacionTelefono(List<DetalleImportTelefono> movimientos, int areaid,int usuID, int TipoMovId)
+        /// <param name="usuarioId"></param>
+        public static void CrearMovimientosDesdeImportacionTelefono(List<ImportTelefono> ventas, int areaid, int usuarioId)
         {
             using (var dc = new CajaDataContext())
             {
-                var fecMov = DateHelper.ObtenerFechaTurnoHoraActual(dc, AppHelper.ObtenerTurnoActual());
-                var NoMov = "Sa"+areaid.ToString()+fecMov.Year.ToString().Substring(3,2)+fecMov.Month.ToString()+fecMov.Day;
-               
-                    var movimiento = new Movimiento
-                    {
-                        TurnoId = AppHelper.ObtenerTurnoActual().TurnoId,
-                        TipoMovimientoId = TipoMovId,
-                        FechaMovimiento = DateHelper.ObtenerFechaTurnoHoraActual(dc, AppHelper.ObtenerTurnoActual()),
-                        Documento = NoMov,
-                        EnviaId = areaid,
-                        RecibeId = areaid,
-                        Propina = 0,
-                        Descuento = 0,
-                        EstadoRegistro = (byte)CajaComun.EstadoRegistro.Modificado,
-                        ModificadoPorUsuarioId=usuID
-                    };
-                foreach (var mov in movimientos)
-                {
-                    var detalles = movimientos.Select(d => new MovimientoDetalle
-                    {
-                        AreaId = areaid,
-                        AreaSolicitudId = areaid,
-                        ProductoId = d.ProductoId,
-                        ProductoDestinoId = d.ProductoId,
-                        PrecioCosto = d.PrecioCosto,
-                        PrecioCostoAnterior = d.PrecioCosto,
-                        Precio = d.Precio,
-                        CantidadProducto = d.Cantidad,
-                        CantidadInventario = d.Cantidad
-                    });
+                // Chequear
+                var productosEnVenta = from v in ventas
+                                       join p in dc.Producto on v.ProductId equals p.ProductoId into pv
+                                       from p in pv.DefaultIfEmpty()
+                                       select new { p, v.TotalQuantity };
 
-                    movimiento.MovimientoDetalle.AddRange(detalles);
-                }
+                if (productosEnVenta.Any(pv => pv.p == null))
+                    throw new CajaException("Existen Productos que no se encuentran en el nomenclador.");
+
+                var turnoActual = AppHelper.ObtenerTurnoActual();
+                var fechaMov = DateHelper.ObtenerFechaTurnoHoraActual(dc, turnoActual);
+                var doc = $"SA-{areaid}-{fechaMov.Year.ToString().Right(2)}-{fechaMov.Month}-{fechaMov.Day}";
+
+                var movimiento = new Movimiento
+                {
+                    TurnoId = turnoActual.TurnoId,
+                    TipoMovimientoId = dc.Configuracion.FirstOrDefault().MovimientoVentaId,
+                    FechaMovimiento = fechaMov,
+                    Documento = doc,
+                    EnviaId = areaid,
+                    Propina = 0,
+                    Descuento = 0,
+                    EstadoRegistro = (byte)CajaComun.EstadoRegistro.Modificado,
+                    CreadoPorUsuarioId = usuarioId
+                };
+
+                var detalles = productosEnVenta.Select(pv => new MovimientoDetalle
+                {
+                    AreaId = areaid,
+                    AreaSolicitudId = areaid,
+                    ProductoId = pv.p.ProductoId,
+                    ProductoDestinoId = pv.p.ProductoId,
+                    PrecioCosto = pv.p.PrecioCosto,
+                    PrecioCostoAnterior = pv.p.PrecioCosto,
+                    Precio = pv.p.PrecioVenta,
+                    CantidadProducto = pv.TotalQuantity,
+                    CantidadInventario = pv.TotalQuantity
+                });
+
+                movimiento.MovimientoDetalle.AddRange(detalles);
+
                 dc.Movimiento.InsertOnSubmit(movimiento);
-               
 
                 dc.SubmitChanges();
             }
@@ -665,14 +677,15 @@ namespace CajaComun.Datos
         public decimal Precio { get; set; }
         public decimal Cantidad { get; set; }
     }
+
     [Serializable]
-    public class DetalleImportTelefono
+    public class ImportTelefono
     {
-        public int AreaId { get; set; }
-        public int ProductoId { get; set; }
-        public decimal PrecioCosto { get; set; }
-        public decimal Precio { get; set; }
-        public decimal Cantidad { get; set; }
+        [JsonProperty("productId")]
+        public int ProductId { get; set; }
+
+        [JsonProperty("totalQuantity")]
+        public int TotalQuantity { get; set; }
     }
 
 }

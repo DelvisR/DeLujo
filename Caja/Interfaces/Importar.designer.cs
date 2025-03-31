@@ -45,13 +45,10 @@
             this.MovsLabel = new DevExpress.XtraEditors.LabelControl();
             this.UsuLabel = new DevExpress.XtraEditors.LabelControl();
             this.AreaLabel = new DevExpress.XtraEditors.LabelControl();
-            this.MovLabel = new DevExpress.XtraEditors.LabelControl();
             this.UsuLookUpEdit = new DevExpress.XtraEditors.LookUpEdit();
             this.usuarioBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.AreaLookUpEdit = new DevExpress.XtraEditors.LookUpEdit();
             this.AreaBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.MovLookUpEdit = new DevExpress.XtraEditors.LookUpEdit();
-            this.MovBindingSource = new System.Windows.Forms.BindingSource(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.ExportarRadButton)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.TipoComboBoxEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PathButtonEdit.Properties)).BeginInit();
@@ -60,8 +57,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.usuarioBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AreaLookUpEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AreaBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.MovLookUpEdit.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.MovBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // labelControl2
@@ -72,7 +67,7 @@
             this.labelControl2.Appearance.Options.UseBackColor = true;
             this.labelControl2.Appearance.Options.UseFont = true;
             this.labelControl2.Appearance.Options.UseForeColor = true;
-            this.labelControl2.Location = new System.Drawing.Point(33, 32);
+            this.labelControl2.Location = new System.Drawing.Point(33, 30);
             this.labelControl2.LookAndFeel.SkinName = "High Contrast";
             this.labelControl2.LookAndFeel.UseDefaultLookAndFeel = false;
             this.labelControl2.Margin = new System.Windows.Forms.Padding(4);
@@ -86,14 +81,14 @@
             this.ExportarRadButton.BackColor = System.Drawing.SystemColors.ControlLightLight;
             this.ExportarRadButton.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ExportarRadButton.Image = ((System.Drawing.Image)(resources.GetObject("ExportarRadButton.Image")));
-            this.ExportarRadButton.Location = new System.Drawing.Point(175, 200);
-            this.ExportarRadButton.Margin = new System.Windows.Forms.Padding(48, 48, 48, 48);
+            this.ExportarRadButton.Location = new System.Drawing.Point(155, 249);
+            this.ExportarRadButton.Margin = new System.Windows.Forms.Padding(75, 75, 75, 75);
             this.ExportarRadButton.Name = "ExportarRadButton";
             // 
             // 
             // 
-            this.ExportarRadButton.RootElement.ControlBounds = new System.Drawing.Rectangle(230, 211, 110, 24);
-            this.ExportarRadButton.Size = new System.Drawing.Size(274, 88);
+            this.ExportarRadButton.RootElement.ControlBounds = new System.Drawing.Rectangle(169, 268, 110, 24);
+            this.ExportarRadButton.Size = new System.Drawing.Size(156, 44);
             this.ExportarRadButton.TabIndex = 43;
             this.ExportarRadButton.Tag = "";
             this.ExportarRadButton.Text = "&Importar";
@@ -149,7 +144,7 @@
             // MovsCheckedComboBoxEdit
             // 
             this.MovsCheckedComboBoxEdit.EditValue = "";
-            this.MovsCheckedComboBoxEdit.Location = new System.Drawing.Point(126, 141);
+            this.MovsCheckedComboBoxEdit.Location = new System.Drawing.Point(126, 137);
             this.MovsCheckedComboBoxEdit.Name = "MovsCheckedComboBoxEdit";
             this.MovsCheckedComboBoxEdit.Properties.AllowMultiSelect = true;
             this.MovsCheckedComboBoxEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
@@ -189,7 +184,7 @@
             this.UsuLabel.Appearance.Options.UseBackColor = true;
             this.UsuLabel.Appearance.Options.UseFont = true;
             this.UsuLabel.Appearance.Options.UseForeColor = true;
-            this.UsuLabel.Location = new System.Drawing.Point(33, 128);
+            this.UsuLabel.Location = new System.Drawing.Point(33, 192);
             this.UsuLabel.LookAndFeel.SkinName = "High Contrast";
             this.UsuLabel.LookAndFeel.UseDefaultLookAndFeel = false;
             this.UsuLabel.Margin = new System.Windows.Forms.Padding(4);
@@ -207,7 +202,7 @@
             this.AreaLabel.Appearance.Options.UseBackColor = true;
             this.AreaLabel.Appearance.Options.UseFont = true;
             this.AreaLabel.Appearance.Options.UseForeColor = true;
-            this.AreaLabel.Location = new System.Drawing.Point(270, 128);
+            this.AreaLabel.Location = new System.Drawing.Point(33, 140);
             this.AreaLabel.LookAndFeel.SkinName = "High Contrast";
             this.AreaLabel.LookAndFeel.UseDefaultLookAndFeel = false;
             this.AreaLabel.Margin = new System.Windows.Forms.Padding(4);
@@ -217,27 +212,9 @@
             this.AreaLabel.Text = "Área:";
             this.AreaLabel.Visible = false;
             // 
-            // MovLabel
-            // 
-            this.MovLabel.Appearance.BackColor = System.Drawing.Color.Transparent;
-            this.MovLabel.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
-            this.MovLabel.Appearance.ForeColor = System.Drawing.Color.Black;
-            this.MovLabel.Appearance.Options.UseBackColor = true;
-            this.MovLabel.Appearance.Options.UseFont = true;
-            this.MovLabel.Appearance.Options.UseForeColor = true;
-            this.MovLabel.Location = new System.Drawing.Point(31, 168);
-            this.MovLabel.LookAndFeel.SkinName = "High Contrast";
-            this.MovLabel.LookAndFeel.UseDefaultLookAndFeel = false;
-            this.MovLabel.Margin = new System.Windows.Forms.Padding(4);
-            this.MovLabel.Name = "MovLabel";
-            this.MovLabel.Size = new System.Drawing.Size(90, 27);
-            this.MovLabel.TabIndex = 51;
-            this.MovLabel.Text = "Movimto:";
-            this.MovLabel.Visible = false;
-            // 
             // UsuLookUpEdit
             // 
-            this.UsuLookUpEdit.Location = new System.Drawing.Point(123, 125);
+            this.UsuLookUpEdit.Location = new System.Drawing.Point(122, 189);
             this.UsuLookUpEdit.Name = "UsuLookUpEdit";
             this.UsuLookUpEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
             this.UsuLookUpEdit.Properties.Appearance.Options.UseFont = true;
@@ -249,7 +226,7 @@
             this.UsuLookUpEdit.Properties.DisplayMember = "NombreCompleto";
             this.UsuLookUpEdit.Properties.NullText = "";
             this.UsuLookUpEdit.Properties.ValueMember = "UsuarioId";
-            this.UsuLookUpEdit.Size = new System.Drawing.Size(140, 34);
+            this.UsuLookUpEdit.Size = new System.Drawing.Size(325, 34);
             this.UsuLookUpEdit.TabIndex = 3;
             this.UsuLookUpEdit.ToolTip = "Usuario que realizó los movmientos a importar";
             this.UsuLookUpEdit.Visible = false;
@@ -260,7 +237,7 @@
             // 
             // AreaLookUpEdit
             // 
-            this.AreaLookUpEdit.Location = new System.Drawing.Point(328, 125);
+            this.AreaLookUpEdit.Location = new System.Drawing.Point(122, 137);
             this.AreaLookUpEdit.Name = "AreaLookUpEdit";
             this.AreaLookUpEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
             this.AreaLookUpEdit.Properties.Appearance.Options.UseFont = true;
@@ -272,7 +249,7 @@
             this.AreaLookUpEdit.Properties.DisplayMember = "NombreArea";
             this.AreaLookUpEdit.Properties.NullText = "";
             this.AreaLookUpEdit.Properties.ValueMember = "AreaId";
-            this.AreaLookUpEdit.Size = new System.Drawing.Size(119, 34);
+            this.AreaLookUpEdit.Size = new System.Drawing.Size(325, 34);
             this.AreaLookUpEdit.TabIndex = 4;
             this.AreaLookUpEdit.ToolTip = "Área de Venta del Usuario";
             this.AreaLookUpEdit.Visible = false;
@@ -281,37 +258,12 @@
             // 
             this.AreaBindingSource.DataSource = typeof(CajaComun.Datos.Area);
             // 
-            // MovLookUpEdit
-            // 
-            this.MovLookUpEdit.Location = new System.Drawing.Point(123, 165);
-            this.MovLookUpEdit.Name = "MovLookUpEdit";
-            this.MovLookUpEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
-            this.MovLookUpEdit.Properties.Appearance.Options.UseFont = true;
-            this.MovLookUpEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.MovLookUpEdit.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
-            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Nombre", "")});
-            this.MovLookUpEdit.Properties.DataSource = this.MovBindingSource;
-            this.MovLookUpEdit.Properties.DisplayMember = "Nombre";
-            this.MovLookUpEdit.Properties.NullText = "";
-            this.MovLookUpEdit.Properties.ValueMember = "TipoMovimientoId";
-            this.MovLookUpEdit.Size = new System.Drawing.Size(324, 34);
-            this.MovLookUpEdit.TabIndex = 5;
-            this.MovLookUpEdit.ToolTip = "Tipo de movimiento que se importa";
-            this.MovLookUpEdit.Visible = false;
-            // 
-            // MovBindingSource
-            // 
-            this.MovBindingSource.DataSource = typeof(CajaComun.Datos.TipoMovimiento);
-            // 
             // Importar
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.ClientSize = new System.Drawing.Size(459, 314);
-            this.Controls.Add(this.MovLookUpEdit);
+            this.ClientSize = new System.Drawing.Size(484, 321);
             this.Controls.Add(this.AreaLookUpEdit);
             this.Controls.Add(this.UsuLookUpEdit);
-            this.Controls.Add(this.MovLabel);
             this.Controls.Add(this.AreaLabel);
             this.Controls.Add(this.UsuLabel);
             this.Controls.Add(this.MovsCheckedComboBoxEdit);
@@ -338,8 +290,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.usuarioBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.AreaLookUpEdit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.AreaBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.MovLookUpEdit.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.MovBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -356,12 +306,9 @@
         private DevExpress.XtraEditors.LabelControl MovsLabel;
         private DevExpress.XtraEditors.LabelControl UsuLabel;
         private DevExpress.XtraEditors.LabelControl AreaLabel;
-        private DevExpress.XtraEditors.LabelControl MovLabel;
         private DevExpress.XtraEditors.LookUpEdit UsuLookUpEdit;
         private DevExpress.XtraEditors.LookUpEdit AreaLookUpEdit;
-        private DevExpress.XtraEditors.LookUpEdit MovLookUpEdit;
         private System.Windows.Forms.BindingSource usuarioBindingSource;
         private System.Windows.Forms.BindingSource AreaBindingSource;
-        private System.Windows.Forms.BindingSource MovBindingSource;
     }
 }

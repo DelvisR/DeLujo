@@ -31,14 +31,19 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Exportar));
             this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
-            this.TurnoLabel = new DevExpress.XtraEditors.LabelControl();
-            this.TurnosCheckedComboBoxEdit = new DevExpress.XtraEditors.CheckedComboBoxEdit();
+            this.OpcionLabel = new DevExpress.XtraEditors.LabelControl();
+            this.OpcionCheckedComboBoxEdit = new DevExpress.XtraEditors.CheckedComboBoxEdit();
             this.TipoComboBoxEdit = new DevExpress.XtraEditors.ComboBoxEdit();
             this.ExportarRadButton = new Telerik.WinControls.UI.RadButton();
             this.ExportxtraFolderBrowserDialog = new DevExpress.XtraEditors.XtraFolderBrowserDialog(this.components);
-            ((System.ComponentModel.ISupportInitialize)(this.TurnosCheckedComboBoxEdit.Properties)).BeginInit();
+            this.cajasBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.CajaLookUpEdit = new DevExpress.XtraEditors.LookUpEdit();
+            this.cajaLabel = new DevExpress.XtraEditors.LabelControl();
+            ((System.ComponentModel.ISupportInitialize)(this.OpcionCheckedComboBoxEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.TipoComboBoxEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ExportarRadButton)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cajasBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.CajaLookUpEdit.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // labelControl2
@@ -58,41 +63,41 @@
             this.labelControl2.TabIndex = 42;
             this.labelControl2.Text = "Exportar:";
             // 
-            // TurnoLabel
+            // OpcionLabel
             // 
-            this.TurnoLabel.Appearance.BackColor = System.Drawing.Color.Transparent;
-            this.TurnoLabel.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
-            this.TurnoLabel.Appearance.ForeColor = System.Drawing.Color.Black;
-            this.TurnoLabel.Appearance.Options.UseBackColor = true;
-            this.TurnoLabel.Appearance.Options.UseFont = true;
-            this.TurnoLabel.Appearance.Options.UseForeColor = true;
-            this.TurnoLabel.Location = new System.Drawing.Point(30, 83);
-            this.TurnoLabel.LookAndFeel.SkinName = "High Contrast";
-            this.TurnoLabel.LookAndFeel.UseDefaultLookAndFeel = false;
-            this.TurnoLabel.Margin = new System.Windows.Forms.Padding(4);
-            this.TurnoLabel.Name = "TurnoLabel";
-            this.TurnoLabel.Size = new System.Drawing.Size(80, 27);
-            this.TurnoLabel.TabIndex = 45;
-            this.TurnoLabel.Text = "Transfs:";
-            this.TurnoLabel.Visible = false;
+            this.OpcionLabel.Appearance.BackColor = System.Drawing.Color.Transparent;
+            this.OpcionLabel.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
+            this.OpcionLabel.Appearance.ForeColor = System.Drawing.Color.Black;
+            this.OpcionLabel.Appearance.Options.UseBackColor = true;
+            this.OpcionLabel.Appearance.Options.UseFont = true;
+            this.OpcionLabel.Appearance.Options.UseForeColor = true;
+            this.OpcionLabel.Location = new System.Drawing.Point(30, 83);
+            this.OpcionLabel.LookAndFeel.SkinName = "High Contrast";
+            this.OpcionLabel.LookAndFeel.UseDefaultLookAndFeel = false;
+            this.OpcionLabel.Margin = new System.Windows.Forms.Padding(4);
+            this.OpcionLabel.Name = "OpcionLabel";
+            this.OpcionLabel.Size = new System.Drawing.Size(80, 27);
+            this.OpcionLabel.TabIndex = 45;
+            this.OpcionLabel.Text = "Transfs:";
+            this.OpcionLabel.Visible = false;
             // 
-            // TurnosCheckedComboBoxEdit
+            // OpcionCheckedComboBoxEdit
             // 
-            this.TurnosCheckedComboBoxEdit.EditValue = "";
-            this.TurnosCheckedComboBoxEdit.Location = new System.Drawing.Point(127, 84);
-            this.TurnosCheckedComboBoxEdit.Name = "TurnosCheckedComboBoxEdit";
-            this.TurnosCheckedComboBoxEdit.Properties.AllowMultiSelect = true;
-            this.TurnosCheckedComboBoxEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
-            this.TurnosCheckedComboBoxEdit.Properties.Appearance.Options.UseFont = true;
-            this.TurnosCheckedComboBoxEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            this.OpcionCheckedComboBoxEdit.EditValue = "";
+            this.OpcionCheckedComboBoxEdit.Location = new System.Drawing.Point(127, 84);
+            this.OpcionCheckedComboBoxEdit.Name = "OpcionCheckedComboBoxEdit";
+            this.OpcionCheckedComboBoxEdit.Properties.AllowMultiSelect = true;
+            this.OpcionCheckedComboBoxEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
+            this.OpcionCheckedComboBoxEdit.Properties.Appearance.Options.UseFont = true;
+            this.OpcionCheckedComboBoxEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.TurnosCheckedComboBoxEdit.Properties.DataSource = typeof(CajaComun.Datos.Turno);
-            this.TurnosCheckedComboBoxEdit.Properties.DisplayMember = "Descripcion";
-            this.TurnosCheckedComboBoxEdit.Properties.SelectAllItemVisible = false;
-            this.TurnosCheckedComboBoxEdit.Properties.ValueMember = "Id";
-            this.TurnosCheckedComboBoxEdit.Size = new System.Drawing.Size(307, 34);
-            this.TurnosCheckedComboBoxEdit.TabIndex = 46;
-            this.TurnosCheckedComboBoxEdit.Visible = false;
+            this.OpcionCheckedComboBoxEdit.Properties.DataSource = typeof(CajaComun.Datos.Turno);
+            this.OpcionCheckedComboBoxEdit.Properties.DisplayMember = "Descripcion";
+            this.OpcionCheckedComboBoxEdit.Properties.SelectAllItemVisible = false;
+            this.OpcionCheckedComboBoxEdit.Properties.ValueMember = "Id";
+            this.OpcionCheckedComboBoxEdit.Size = new System.Drawing.Size(307, 34);
+            this.OpcionCheckedComboBoxEdit.TabIndex = 46;
+            this.OpcionCheckedComboBoxEdit.Visible = false;
             // 
             // TipoComboBoxEdit
             // 
@@ -112,10 +117,10 @@
             // 
             this.ExportarRadButton.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ExportarRadButton.Image = ((System.Drawing.Image)(resources.GetObject("ExportarRadButton.Image")));
-            this.ExportarRadButton.Location = new System.Drawing.Point(161, 144);
-            this.ExportarRadButton.Margin = new System.Windows.Forms.Padding(38, 38, 38, 38);
+            this.ExportarRadButton.Location = new System.Drawing.Point(169, 152);
+            this.ExportarRadButton.Margin = new System.Windows.Forms.Padding(289, 289, 289, 289);
             this.ExportarRadButton.Name = "ExportarRadButton";
-            this.ExportarRadButton.Size = new System.Drawing.Size(152, 43);
+            this.ExportarRadButton.Size = new System.Drawing.Size(135, 44);
             this.ExportarRadButton.TabIndex = 43;
             this.ExportarRadButton.Tag = "";
             this.ExportarRadButton.Text = "&Exportar";
@@ -128,12 +133,58 @@
             this.ExportxtraFolderBrowserDialog.DialogStyle = DevExpress.Utils.CommonDialogs.FolderBrowserDialogStyle.Wide;
             this.ExportxtraFolderBrowserDialog.Title = "Carpeta para la Exportación";
             // 
+            // cajasBindingSource
+            // 
+            this.cajasBindingSource.DataSource = typeof(CajaComun.Datos.Caja);
+            // 
+            // CajaLookUpEdit
+            // 
+            this.CajaLookUpEdit.Location = new System.Drawing.Point(127, 84);
+            this.CajaLookUpEdit.Name = "CajaLookUpEdit";
+            this.CajaLookUpEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
+            this.CajaLookUpEdit.Properties.Appearance.Options.UseFont = true;
+            this.CajaLookUpEdit.Properties.BestFitMode = DevExpress.XtraEditors.Controls.BestFitMode.BestFitResizePopup;
+            this.CajaLookUpEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.CajaLookUpEdit.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("NoCaja", "No Caja", 56, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Center, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Descripcion", "Descripcion", 76, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default),
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("NombreArea", "Área Principal", 75, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default)});
+            this.CajaLookUpEdit.Properties.DataSource = this.cajasBindingSource;
+            this.CajaLookUpEdit.Properties.DisplayMember = "Descripcion";
+            this.CajaLookUpEdit.Properties.NullText = "";
+            this.CajaLookUpEdit.Properties.ValueMember = "CajaId";
+            this.CajaLookUpEdit.Size = new System.Drawing.Size(307, 34);
+            this.CajaLookUpEdit.TabIndex = 47;
+            this.CajaLookUpEdit.ToolTip = "Caja que contiene los productos";
+            this.CajaLookUpEdit.Visible = false;
+            // 
+            // cajaLabel
+            // 
+            this.cajaLabel.Appearance.BackColor = System.Drawing.Color.Transparent;
+            this.cajaLabel.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
+            this.cajaLabel.Appearance.ForeColor = System.Drawing.Color.Black;
+            this.cajaLabel.Appearance.Options.UseBackColor = true;
+            this.cajaLabel.Appearance.Options.UseFont = true;
+            this.cajaLabel.Appearance.Options.UseForeColor = true;
+            this.cajaLabel.Location = new System.Drawing.Point(30, 83);
+            this.cajaLabel.LookAndFeel.SkinName = "High Contrast";
+            this.cajaLabel.LookAndFeel.UseDefaultLookAndFeel = false;
+            this.cajaLabel.Margin = new System.Windows.Forms.Padding(4);
+            this.cajaLabel.Name = "cajaLabel";
+            this.cajaLabel.Size = new System.Drawing.Size(51, 27);
+            this.cajaLabel.TabIndex = 48;
+            this.cajaLabel.Text = "Caja:";
+            this.cajaLabel.Visible = false;
+            // 
             // Exportar
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.ClientSize = new System.Drawing.Size(465, 209);
-            this.Controls.Add(this.TurnosCheckedComboBoxEdit);
-            this.Controls.Add(this.TurnoLabel);
+            this.ClientSize = new System.Drawing.Size(460, 220);
+            this.Controls.Add(this.cajaLabel);
+            this.Controls.Add(this.CajaLookUpEdit);
+            this.Controls.Add(this.OpcionCheckedComboBoxEdit);
+            this.Controls.Add(this.OpcionLabel);
             this.Controls.Add(this.TipoComboBoxEdit);
             this.Controls.Add(this.ExportarRadButton);
             this.Controls.Add(this.labelControl2);
@@ -146,9 +197,11 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Exportar Elementos";
-            ((System.ComponentModel.ISupportInitialize)(this.TurnosCheckedComboBoxEdit.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.OpcionCheckedComboBoxEdit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.TipoComboBoxEdit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ExportarRadButton)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cajasBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.CajaLookUpEdit.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -158,8 +211,11 @@
         private DevExpress.XtraEditors.LabelControl labelControl2;
         private Telerik.WinControls.UI.RadButton ExportarRadButton;
         private DevExpress.XtraEditors.ComboBoxEdit TipoComboBoxEdit;
-        private DevExpress.XtraEditors.LabelControl TurnoLabel;
-        private DevExpress.XtraEditors.CheckedComboBoxEdit TurnosCheckedComboBoxEdit;
+        private DevExpress.XtraEditors.LabelControl OpcionLabel;
+        private DevExpress.XtraEditors.CheckedComboBoxEdit OpcionCheckedComboBoxEdit;
         private DevExpress.XtraEditors.XtraFolderBrowserDialog ExportxtraFolderBrowserDialog;
+        private System.Windows.Forms.BindingSource cajasBindingSource;
+        private DevExpress.XtraEditors.LookUpEdit CajaLookUpEdit;
+        private DevExpress.XtraEditors.LabelControl cajaLabel;
     }
 }

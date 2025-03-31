@@ -1,10 +1,10 @@
-﻿using System;
+﻿using CajaComun.Datos;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
-using CajaComun.Datos;
 
 namespace CajaComun
 {
@@ -201,7 +201,7 @@ namespace CajaComun
         Nomencladores,
         Ventas,
         Transferencias,
-        ParaTeléfono
+        Teléfono
     }
 
     public enum PagoSegun : byte
@@ -353,6 +353,7 @@ namespace CajaComun
         public Area AreaSolicitud { get; set; }
         public Producto Producto { get; set; }
         public decimal Costo { get; set; }
+        public decimal Cantidad { get; set; }
     }
 
     #endregion

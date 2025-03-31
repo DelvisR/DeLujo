@@ -157,7 +157,7 @@ namespace CajaComun
     /// <summary>
     /// Lima, Comprimir fichero sin encriptat
     /// </summary>
-    
+
     public static class CompressHelper
     {
         const string zipPassword = "adGhXnWhmfxHSHpyFMmf7Wn5WlkQDr2+J8LoPwlUwkMy29H+WaqTBMrvNKxgs+vDhIdzd4MSFOafJwjXMekw8A==";
@@ -558,7 +558,7 @@ namespace CajaComun
                 if (entity.GetType().GetProperty("FechaCreado") != null)
                     entity.FechaCreado = fecha;
 
-                if (entity.GetType().GetProperty("CreadoPorUsuarioId") != null)
+                if (entity.GetType().GetProperty("CreadoPorUsuarioId") != null && Convert.ToInt32(entity.CreadoPorUsuarioId) == null)
                     entity.CreadoPorUsuarioId = idUsuario;
             }
 
