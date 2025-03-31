@@ -4,6 +4,7 @@ using CajaMenu.Data;
 using CajaMenu.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using MudBlazor;
 using MudBlazor.Services;
@@ -32,12 +33,26 @@ if (Environment.UserInteractive == false)
 }
 
 builder.Services.AddDistributedMemoryCache();
+
+// Configuración robusta de Data Protection
+var keysDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "CartaMenu", "DataProtection-Keys");
+Directory.CreateDirectory(keysDirectory);
+
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(keysDirectory))
+    .SetApplicationName("CartaMenu")
+    .SetDefaultKeyLifetime(TimeSpan.FromDays(90));
+
+// Configuración de sesión con protección adicional
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.Name = "CartaMenu.Session";
+    options.IdleTimeout = TimeSpan.FromMinutes(20);
     options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     options.Cookie.IsEssential = true;
 });
+
 
 // Add services to the container.
 builder.Services.AddHttpContextAccessor();
