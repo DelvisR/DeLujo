@@ -686,6 +686,9 @@ namespace CajaComun.Datos
 
         [JsonProperty("totalQuantity")]
         public int TotalQuantity { get; set; }
+
+        [JsonProperty("unitPrice")]
+        public decimal UnitPrice { get; set; }
     }
 
 }

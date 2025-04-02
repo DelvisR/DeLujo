@@ -432,6 +432,38 @@ namespace Caja.Herramientas
 
         #region Ventas
 
+        public static void ExportarVentasTelefono(string caminoExporta, List<int> turnos)
+        {
+            var nombreFichero = $"Ventas_{DateTime.Now:yyyy-MM-dd}.json";
+            var ficheroDestino = Path.Combine(caminoExporta, nombreFichero);
+
+            using (var dc = new CajaDataContext())
+            {
+                var aExportar = dc.MovimientoDetalle
+                    .Where(s => turnos.Contains(s.Movimiento.TurnoId)
+                                && s.Movimiento.TipoMovimiento.IngresaEfectivo &&
+                                s.Movimiento.TipoMovimiento.TipoOperacion == 2 /* SALIDAS */
+                                && s.Movimiento.EstadoRegistro != (int)EstadoRegistro.Pendiente
+                                && s.Movimiento.EstadoRegistro != (int)EstadoRegistro.Borrado)
+                    .GroupBy(s => new { s.ProductoId, s.Precio })
+                    .Select(s => new
+                    {
+                        productId = s.Key.ProductoId,
+                        totalQuantity = s.Sum(p => p.CantidadProducto),
+                        unitPrice = s.Key.Precio
+                    })
+                    .ToList();
+
+                if (!aExportar.Any()) throw new CajaException("No existen ventas para exportar...!!!");
+
+                var json = JsonConvert.SerializeObject(aExportar, Formatting.Indented);
+
+                File.WriteAllText(ficheroDestino, json);
+
+                DataHelper.EscribirBitacora(OperacionesDatos.Adicionar, "Se realizó una Exportación de Ventas para teléfono");
+            }
+        }
+
         public static void ExportarVentas(string caminoExporta, List<int> turnos)
         {
             var directorioTemporal = AppHelper.CrearDirectorioTemporal();
@@ -574,7 +606,7 @@ namespace Caja.Herramientas
         /// <param name="cajaDescripcion"></param>
         public static void ExportarTelefono(string caminoExporta, int cajaId, string cajaDescripcion)
         {
-            var nombreFichero = $"Productos_{cajaDescripcion.Replace(" ", "-")}_{DateTime.Now:dd-MM-yyyy}.json";
+            var nombreFichero = $"Productos_{cajaDescripcion.Replace(" ", "-")}_{DateTime.Now:yyyy-MM-dd}.json";
             var ficheroDestino = Path.Combine(caminoExporta, nombreFichero);
 
             var productosParaVenta = Producto.CargarProductosParaLaVenta(cajaId);
@@ -585,7 +617,7 @@ namespace Caja.Herramientas
                 s.Producto.Categoria.Nombre,
                 s.Producto.ProductoId,
                 NomProducto = s.Producto.Nombre,
-                s.Producto.PrecioVenta,
+                PrecioVenta = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
                 s.Cantidad
             }).ToList();
 

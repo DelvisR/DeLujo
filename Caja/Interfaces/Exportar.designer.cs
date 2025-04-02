@@ -39,11 +39,13 @@
             this.cajasBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.CajaLookUpEdit = new DevExpress.XtraEditors.LookUpEdit();
             this.cajaLabel = new DevExpress.XtraEditors.LabelControl();
+            this.VentaATelefonoCheckEdit = new DevExpress.XtraEditors.CheckEdit();
             ((System.ComponentModel.ISupportInitialize)(this.OpcionCheckedComboBoxEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.TipoComboBoxEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ExportarRadButton)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cajasBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CajaLookUpEdit.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.VentaATelefonoCheckEdit.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // labelControl2
@@ -71,7 +73,7 @@
             this.OpcionLabel.Appearance.Options.UseBackColor = true;
             this.OpcionLabel.Appearance.Options.UseFont = true;
             this.OpcionLabel.Appearance.Options.UseForeColor = true;
-            this.OpcionLabel.Location = new System.Drawing.Point(30, 83);
+            this.OpcionLabel.Location = new System.Drawing.Point(30, 95);
             this.OpcionLabel.LookAndFeel.SkinName = "High Contrast";
             this.OpcionLabel.LookAndFeel.UseDefaultLookAndFeel = false;
             this.OpcionLabel.Margin = new System.Windows.Forms.Padding(4);
@@ -84,7 +86,7 @@
             // OpcionCheckedComboBoxEdit
             // 
             this.OpcionCheckedComboBoxEdit.EditValue = "";
-            this.OpcionCheckedComboBoxEdit.Location = new System.Drawing.Point(127, 84);
+            this.OpcionCheckedComboBoxEdit.Location = new System.Drawing.Point(130, 96);
             this.OpcionCheckedComboBoxEdit.Name = "OpcionCheckedComboBoxEdit";
             this.OpcionCheckedComboBoxEdit.Properties.AllowMultiSelect = true;
             this.OpcionCheckedComboBoxEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
@@ -95,21 +97,21 @@
             this.OpcionCheckedComboBoxEdit.Properties.DisplayMember = "Descripcion";
             this.OpcionCheckedComboBoxEdit.Properties.SelectAllItemVisible = false;
             this.OpcionCheckedComboBoxEdit.Properties.ValueMember = "Id";
-            this.OpcionCheckedComboBoxEdit.Size = new System.Drawing.Size(307, 34);
+            this.OpcionCheckedComboBoxEdit.Size = new System.Drawing.Size(304, 34);
             this.OpcionCheckedComboBoxEdit.TabIndex = 46;
             this.OpcionCheckedComboBoxEdit.Visible = false;
             // 
             // TipoComboBoxEdit
             // 
             this.TipoComboBoxEdit.EditValue = "Nomencladores";
-            this.TipoComboBoxEdit.Location = new System.Drawing.Point(127, 27);
+            this.TipoComboBoxEdit.Location = new System.Drawing.Point(130, 27);
             this.TipoComboBoxEdit.Name = "TipoComboBoxEdit";
             this.TipoComboBoxEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
             this.TipoComboBoxEdit.Properties.Appearance.Options.UseFont = true;
             this.TipoComboBoxEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.TipoComboBoxEdit.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
-            this.TipoComboBoxEdit.Size = new System.Drawing.Size(307, 34);
+            this.TipoComboBoxEdit.Size = new System.Drawing.Size(304, 34);
             this.TipoComboBoxEdit.TabIndex = 44;
             this.TipoComboBoxEdit.SelectedIndexChanged += new System.EventHandler(this.TipoComboBoxEdit_SelectedIndexChanged);
             // 
@@ -117,10 +119,10 @@
             // 
             this.ExportarRadButton.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ExportarRadButton.Image = ((System.Drawing.Image)(resources.GetObject("ExportarRadButton.Image")));
-            this.ExportarRadButton.Location = new System.Drawing.Point(169, 152);
-            this.ExportarRadButton.Margin = new System.Windows.Forms.Padding(289, 289, 289, 289);
+            this.ExportarRadButton.Location = new System.Drawing.Point(163, 153);
+            this.ExportarRadButton.Margin = new System.Windows.Forms.Padding(705, 705, 705, 705);
             this.ExportarRadButton.Name = "ExportarRadButton";
-            this.ExportarRadButton.Size = new System.Drawing.Size(135, 44);
+            this.ExportarRadButton.Size = new System.Drawing.Size(124, 46);
             this.ExportarRadButton.TabIndex = 43;
             this.ExportarRadButton.Tag = "";
             this.ExportarRadButton.Text = "&Exportar";
@@ -139,7 +141,7 @@
             // 
             // CajaLookUpEdit
             // 
-            this.CajaLookUpEdit.Location = new System.Drawing.Point(127, 84);
+            this.CajaLookUpEdit.Location = new System.Drawing.Point(130, 96);
             this.CajaLookUpEdit.Name = "CajaLookUpEdit";
             this.CajaLookUpEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F);
             this.CajaLookUpEdit.Properties.Appearance.Options.UseFont = true;
@@ -154,7 +156,7 @@
             this.CajaLookUpEdit.Properties.DisplayMember = "Descripcion";
             this.CajaLookUpEdit.Properties.NullText = "";
             this.CajaLookUpEdit.Properties.ValueMember = "CajaId";
-            this.CajaLookUpEdit.Size = new System.Drawing.Size(307, 34);
+            this.CajaLookUpEdit.Size = new System.Drawing.Size(304, 34);
             this.CajaLookUpEdit.TabIndex = 47;
             this.CajaLookUpEdit.ToolTip = "Caja que contiene los productos";
             this.CajaLookUpEdit.Visible = false;
@@ -167,7 +169,7 @@
             this.cajaLabel.Appearance.Options.UseBackColor = true;
             this.cajaLabel.Appearance.Options.UseFont = true;
             this.cajaLabel.Appearance.Options.UseForeColor = true;
-            this.cajaLabel.Location = new System.Drawing.Point(30, 83);
+            this.cajaLabel.Location = new System.Drawing.Point(30, 95);
             this.cajaLabel.LookAndFeel.SkinName = "High Contrast";
             this.cajaLabel.LookAndFeel.UseDefaultLookAndFeel = false;
             this.cajaLabel.Margin = new System.Windows.Forms.Padding(4);
@@ -177,10 +179,25 @@
             this.cajaLabel.Text = "Caja:";
             this.cajaLabel.Visible = false;
             // 
+            // VentaATelefonoCheckEdit
+            // 
+            this.VentaATelefonoCheckEdit.Location = new System.Drawing.Point(29, 61);
+            this.VentaATelefonoCheckEdit.Name = "VentaATelefonoCheckEdit";
+            this.VentaATelefonoCheckEdit.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.VentaATelefonoCheckEdit.Properties.Appearance.Options.UseFont = true;
+            this.VentaATelefonoCheckEdit.Properties.AutoHeight = false;
+            this.VentaATelefonoCheckEdit.Properties.Caption = "Teléfono:";
+            this.VentaATelefonoCheckEdit.Properties.GlyphAlignment = DevExpress.Utils.HorzAlignment.Far;
+            this.VentaATelefonoCheckEdit.Size = new System.Drawing.Size(120, 24);
+            this.VentaATelefonoCheckEdit.TabIndex = 50;
+            this.VentaATelefonoCheckEdit.Visible = false;
+            this.VentaATelefonoCheckEdit.CheckedChanged += new System.EventHandler(this.VentaATelefonoCheckEdit_CheckedChanged);
+            // 
             // Exportar
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.ClientSize = new System.Drawing.Size(460, 220);
+            this.ClientSize = new System.Drawing.Size(460, 216);
+            this.Controls.Add(this.VentaATelefonoCheckEdit);
             this.Controls.Add(this.cajaLabel);
             this.Controls.Add(this.CajaLookUpEdit);
             this.Controls.Add(this.OpcionCheckedComboBoxEdit);
@@ -202,6 +219,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.ExportarRadButton)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cajasBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.CajaLookUpEdit.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.VentaATelefonoCheckEdit.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -217,5 +235,6 @@
         private System.Windows.Forms.BindingSource cajasBindingSource;
         private DevExpress.XtraEditors.LookUpEdit CajaLookUpEdit;
         private DevExpress.XtraEditors.LabelControl cajaLabel;
+        private DevExpress.XtraEditors.CheckEdit VentaATelefonoCheckEdit;
     }
 }

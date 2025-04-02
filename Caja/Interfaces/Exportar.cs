@@ -4,6 +4,7 @@ using CajaComun.Datos;
 using CajaComunWin.Herramientas;
 using DevExpress.XtraEditors;
 using System;
+using System.Collections;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -59,7 +60,10 @@ namespace Caja.Interfaces
                             break;
                         case TipoFichero.Ventas:
                             var turnos = OpcionCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Cast<int>().ToList();
-                            ImportarExportar.ExportarVentas(caminoExporta, turnos);
+                            if (VentaATelefonoCheckEdit.Checked)
+                                ImportarExportar.ExportarVentasTelefono(caminoExporta, turnos);
+                            else
+                                ImportarExportar.ExportarVentas(caminoExporta, turnos);
                             break;
                         case TipoFichero.Transferencias:
                             var transferencias = OpcionCheckedComboBoxEdit.Properties.Items.GetCheckedValues().Cast<int>().ToList();
@@ -82,26 +86,35 @@ namespace Caja.Interfaces
             }
         }
 
+        private IEnumerable ObtenerTurnos()
+        {
+            return new CajaDataContext().Turno.Where(s => VentaATelefonoCheckEdit.Checked || s.Cerrado)
+                .OrderBy(t => t.Cerrado).ThenByDescending(s => s.FechaCierre)
+                .Select(s => new
+                {
+                    Id = s.TurnoId,
+                    Descripcion = $"{s.Descripcion} ({(s.Cerrado ? "Cerrado -> " + s.FechaCierre : "Abierto -> " + s.FechaInicio)})"
+                }).ToList();
+        }
+
         private void TipoComboBoxEdit_SelectedIndexChanged(object sender, EventArgs e)
         {
             var seleccion = Enum.Parse(typeof(TipoFichero), TipoComboBoxEdit.SelectedItem.ToString());
 
+            VentaATelefonoCheckEdit.Checked = false;
+
             OpcionLabel.Visible = OpcionCheckedComboBoxEdit.Visible = seleccion.Equals(TipoFichero.Ventas) || seleccion.Equals(TipoFichero.Transferencias);
+
+            VentaATelefonoCheckEdit.Visible = seleccion.Equals(TipoFichero.Ventas);
 
             cajaLabel.Visible = CajaLookUpEdit.Visible = seleccion.Equals(TipoFichero.Teléfono);
 
             if (OpcionLabel.Visible)
             {
-                OpcionLabel.Text = seleccion.Equals(TipoFichero.Ventas) ? "Turnos:" : "Transfs:";
+                OpcionLabel.Text = seleccion.Equals(TipoFichero.Ventas) ? "Turno(s):" : "Transf(s):";
 
                 OpcionCheckedComboBoxEdit.Properties.DataSource = seleccion.Equals(TipoFichero.Ventas)
-                   ? new CajaDataContext().Turno.Where(s => s.Cerrado)
-                       .OrderByDescending(s => s.FechaInicio).ToList()
-                       .Select(s => new
-                       {
-                           Id = s.TurnoId,
-                           Descripcion = $"{s.Descripcion} ({s.FechaInicio:dd/MM/yyyy})"
-                       })
+                   ? ObtenerTurnos()
                    : new CajaDataContext().Movimiento
                        .Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Activo &&
                                    s.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida &&
@@ -117,6 +130,11 @@ namespace Caja.Interfaces
 
                 OpcionCheckedComboBoxEdit.Properties.PopupFormSize = new Size(seleccion.Equals(TipoFichero.Transferencias) ? 550 : 0, 0);
             }
+        }
+
+        private void VentaATelefonoCheckEdit_CheckedChanged(object sender, EventArgs e)
+        {
+            OpcionCheckedComboBoxEdit.Properties.DataSource = ObtenerTurnos();
         }
     }
 }

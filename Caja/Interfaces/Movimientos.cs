@@ -290,16 +290,28 @@ namespace Caja.Interfaces
                 if (MovGridView.FocusedColumn.FieldName == "EnviaId")
                 {
                     if (Movimiento.EsArea(movimiento.TipoMovimiento, MovGridView.FocusedColumn.FieldName))
+                    {
+                        movimiento.LimpiarAreaEnviaRecibe();
                         movimiento.AreaEnvia = areas.SingleOrDefault(s => s.AreaId == (int)editor.EditValue);
+                    }
                     else
+                    {
+                        movimiento.LimpiarClienteSuministradorEnviaRecibe();
                         movimiento.ClienteSuministradorEnvia = entidades.SingleOrDefault(s => s.ClienteSuministradorId == (int)editor.EditValue);
+                    }
                 }
                 else
                 {
                     if (Movimiento.EsArea(movimiento.TipoMovimiento, MovGridView.FocusedColumn.FieldName))
+                    {
+                        movimiento.LimpiarAreaEnviaRecibe();
                         movimiento.AreaRecibe = areas.SingleOrDefault(s => s.AreaId == (int)editor.EditValue);
+                    }
                     else
+                    {
+                        movimiento.LimpiarClienteSuministradorEnviaRecibe();
                         movimiento.ClienteSuministradorRecibe = entidades.SingleOrDefault(s => s.ClienteSuministradorId == (int)editor.EditValue);
+                    }
                 }
             }
 

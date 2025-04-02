@@ -63,15 +63,17 @@ namespace Caja.Interfaces
                 IPVPivotGridControl.DataSource = new CajaDataContext().IPV.Where(s => s.TurnoId == _turno.TurnoId);
             else
             {
-                //todas las que estan en Detalle mov
-                var areas1 = dc.MovimientoDetalle.Where(s => ((_turno.TurnoId == 0 && !s.Movimiento.Turno.Cerrado) || s.Movimiento.TurnoId == _turno.TurnoId) && s.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Pendiente && s.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Borrado).Select(s => s.Area);
-                //todas las que se le hace doble anotación
-                var areas2 = dc.MovimientoDetalle.Where(w => ((_turno.TurnoId == 0 && !w.Movimiento.Turno.Cerrado) || w.Movimiento.TurnoId == _turno.TurnoId) && w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Pendiente && w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Borrado && w.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida
-                                                                && w.Movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
-                                                                && w.Movimiento.AreaRecibe != null && w.Movimiento.AreaRecibe.EsInterna).Select(s => s.Movimiento.AreaRecibe);
-                areas = areas1.Union(areas2).Distinct();
+                ////todas las que estan en Detalle mov
+                //var areas1 = dc.MovimientoDetalle.Where(s => ((_turno.TurnoId == 0 && !s.Movimiento.Turno.Cerrado) || s.Movimiento.TurnoId == _turno.TurnoId) && s.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Pendiente && s.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Borrado).Select(s => s.Area);
+                ////todas las que se le hace doble anotación
+                //var areas2 = dc.MovimientoDetalle.Where(w => ((_turno.TurnoId == 0 && !w.Movimiento.Turno.Cerrado) || w.Movimiento.TurnoId == _turno.TurnoId) && w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Pendiente && w.Movimiento.EstadoRegistro != (byte)EstadoRegistro.Borrado && w.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida
+                //                                                && w.Movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
+                //                                                && w.Movimiento.AreaRecibe != null && w.Movimiento.AreaRecibe.EsInterna).Select(s => s.Movimiento.AreaRecibe);
+                //areas = areas1.Union(areas2).Distinct();
 
-                var areasIpv = areas.Where(s => !s.Comun || s.Comun == _areasComun).Select(s => s.AreaId).ToArray();
+                //var areasIpv = areas.Where(s => !s.Comun || s.Comun == _areasComun).Select(s => s.AreaId).ToArray();
+
+                var areasIpv = dc.Area.Where(s => s.EsInterna && (!s.Comun || s.Comun == _areasComun)).Select(s => s.AreaId).ToArray();
 
                 ipv = Inventario.ObtenerIPV(_turno.TurnoId, areasIpv);
 
