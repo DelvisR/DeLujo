@@ -576,7 +576,7 @@ namespace Caja.Herramientas
             {
                 var ficherosImportar = new FileInfo(filePath);
 
-                if (ficherosImportar.Length == 0 || !ficherosImportar.Name.Contains("ventas"))
+                if (ficherosImportar.Length == 0 || !ficherosImportar.Name.ToLower().Contains("ventas"))
                     throw new CajaException("El fichero seleccionado no tiene información de ventas.");
 
                 // Leer el contenido del archivo JSON
