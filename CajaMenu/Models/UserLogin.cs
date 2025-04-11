@@ -17,16 +17,4 @@ namespace CajaMenu.Models
         [StringLength(10, ErrorMessage = "Selecciona un Valor"), MinLength(1)]
         public string Turno { get; set; }
     }
-
-    public class UserLogged
-    {
-        public int UserId { get; set; }
-        public string Username { get; set; }
-
-        public string NombreCaja { get; set; }
-        public string Caja { get; set; }
-
-        public string NombreTurno { get; set; }
-        public string Turno { get; set; }
-    }
 }

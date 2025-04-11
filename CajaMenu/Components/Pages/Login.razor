@@ -56,7 +56,7 @@
         if (user.Identity != null && user.Identity.IsAuthenticated)
         {
             // Redirige al usuario a la página de inicio o al panel de control, por ejemplo.
-            navigation.NavigateTo("/orders", forceLoad: true);
+            navigation.NavigateTo("/cashier", forceLoad: true);
         }
         Cajas = await CajaMenuService.GetCajasAsync();
         Turnos = await CajaMenuService.GetTurnosAsync();
@@ -71,14 +71,14 @@
             var customAuthStateProvider = authStateProvider;
             customAuthStateProvider.CheckStates();
             IsAuth = false;
-            navigation.NavigateTo("/orders", true);
+            navigation.NavigateTo("/cashier", true);
         }
     }
 
     private async Task HandleLogin()
     {
         var response = await AuthService.Login(LoginModel.Username, LoginModel.Password, int.Parse(LoginModel.Caja), int.Parse(LoginModel.Turno));
-        if (response!=null)
+        if (response != null)
         {
             var customAuthStateProvider = authStateProvider;
             if (!response.Roles.Any())
@@ -87,19 +87,22 @@
             }
 
             await customAuthStateProvider.UpdateAuthenticationState(response);
-            
+
             IsAuth = true;
             Authresponse = response;
-           
-            LoginState.UserLogins.Add(new UserLogged
-                {
-                    Caja = LoginModel.Caja,
-                    NombreCaja = Cajas.FirstOrDefault(s => s.CajaId == LoginModel.Caja).BdDescripcion,
-                    NombreTurno = Turnos.FirstOrDefault(s => s.TurnoId == LoginModel.Turno).Descripcion,
-                    Turno = LoginModel.Turno,
-                    Username = LoginModel.Username,
-                    UserId = response.Id
-                });
+
+            // Agregar el usuario a la lista de logins de manera segura
+            var userLogged = new UserLogged
+            {
+                Caja = LoginModel.Caja,
+                NombreCaja = Cajas.FirstOrDefault(s => s.CajaId == LoginModel.Caja)?.BdDescripcion,
+                NombreTurno = Turnos.FirstOrDefault(s => s.TurnoId == LoginModel.Turno)?.Descripcion,
+                Turno = LoginModel.Turno,
+                Username = LoginModel.Username,
+                UserId = response.Id
+            };
+
+            LoginState.UserLogins.AddOrUpdate(response.Id, userLogged, (key, oldValue) => userLogged);
         }
         else
         {

@@ -18,6 +18,8 @@
     }
     .mainLayotStyle {
         display: block;
+        margin: 0;
+        padding: 0;
         box-sizing: border-box;
         overflow: auto;
     }
@@ -32,7 +34,7 @@
 <MudPopoverProvider />
 
 <MudLayout Class="mainLayotStyle">
-    <MudAppBar Elevation="1" Style="height: 65px;" Class="appBarStyle" ToolBarClass="appToolBarStyle">
+    <MudAppBar Elevation="1" Style="height: 65px;" Class="appBarStyle" ToolBarClass="appToolBarStyle" Dense="true">
         <MudText Typo="Typo.h5" Class="ml-3">@(Config!=null?Config.NombreCentro: "Menu")</MudText>
         <MudSpacer />
         <MudToggleIconButton @bind-Toggled="@_isDarkMode"

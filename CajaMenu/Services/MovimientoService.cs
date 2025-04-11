@@ -50,33 +50,32 @@ namespace CajaMenu.Services
         public async Task<bool> SetMovementWithDetails(SendCartModel cartModel, List<CartItem> cartItems, int cajaId)
         {
             using var scope = serviceProvider.CreateScope();
-
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
             var config = await context.Configuracion.FirstOrDefaultAsync();
-
             if (config == null)
             {
                 return false;
             }
 
-            var loggedUser = LoginState.UserLogins.FirstOrDefault(s => s.Caja == cajaId.ToString());
+            // Obtener el usuario logueado de manera segura
+            var loggedUser = LoginState.UserLogins.Values.FirstOrDefault(s => s.Caja == cajaId.ToString());
+            if (loggedUser == null)
+            {
+                loggedUser = LoginState.UserLogins.Values.FirstOrDefault();
+            }
 
-            var error = "error";
-
-            var turno = loggedUser != null ? loggedUser.Turno : LoginState.UserLogins.FirstOrDefault() != null ? LoginState.UserLogins.FirstOrDefault().Turno : error;
-
-            if (turno == error)
+            if (loggedUser == null)
             {
                 return false;
             }
 
-            var clientMovementDetail = new List<MovimientoDetalle>();
+            var turno = loggedUser.Turno;
 
+            var clientMovementDetail = new List<MovimientoDetalle>();
             foreach (var cartItem in cartItems)
             {
                 var prod = productService.GetProductMenuById(cajaId, cartItem.ProductId);
-
                 if (prod != null)
                 {
                     clientMovementDetail.Add(new MovimientoDetalle
@@ -96,19 +95,11 @@ namespace CajaMenu.Services
 
             if (cajaId == 0)
             {
-                var userLogged = LoginState.UserLogins.FirstOrDefault();
-                if (userLogged == null)
-                {
-                    return false;
-                }
-
-                cajaId = int.Parse(userLogged.Caja);
+                cajaId = int.Parse(loggedUser.Caja);
             }
 
             var fechaHora = context.Turno.FirstOrDefault(s => s.TurnoId == int.Parse(turno))?.FechaInicio ?? DateTime.Today;
-
             var sqlDateTime = context.Database.SqlQuery<DateTime>($"SELECT GETDATE();").AsEnumerable().FirstOrDefault();
-
             fechaHora = new DateTime(fechaHora.Year, fechaHora.Month, fechaHora.Day, sqlDateTime.Hour, sqlDateTime.Minute, sqlDateTime.Second);
 
             var movement = new Movimiento

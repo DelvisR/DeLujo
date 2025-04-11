@@ -1,0 +1,490 @@
+﻿@page "/cashier"
+
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+
+<style>
+    /* Estilo para la pestaña desplegable */
+    .drawer-toggle-btn {
+        position: fixed;
+        top: 80vh;
+        right: -20px;
+        transform: translateY(-50%);
+        z-index: 1000;
+        border-radius: 20px 0px 0px 20px;
+        padding: 11px 13px;
+        box-shadow: 0px 3px 5px -1px rgba(0, 0, 0, 0.2), 0px 6px 10px 0px rgba(0, 0, 0, 0.14), 0px 1px 18px 0px rgba(0, 0, 0, 0.12);
+    }
+
+    .cashierContainer {
+        display: block;
+        height: 100%;
+        padding-left: 0.5%;
+        padding-right: 0.5%;
+        padding-bottom: 2vh;
+        overflow-x: hidden;
+    }
+
+    @@media (max-width: 600px) {
+        .cashierContainer {
+            padding-top: 10px;
+        }
+    }
+
+    .tabClass {
+        box-shadow: -1px 6px 4px 1px rgba(0, 0, 0, 0.1);
+    }
+
+    .mudTab-border {
+        border-right-width: 1px;
+        border-bottom-width: 2px;
+        border-left-width: 1px;
+    }
+
+    .mudTabPanelClass {
+        height: 100%;
+    }
+
+    .gridContainer {
+        height: calc(95vh - 120px - min(9px, 2vh));
+        margin-top: 1rem;
+    }
+    .buttonsContainer {
+        /* display: flex;
+        gap: 15px;
+        justify-content: center; */
+        display: grid
+    }
+    .scroll-container {
+        overflow-y: auto; 
+        overflow-x: hidden; 
+        scrollbar-width: thin; 
+    }
+    .buttonPrint {
+        padding-right: 0px;
+        min-width: fit-content;
+        
+    }
+    .mudbuttonPrint {
+        padding: 0;
+        min-width: fit-content;
+        background-color: #5caf8894;
+    }
+
+</style>
+
+<AuthorizeView Context="Auth">
+    <Authorized>
+        <div class="cashierContainer">
+            <MudDynamicTabs @ref="@DynamicTabs" @bind-ActivePanelIndex="@UserIndex" Elevation="5" AlwaysShowScrollButtons="false" Style="height: 100%;"
+                            AddTab="@AddTabCallback" CloseTab="@CloseTabCallback" ActiveTabClass="border-solid mudTab-border mud-border-primary"
+                            AddIconToolTip="Añadir Cliente" CloseIconToolTip="Opciones" CloseTabIcon="@Icons.Material.Filled.MoreVert"
+                            AddTabIcon="@Icons.Material.Filled.AddCircleOutline" PanelClass="mudTabPanelClass" TabHeaderClass="tabClass"
+                            AddIconStyle="color:#0cad0f;" CloseIconStyle="font-size: 1.3rem;" Rounded ApplyEffectsToContainer>
+                @foreach (var tab in UserTabs)
+                {
+                    <MudTabPanel ID="@tab.Id" Text="@tab.Name" ShowCloseIcon="true" Style="height: 100%;">
+                        <MudBreakpointProvider>
+                            <MudGrid Spacing="1" Class="gridContainer">
+                                <!-- Left Column: Selected Products -->
+                                <MudItem xs="12" md="5" Style="height: 100%; overflow-y: auto; overflow-x: hidden;">
+                                    @if (tab.Products.Any())
+                                    {
+                                        <MudPaper Style="padding: 5px; height: 100%; display: flex; flex-direction: column; min-height: 280px;" Elevation="0">
+                                            <MudItem Style="flex: 4;" Class="scroll-container">
+                                                <!-- Sección de Productos (Ocupando 2 partes del espacio, con Scroll) -->
+                                                <MudPaper Style="padding: 1px;" Elevation="0">
+                                                    <MudGrid>
+                                                        <!-- Fila del encabezado -->
+                                                        <MudItem xs="2"><MudText Class="fw-bold">Código</MudText></MudItem>
+                                                        <MudItem xs="4"><MudText Class="fw-bold">Nombre</MudText></MudItem>
+                                                        <MudItem xs="3"><MudText Class="fw-bold">Precio</MudText></MudItem>
+                                                        <MudItem xs="2"><MudText Class="fw-bold">Cant.</MudText></MudItem>
+                                                        <MudItem xs="1" Style="padding-left: 0;"></MudItem>
+
+                                                        <!-- Iteración de productos -->
+                                                        @foreach (var product in tab.Products)
+                                                        {
+                                                            <MudItem xs="2"><MudText>@product.Code</MudText></MudItem>
+                                                            <MudItem xs="4"><MudText>@product.Name</MudText></MudItem>
+                                                            <MudItem xs="3"><MudText>@product.Price.ToString("C")</MudText></MudItem>
+                                                            <MudItem xs="2" Style="padding-top: 0.75rem; padding-left: 5px;">
+                                                                <CustomNumericField @bind-Value="product.Amount" Min="0" Max="999" />
+                                                            </MudItem>
+                                                            <MudItem xs="1" Style="padding-left: 0;">
+                                                                <MudIconButton Icon="@Icons.Material.Filled.Delete" OnClick="@(() => RemoveProduct(product, tab.Id))"
+                                                                               Color="Color.Error" Style="max-height: 30px; max-width: 30px;" />
+                                                            </MudItem>
+                                                        }
+                                                    </MudGrid>
+                                                </MudPaper>
+                                            </MudItem>
+                                         <MudItem Style="flex: 0;" Class="pr-2 pl-1">
+                                                <!-- Resumen de Factura (Ocupando 1 parte del espacio) -->
+                                                <MudPaper Elevation="3" Class="p-3 py-2" Style="background-color: inherit;backdrop-filter: contrast(0.85);">
+                                                    <MudGrid Style="align-items: center">
+                                                        <MudItem xs="12" >
+                                                            <MudGrid Spacing="2">
+                                                                <!-- Total -->
+                                                                <MudItem xs="6">
+                                                                        <MudText Typo="Typo.h6" Align="Align.Start" Class="fw-bold">Total:</MudText>
+                                                                </MudItem>
+                                                                <MudItem xs="6" Style="text-align: right;">
+                                                                    <MudText Typo="Typo.h6" Class="fw-bold">@tab.Products.Sum(s => s.Amount * s.Price).ToString("C")</MudText>
+                                                                </MudItem>
+                                                            </MudGrid>
+                                                        </MudItem>
+
+                                                        <MudItem xs="2" Class="pt-1">
+                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true">
+                                                                <img src="/png/print_connect_32dp_red.png" alt="Print Icon Red" class="buttonPrint" />
+                                                            </MudButton>
+                                        
+                                                        </MudItem>
+                                                        <MudItem xs="2" Class="pt-1">
+                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true">
+                                                                <img src="/png/print_connect_32dp_blue.png" alt="Print Icon Success" class="buttonPrint" />
+                                                            </MudButton>
+                                        
+                                                        </MudItem>
+                                                        <MudItem xs="2" Class="pt-1">
+                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true">
+                                                                <img src="/png/print_32dp.png" alt="Print Icon Success" class="buttonPrint" />
+                                                            </MudButton>
+
+                                                        </MudItem>
+                                                        <MudItem xs="6" Class="pt-1">
+                                                            <MudButton Color="Color.Success" Variant="Variant.Filled" Size="Size.Medium" FullWidth 
+                                                                       Style="min-width: fit-content; font-family: 'Roboto', 'Helvetica', 'Arial', 'sans-serif'">
+                                                                Cobrar
+                                                            </MudButton>
+                                                        </MudItem>
+                                                    </MudGrid>
+                                                </MudPaper>
+                                            </MudItem>
+                                        </MudPaper>
+
+
+                                    }
+                                    else
+                                    {
+                                        <h2 style="padding: 4rem; text-align: center;">
+                                            No Hay Productos Agregados
+                                        </h2>
+                                    }
+                                </MudItem>
+
+                                <!-- Right Column: Categories and Products -->
+                                <MudItem xs="0" md="7" Style="height: 100%;">
+                                    <MudHidden Breakpoint="Breakpoint.MdAndUp">
+                                        <!-- Mobile View: Drawer -->
+                                        <div style="position: relative; height: 100%;">
+                                            <!-- Drawer Toggle Button (Pestaña) -->
+                                            <MudButton Class="drawer-toggle-btn" Color="Color.Primary" Variant="Variant.Filled"
+                                                       OnClick="OpenDrawer" StartIcon="@Icons.Material.Filled.Add">
+                                            </MudButton>
+
+                                            <!-- Drawer -->
+                                            <MudDrawer Anchor="Anchor.Right" @bind-Open="IsDrawerOpen" Elevation="3" Variant="DrawerVariant.Temporary" OverlayAutoClose="true"
+                                                       Style="border-radius: 20px 0px 0px 20px;" Width="90%">
+                                                <MudDrawerHeader Dense="true" Class="d-flex align-center justify-space-between">
+                                                    <MudText Typo="Typo.h6" Style="text-align: center;">Productos por Categorías</MudText>
+                                                    <MudIconButton Icon="@Icons.Material.Rounded.Close" Size="Size.Medium" OnClick="CloseDrawer"></MudIconButton>
+                                                </MudDrawerHeader>
+                                                <CategoryList Categories="Categories" OnProductAdded="AddProduct" UserId="tab.Id" />
+                                            </MudDrawer>
+                                        </div>
+                                    </MudHidden>
+
+                                    <MudHidden Breakpoint="Breakpoint.SmAndDown">
+                                        <!-- Desktop View -->
+                                        <CategoryList Categories="Categories" OnProductAdded="AddProduct" UserId="tab.Id" />
+                                    </MudHidden>
+                                </MudItem>
+                            </MudGrid>
+                        </MudBreakpointProvider>
+                    </MudTabPanel>
+                }
+            </MudDynamicTabs>
+        </div>
+
+    </Authorized>
+    <NotAuthorized>
+        <RedirectToLogin />
+    </NotAuthorized>
+</AuthorizeView>
+@code {
+    private bool IsDrawerOpen;
+
+    public MudDynamicTabs DynamicTabs;
+    public List<TempClient> UserTabs = new();
+    public int UserIndex;
+    bool _stateHasChanged;
+    bool _showCloseIcon = false;
+
+    public void AddTab(Guid id, string name)
+    {
+        UserTabs.Add(new TempClient() { Id = id, Name = name, Products = new List<TempProduct>() });
+        UserIndex = UserTabs.Count - 1; // Automatically switch to the new tab.
+        _stateHasChanged = true;
+        StateHasChanged();
+    }
+
+    public void RemoveTab(Guid id)
+    {
+        var tabView = UserTabs.SingleOrDefault((t) => Equals(t.Id, id));
+        if (tabView is not null)
+        {
+            UserTabs.Remove(tabView);
+            _stateHasChanged = true;
+            StateHasChanged();
+        }
+    }
+    public void UpdateTab(Guid id, string name)
+    {
+        var tabView = UserTabs.SingleOrDefault((t) => Equals(t.Id, id));
+        if (tabView is not null)
+        {
+            tabView.Name = name;
+            _stateHasChanged = true;
+            StateHasChanged();
+        }
+    }
+
+    private async Task AddTabCallback()
+    {
+        var parameters = new DialogParameters();
+        parameters.Add("ClientName", "");
+
+        var options = new DialogOptions() { CloseButton = true, FullWidth = true, MaxWidth = MaxWidth.ExtraSmall, BackdropClick = false };
+
+        var dialog = await DialogService.ShowAsync<AddClientDialog>("Agregar Cliente", parameters, options);
+        var result = await dialog.Result;
+        if (!result.Canceled)
+        {
+            var clientName = result.Data as string;
+            AddTab(Guid.NewGuid(), clientName);
+        }
+    }
+    private async Task UpdateTabCallback(Guid id, string name)
+    {
+        var parameters = new DialogParameters();
+        parameters.Add("ClientName", name);
+
+        var options = new DialogOptions() { CloseButton = true, FullWidth = true, MaxWidth = MaxWidth.ExtraSmall, BackdropClick = false };
+
+        var dialog = await DialogService.ShowAsync<AddClientDialog>("Update Cliente", parameters, options);
+        var result = await dialog.Result;
+        if (!result.Canceled)
+        {
+            var clientName = result.Data as string;
+            UpdateTab(id, clientName);
+        }
+    }
+    private async Task ConfirmCancelMovement(Guid id)
+    {
+        var parameters = new DialogParameters
+        {
+            { "ContentText", "¿Estás seguro de que deseas eliminar la solicitud?" },
+            { "ButtonConfirmText", "Eliminar" },
+            { "ButtonCancelText", "Cancelar" },
+            { "Color", Color.Primary }
+        };
+
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
+
+        var dialog = await DialogService.ShowAsync<ConfirmationDialog>("Confirmar Cancelación", parameters, options);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+        {
+            RemoveTab(id);
+        }
+    }
+    private async Task CloseTabCallback(MudTabPanel panel)
+    {
+        var parameters = new DialogParameters();
+        parameters.Add("ContentText", "¿Qué acción deseas realizar?");
+        parameters.Add("ButtonOptions", new List<string> { "Cambiar Nombre", "Eliminar" });
+
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
+
+        var dialog = await DialogService.ShowAsync<DecisionDialog>("Acción", parameters, options);
+        var result = await dialog.Result;
+        if (!result.Canceled)
+        {
+            var selectedOption = result.Data as string;
+
+            if (selectedOption == "Cambiar Nombre")
+            {
+                await UpdateTabCallback((Guid)panel.ID, panel.Text);
+            }
+            else if (selectedOption == "Eliminar")
+            {
+                await ConfirmCancelMovement((Guid)panel.ID);
+            }
+        }
+
+    }
+
+    private List<TempCategory> Categories = new()
+{
+    new TempCategory
+    {
+        Name = "Mesas",
+        Products = new()
+        {
+           new TempProduct { Id = Guid.NewGuid(), Code = 1001, Name = "Mesa Redonda", Price = 1500.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 1002, Name = "Mesa Rectangular", Price = 2000.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 1003, Name = "Mesa Plegable", Price = 800.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 1004, Name = "Mesa DesPlegable", Price = 8000.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 1005, Name = "Mesa Dese", Price = 1000.00m, ImageUrl = "https://via.placeholder.com/150" }
+        }
+    },
+    new TempCategory
+    {
+        Name = "Sillas",
+        Products = new()
+        {
+           new TempProduct { Id = Guid.NewGuid(), Code = 2001, Name = "Silla Oficina", Price = 5000.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2002, Name = "Silla Gaming", Price = 12000.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2003, Name = "Silla Ergonómica", Price = 10080.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2004, Name = "Silla fwer", Price = 11000.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2005, Name = "Silla Oficina", Price = 5000.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2006, Name = "Silla Gaming", Price = 12000.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2007, Name = "Silla Ergonómica", Price = 10080.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2008, Name = "Silla fwer", Price = 1100.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2009, Name = "Silla Oficina", Price = 500.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2010, Name = "Silla Gaming", Price = 1200.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2011, Name = "Silla Ergonómica", Price = 1800.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2012, Name = "Silla fwer", Price = 1100.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2013, Name = "Silla Oficina", Price = 500.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2014, Name = "Silla Gaming", Price = 1200.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2015, Name = "Silla Ergonómica", Price = 1080.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2016, Name = "Silla fwer", Price = 1100.00m, ImageUrl = "https://via.placeholder.com/150" },
+           new TempProduct { Id = Guid.NewGuid(), Code = 2017, Name = "Silla ergtre", Price = 800.00m, ImageUrl = "https://via.placeholder.com/150" }
+        }
+    },
+    new TempCategory()
+    {
+        Name = "otuyyu gygy guihiu",Products = new List<TempProduct>()
+    }
+    ,
+    new TempCategory()
+    {
+        Name = "Orto1",Products = new List<TempProduct>()
+    }
+    ,
+    new TempCategory()
+    {
+        Name = "Orto1",Products = new List<TempProduct>()
+    }
+    ,
+    new TempCategory()
+    {
+        Name = "Orto1",Products = new List<TempProduct>()
+    }
+    ,
+    new TempCategory()
+    {
+        Name = "Orto1",Products = new List<TempProduct>()
+    }
+    ,
+    new TempCategory()
+    {
+        Name = "Orto1",Products = new List<TempProduct>()
+    }
+    ,
+    new TempCategory()
+    {
+        Name = "Orto1",Products = new List<TempProduct>()
+    }
+    ,
+    new TempCategory()
+    {
+        Name = "Orto1",Products = new List<TempProduct>()
+    }
+    ,
+    new TempCategory()
+    {
+        Name = "Orto1",Products = new List<TempProduct>()
+    }
+
+};
+
+    private void AddProduct((TempProduct product, Guid tabClientId) args)
+    {
+        var product = args.product;
+        var tabClientId = args.tabClientId;
+
+        var newProductInstance = new TempProduct
+        {
+            Id = Guid.NewGuid(), // Generar un nuevo Id para esta instancia
+            Code = product.Code,
+            Name = product.Name,
+            Price = product.Price,
+            ImageUrl = product.ImageUrl,
+            Amount = 1 // Cantidad inicial
+        };
+
+        var user = UserTabs.FirstOrDefault(s => s.Id == tabClientId);
+        if (user != null)
+        {
+            user.Products.Add(newProductInstance);
+            // Snackbar.Add($"Producto '{product.Name}' agregado.", Severity.Success);
+        }
+        else
+        {
+            Snackbar.Add($"Usuario no encontrado.", Severity.Error);
+        }
+    }
+
+    private void UpdateQuantity(TempProduct product, Guid tabClientId, int change)
+    {
+        var user = UserTabs.FirstOrDefault(s => s.Id == tabClientId);
+        if (user == null)
+        {
+            Snackbar.Add($"Usuario no encontrado.", Severity.Error);
+            return;
+        }
+        var userProduct=user.Products.FirstOrDefault(s => s.Id==product.Id);
+        if (userProduct == null)
+        {
+            Snackbar.Add($"Producto no encontrado.", Severity.Error);
+            return;
+        }
+        userProduct.Amount += change;
+        if (userProduct.Amount <= 0)
+        {
+            RemoveProduct(product, tabClientId);
+        }
+        StateHasChanged();
+    }
+
+
+    private void RemoveProduct(TempProduct product, Guid tabClientId)
+    {
+        var user = UserTabs.FirstOrDefault(s => s.Id == tabClientId);
+        if (user == null)
+        {
+            Snackbar.Add($"Usuario no encontrado.", Severity.Error);
+            return;
+        }
+        if (user.Products.Contains(product))
+        {
+            user.Products.Remove(product);
+            // Snackbar.Add($"Producto '{product.Name}' eliminado.", Severity.Info);
+        }
+    }
+
+    private void OpenDrawer()
+    {
+        IsDrawerOpen = true;
+
+    }
+    private void CloseDrawer()
+    {
+        IsDrawerOpen = false;
+
+    }
+}

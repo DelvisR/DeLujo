@@ -1,54 +1,108 @@
-﻿<div>
-    <label>@Label</label>
-    <input type="number" @bind="CurrentValue" @oninput="HandleInput" min="@Min" />
-    <button type="button" @onclick="Decrement" disabled="@IsDecrementDisabled">-</button>
-    <button type="button" @onclick="Increment">+</button>
+﻿<style>
+    .horizontal-spin-field {
+        width: 100%;
+        display: flex;
+        align-items: center; /* Alinea los elementos verticalmente */
+        justify-content: flex-start; /* Alinea los elementos a la izquierda */
+        gap: 3px; /* Espacio entre los elementos */
+    }
+
+        .horizontal-spin-field .mud-input {
+             /* Ancho fijo para el campo de entrada */
+            text-align: center;
+        }
+
+        .horizontal-spin-field .mud-icon-button {
+            padding: 0;
+            margin: 0;
+        }
+
+    .customInput {
+        max-width: 40px;
+        min-width: min-content;
+        padding: 0;
+        margin: 0;
+        border: 0;
+       
+    }
+
+        .customInput .mud-input-root {
+            text-align: end;
+        }
+
+    .buttonStyle {
+        max-height: 25px;
+        max-width: 30px;
+    }
+</style>
+
+<div class="horizontal-spin-field">
+    <!-- Campo de Entrada -->
+    <MudNumericField Value="Value" T="int" FullWidth="false" Underline="false" Min="Min" Max="Max"
+                     HideSpinButtons="true" Class="customInput" ValueChanged="OnManualChange" />
+
+    <!-- Botones de Incremento y Decremento -->
+    <div style="display: flex; flex-direction: column;">
+        <MudIconButton Icon="@Icons.Material.Filled.KeyboardArrowUp" Class="buttonStyle"
+                       OnClick="Increment" Disabled="@IsMaxReached" />
+        <MudIconButton Icon="@Icons.Material.Filled.KeyboardArrowDown" Class="buttonStyle"
+                       OnClick="Decrement" Disabled="@IsMinReached" />
+    </div>
 </div>
 
 @code {
     [Parameter]
-    public string Label { get; set; }
+    public int Value { get; set; }
 
     [Parameter]
-    public int? Min { get; set; } = 1;
+    public EventCallback<int> ValueChanged { get; set; }
 
     [Parameter]
-    public int? Value { get; set; }
+    public int Min { get; set; } = 0;
 
     [Parameter]
-    public EventCallback<int?> ValueChanged { get; set; }
+    public int Max { get; set; } = int.MaxValue;
 
-    private int? CurrentValue
+    private bool IsMinReached => Value <= Min;
+    private bool IsMaxReached => Value >= Max;
+
+    private async Task Increment()
     {
-        get => Value;
-        set
+        if (Value < Max)
         {
-            if (value < Min)
-                value = null;
-            ValueChanged.InvokeAsync(value);
-            StateHasChanged();
+            Value++;
+            await UpdateValue(Value);
         }
     }
 
-    private bool IsDecrementDisabled => CurrentValue == Min;
-
-    private async Task HandleInput(ChangeEventArgs e)
+    private async Task Decrement()
     {
-        if (int.TryParse(e.Value.ToString(), out int newValue) && newValue < Min)
-            CurrentValue = null;
+        if (Value > Min)
+        {
+            Value--;
+            await UpdateValue(Value);
+        }
     }
 
-    private void Decrement()
+    private async Task OnManualChange(int newValue)
     {
-        if (CurrentValue.HasValue)
-            CurrentValue -= 1;
+        // Validar que el nuevo valor esté dentro del rango permitido
+        if (newValue < Min)
+        {
+            newValue = Min; // Ajustar al mínimo si está fuera de rango
+        }
+        else if (newValue > Max)
+        {
+            newValue = Max; // Ajustar al máximo si está fuera de rango
+        }
+
+        // Actualizar el valor y notificar el cambio
+        await UpdateValue(newValue);
     }
 
-    private void Increment()
+    private async Task UpdateValue(int newValue)
     {
-        if (CurrentValue.HasValue)
-            CurrentValue += 1;
-        else
-            CurrentValue = Min;
+        Value = newValue; // Actualizar el valor interno
+        await ValueChanged.InvokeAsync(Value); // Notificar el cambio al componente padre
     }
 }

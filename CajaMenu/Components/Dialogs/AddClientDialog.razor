@@ -1,0 +1,37 @@
+﻿@using MudBlazor
+
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <DialogContent>
+        <MudTextField @bind-Value="ClientName" Label="Nombre del Cliente" Required="true" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancelar</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">Aceptar</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private MudDialogInstance MudDialog { get; set; }
+    [Parameter]
+    public string ClientName { get; set; } = string.Empty;
+
+    private void Submit()
+    {
+        if (!string.IsNullOrWhiteSpace(ClientName))
+        {
+            MudDialog.Close(DialogResult.Ok(ClientName));
+        }
+        else
+        {
+            Snackbar.Add("El nombre del cliente es obligatorio.", Severity.Error);
+        }
+    }
+
+    private void Cancel()
+    {
+        MudDialog.Cancel();
+    }
+}

@@ -17,31 +17,36 @@ namespace CajaMenu.Services
         {
             try
             {
-
                 var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
                 if (userLogin != null && !string.IsNullOrEmpty(userLogin.Username))
                 {
                     var turnos = await _cajaMenuService.GetTurnosAsync();
                     var list = new HashSet<string>(turnos.Select(s => s.TurnoId));
-                    LoginState.UserLogins.RemoveAll(s => !list.Contains(s.Turno));
-                    if (turnos.FirstOrDefault(s => s.TurnoId == userLogin.TurnoId.ToString()) != null)
+
+                    // Eliminar usuarios que no están en los turnos actuales
+                    foreach (var user in LoginState.UserLogins.Values.ToList())
+                    {
+                        if (!list.Contains(user.Turno))
+                        {
+                            LoginState.UserLogins.TryRemove(user.UserId, out _);
+                        }
+                    }
+
+                    if (turnos.Any(s => s.TurnoId == userLogin.TurnoId.ToString()))
                     {
                         var identity = ClaimsIdentity(userLogin);
-                        return await Task.FromResult(new AuthenticationState(new ClaimsPrincipal(identity)));
+                        return new AuthenticationState(new ClaimsPrincipal(identity));
                     }
-                    _userSession.ClearUserData("LoginResponse");
 
+                    _userSession.ClearUserData("LoginResponse");
                 }
-                // Devolver el estado de autenticación
-                return await Task.FromResult(new AuthenticationState(anonymous));
+
+                return new AuthenticationState(anonymous);
             }
             catch
             {
-                return await Task.FromResult(new AuthenticationState(anonymous));
+                return new AuthenticationState(anonymous);
             }
-
-
-            return await Task.FromResult(new AuthenticationState(new ClaimsPrincipal()));
         }
 
         public async Task UpdateAuthenticationState(LoginResponse response)

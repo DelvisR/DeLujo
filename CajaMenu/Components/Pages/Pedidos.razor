@@ -162,7 +162,7 @@
         var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
         if (userLogin != null)
         {
-            var user = LoginState.UserLogins.FirstOrDefault(s => s.UserId == userLogin.Id);
+            var user = LoginState.UserLogins.Values.FirstOrDefault(s => s.UserId == userLogin.Id);
             if (user != null)
             {
 
