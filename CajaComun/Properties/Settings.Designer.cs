@@ -33,27 +33,5 @@ namespace CajaComun.Properties {
                 return ((string)(this["DeLujoConnectionString"]));
             }
         }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=.;Initial Catalog=Waka;User ID=artex;Connect Timeout=30;Encrypt=False" +
-            ";TrustServerCertificate=False")]
-        public string WakaConnectionString {
-            get {
-                return ((string)(this["WakaConnectionString"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=.;Initial Catalog=Waka;User ID=artex;Password=artex;Connect Timeout=3" +
-            "0;Encrypt=False;TrustServerCertificate=False")]
-        public string WakaConnectionString1 {
-            get {
-                return ((string)(this["WakaConnectionString1"]));
-            }
-        }
     }
 }

@@ -87,19 +87,19 @@
             this.xrTable6 = new DevExpress.XtraReports.UI.XRTable();
             this.xrTableRow10 = new DevExpress.XtraReports.UI.XRTableRow();
             this.xrTableCell28 = new DevExpress.XtraReports.UI.XRTableCell();
-            this.xrTableCell2 = new DevExpress.XtraReports.UI.XRTableCell();
+            this.Cliente = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell7 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableRow11 = new DevExpress.XtraReports.UI.XRTableRow();
             this.xrTableCell32 = new DevExpress.XtraReports.UI.XRTableCell();
-            this.xrTableCell3 = new DevExpress.XtraReports.UI.XRTableCell();
+            this.ClienteCI = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell9 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableRow12 = new DevExpress.XtraReports.UI.XRTableRow();
             this.xrTableCell34 = new DevExpress.XtraReports.UI.XRTableCell();
-            this.xrTableCell4 = new DevExpress.XtraReports.UI.XRTableCell();
+            this.ClienteDireccion = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell10 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableRow4 = new DevExpress.XtraReports.UI.XRTableRow();
             this.xrTableCell5 = new DevExpress.XtraReports.UI.XRTableCell();
-            this.xrTableCell6 = new DevExpress.XtraReports.UI.XRTableCell();
+            this.ClienteTelefono = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell12 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableRow8 = new DevExpress.XtraReports.UI.XRTableRow();
             this.xrTableCell20 = new DevExpress.XtraReports.UI.XRTableCell();
@@ -966,7 +966,7 @@
             // 
             this.xrTableRow10.Cells.AddRange(new DevExpress.XtraReports.UI.XRTableCell[] {
             this.xrTableCell28,
-            this.xrTableCell2,
+            this.Cliente,
             this.xrTableCell7});
             this.xrTableRow10.Name = "xrTableRow10";
             this.xrTableRow10.Weight = 1D;
@@ -982,15 +982,13 @@
             this.xrTableCell28.Text = "CLIENTE:";
             this.xrTableCell28.Weight = 0.677488711872402D;
             // 
-            // xrTableCell2
+            // Cliente
             // 
-            this.xrTableCell2.Borders = DevExpress.XtraPrinting.BorderSide.Top;
-            this.xrTableCell2.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Movimiento].[ClienteSuministradorRecibe].[Nombre]")});
-            this.xrTableCell2.Multiline = true;
-            this.xrTableCell2.Name = "xrTableCell2";
-            this.xrTableCell2.StylePriority.UseBorders = false;
-            this.xrTableCell2.Weight = 3.2557672681080128D;
+            this.Cliente.Borders = DevExpress.XtraPrinting.BorderSide.Top;
+            this.Cliente.Multiline = true;
+            this.Cliente.Name = "Cliente";
+            this.Cliente.StylePriority.UseBorders = false;
+            this.Cliente.Weight = 3.2557672681080128D;
             // 
             // xrTableCell7
             // 
@@ -1012,7 +1010,7 @@
             // 
             this.xrTableRow11.Cells.AddRange(new DevExpress.XtraReports.UI.XRTableCell[] {
             this.xrTableCell32,
-            this.xrTableCell3,
+            this.ClienteCI,
             this.xrTableCell9});
             this.xrTableRow11.Name = "xrTableRow11";
             this.xrTableRow11.Weight = 1D;
@@ -1028,13 +1026,11 @@
             this.xrTableCell32.Text = "CI.:";
             this.xrTableCell32.Weight = 0.67748863895792255D;
             // 
-            // xrTableCell3
+            // ClienteCI
             // 
-            this.xrTableCell3.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Movimiento].[ClienteSuministradorRecibe].[Identificacion]")});
-            this.xrTableCell3.Multiline = true;
-            this.xrTableCell3.Name = "xrTableCell3";
-            this.xrTableCell3.Weight = 3.25576714658388D;
+            this.ClienteCI.Multiline = true;
+            this.ClienteCI.Name = "ClienteCI";
+            this.ClienteCI.Weight = 3.25576714658388D;
             // 
             // xrTableCell9
             // 
@@ -1053,7 +1049,7 @@
             // 
             this.xrTableRow12.Cells.AddRange(new DevExpress.XtraReports.UI.XRTableCell[] {
             this.xrTableCell34,
-            this.xrTableCell4,
+            this.ClienteDireccion,
             this.xrTableCell10});
             this.xrTableRow12.Name = "xrTableRow12";
             this.xrTableRow12.Weight = 1D;
@@ -1069,13 +1065,11 @@
             this.xrTableCell34.Text = "DIRECCIÓN:";
             this.xrTableCell34.Weight = 0.677488614653096D;
             // 
-            // xrTableCell4
+            // ClienteDireccion
             // 
-            this.xrTableCell4.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Movimiento].[ClienteSuministradorRecibe].[Direccion]")});
-            this.xrTableCell4.Multiline = true;
-            this.xrTableCell4.Name = "xrTableCell4";
-            this.xrTableCell4.Weight = 3.2557671708887064D;
+            this.ClienteDireccion.Multiline = true;
+            this.ClienteDireccion.Name = "ClienteDireccion";
+            this.ClienteDireccion.Weight = 3.2557671708887064D;
             // 
             // xrTableCell10
             // 
@@ -1087,7 +1081,7 @@
             // 
             this.xrTableRow4.Cells.AddRange(new DevExpress.XtraReports.UI.XRTableCell[] {
             this.xrTableCell5,
-            this.xrTableCell6,
+            this.ClienteTelefono,
             this.xrTableCell12});
             this.xrTableRow4.Name = "xrTableRow4";
             this.xrTableRow4.Weight = 1D;
@@ -1103,13 +1097,11 @@
             this.xrTableCell5.Text = "TELÉFONO:";
             this.xrTableCell5.Weight = 0.677488614653096D;
             // 
-            // xrTableCell6
+            // ClienteTelefono
             // 
-            this.xrTableCell6.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Movimiento].[ClienteSuministradorRecibe].[Telefono]")});
-            this.xrTableCell6.Multiline = true;
-            this.xrTableCell6.Name = "xrTableCell6";
-            this.xrTableCell6.Weight = 3.2557671708887064D;
+            this.ClienteTelefono.Multiline = true;
+            this.ClienteTelefono.Name = "ClienteTelefono";
+            this.ClienteTelefono.Weight = 3.2557671708887064D;
             // 
             // xrTableCell12
             // 
@@ -1306,6 +1298,7 @@
             this.xrControlStyle1});
             this.Version = "22.1";
             this.DataSourceDemanded += new System.EventHandler<System.EventArgs>(this.FacturaXtraReport_DataSourceDemanded);
+            this.BeforePrint += new System.Drawing.Printing.PrintEventHandler(this.FacturaTemplate1XtraReport_BeforePrint);
             ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable3)).EndInit();
@@ -1388,11 +1381,11 @@
         private DevExpress.XtraReports.UI.XRTableCell telefono;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell79;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell80;
-        private DevExpress.XtraReports.UI.XRTableCell xrTableCell2;
+        private DevExpress.XtraReports.UI.XRTableCell Cliente;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell7;
-        private DevExpress.XtraReports.UI.XRTableCell xrTableCell3;
+        private DevExpress.XtraReports.UI.XRTableCell ClienteCI;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell9;
-        private DevExpress.XtraReports.UI.XRTableCell xrTableCell4;
+        private DevExpress.XtraReports.UI.XRTableCell ClienteDireccion;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell10;
         private DevExpress.XtraReports.UI.XRTableRow xrTableRow8;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell20;
@@ -1400,7 +1393,7 @@
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell27;
         private DevExpress.XtraReports.UI.XRTableRow xrTableRow4;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell5;
-        private DevExpress.XtraReports.UI.XRTableCell xrTableCell6;
+        private DevExpress.XtraReports.UI.XRTableCell ClienteTelefono;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell12;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell16;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell13;

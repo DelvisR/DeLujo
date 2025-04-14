@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="Waka" Class="CajaDataContext" EntityBase="LINQEntityBase" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=Waka;User ID=artex;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False" SettingsObjectName="CajaComun.Properties.Settings" SettingsPropertyName="WakaConnectionString1" Provider="System.Data.SqlClient" />
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="DeLujo" Class="CajaDataContext" EntityBase="LINQEntityBase" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=DeLujo;User ID=delujo;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False" SettingsObjectName="CajaComun.Properties.Settings" SettingsPropertyName="DeLujoConnectionString" Provider="System.Data.SqlClient" />
   <Table Name="dbo.UsuarioRol" Member="UsuarioRol">
     <Type Name="UsuarioRol">
       <Column Name="UsuarioRolId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
@@ -557,6 +557,7 @@
       <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
       <Association Name="Movimiento_MovimientoDetalle" Member="MovimientoDetalle" ThisKey="MovimientoId" OtherKey="MovimientoId" Type="MovimientoDetalle" />
+      <Association Name="Movimiento_FacturaDetalle" Member="FacturaDetalle" ThisKey="MovimientoId" OtherKey="MovimientoId" Type="FacturaDetalle" Cardinality="One" />
       <Association Name="Caja_Movimiento" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" />
       <Association Name="ClienteSuministrador_Movimiento" Member="ClienteSuministradorEnvia" ThisKey="EnviaId" OtherKey="ClienteSuministradorId" Type="ClienteSuministrador" IsForeignKey="true" />
       <Association Name="ClienteSuministrador_Movimiento1" Member="ClienteSuministradorRecibe" ThisKey="RecibeId" OtherKey="ClienteSuministradorId" Type="ClienteSuministrador" IsForeignKey="true" />
@@ -938,6 +939,16 @@
       <Column Name="ModificadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
       <Association Name="Caja_CartaMenuConfiguracion" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.FacturaDetalle" Member="FacturaDetalle">
+    <Type Name="FacturaDetalle">
+      <Column Name="MovimientoId" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Cliente" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Identificacion" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Direccion" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Association Name="Movimiento_FacturaDetalle" Member="Movimiento" ThisKey="MovimientoId" OtherKey="MovimientoId" Type="Movimiento" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
 </Database>

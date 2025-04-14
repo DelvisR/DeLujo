@@ -28,6 +28,30 @@ namespace CajaComun.Datos
             _ClienteSuministradorRecibe = default(EntityRef<ClienteSuministrador>);
         }
 
+        public bool EnviaHasLoadedOrAssignedValue()
+        {
+            return _ClienteSuministradorEnvia.HasLoadedOrAssignedValue || _Area.HasLoadedOrAssignedValue;
+        }
+
+        public bool RecibeHasLoadedOrAssignedValue()
+        {
+            return _ClienteSuministradorRecibe.HasLoadedOrAssignedValue || _Area1.HasLoadedOrAssignedValue;
+        }
+
+        public void LimpiarEnvia()
+        {
+            _ClienteSuministradorEnvia = default(EntityRef<ClienteSuministrador>);
+            _Area = default(EntityRef<Area>);
+        }
+
+        public void LimpiarRecibe()
+        {
+            _ClienteSuministradorRecibe = default(EntityRef<ClienteSuministrador>);
+            _Area1 = default(EntityRef<Area>);
+        }
+
+
+
 
         //public override void BeforeSubmit(CajaDataContext dc, System.Data.Linq.ChangeAction action)
         //{
@@ -522,6 +546,13 @@ namespace CajaComun.Datos
             return string.Empty;
         }
 
+        public static bool EsFacturaMinorista(TipoMovimiento tipoMovimiento)
+        {
+            return tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida
+                   && tipoMovimiento.Factura
+                   && tipoMovimiento.Nomenclador == (byte)TipoNomenclador.Ninguno;
+        }
+
         public static string ObtenerRecibe(Movimiento movimiento, string area)
         {
             switch (movimiento.TipoMovimiento.TipoOperacion)
@@ -531,7 +562,9 @@ namespace CajaComun.Datos
                     return area;
                 case (byte)TipoOperacion.Salida:
                     return movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Ninguno
-                                 ? string.Empty
+                                 ? EsFacturaMinorista(movimiento.TipoMovimiento)
+                                     ? movimiento.FacturaDetalle?.Cliente
+                                     : string.Empty
                                  : movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
                                        ? movimiento.AreaRecibe == null ? string.Empty : movimiento.AreaRecibe.Abreviatura
                                       : movimiento.ClienteSuministradorRecibe == null ? string.Empty : movimiento.ClienteSuministradorRecibe.Nombre;

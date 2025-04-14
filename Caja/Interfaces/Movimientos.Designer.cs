@@ -52,6 +52,7 @@ namespace Caja.Interfaces
             {
             this.components = new System.ComponentModel.Container();
             DevExpress.XtraGrid.GridLevelNode gridLevelNode1 = new DevExpress.XtraGrid.GridLevelNode();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Movimientos));
             this.DetallegridView = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colProducto = new DevExpress.XtraGrid.Columns.GridColumn();
             this.ProductoItemSearchLookUpEdit = new Caja.Controles.RepositoryItemDLSearchLookUpEdit();
@@ -103,9 +104,22 @@ namespace Caja.Interfaces
             this.colFechaCreado = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colEstadoRegistro = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colTotal = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colFechaModificado = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.DetalleFacturaRepositoryItemPopupContainerEdit = new DevExpress.XtraEditors.Repository.RepositoryItemPopupContainerEdit();
+            this.detalleFacturaPopupContainer = new DevExpress.XtraEditors.PopupContainerControl();
+            this.AceptarDetFactBtn = new DevExpress.XtraEditors.SimpleButton();
+            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
+            this.direccionFactura = new DevExpress.XtraEditors.TextEdit();
+            this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
+            this.telefonoFactura = new DevExpress.XtraEditors.TextEdit();
+            this.identificacionLabel = new DevExpress.XtraEditors.LabelControl();
+            this.identificacionFactura = new DevExpress.XtraEditors.TextEdit();
+            this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
+            this.clienteFactura = new DevExpress.XtraEditors.TextEdit();
             this.roundRectShapeForm = new Telerik.WinControls.RoundRectShape(this.components);
-            this.radPanel4 = new Telerik.WinControls.UI.RadPanel();
-            this.ConfirmarButton = new Telerik.WinControls.UI.RadButton();
+            this.behaviorManager1 = new DevExpress.Utils.Behaviors.BehaviorManager(this.components);
+            this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            this.ConfirmarButton = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)(this.DetallegridView)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ProductoItemSearchLookUpEdit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.productoBindingSource)).BeginInit();
@@ -123,9 +137,16 @@ namespace Caja.Interfaces
             ((System.ComponentModel.ISupportInitialize)(this.FechaMovimientoRepositoryItemDateEdit.CalendarTimeProperties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnviaRecibeItemSearchLookUpEdit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.RecibegridView)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radPanel4)).BeginInit();
-            this.radPanel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ConfirmarButton)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DetalleFacturaRepositoryItemPopupContainerEdit)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.detalleFacturaPopupContainer)).BeginInit();
+            this.detalleFacturaPopupContainer.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.direccionFactura.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.telefonoFactura.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.identificacionFactura.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.clienteFactura.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.behaviorManager1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
+            this.panelControl1.SuspendLayout();
             this.SuspendLayout();
             // 
             // DetallegridView
@@ -532,9 +553,10 @@ namespace Caja.Interfaces
             this.Decimal15_5RepositoryItemCalcEdit,
             this.Decimal10_2RepositoryItemCalcEdit,
             this.Len50RepositoryItemTextEdit,
-            this.FechaMovimientoRepositoryItemDateEdit});
+            this.FechaMovimientoRepositoryItemDateEdit,
+            this.DetalleFacturaRepositoryItemPopupContainerEdit});
             this.MovimientoGridControl.ShowOnlyPredefinedDetails = true;
-            this.MovimientoGridControl.Size = new System.Drawing.Size(1020, 431);
+            this.MovimientoGridControl.Size = new System.Drawing.Size(1596, 431);
             this.MovimientoGridControl.TabIndex = 3;
             this.MovimientoGridControl.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.MovGridView,
@@ -682,7 +704,8 @@ namespace Caja.Interfaces
             this.colMovimientoId,
             this.colFechaCreado,
             this.colEstadoRegistro,
-            this.colTotal});
+            this.colTotal,
+            this.colFechaModificado});
             this.MovGridView.GridControl = this.MovimientoGridControl;
             this.MovGridView.Name = "MovGridView";
             this.MovGridView.NewItemRowText = "Agregar Movimiento";
@@ -713,6 +736,7 @@ namespace Caja.Interfaces
             this.MovGridView.SortInfo.AddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[] {
             new DevExpress.XtraGrid.Columns.GridColumnSortInfo(this.colFechaCreado, DevExpress.Data.ColumnSortOrder.Descending)});
             this.MovGridView.MasterRowExpanded += new DevExpress.XtraGrid.Views.Grid.CustomMasterRowEventHandler(this.MovGridView_MasterRowExpanded);
+            this.MovGridView.CustomRowCellEditForEditing += new DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventHandler(this.MovGridView_CustomRowCellEditForEditing);
             this.MovGridView.SelectionChanged += new DevExpress.Data.SelectionChangedEventHandler(this.MovGridView_SelectionChanged);
             this.MovGridView.InitNewRow += new DevExpress.XtraGrid.Views.Grid.InitNewRowEventHandler(this.MovGridView_InitNewRow);
             this.MovGridView.ShownEditor += new System.EventHandler(this.MovGridView_ShownEditor);
@@ -755,7 +779,7 @@ namespace Caja.Interfaces
             this.colMovimiento.ToolTip = "Tipo de Movimiento a realizar";
             this.colMovimiento.Visible = true;
             this.colMovimiento.VisibleIndex = 1;
-            this.colMovimiento.Width = 133;
+            this.colMovimiento.Width = 200;
             // 
             // TipoMovimientoItemLookUpEdit
             // 
@@ -794,7 +818,7 @@ namespace Caja.Interfaces
             this.colFecha.ToolTip = "Fecha del Movimiento";
             this.colFecha.Visible = true;
             this.colFecha.VisibleIndex = 2;
-            this.colFecha.Width = 100;
+            this.colFecha.Width = 150;
             // 
             // FechaMovimientoRepositoryItemDateEdit
             // 
@@ -814,7 +838,7 @@ namespace Caja.Interfaces
             this.colDocumento.Name = "colDocumento";
             this.colDocumento.Visible = true;
             this.colDocumento.VisibleIndex = 3;
-            this.colDocumento.Width = 90;
+            this.colDocumento.Width = 135;
             // 
             // colEnvia
             // 
@@ -826,7 +850,7 @@ namespace Caja.Interfaces
             this.colEnvia.ToolTip = "Entidad que envía los productos";
             this.colEnvia.Visible = true;
             this.colEnvia.VisibleIndex = 4;
-            this.colEnvia.Width = 111;
+            this.colEnvia.Width = 167;
             // 
             // EnviaRecibeItemSearchLookUpEdit
             // 
@@ -841,8 +865,6 @@ namespace Caja.Interfaces
             this.EnviaRecibeItemSearchLookUpEdit.PopupView = this.RecibegridView;
             this.EnviaRecibeItemSearchLookUpEdit.ShowFooter = false;
             this.EnviaRecibeItemSearchLookUpEdit.ValueMember = "Id";
-            this.EnviaRecibeItemSearchLookUpEdit.ShowAddNewButton = true;
-            this.EnviaRecibeItemSearchLookUpEdit.AddNewValue += EnviaRecibeItemSearchLookUpEditOnAddNewValue;
             this.EnviaRecibeItemSearchLookUpEdit.EditValueChanged += new System.EventHandler(this.EnviaRecibeItemSearchLookUpEdit_EditValueChanged);
             // 
             // RecibegridView
@@ -878,15 +900,16 @@ namespace Caja.Interfaces
             // 
             // colRecibe
             // 
+            this.colRecibe.AppearanceCell.Options.UseTextOptions = true;
+            this.colRecibe.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near;
             this.colRecibe.Caption = "Recibe";
-            this.colRecibe.ColumnEdit = this.EnviaRecibeItemSearchLookUpEdit;
             this.colRecibe.FieldName = "RecibeId";
             this.colRecibe.MinWidth = 60;
             this.colRecibe.Name = "colRecibe";
             this.colRecibe.ToolTip = "Entidad que recibe los productos";
             this.colRecibe.Visible = true;
             this.colRecibe.VisibleIndex = 5;
-            this.colRecibe.Width = 111;
+            this.colRecibe.Width = 167;
             // 
             // colNota
             // 
@@ -897,7 +920,7 @@ namespace Caja.Interfaces
             this.colNota.ToolTip = "Nota del Movimiento";
             this.colNota.Visible = true;
             this.colNota.VisibleIndex = 6;
-            this.colNota.Width = 354;
+            this.colNota.Width = 534;
             // 
             // colTurnoId
             // 
@@ -933,53 +956,204 @@ namespace Caja.Interfaces
             this.colTotal.MinWidth = 31;
             this.colTotal.Name = "colTotal";
             this.colTotal.OptionsColumn.AllowEdit = false;
+            this.colTotal.OptionsColumn.AllowMove = false;
             this.colTotal.OptionsColumn.ReadOnly = true;
             this.colTotal.OptionsColumn.TabStop = false;
-            this.colTotal.OptionsColumn.AllowMove = false;
             this.colTotal.UnboundDataType = typeof(decimal);
             this.colTotal.Visible = true;
             this.colTotal.VisibleIndex = 7;
-            this.colTotal.Width = 50;
             // 
-            // radPanel4
+            // colFechaModificado
             // 
-            this.radPanel4.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            this.colFechaModificado.FieldName = "FechaModificado";
+            this.colFechaModificado.MinWidth = 25;
+            this.colFechaModificado.Name = "colFechaModificado";
+            this.colFechaModificado.Width = 94;
+            // 
+            // DetalleFacturaRepositoryItemPopupContainerEdit
+            // 
+            this.DetalleFacturaRepositoryItemPopupContainerEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.DetalleFacturaRepositoryItemPopupContainerEdit.Name = "DetalleFacturaRepositoryItemPopupContainerEdit";
+            this.DetalleFacturaRepositoryItemPopupContainerEdit.PopupControl = this.detalleFacturaPopupContainer;
+            this.DetalleFacturaRepositoryItemPopupContainerEdit.ShowPopupCloseButton = false;
+            this.DetalleFacturaRepositoryItemPopupContainerEdit.ValidateOnEnterKey = true;
+            this.DetalleFacturaRepositoryItemPopupContainerEdit.QueryDisplayText += new DevExpress.XtraEditors.Controls.QueryDisplayTextEventHandler(this.DetalleFacturaRepositoryItemPopupContainerEdit_QueryDisplayText);
+            this.DetalleFacturaRepositoryItemPopupContainerEdit.BeforePopup += new System.EventHandler(this.DetalleFacturaRepositoryItemPopupContainerEdit_BeforePopup);
+            // 
+            // detalleFacturaPopupContainer
+            // 
+            this.detalleFacturaPopupContainer.Controls.Add(this.AceptarDetFactBtn);
+            this.detalleFacturaPopupContainer.Controls.Add(this.labelControl3);
+            this.detalleFacturaPopupContainer.Controls.Add(this.direccionFactura);
+            this.detalleFacturaPopupContainer.Controls.Add(this.labelControl2);
+            this.detalleFacturaPopupContainer.Controls.Add(this.telefonoFactura);
+            this.detalleFacturaPopupContainer.Controls.Add(this.identificacionLabel);
+            this.detalleFacturaPopupContainer.Controls.Add(this.identificacionFactura);
+            this.detalleFacturaPopupContainer.Controls.Add(this.labelControl1);
+            this.detalleFacturaPopupContainer.Controls.Add(this.clienteFactura);
+            this.detalleFacturaPopupContainer.Location = new System.Drawing.Point(188, 140);
+            this.detalleFacturaPopupContainer.Name = "detalleFacturaPopupContainer";
+            this.detalleFacturaPopupContainer.Size = new System.Drawing.Size(514, 296);
+            this.detalleFacturaPopupContainer.TabIndex = 8;
+            // 
+            // AceptarDetFactBtn
+            // 
+            this.AceptarDetFactBtn.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AceptarDetFactBtn.Appearance.Options.UseFont = true;
+            this.AceptarDetFactBtn.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("AceptarDetFactBtn.ImageOptions.Image")));
+            this.AceptarDetFactBtn.Location = new System.Drawing.Point(195, 254);
+            this.AceptarDetFactBtn.Name = "AceptarDetFactBtn";
+            this.AceptarDetFactBtn.Size = new System.Drawing.Size(130, 39);
+            this.AceptarDetFactBtn.TabIndex = 8;
+            this.AceptarDetFactBtn.Text = "Aceptar";
+            this.AceptarDetFactBtn.Click += new System.EventHandler(this.AceptarDetFactBtn_Click);
+            // 
+            // labelControl3
+            // 
+            this.labelControl3.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelControl3.Appearance.Options.UseFont = true;
+            this.labelControl3.Location = new System.Drawing.Point(11, 173);
+            this.labelControl3.Name = "labelControl3";
+            this.labelControl3.Size = new System.Drawing.Size(102, 24);
+            this.labelControl3.TabIndex = 7;
+            this.labelControl3.Text = "Dirección:";
+            // 
+            // direccionFactura
+            // 
+            this.direccionFactura.EnterMoveNextControl = true;
+            this.direccionFactura.Location = new System.Drawing.Point(11, 203);
+            this.direccionFactura.Name = "direccionFactura";
+            this.direccionFactura.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.direccionFactura.Properties.Appearance.Options.UseFont = true;
+            this.direccionFactura.Properties.MaxLength = 500;
+            this.direccionFactura.Properties.ValidateOnEnterKey = true;
+            this.direccionFactura.Size = new System.Drawing.Size(490, 30);
+            this.direccionFactura.TabIndex = 6;
+            // 
+            // labelControl2
+            // 
+            this.labelControl2.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelControl2.Appearance.Options.UseFont = true;
+            this.labelControl2.Location = new System.Drawing.Point(275, 88);
+            this.labelControl2.Name = "labelControl2";
+            this.labelControl2.Size = new System.Drawing.Size(94, 24);
+            this.labelControl2.TabIndex = 5;
+            this.labelControl2.Text = "Teléfono:";
+            // 
+            // telefonoFactura
+            // 
+            this.telefonoFactura.EnterMoveNextControl = true;
+            this.telefonoFactura.Location = new System.Drawing.Point(275, 118);
+            this.telefonoFactura.Name = "telefonoFactura";
+            this.telefonoFactura.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.telefonoFactura.Properties.Appearance.Options.UseFont = true;
+            this.telefonoFactura.Properties.BeepOnError = true;
+            this.telefonoFactura.Properties.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.RegExpMaskManager));
+            this.telefonoFactura.Properties.MaskSettings.Set("MaskManagerSignature", "isOptimistic=False");
+            this.telefonoFactura.Properties.MaskSettings.Set("mask", "$|[0-9 ,]{8,20}");
+            this.telefonoFactura.Properties.MaskSettings.Set("allowBlankInput", true);
+            this.telefonoFactura.Properties.MaskSettings.Set("isAutoComplete", false);
+            this.telefonoFactura.Properties.MaskSettings.Set("showPlaceholders", false);
+            this.telefonoFactura.Properties.MaxLength = 20;
+            this.telefonoFactura.Properties.ValidateOnEnterKey = true;
+            this.telefonoFactura.Size = new System.Drawing.Size(226, 30);
+            this.telefonoFactura.TabIndex = 4;
+            // 
+            // identificacionLabel
+            // 
+            this.identificacionLabel.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.identificacionLabel.Appearance.Options.UseFont = true;
+            this.identificacionLabel.Location = new System.Drawing.Point(11, 88);
+            this.identificacionLabel.Name = "identificacionLabel";
+            this.identificacionLabel.Size = new System.Drawing.Size(148, 24);
+            this.identificacionLabel.TabIndex = 3;
+            this.identificacionLabel.Text = "Identificación:";
+            // 
+            // identificacionFactura
+            // 
+            this.identificacionFactura.EnterMoveNextControl = true;
+            this.identificacionFactura.Location = new System.Drawing.Point(11, 118);
+            this.identificacionFactura.Name = "identificacionFactura";
+            this.identificacionFactura.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.identificacionFactura.Properties.Appearance.Options.UseFont = true;
+            this.identificacionFactura.Properties.BeepOnError = true;
+            this.identificacionFactura.Properties.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.RegExpMaskManager));
+            this.identificacionFactura.Properties.MaskSettings.Set("MaskManagerSignature", "isOptimistic=False");
+            this.identificacionFactura.Properties.MaskSettings.Set("mask", resources.GetString("identificacionFactura.Properties.MaskSettings"));
+            this.identificacionFactura.Properties.MaskSettings.Set("allowBlankInput", true);
+            this.identificacionFactura.Properties.MaskSettings.Set("isAutoComplete", false);
+            this.identificacionFactura.Properties.MaskSettings.Set("showPlaceholders", false);
+            this.identificacionFactura.Properties.MaxLength = 11;
+            this.identificacionFactura.Properties.ValidateOnEnterKey = true;
+            this.identificacionFactura.Size = new System.Drawing.Size(226, 30);
+            this.identificacionFactura.TabIndex = 2;
+            // 
+            // labelControl1
+            // 
+            this.labelControl1.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelControl1.Appearance.Options.UseFont = true;
+            this.labelControl1.Location = new System.Drawing.Point(11, 9);
+            this.labelControl1.Name = "labelControl1";
+            this.labelControl1.Size = new System.Drawing.Size(87, 24);
+            this.labelControl1.TabIndex = 1;
+            this.labelControl1.Text = "Nombre:";
+            // 
+            // clienteFactura
+            // 
+            this.clienteFactura.EnterMoveNextControl = true;
+            this.clienteFactura.Location = new System.Drawing.Point(11, 39);
+            this.clienteFactura.Name = "clienteFactura";
+            this.clienteFactura.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.clienteFactura.Properties.Appearance.Options.UseFont = true;
+            this.clienteFactura.Properties.BeepOnError = true;
+            this.clienteFactura.Properties.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.RegExpMaskManager));
+            this.clienteFactura.Properties.MaskSettings.Set("MaskManagerSignature", "isOptimistic=False");
+            this.clienteFactura.Properties.MaskSettings.Set("mask", "[A-Za-zÁÉÍÓÚáéíóúÑñÜü\' .]{1,100}");
+            this.clienteFactura.Properties.MaskSettings.Set("allowBlankInput", false);
+            this.clienteFactura.Properties.MaskSettings.Set("isAutoComplete", false);
+            this.clienteFactura.Properties.MaskSettings.Set("showPlaceholders", false);
+            this.clienteFactura.Properties.MaxLength = 100;
+            this.clienteFactura.Properties.ValidateOnEnterKey = true;
+            this.clienteFactura.Size = new System.Drawing.Size(490, 30);
+            this.clienteFactura.TabIndex = 0;
+            this.clienteFactura.EditValueChanged += new System.EventHandler(this.clienteFactura_EditValueChanged);
+            // 
+            // panelControl1
+            // 
+            this.panelControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.radPanel4.Controls.Add(this.ConfirmarButton);
-            this.radPanel4.Location = new System.Drawing.Point(0, 0);
-            this.radPanel4.Name = "radPanel4";
-            this.radPanel4.Size = new System.Drawing.Size(1020, 44);
-            this.radPanel4.TabIndex = 7;
+            this.panelControl1.Controls.Add(this.ConfirmarButton);
+            this.panelControl1.Location = new System.Drawing.Point(0, 0);
+            this.panelControl1.Name = "panelControl1";
+            this.panelControl1.Size = new System.Drawing.Size(1596, 44);
+            this.panelControl1.TabIndex = 9;
             // 
             // ConfirmarButton
             // 
             this.ConfirmarButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.ConfirmarButton.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(182)))), ((int)(((byte)(220)))), ((int)(((byte)(189)))));
+            this.ConfirmarButton.Appearance.BackColor2 = System.Drawing.Color.Transparent;
+            this.ConfirmarButton.Appearance.Font = new System.Drawing.Font("Impact", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ConfirmarButton.Appearance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(66)))), ((int)(((byte)(139)))));
+            this.ConfirmarButton.Appearance.Options.UseBackColor = true;
+            this.ConfirmarButton.Appearance.Options.UseFont = true;
+            this.ConfirmarButton.Appearance.Options.UseForeColor = true;
             this.ConfirmarButton.Enabled = false;
-            this.ConfirmarButton.Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ConfirmarButton.Image = global::Caja.Properties.Resources.ok;
-            this.ConfirmarButton.Location = new System.Drawing.Point(903, 4);
+            this.ConfirmarButton.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("ConfirmarButton.ImageOptions.Image")));
+            this.ConfirmarButton.Location = new System.Drawing.Point(1439, 3);
             this.ConfirmarButton.Name = "ConfirmarButton";
-            // 
-            // 
-            // 
-            this.ConfirmarButton.RootElement.ApplyShapeToControl = true;
-            this.ConfirmarButton.Size = new System.Drawing.Size(114, 35);
-            this.ConfirmarButton.TabIndex = 6;
+            this.ConfirmarButton.Size = new System.Drawing.Size(151, 39);
+            this.ConfirmarButton.TabIndex = 0;
             this.ConfirmarButton.Text = "&Confirmar";
-            this.ConfirmarButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.ConfirmarButton.ThemeName = "Breeze";
-            this.ConfirmarButton.ToolTipTextNeeded += new Telerik.WinControls.ToolTipTextNeededEventHandler(this.ConfirmarButton_ToolTipTextNeeded);
+            this.ConfirmarButton.ToolTip = "Confirma los Movimientos Realizados Sin Procesar";
             this.ConfirmarButton.Click += new System.EventHandler(this.ConfirmarButton_Click);
-            ((Telerik.WinControls.UI.RadButtonElement)(this.ConfirmarButton.GetChildAt(0))).Image = global::Caja.Properties.Resources.ok;
-            ((Telerik.WinControls.UI.RadButtonElement)(this.ConfirmarButton.GetChildAt(0))).TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            ((Telerik.WinControls.UI.RadButtonElement)(this.ConfirmarButton.GetChildAt(0))).ImageAlignment = System.Drawing.ContentAlignment.MiddleLeft;
-            ((Telerik.WinControls.UI.RadButtonElement)(this.ConfirmarButton.GetChildAt(0))).Text = "&Confirmar";
-            ((Telerik.WinControls.Primitives.BorderPrimitive)(this.ConfirmarButton.GetChildAt(0).GetChildAt(2))).Visibility = Telerik.WinControls.ElementVisibility.Hidden;
             // 
             // Movimientos
             // 
-            this.ClientSize = new System.Drawing.Size(1020, 472);
-            this.Controls.Add(this.radPanel4);
+            this.ClientSize = new System.Drawing.Size(1596, 472);
+            this.Controls.Add(this.panelControl1);
+            this.Controls.Add(this.detalleFacturaPopupContainer);
             this.Controls.Add(this.MovimientoGridControl);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -987,7 +1161,6 @@ namespace Caja.Interfaces
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Movimientos";
             this.Load += new System.EventHandler(this.Movimiento_Load);
-            this.FormClosing += OnFormClosing;
             ((System.ComponentModel.ISupportInitialize)(this.DetallegridView)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ProductoItemSearchLookUpEdit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.productoBindingSource)).EndInit();
@@ -1005,9 +1178,17 @@ namespace Caja.Interfaces
             ((System.ComponentModel.ISupportInitialize)(this.FechaMovimientoRepositoryItemDateEdit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnviaRecibeItemSearchLookUpEdit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.RecibegridView)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radPanel4)).EndInit();
-            this.radPanel4.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.ConfirmarButton)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DetalleFacturaRepositoryItemPopupContainerEdit)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.detalleFacturaPopupContainer)).EndInit();
+            this.detalleFacturaPopupContainer.ResumeLayout(false);
+            this.detalleFacturaPopupContainer.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.direccionFactura.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.telefonoFactura.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.identificacionFactura.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.clienteFactura.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.behaviorManager1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
+            this.panelControl1.ResumeLayout(false);
             this.ResumeLayout(false);
 
             }
@@ -1047,8 +1228,6 @@ namespace Caja.Interfaces
         private GridColumn colPrecioCosto2;
         private GridColumn colPrecioVenta1;
         private GridColumn colDocumento;
-        private RadPanel radPanel4;
-        private RadButton ConfirmarButton;
         private GridColumn colEnvia;
         private GridColumn colRecibe;
         private GridColumn colFechaCreado;
@@ -1067,5 +1246,20 @@ namespace Caja.Interfaces
         private GridColumn colAreaInventario;
         private GridColumn colAreaRebaja;
         private GridColumn colTotal;
+        private RepositoryItemPopupContainerEdit DetalleFacturaRepositoryItemPopupContainerEdit;
+        private DevExpress.XtraEditors.PopupContainerControl detalleFacturaPopupContainer;
+        private DevExpress.XtraEditors.LabelControl labelControl1;
+        private DevExpress.XtraEditors.TextEdit clienteFactura;
+        private DevExpress.XtraEditors.LabelControl labelControl2;
+        private DevExpress.XtraEditors.TextEdit telefonoFactura;
+        private DevExpress.XtraEditors.LabelControl identificacionLabel;
+        private DevExpress.XtraEditors.TextEdit identificacionFactura;
+        private DevExpress.XtraEditors.LabelControl labelControl3;
+        private DevExpress.XtraEditors.TextEdit direccionFactura;
+        private DevExpress.Utils.Behaviors.BehaviorManager behaviorManager1;
+        private DevExpress.XtraEditors.SimpleButton AceptarDetFactBtn;
+        private DevExpress.XtraEditors.PanelControl panelControl1;
+        private DevExpress.XtraEditors.SimpleButton ConfirmarButton;
+        private GridColumn colFechaModificado;
     }
     }
