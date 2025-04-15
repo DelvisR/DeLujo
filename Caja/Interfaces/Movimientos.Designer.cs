@@ -106,16 +106,6 @@ namespace Caja.Interfaces
             this.colTotal = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colFechaModificado = new DevExpress.XtraGrid.Columns.GridColumn();
             this.DetalleFacturaRepositoryItemPopupContainerEdit = new DevExpress.XtraEditors.Repository.RepositoryItemPopupContainerEdit();
-            this.detalleFacturaPopupContainer = new DevExpress.XtraEditors.PopupContainerControl();
-            this.AceptarDetFactBtn = new DevExpress.XtraEditors.SimpleButton();
-            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
-            this.direccionFactura = new DevExpress.XtraEditors.TextEdit();
-            this.labelControl2 = new DevExpress.XtraEditors.LabelControl();
-            this.telefonoFactura = new DevExpress.XtraEditors.TextEdit();
-            this.identificacionLabel = new DevExpress.XtraEditors.LabelControl();
-            this.identificacionFactura = new DevExpress.XtraEditors.TextEdit();
-            this.labelControl1 = new DevExpress.XtraEditors.LabelControl();
-            this.clienteFactura = new DevExpress.XtraEditors.TextEdit();
             this.roundRectShapeForm = new Telerik.WinControls.RoundRectShape(this.components);
             this.behaviorManager1 = new DevExpress.Utils.Behaviors.BehaviorManager(this.components);
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
@@ -138,12 +128,6 @@ namespace Caja.Interfaces
             ((System.ComponentModel.ISupportInitialize)(this.EnviaRecibeItemSearchLookUpEdit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.RecibegridView)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.DetalleFacturaRepositoryItemPopupContainerEdit)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.detalleFacturaPopupContainer)).BeginInit();
-            this.detalleFacturaPopupContainer.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.direccionFactura.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.telefonoFactura.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.identificacionFactura.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.clienteFactura.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.behaviorManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).BeginInit();
             this.panelControl1.SuspendLayout();
@@ -540,7 +524,7 @@ namespace Caja.Interfaces
             gridLevelNode1.RelationName = "MovimientoDetalle";
             this.MovimientoGridControl.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] {
             gridLevelNode1});
-            this.MovimientoGridControl.Location = new System.Drawing.Point(0, 45);
+            this.MovimientoGridControl.Location = new System.Drawing.Point(0, 59);
             this.MovimientoGridControl.MainView = this.MovGridView;
             this.MovimientoGridControl.MostrarBotonEliminarEnViews = "MovGridView,DetallegridView";
             this.MovimientoGridControl.MostrarBotonImprimirEnViews = "MovGridView";
@@ -975,149 +959,11 @@ namespace Caja.Interfaces
             this.DetalleFacturaRepositoryItemPopupContainerEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.DetalleFacturaRepositoryItemPopupContainerEdit.Name = "DetalleFacturaRepositoryItemPopupContainerEdit";
-            this.DetalleFacturaRepositoryItemPopupContainerEdit.PopupControl = this.detalleFacturaPopupContainer;
+            this.DetalleFacturaRepositoryItemPopupContainerEdit.PopupSizeable = false;
             this.DetalleFacturaRepositoryItemPopupContainerEdit.ShowPopupCloseButton = false;
             this.DetalleFacturaRepositoryItemPopupContainerEdit.ValidateOnEnterKey = true;
             this.DetalleFacturaRepositoryItemPopupContainerEdit.QueryDisplayText += new DevExpress.XtraEditors.Controls.QueryDisplayTextEventHandler(this.DetalleFacturaRepositoryItemPopupContainerEdit_QueryDisplayText);
             this.DetalleFacturaRepositoryItemPopupContainerEdit.BeforePopup += new System.EventHandler(this.DetalleFacturaRepositoryItemPopupContainerEdit_BeforePopup);
-            // 
-            // detalleFacturaPopupContainer
-            // 
-            this.detalleFacturaPopupContainer.Controls.Add(this.AceptarDetFactBtn);
-            this.detalleFacturaPopupContainer.Controls.Add(this.labelControl3);
-            this.detalleFacturaPopupContainer.Controls.Add(this.direccionFactura);
-            this.detalleFacturaPopupContainer.Controls.Add(this.labelControl2);
-            this.detalleFacturaPopupContainer.Controls.Add(this.telefonoFactura);
-            this.detalleFacturaPopupContainer.Controls.Add(this.identificacionLabel);
-            this.detalleFacturaPopupContainer.Controls.Add(this.identificacionFactura);
-            this.detalleFacturaPopupContainer.Controls.Add(this.labelControl1);
-            this.detalleFacturaPopupContainer.Controls.Add(this.clienteFactura);
-            this.detalleFacturaPopupContainer.Location = new System.Drawing.Point(188, 140);
-            this.detalleFacturaPopupContainer.Name = "detalleFacturaPopupContainer";
-            this.detalleFacturaPopupContainer.Size = new System.Drawing.Size(514, 296);
-            this.detalleFacturaPopupContainer.TabIndex = 8;
-            // 
-            // AceptarDetFactBtn
-            // 
-            this.AceptarDetFactBtn.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AceptarDetFactBtn.Appearance.Options.UseFont = true;
-            this.AceptarDetFactBtn.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("AceptarDetFactBtn.ImageOptions.Image")));
-            this.AceptarDetFactBtn.Location = new System.Drawing.Point(195, 254);
-            this.AceptarDetFactBtn.Name = "AceptarDetFactBtn";
-            this.AceptarDetFactBtn.Size = new System.Drawing.Size(130, 39);
-            this.AceptarDetFactBtn.TabIndex = 8;
-            this.AceptarDetFactBtn.Text = "Aceptar";
-            this.AceptarDetFactBtn.Click += new System.EventHandler(this.AceptarDetFactBtn_Click);
-            // 
-            // labelControl3
-            // 
-            this.labelControl3.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelControl3.Appearance.Options.UseFont = true;
-            this.labelControl3.Location = new System.Drawing.Point(11, 173);
-            this.labelControl3.Name = "labelControl3";
-            this.labelControl3.Size = new System.Drawing.Size(102, 24);
-            this.labelControl3.TabIndex = 7;
-            this.labelControl3.Text = "Dirección:";
-            // 
-            // direccionFactura
-            // 
-            this.direccionFactura.EnterMoveNextControl = true;
-            this.direccionFactura.Location = new System.Drawing.Point(11, 203);
-            this.direccionFactura.Name = "direccionFactura";
-            this.direccionFactura.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.direccionFactura.Properties.Appearance.Options.UseFont = true;
-            this.direccionFactura.Properties.MaxLength = 500;
-            this.direccionFactura.Properties.ValidateOnEnterKey = true;
-            this.direccionFactura.Size = new System.Drawing.Size(490, 30);
-            this.direccionFactura.TabIndex = 6;
-            // 
-            // labelControl2
-            // 
-            this.labelControl2.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelControl2.Appearance.Options.UseFont = true;
-            this.labelControl2.Location = new System.Drawing.Point(275, 88);
-            this.labelControl2.Name = "labelControl2";
-            this.labelControl2.Size = new System.Drawing.Size(94, 24);
-            this.labelControl2.TabIndex = 5;
-            this.labelControl2.Text = "Teléfono:";
-            // 
-            // telefonoFactura
-            // 
-            this.telefonoFactura.EnterMoveNextControl = true;
-            this.telefonoFactura.Location = new System.Drawing.Point(275, 118);
-            this.telefonoFactura.Name = "telefonoFactura";
-            this.telefonoFactura.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.telefonoFactura.Properties.Appearance.Options.UseFont = true;
-            this.telefonoFactura.Properties.BeepOnError = true;
-            this.telefonoFactura.Properties.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.RegExpMaskManager));
-            this.telefonoFactura.Properties.MaskSettings.Set("MaskManagerSignature", "isOptimistic=False");
-            this.telefonoFactura.Properties.MaskSettings.Set("mask", "$|[0-9 ,]{8,20}");
-            this.telefonoFactura.Properties.MaskSettings.Set("allowBlankInput", true);
-            this.telefonoFactura.Properties.MaskSettings.Set("isAutoComplete", false);
-            this.telefonoFactura.Properties.MaskSettings.Set("showPlaceholders", false);
-            this.telefonoFactura.Properties.MaxLength = 20;
-            this.telefonoFactura.Properties.ValidateOnEnterKey = true;
-            this.telefonoFactura.Size = new System.Drawing.Size(226, 30);
-            this.telefonoFactura.TabIndex = 4;
-            // 
-            // identificacionLabel
-            // 
-            this.identificacionLabel.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.identificacionLabel.Appearance.Options.UseFont = true;
-            this.identificacionLabel.Location = new System.Drawing.Point(11, 88);
-            this.identificacionLabel.Name = "identificacionLabel";
-            this.identificacionLabel.Size = new System.Drawing.Size(148, 24);
-            this.identificacionLabel.TabIndex = 3;
-            this.identificacionLabel.Text = "Identificación:";
-            // 
-            // identificacionFactura
-            // 
-            this.identificacionFactura.EnterMoveNextControl = true;
-            this.identificacionFactura.Location = new System.Drawing.Point(11, 118);
-            this.identificacionFactura.Name = "identificacionFactura";
-            this.identificacionFactura.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.identificacionFactura.Properties.Appearance.Options.UseFont = true;
-            this.identificacionFactura.Properties.BeepOnError = true;
-            this.identificacionFactura.Properties.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.RegExpMaskManager));
-            this.identificacionFactura.Properties.MaskSettings.Set("MaskManagerSignature", "isOptimistic=False");
-            this.identificacionFactura.Properties.MaskSettings.Set("mask", resources.GetString("identificacionFactura.Properties.MaskSettings"));
-            this.identificacionFactura.Properties.MaskSettings.Set("allowBlankInput", true);
-            this.identificacionFactura.Properties.MaskSettings.Set("isAutoComplete", false);
-            this.identificacionFactura.Properties.MaskSettings.Set("showPlaceholders", false);
-            this.identificacionFactura.Properties.MaxLength = 11;
-            this.identificacionFactura.Properties.ValidateOnEnterKey = true;
-            this.identificacionFactura.Size = new System.Drawing.Size(226, 30);
-            this.identificacionFactura.TabIndex = 2;
-            // 
-            // labelControl1
-            // 
-            this.labelControl1.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelControl1.Appearance.Options.UseFont = true;
-            this.labelControl1.Location = new System.Drawing.Point(11, 9);
-            this.labelControl1.Name = "labelControl1";
-            this.labelControl1.Size = new System.Drawing.Size(87, 24);
-            this.labelControl1.TabIndex = 1;
-            this.labelControl1.Text = "Nombre:";
-            // 
-            // clienteFactura
-            // 
-            this.clienteFactura.EnterMoveNextControl = true;
-            this.clienteFactura.Location = new System.Drawing.Point(11, 39);
-            this.clienteFactura.Name = "clienteFactura";
-            this.clienteFactura.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.clienteFactura.Properties.Appearance.Options.UseFont = true;
-            this.clienteFactura.Properties.BeepOnError = true;
-            this.clienteFactura.Properties.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.RegExpMaskManager));
-            this.clienteFactura.Properties.MaskSettings.Set("MaskManagerSignature", "isOptimistic=False");
-            this.clienteFactura.Properties.MaskSettings.Set("mask", "[A-Za-zÁÉÍÓÚáéíóúÑñÜü\' .]{1,100}");
-            this.clienteFactura.Properties.MaskSettings.Set("allowBlankInput", false);
-            this.clienteFactura.Properties.MaskSettings.Set("isAutoComplete", false);
-            this.clienteFactura.Properties.MaskSettings.Set("showPlaceholders", false);
-            this.clienteFactura.Properties.MaxLength = 100;
-            this.clienteFactura.Properties.ValidateOnEnterKey = true;
-            this.clienteFactura.Size = new System.Drawing.Size(490, 30);
-            this.clienteFactura.TabIndex = 0;
-            this.clienteFactura.EditValueChanged += new System.EventHandler(this.clienteFactura_EditValueChanged);
             // 
             // panelControl1
             // 
@@ -1153,7 +999,6 @@ namespace Caja.Interfaces
             // 
             this.ClientSize = new System.Drawing.Size(1596, 472);
             this.Controls.Add(this.panelControl1);
-            this.Controls.Add(this.detalleFacturaPopupContainer);
             this.Controls.Add(this.MovimientoGridControl);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -1179,13 +1024,6 @@ namespace Caja.Interfaces
             ((System.ComponentModel.ISupportInitialize)(this.EnviaRecibeItemSearchLookUpEdit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.RecibegridView)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.DetalleFacturaRepositoryItemPopupContainerEdit)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.detalleFacturaPopupContainer)).EndInit();
-            this.detalleFacturaPopupContainer.ResumeLayout(false);
-            this.detalleFacturaPopupContainer.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.direccionFactura.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.telefonoFactura.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.identificacionFactura.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.clienteFactura.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.behaviorManager1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
@@ -1247,17 +1085,7 @@ namespace Caja.Interfaces
         private GridColumn colAreaRebaja;
         private GridColumn colTotal;
         private RepositoryItemPopupContainerEdit DetalleFacturaRepositoryItemPopupContainerEdit;
-        private DevExpress.XtraEditors.PopupContainerControl detalleFacturaPopupContainer;
-        private DevExpress.XtraEditors.LabelControl labelControl1;
-        private DevExpress.XtraEditors.TextEdit clienteFactura;
-        private DevExpress.XtraEditors.LabelControl labelControl2;
-        private DevExpress.XtraEditors.TextEdit telefonoFactura;
-        private DevExpress.XtraEditors.LabelControl identificacionLabel;
-        private DevExpress.XtraEditors.TextEdit identificacionFactura;
-        private DevExpress.XtraEditors.LabelControl labelControl3;
-        private DevExpress.XtraEditors.TextEdit direccionFactura;
         private DevExpress.Utils.Behaviors.BehaviorManager behaviorManager1;
-        private DevExpress.XtraEditors.SimpleButton AceptarDetFactBtn;
         private DevExpress.XtraEditors.PanelControl panelControl1;
         private DevExpress.XtraEditors.SimpleButton ConfirmarButton;
         private GridColumn colFechaModificado;

@@ -281,6 +281,9 @@
     <Compile Include="Controles\CajaGridControl.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Controles\DatosFacturaPopupContainerControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Controles\DLGridControl.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -813,6 +816,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Interfaces\Movimientos.resx">
       <DependentUpon>Movimientos.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Interfaces\MovimientoBorrar.resx">
       <DependentUpon>MovimientoBorrar.cs</DependentUpon>
@@ -983,6 +987,7 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\Check.16.png" />
     <Content Include="Resources\WakaWaka.jpg" />
     <None Include="Resources\Wait_Cuadros.gif" />
     <None Include="Resources\Fondo Pantalla.jpg" />

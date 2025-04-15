@@ -1,20 +1,21 @@
-﻿using System;
-using System.Windows.Forms;
-using System.Linq;
-using Caja.Herramientas;
+﻿using Caja.Controles;
 using CajaComun;
 using CajaComun.Datos;
 using DevExpress.XtraEditors.DXErrorProvider;
+using System;
+using System.Linq;
+using System.Windows.Forms;
 using Movimiento = CajaComun.Datos.Movimiento;
-using System.Data.Linq;
 
 namespace Caja.Interfaces
 {
     public partial class DatosCliente : Telerik.WinControls.UI.ShapedForm
     {
-        private Movimiento valeActual;
+        private Movimiento _valeActual;
 
-        private CajaDataContext dc;
+        private CajaDataContext _dc;
+
+        private DatosFacturaPopupContainerControl _datosFactura;
 
         public DatosCliente()
         {
@@ -23,88 +24,137 @@ namespace Caja.Interfaces
 
         private void DatosCliente_Load(object sender, EventArgs e)
         {
-            valeActual = ((Venta)this.Owner).valeActual;
+            _valeActual = ((Venta)this.Owner).valeActual;
 
-            dc = ((Venta)this.Owner).dc;
+            _dc = ((Venta)this.Owner).dc;
 
-            NombreTextBox.Text = valeActual.Documento;
+            NombreTextBox.Text = _valeActual.Documento;
 
-            var valesExistentes = ((Venta)this.Owner).vales.Where(s => s != valeActual).Select(s => s.Documento).ToArray();
+            var valesExistentes = ((Venta)this.Owner).vales.Where(s => s != _valeActual).Select(s => s.Documento).ToArray();
             var customValidationRule = new CustomValidationRule(valesExistentes) { ErrorText = "El nombre del vale no puede estar en Blanco o ya existe. Rectifíquelo." };
             dxValidationProvider1.SetValidationRule(NombreTextBox, customValidationRule);
 
-            NotasTextBox.Text = valeActual.Notas;
+            Notas.Text = _valeActual.Notas;
 
-            //var clientes = dc.ClienteSuministrador
-            //    .Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Activo && s.Tipo != (byte)TipoClienteSuministrador.Suministrador)
-            //    .Select(s => new { s.ClienteSuministradorId, s.Identificacion, s.Nombre, s.CantidadAcumulada, Filtro = s.Identificacion + s.Nombre }).ToList();
-            //clientes.Insert(0, new { ClienteSuministradorId = 0, Identificacion = "", Nombre = "Ninguno", CantidadAcumulada = 0m, Filtro = "Ninguno"});
-
-            ClienteMultiColumnComboBox.DataSource = dc.ClienteSuministrador
+            clienteBindingSource.DataSource = _dc.ClienteSuministrador
                 .Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Activo && s.Tipo != (byte)TipoClienteSuministrador.Suministrador)
                 .Select(s => new { s.ClienteSuministradorId, s.Identificacion, s.Nombre, s.CantidadAcumulada, Filtro = s.Identificacion + s.Nombre });
 
-            if (valeActual.RecibeId == 0)
-                ClienteMultiColumnComboBox.SelectedItem = null;
+            if (_valeActual.RecibeId == 0)
+                Cliente.EditValue = null;
             else
-                ClienteMultiColumnComboBox.SelectedValue = valeActual.RecibeId;
+                Cliente.EditValue = _valeActual.RecibeId;
 
+            _datosFactura = new DatosFacturaPopupContainerControl();
 
-            tipoMovimientoBindingSource.DataSource = dc.TipoMovimiento.Where(s => s.EnCaja && s.EstadoRegistro == (byte)EstadoRegistro.Activo);
+            clientePopupContainerEdit.Properties.PopupControl = _datosFactura;
 
-            TipoMovimientoDropDownList.SelectedValue = valeActual.TipoMovimientoId;
+            _datosFactura.ClicBotonAceptar += DatosFacturaOnClicBotonAceptar;
+
+            tipoMovimientoBindingSource.DataSource = _dc.TipoMovimiento.Where(s => s.EnCaja && s.EstadoRegistro == (byte)EstadoRegistro.Activo);
+
+            TipoMovimiento.EditValue = _valeActual.TipoMovimientoId;
+        }
+
+        private void clientePopupContainerEdit_BeforePopup(object sender, EventArgs e)
+        {
+            _datosFactura.Cliente.EditValue = _valeActual?.FacturaDetalle?.Cliente;
+            _datosFactura.Identificacion.EditValue = _valeActual?.FacturaDetalle?.Identificacion;
+            _datosFactura.Telefono.EditValue = _valeActual?.FacturaDetalle?.Telefono;
+            _datosFactura.Direccion.EditValue = _valeActual?.FacturaDetalle?.Direccion;
+
+            _datosFactura.Cliente.Focus();
+        }
+
+        private void DatosFacturaOnClicBotonAceptar(object sender, EventArgs e)
+        {
+            if (!_datosFactura.Cliente.DoValidate()) return;
+
+            // Guardar los valores en el registro actual
+
+            if (_valeActual.FacturaDetalle == null)
+                _valeActual.FacturaDetalle = new FacturaDetalle();
+
+            _valeActual.FacturaDetalle.Cliente = _datosFactura.Cliente.EditValue?.ToString();
+            _valeActual.FacturaDetalle.Identificacion = _datosFactura.Identificacion.EditValue?.ToString();
+            _valeActual.FacturaDetalle.Telefono = _datosFactura.Telefono.EditValue?.ToString();
+            _valeActual.FacturaDetalle.Direccion = _datosFactura.Direccion.EditValue?.ToString();
+
+            NombreTextBox.Text = _datosFactura.Cliente.EditValue?.ToString();
+            // Cerrar el PopupContainerControl
+            clientePopupContainerEdit.ClosePopup();
+        }
+
+        private void clientePopupContainerEdit_QueryDisplayText(object sender, DevExpress.XtraEditors.Controls.QueryDisplayTextEventArgs e)
+        {
+            e.DisplayText = _valeActual?.FacturaDetalle?.Cliente;
+        }
+
+        private void TipoMovimiento_EditValueChanged(object sender, EventArgs e)
+        {
+            if (!(TipoMovimiento.Properties.GetDataSourceRowByKeyValue(TipoMovimiento.EditValue) is TipoMovimiento tipoMovimiento)) return;
+
+            var esFacturaMinorista = Movimiento.EsFacturaMinorista(tipoMovimiento);
+
+            if (esFacturaMinorista && Cliente.EditValue != null)
+            {
+                _valeActual.ClienteSuministradorRecibe = null;
+                Cliente.EditValue = null;
+            }
+
+            if (!esFacturaMinorista && _valeActual.FacturaDetalle != null)
+            {
+                _valeActual.FacturaDetalle = null;
+            }
+
+            clientePopupContainerEdit.Visible = esFacturaMinorista;
+            Cliente.Visible = !esFacturaMinorista;
         }
 
         private void AceptarButton_Click(object sender, EventArgs e)
-        {            
-            var dc = ((Venta)this.Owner).dc;
+        {
+            if (_valeActual.TipoMovimientoId != (int)TipoMovimiento.EditValue)
+                _valeActual.TipoMovimiento = _dc.TipoMovimiento.FirstOrDefault(s => s.TipoMovimientoId == (int)TipoMovimiento.EditValue);
 
-            if (valeActual.TipoMovimientoId != (int)TipoMovimientoDropDownList.SelectedValue)
-                valeActual.TipoMovimiento = dc.TipoMovimiento.FirstOrDefault(s => s.TipoMovimientoId == (int)TipoMovimientoDropDownList.SelectedValue);
-
-            if (valeActual.TipoMovimiento.Factura && ClienteMultiColumnComboBox.SelectedValue == null)
+            if (_valeActual.TipoMovimiento.Factura)
             {
-                Telerik.WinControls.RadMessageBox.Show(this, "Necesita seleccionar un Ciente para este tipo de Venta.", "Error", MessageBoxButtons.OK, Telerik.WinControls.RadMessageIcon.Error);
-                return;
+                if (_valeActual.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Cliente &&
+                    Cliente.EditValue == null)
+                {
+                    Telerik.WinControls.RadMessageBox.Show(this,
+                        "Necesita seleccionar un Ciente para este tipo de Venta.", "Error", MessageBoxButtons.OK,
+                        Telerik.WinControls.RadMessageIcon.Error);
+                    return;
+                }
+
+                if (_valeActual.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Ninguno &&
+                    _valeActual.FacturaDetalle?.Cliente == null)
+                {
+                    Telerik.WinControls.RadMessageBox.Show(this,
+                        "Necesita especificar un Ciente y sus datos para este tipo de Venta.", "Error", MessageBoxButtons.OK,
+                        Telerik.WinControls.RadMessageIcon.Error);
+                    return;
+                }
             }
 
-            valeActual.Documento = NombreTextBox.Text;
+            _valeActual.Documento = NombreTextBox.Text;
 
-            if (ClienteMultiColumnComboBox.SelectedValue != null)
-                valeActual.ClienteSuministradorRecibe = dc.ClienteSuministrador.FirstOrDefault(s => s.ClienteSuministradorId == (int)ClienteMultiColumnComboBox.SelectedValue);
+            if (Cliente.EditValue != null)
+                _valeActual.ClienteSuministradorRecibe = _dc.ClienteSuministrador.FirstOrDefault(s => s.ClienteSuministradorId == (int)Cliente.EditValue);
             else
             {
-                valeActual.LimpiarClienteSuministradorRecibe();
-                valeActual.RecibeId = 0; 
+                _valeActual.LimpiarClienteSuministradorRecibe();
+                _valeActual.RecibeId = 0;
             }
 
-            valeActual.Notas = NotasTextBox.Text;
+            _valeActual.Notas = Notas.Text;
 
-            dc.SubmitChanges();
+            _dc.SubmitChanges();
 
             DialogResult = DialogResult.OK;
             Close();
         }
 
-        private void ClienteMultiColumnComboBox_ToolTipTextNeeded(object sender, Telerik.WinControls.ToolTipTextNeededEventArgs e)
-        {
-            e.ToolTipText = "Cliente Registrado";
-        }
-
-        private void NotasTextBox_ToolTipTextNeeded(object sender, Telerik.WinControls.ToolTipTextNeededEventArgs e)
-        {
-            e.ToolTipText = "Información adicional relacionada con el vale de venta. Nro de billete, direcciones, etc.";
-        }
-
-        private void Button_ToolTipTextNeeded(object sender, Telerik.WinControls.ToolTipTextNeededEventArgs e)
-        {
-            e.ToolTipText = ((Telerik.WinControls.UI.RadButtonElement)sender).Text == "&Guardar" ? "Guardar cambios y cerrar" : "Cancelar cambios";
-        }
-
-        private void TipoMovimientoDropDownList_ToolTipTextNeeded(object sender, Telerik.WinControls.ToolTipTextNeededEventArgs e)
-        {
-            e.ToolTipText = "Tipo de Movimiento a realizar con el Vale";
-        }
 
         public class CustomValidationRule : ValidationRule
         {
@@ -120,7 +170,7 @@ namespace Caja.Interfaces
             {
                 var str = (string)value;
 
-                return (str.Trim() != String.Empty && valueList.All(s => s != str));
+                return (str.Trim() != string.Empty && valueList.All(s => s != str));
             }
         }
 

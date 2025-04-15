@@ -35,6 +35,8 @@ namespace Caja.Interfaces
         private List<ClienteSuministrador> entidades;
         private Configuracion configuracion;
 
+        private DatosFacturaPopupContainerControl _datosFactura;
+
         private struct ComboData
         {
             public int Id { get; set; }
@@ -85,6 +87,11 @@ namespace Caja.Interfaces
             MovGridView.MouseMove += MovGridViewOnMouseMove;
 
             MovimientoGridControl.ToolTipController.GetActiveObjectInfo += ToolTipControllerOnGetActiveObjectInfo;
+
+            //Datos cliente
+            _datosFactura = new DatosFacturaPopupContainerControl();
+            DetalleFacturaRepositoryItemPopupContainerEdit.PopupControl = _datosFactura;
+            _datosFactura.ClicBotonAceptar += AceptarDetFactBtn_Click;
         }
 
         private void ToolTipControllerOnGetActiveObjectInfo(object sender, ToolTipControllerGetActiveObjectInfoEventArgs e)
@@ -365,12 +372,12 @@ namespace Caja.Interfaces
         {
             var movimiento = (Movimiento)MovGridView.GetFocusedRow();
 
-            clienteFactura.EditValue = movimiento?.FacturaDetalle?.Cliente;
-            identificacionFactura.EditValue = movimiento?.FacturaDetalle?.Identificacion;
-            telefonoFactura.EditValue = movimiento?.FacturaDetalle?.Telefono;
-            direccionFactura.EditValue = movimiento?.FacturaDetalle?.Direccion;
+            _datosFactura.Cliente.EditValue = movimiento?.FacturaDetalle?.Cliente;
+            _datosFactura.Identificacion.EditValue = movimiento?.FacturaDetalle?.Identificacion;
+            _datosFactura.Telefono.EditValue = movimiento?.FacturaDetalle?.Telefono;
+            _datosFactura.Direccion.EditValue = movimiento?.FacturaDetalle?.Direccion;
 
-            clienteFactura.Focus();
+            _datosFactura.Cliente.Focus();
         }
 
         private void DetalleFacturaRepositoryItemPopupContainerEdit_QueryDisplayText(object sender, QueryDisplayTextEventArgs e)
@@ -392,9 +399,7 @@ namespace Caja.Interfaces
 
         private void AceptarDetFactBtn_Click(object sender, EventArgs e)
         {
-            clienteFactura.IsModified = true;
-
-            if (!clienteFactura.DoValidate()) return;
+            if (!_datosFactura.Cliente.DoValidate()) return;
 
             // Guardar los valores en el registro actual
             var movimiento = (Movimiento)MovGridView.GetFocusedRow();
@@ -404,10 +409,10 @@ namespace Caja.Interfaces
                 if (movimiento.FacturaDetalle == null)
                     movimiento.FacturaDetalle = new FacturaDetalle();
 
-                movimiento.FacturaDetalle.Cliente = clienteFactura.EditValue?.ToString();
-                movimiento.FacturaDetalle.Identificacion = identificacionFactura.EditValue?.ToString();
-                movimiento.FacturaDetalle.Telefono = telefonoFactura.EditValue?.ToString();
-                movimiento.FacturaDetalle.Direccion = direccionFactura.EditValue?.ToString();
+                movimiento.FacturaDetalle.Cliente = _datosFactura.Cliente.EditValue?.ToString();
+                movimiento.FacturaDetalle.Identificacion = _datosFactura.Identificacion.EditValue?.ToString();
+                movimiento.FacturaDetalle.Telefono = _datosFactura.Telefono.EditValue?.ToString();
+                movimiento.FacturaDetalle.Direccion = _datosFactura.Direccion.EditValue?.ToString();
 
                 MovGridView.SetRowCellValue(MovGridView.FocusedRowHandle, "colFechaModificado", DateTime.Now);
             }
