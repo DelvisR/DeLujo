@@ -38,7 +38,7 @@ namespace Caja.Interfaces
 
             clienteBindingSource.DataSource = _dc.ClienteSuministrador
                 .Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Activo && s.Tipo != (byte)TipoClienteSuministrador.Suministrador)
-                .Select(s => new { s.ClienteSuministradorId, s.Identificacion, s.Nombre, s.CantidadAcumulada, Filtro = s.Identificacion + s.Nombre });
+                .Select(s => new { s.ClienteSuministradorId, s.Identificacion, s.Nombre, s.CantidadAcumulada });
 
             if (_valeActual.RecibeId == 0)
                 Cliente.EditValue = null;

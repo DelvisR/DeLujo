@@ -29,22 +29,11 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition1 = new Telerik.WinControls.UI.TableViewDefinition();
-            Telerik.WinControls.UI.GridViewDecimalColumn gridViewDecimalColumn1 = new Telerik.WinControls.UI.GridViewDecimalColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn1 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn2 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewDecimalColumn gridViewDecimalColumn2 = new Telerik.WinControls.UI.GridViewDecimalColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn3 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.Data.FilterDescriptor filterDescriptor1 = new Telerik.WinControls.Data.FilterDescriptor();
-            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition2 = new Telerik.WinControls.UI.TableViewDefinition();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition10 = new Telerik.WinControls.UI.TableViewDefinition();
             this.CancelarButton = new Telerik.WinControls.UI.RadButton();
             this.AceptarButton = new Telerik.WinControls.UI.RadButton();
-            this.NotasTextBox = new Telerik.WinControls.UI.RadTextBox();
-            this.radLabel1 = new Telerik.WinControls.UI.RadLabel();
             this.NestedRadGridView = new Telerik.WinControls.UI.MultiColumnComboGridView();
-            this.ClienteMultiColumnComboBox = new Telerik.WinControls.UI.RadMultiColumnComboBox();
             this.clienteBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.radLabel3 = new Telerik.WinControls.UI.RadLabel();
             this.PagadoSpinEditor = new Telerik.WinControls.UI.RadSpinEditor();
             this.radLabel2 = new Telerik.WinControls.UI.RadLabel();
             this.radLabel4 = new Telerik.WinControls.UI.RadLabel();
@@ -60,19 +49,22 @@
             this.tipoMonedaBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.radLabel5 = new Telerik.WinControls.UI.RadLabel();
             this.radPageViewPage2 = new Telerik.WinControls.UI.RadPageViewPage();
+            this.Notas = new DevExpress.XtraEditors.MemoEdit();
+            this.labelControl4 = new DevExpress.XtraEditors.LabelControl();
+            this.labelControl3 = new DevExpress.XtraEditors.LabelControl();
+            this.Cliente = new DevExpress.XtraEditors.SearchLookUpEdit();
+            this.searchLookUpEdit1View = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.colIdentificacion = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colNombre = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colCantidadAcumulada = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.clientePopupContainerEdit = new DevExpress.XtraEditors.PopupContainerEdit();
             this.telerikMetroTouchTheme1 = new Telerik.WinControls.Themes.TelerikMetroTouchTheme();
             this.CobrarroundRectShape = new Telerik.WinControls.RoundRectShape(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.CancelarButton)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AceptarButton)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NotasTextBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radLabel1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NestedRadGridView)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NestedRadGridView.MasterTemplate)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ClienteMultiColumnComboBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ClienteMultiColumnComboBox.EditorControl)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.clienteBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radLabel3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PagadoSpinEditor)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radLabel2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radLabel4)).BeginInit();
@@ -90,6 +82,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.tipoMonedaBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radLabel5)).BeginInit();
             this.radPageViewPage2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.Notas.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Cliente.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.searchLookUpEdit1View)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.clientePopupContainerEdit.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // CancelarButton
@@ -113,6 +109,7 @@
             ((Telerik.WinControls.UI.RadButtonElement)(this.CancelarButton.GetChildAt(0))).TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             ((Telerik.WinControls.UI.RadButtonElement)(this.CancelarButton.GetChildAt(0))).ImageAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             ((Telerik.WinControls.UI.RadButtonElement)(this.CancelarButton.GetChildAt(0))).Text = "&Cancelar";
+            ((Telerik.WinControls.UI.RadButtonElement)(this.CancelarButton.GetChildAt(0))).Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             ((Telerik.WinControls.Primitives.BorderPrimitive)(this.CancelarButton.GetChildAt(0).GetChildAt(2))).Visibility = Telerik.WinControls.ElementVisibility.Hidden;
             // 
             // AceptarButton
@@ -137,41 +134,8 @@
             ((Telerik.WinControls.UI.RadButtonElement)(this.AceptarButton.GetChildAt(0))).TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             ((Telerik.WinControls.UI.RadButtonElement)(this.AceptarButton.GetChildAt(0))).ImageAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             ((Telerik.WinControls.UI.RadButtonElement)(this.AceptarButton.GetChildAt(0))).Text = "&Aceptar";
+            ((Telerik.WinControls.UI.RadButtonElement)(this.AceptarButton.GetChildAt(0))).Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             ((Telerik.WinControls.Primitives.BorderPrimitive)(this.AceptarButton.GetChildAt(0).GetChildAt(2))).Visibility = Telerik.WinControls.ElementVisibility.Hidden;
-            // 
-            // NotasTextBox
-            // 
-            this.NotasTextBox.AcceptsReturn = true;
-            this.NotasTextBox.AcceptsTab = true;
-            this.NotasTextBox.AutoSize = false;
-            this.NotasTextBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            this.NotasTextBox.Font = new System.Drawing.Font("Segoe UI", 15F);
-            this.NotasTextBox.Location = new System.Drawing.Point(16, 108);
-            this.NotasTextBox.MaxLength = 500;
-            this.NotasTextBox.Multiline = true;
-            this.NotasTextBox.Name = "NotasTextBox";
-            this.NotasTextBox.Size = new System.Drawing.Size(355, 95);
-            this.NotasTextBox.TabIndex = 1;
-            this.NotasTextBox.TabStop = false;
-            this.NotasTextBox.ToolTipTextNeeded += new Telerik.WinControls.ToolTipTextNeededEventHandler(this.NotasTextBox_ToolTipTextNeeded);
-            ((Telerik.WinControls.UI.RadTextBoxItem)(this.NotasTextBox.GetChildAt(0).GetChildAt(0))).StretchVertically = true;
-            ((Telerik.WinControls.UI.RadTextBoxItem)(this.NotasTextBox.GetChildAt(0).GetChildAt(0))).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            ((Telerik.WinControls.UI.RadTextBoxItem)(this.NotasTextBox.GetChildAt(0).GetChildAt(0))).Font = new System.Drawing.Font("Segoe UI", 15F);
-            ((Telerik.WinControls.Primitives.FillPrimitive)(this.NotasTextBox.GetChildAt(0).GetChildAt(1))).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            ((Telerik.WinControls.Primitives.BorderPrimitive)(this.NotasTextBox.GetChildAt(0).GetChildAt(2))).BoxStyle = Telerik.WinControls.BorderBoxStyle.SingleBorder;
-            ((Telerik.WinControls.Primitives.BorderPrimitive)(this.NotasTextBox.GetChildAt(0).GetChildAt(2))).BorderDashStyle = System.Drawing.Drawing2D.DashStyle.Solid;
-            ((Telerik.WinControls.Primitives.BorderPrimitive)(this.NotasTextBox.GetChildAt(0).GetChildAt(2))).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            // 
-            // radLabel1
-            // 
-            this.radLabel1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.radLabel1.ForeColor = System.Drawing.SystemColors.Window;
-            this.radLabel1.Location = new System.Drawing.Point(16, 84);
-            this.radLabel1.Name = "radLabel1";
-            this.radLabel1.Size = new System.Drawing.Size(53, 23);
-            this.radLabel1.TabIndex = 6;
-            this.radLabel1.Text = "Notas:";
-            this.radLabel1.ThemeName = "TelerikMetroTouch";
             // 
             // NestedRadGridView
             // 
@@ -184,123 +148,16 @@
             // 
             // 
             // 
-            this.NestedRadGridView.MasterTemplate.ViewDefinition = tableViewDefinition1;
+            this.NestedRadGridView.MasterTemplate.ViewDefinition = tableViewDefinition10;
             this.NestedRadGridView.Name = "NestedRadGridView";
             this.NestedRadGridView.ReadOnly = true;
             this.NestedRadGridView.ShowGroupPanel = false;
             this.NestedRadGridView.Size = new System.Drawing.Size(240, 150);
             this.NestedRadGridView.TabIndex = 0;
             // 
-            // ClienteMultiColumnComboBox
-            // 
-            this.ClienteMultiColumnComboBox.AutoFilter = true;
-            this.ClienteMultiColumnComboBox.AutoSizeDropDownHeight = true;
-            this.ClienteMultiColumnComboBox.AutoSizeDropDownToBestFit = true;
-            this.ClienteMultiColumnComboBox.DataSource = this.clienteBindingSource;
-            this.ClienteMultiColumnComboBox.DblClickRotate = true;
-            this.ClienteMultiColumnComboBox.DisplayMember = "Nombre";
-            // 
-            // ClienteMultiColumnComboBox.NestedRadGridView
-            // 
-            this.ClienteMultiColumnComboBox.EditorControl.BackColor = System.Drawing.SystemColors.Window;
-            this.ClienteMultiColumnComboBox.EditorControl.Cursor = System.Windows.Forms.Cursors.Default;
-            this.ClienteMultiColumnComboBox.EditorControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
-            this.ClienteMultiColumnComboBox.EditorControl.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.ClienteMultiColumnComboBox.EditorControl.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.ClienteMultiColumnComboBox.EditorControl.Location = new System.Drawing.Point(0, 0);
-            // 
-            // 
-            // 
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.AllowAddNewRow = false;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.AllowCellContextMenu = false;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.AllowColumnChooser = false;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.AllowColumnReorder = false;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.AllowColumnResize = false;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.AllowDragToGroup = false;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.AllowRowResize = false;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.AutoGenerateColumns = false;
-            gridViewDecimalColumn1.DataType = typeof(int);
-            gridViewDecimalColumn1.EnableExpressionEditor = false;
-            gridViewDecimalColumn1.FieldName = "ClienteSuministradorID";
-            gridViewDecimalColumn1.HeaderText = "ClienteSuministradorID";
-            gridViewDecimalColumn1.IsAutoGenerated = true;
-            gridViewDecimalColumn1.IsVisible = false;
-            gridViewDecimalColumn1.Name = "ClienteSuministradorID";
-            gridViewTextBoxColumn1.EnableExpressionEditor = false;
-            gridViewTextBoxColumn1.FieldName = "Identificacion";
-            gridViewTextBoxColumn1.HeaderText = "Identificación";
-            gridViewTextBoxColumn1.IsAutoGenerated = true;
-            gridViewTextBoxColumn1.Name = "Identificacion";
-            gridViewTextBoxColumn2.EnableExpressionEditor = false;
-            gridViewTextBoxColumn2.FieldName = "Nombre";
-            gridViewTextBoxColumn2.HeaderText = "Nombre";
-            gridViewTextBoxColumn2.IsAutoGenerated = true;
-            gridViewTextBoxColumn2.Name = "Nombre";
-            gridViewDecimalColumn2.EnableExpressionEditor = false;
-            gridViewDecimalColumn2.FieldName = "CantidadAcumulada";
-            gridViewDecimalColumn2.HeaderText = "Acumulado";
-            gridViewDecimalColumn2.IsAutoGenerated = true;
-            gridViewDecimalColumn2.Name = "CantidadAcumulada";
-            gridViewTextBoxColumn3.EnableExpressionEditor = false;
-            gridViewTextBoxColumn3.FieldName = "Filtro";
-            gridViewTextBoxColumn3.HeaderText = "Filtro";
-            gridViewTextBoxColumn3.IsVisible = false;
-            gridViewTextBoxColumn3.Name = "Filtro";
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.Columns.AddRange(new Telerik.WinControls.UI.GridViewDataColumn[] {
-            gridViewDecimalColumn1,
-            gridViewTextBoxColumn1,
-            gridViewTextBoxColumn2,
-            gridViewDecimalColumn2,
-            gridViewTextBoxColumn3});
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.DataSource = this.clienteBindingSource;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.EnableAlternatingRowColor = true;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.EnableFiltering = true;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.EnableGrouping = false;
-            filterDescriptor1.PropertyName = "Filtro";
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.FilterDescriptors.AddRange(new Telerik.WinControls.Data.FilterDescriptor[] {
-            filterDescriptor1});
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.ShowFilteringRow = false;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.ShowRowHeaderColumn = false;
-            this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate.ViewDefinition = tableViewDefinition2;
-            this.ClienteMultiColumnComboBox.EditorControl.Name = "NestedRadGridView";
-            this.ClienteMultiColumnComboBox.EditorControl.ReadOnly = true;
-            this.ClienteMultiColumnComboBox.EditorControl.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.ClienteMultiColumnComboBox.EditorControl.ShowGroupPanel = false;
-            this.ClienteMultiColumnComboBox.EditorControl.Size = new System.Drawing.Size(240, 150);
-            this.ClienteMultiColumnComboBox.EditorControl.TabIndex = 0;
-            this.ClienteMultiColumnComboBox.Location = new System.Drawing.Point(16, 41);
-            this.ClienteMultiColumnComboBox.Name = "ClienteMultiColumnComboBox";
-            this.ClienteMultiColumnComboBox.Size = new System.Drawing.Size(355, 32);
-            this.ClienteMultiColumnComboBox.TabIndex = 0;
-            this.ClienteMultiColumnComboBox.TabStop = false;
-            this.ClienteMultiColumnComboBox.ThemeName = "TelerikMetroTouch";
-            this.ClienteMultiColumnComboBox.ValueMember = "ClienteSuministradorID";
-            this.ClienteMultiColumnComboBox.ToolTipTextNeeded += new Telerik.WinControls.ToolTipTextNeededEventHandler(this.ClienteMultiColumnComboBox_ToolTipTextNeeded);
-            ((Telerik.WinControls.UI.RadArrowButtonElement)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0))).Text = "";
-            ((Telerik.WinControls.UI.RadArrowButtonElement)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0))).ForeColor = System.Drawing.Color.Black;
-            ((Telerik.WinControls.UI.RadArrowButtonElement)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0))).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
-            ((Telerik.WinControls.UI.RadArrowButtonElement)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0))).Font = new System.Drawing.Font("Segoe UI", 14F);
-            ((Telerik.WinControls.Primitives.FillPrimitive)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0).GetChildAt(0))).ForeColor = System.Drawing.Color.Black;
-            ((Telerik.WinControls.Primitives.FillPrimitive)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0).GetChildAt(0))).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            ((Telerik.WinControls.Primitives.BorderPrimitive)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0).GetChildAt(1))).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            ((Telerik.WinControls.Primitives.BorderPrimitive)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0).GetChildAt(1))).SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.Default;
-            ((Telerik.WinControls.Primitives.ArrowPrimitive)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0).GetChildAt(2))).ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(189)))), ((int)(((byte)(232)))));
-            ((Telerik.WinControls.Primitives.ArrowPrimitive)(this.ClienteMultiColumnComboBox.GetChildAt(0).GetChildAt(2).GetChildAt(0).GetChildAt(2))).BackColor = System.Drawing.Color.White;
-            // 
             // clienteBindingSource
             // 
             this.clienteBindingSource.DataSource = typeof(CajaComun.Datos.ClienteSuministrador);
-            // 
-            // radLabel3
-            // 
-            this.radLabel3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.radLabel3.ForeColor = System.Drawing.SystemColors.Window;
-            this.radLabel3.Location = new System.Drawing.Point(16, 18);
-            this.radLabel3.Name = "radLabel3";
-            this.radLabel3.Size = new System.Drawing.Size(61, 23);
-            this.radLabel3.TabIndex = 9;
-            this.radLabel3.Text = "Cliente:";
-            this.radLabel3.ThemeName = "TelerikMetroTouch";
             // 
             // PagadoSpinEditor
             // 
@@ -425,7 +282,6 @@
             this.CobrarPageView.TabStop = false;
             this.CobrarPageView.ThemeName = "TelerikMetroTouch";
             this.CobrarPageView.SelectedPageChanged += new System.EventHandler(this.CobrarPageView_SelectedPageChanged);
-            this.CobrarPageView.Enter += new System.EventHandler(this.CobrarPageView_Enter);
             ((Telerik.WinControls.UI.RadPageViewStripElement)(this.CobrarPageView.GetChildAt(0))).StripButtons = Telerik.WinControls.UI.StripViewButtons.None;
             ((Telerik.WinControls.UI.RadPageViewStripElement)(this.CobrarPageView.GetChildAt(0))).ItemAlignment = Telerik.WinControls.UI.StripViewItemAlignment.Near;
             ((Telerik.WinControls.UI.RadPageViewStripElement)(this.CobrarPageView.GetChildAt(0))).ItemFitMode = Telerik.WinControls.UI.StripViewItemFitMode.Fill;
@@ -451,7 +307,7 @@
             this.radPageViewPage1.Controls.Add(this.radLabel5);
             this.radPageViewPage1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.radPageViewPage1.Image = global::Caja.Properties.Resources.dinero;
-            this.radPageViewPage1.ItemSize = new System.Drawing.SizeF(40F, 169F);
+            this.radPageViewPage1.ItemSize = new System.Drawing.SizeF(40F, 149F);
             this.radPageViewPage1.Location = new System.Drawing.Point(46, 5);
             this.radPageViewPage1.Name = "radPageViewPage1";
             this.radPageViewPage1.Size = new System.Drawing.Size(412, 323);
@@ -563,7 +419,7 @@
             this.MonedaConversionLookUpEdit.Properties.PopupSizeable = false;
             this.MonedaConversionLookUpEdit.Properties.ShowFooter = false;
             this.MonedaConversionLookUpEdit.Properties.ValueMember = "Abreviatura";
-            this.MonedaConversionLookUpEdit.Size = new System.Drawing.Size(61, 42);
+            this.MonedaConversionLookUpEdit.Size = new System.Drawing.Size(61, 50);
             this.MonedaConversionLookUpEdit.TabIndex = 30;
             this.MonedaConversionLookUpEdit.TabStop = false;
             this.MonedaConversionLookUpEdit.ToolTip = "Seleccione el Tipo de Moneda para la Conversión";
@@ -587,26 +443,136 @@
             // 
             // radPageViewPage2
             // 
-            this.radPageViewPage2.Controls.Add(this.radLabel3);
-            this.radPageViewPage2.Controls.Add(this.NotasTextBox);
-            this.radPageViewPage2.Controls.Add(this.ClienteMultiColumnComboBox);
-            this.radPageViewPage2.Controls.Add(this.radLabel1);
+            this.radPageViewPage2.Controls.Add(this.Notas);
+            this.radPageViewPage2.Controls.Add(this.labelControl4);
+            this.radPageViewPage2.Controls.Add(this.labelControl3);
+            this.radPageViewPage2.Controls.Add(this.Cliente);
+            this.radPageViewPage2.Controls.Add(this.clientePopupContainerEdit);
             this.radPageViewPage2.Image = global::Caja.Properties.Resources.comentario;
-            this.radPageViewPage2.ItemSize = new System.Drawing.SizeF(40F, 163F);
+            this.radPageViewPage2.ItemSize = new System.Drawing.SizeF(40F, 183F);
             this.radPageViewPage2.Location = new System.Drawing.Point(46, 5);
             this.radPageViewPage2.Name = "radPageViewPage2";
             this.radPageViewPage2.Size = new System.Drawing.Size(412, 323);
-            this.radPageViewPage2.Text = "Notas";
+            this.radPageViewPage2.Text = "Otros Datos";
+            // 
+            // Notas
+            // 
+            this.Notas.EditValue = "";
+            this.Notas.Location = new System.Drawing.Point(11, 135);
+            this.Notas.Name = "Notas";
+            this.Notas.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Notas.Properties.Appearance.Options.UseFont = true;
+            this.Notas.Properties.MaxLength = 500;
+            this.Notas.Properties.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            this.Notas.Size = new System.Drawing.Size(387, 96);
+            this.Notas.TabIndex = 1;
+            this.Notas.ToolTip = "Información adicional relacionada con el vale de venta. Nro de billete, direccion" +
+    "es, etc.";
+            // 
+            // labelControl4
+            // 
+            this.labelControl4.Appearance.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelControl4.Appearance.ForeColor = System.Drawing.Color.White;
+            this.labelControl4.Appearance.Options.UseFont = true;
+            this.labelControl4.Appearance.Options.UseForeColor = true;
+            this.labelControl4.Location = new System.Drawing.Point(11, 113);
+            this.labelControl4.Name = "labelControl4";
+            this.labelControl4.Size = new System.Drawing.Size(53, 25);
+            this.labelControl4.TabIndex = 17;
+            this.labelControl4.Text = "Notas:";
+            // 
+            // labelControl3
+            // 
+            this.labelControl3.Appearance.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelControl3.Appearance.ForeColor = System.Drawing.Color.White;
+            this.labelControl3.Appearance.Options.UseFont = true;
+            this.labelControl3.Appearance.Options.UseForeColor = true;
+            this.labelControl3.Location = new System.Drawing.Point(11, 21);
+            this.labelControl3.Name = "labelControl3";
+            this.labelControl3.Size = new System.Drawing.Size(63, 25);
+            this.labelControl3.TabIndex = 16;
+            this.labelControl3.Text = "Cliente:";
+            // 
+            // Cliente
+            // 
+            this.Cliente.Location = new System.Drawing.Point(11, 45);
+            this.Cliente.Name = "Cliente";
+            this.Cliente.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 13F);
+            this.Cliente.Properties.Appearance.Options.UseFont = true;
+            this.Cliente.Properties.BestFitMode = DevExpress.XtraEditors.Controls.BestFitMode.BestFitResizePopup;
+            this.Cliente.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.Cliente.Properties.DataSource = this.clienteBindingSource;
+            this.Cliente.Properties.DisplayMember = "Nombre";
+            this.Cliente.Properties.NullText = "";
+            this.Cliente.Properties.PopupView = this.searchLookUpEdit1View;
+            this.Cliente.Properties.ValueMember = "ClienteSuministradorId";
+            this.Cliente.Size = new System.Drawing.Size(390, 36);
+            this.Cliente.TabIndex = 0;
+            this.Cliente.ToolTip = "Cliente Registrado";
+            // 
+            // searchLookUpEdit1View
+            // 
+            this.searchLookUpEdit1View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {
+            this.colIdentificacion,
+            this.colNombre,
+            this.colCantidadAcumulada});
+            this.searchLookUpEdit1View.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
+            this.searchLookUpEdit1View.Name = "searchLookUpEdit1View";
+            this.searchLookUpEdit1View.OptionsSelection.EnableAppearanceFocusedCell = false;
+            this.searchLookUpEdit1View.OptionsView.ShowGroupPanel = false;
+            // 
+            // colIdentificacion
+            // 
+            this.colIdentificacion.Caption = "Identificación";
+            this.colIdentificacion.FieldName = "Identificacion";
+            this.colIdentificacion.Name = "colIdentificacion";
+            this.colIdentificacion.Visible = true;
+            this.colIdentificacion.VisibleIndex = 0;
+            // 
+            // colNombre
+            // 
+            this.colNombre.Caption = "Nombre";
+            this.colNombre.FieldName = "Nombre";
+            this.colNombre.Name = "colNombre";
+            this.colNombre.Visible = true;
+            this.colNombre.VisibleIndex = 1;
+            // 
+            // colCantidadAcumulada
+            // 
+            this.colCantidadAcumulada.Caption = "Acumulado";
+            this.colCantidadAcumulada.FieldName = "CantidadAcumulada";
+            this.colCantidadAcumulada.Name = "colCantidadAcumulada";
+            this.colCantidadAcumulada.Visible = true;
+            this.colCantidadAcumulada.VisibleIndex = 2;
+            // 
+            // clientePopupContainerEdit
+            // 
+            this.clientePopupContainerEdit.Location = new System.Drawing.Point(11, 45);
+            this.clientePopupContainerEdit.Name = "clientePopupContainerEdit";
+            this.clientePopupContainerEdit.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 13F);
+            this.clientePopupContainerEdit.Properties.Appearance.Options.UseFont = true;
+            this.clientePopupContainerEdit.Properties.BeepOnError = true;
+            this.clientePopupContainerEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.clientePopupContainerEdit.Properties.PopupSizeable = false;
+            this.clientePopupContainerEdit.Properties.ShowPopupCloseButton = false;
+            this.clientePopupContainerEdit.Properties.ValidateOnEnterKey = true;
+            this.clientePopupContainerEdit.Size = new System.Drawing.Size(390, 36);
+            this.clientePopupContainerEdit.TabIndex = 0;
+            this.clientePopupContainerEdit.ToolTip = "Introducir datos del cliente";
+            this.clientePopupContainerEdit.Visible = false;
+            this.clientePopupContainerEdit.QueryDisplayText += new DevExpress.XtraEditors.Controls.QueryDisplayTextEventHandler(this.clientePopupContainerEdit_QueryDisplayText);
+            this.clientePopupContainerEdit.BeforePopup += new System.EventHandler(this.clientePopupContainerEdit_BeforePopup);
             // 
             // CobrarroundRectShape
             // 
-            this.CobrarroundRectShape.IsRightToLeft = false;
             this.CobrarroundRectShape.Radius = 15;
             // 
             // Cobrar
             // 
             this.AllowResize = false;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.ForestGreen;
             this.BorderColor = System.Drawing.Color.Transparent;
@@ -618,6 +584,7 @@
             this.Controls.Add(this.CancelarButton);
             this.Controls.Add(this.AceptarButton);
             this.KeyPreview = true;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Cobrar";
             this.Shape = this.CobrarroundRectShape;
             this.ShowIcon = false;
@@ -626,18 +593,13 @@
             this.Text = "Cobrar";
             this.TopMost = true;
             this.Load += new System.EventHandler(this.DatosCliente_Load);
+            this.Shown += new System.EventHandler(this.Cobrar_Shown);
             this.KeyUp += new System.Windows.Forms.KeyEventHandler(this.Cobrar_KeyUp);
             ((System.ComponentModel.ISupportInitialize)(this.CancelarButton)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.AceptarButton)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NotasTextBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radLabel1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.NestedRadGridView.MasterTemplate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.NestedRadGridView)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ClienteMultiColumnComboBox.EditorControl.MasterTemplate)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ClienteMultiColumnComboBox.EditorControl)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ClienteMultiColumnComboBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.clienteBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.radLabel3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.PagadoSpinEditor)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radLabel2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radLabel4)).EndInit();
@@ -656,6 +618,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.radLabel5)).EndInit();
             this.radPageViewPage2.ResumeLayout(false);
             this.radPageViewPage2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.Notas.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Cliente.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.searchLookUpEdit1View)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.clientePopupContainerEdit.Properties)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -664,11 +630,7 @@
 
         private Telerik.WinControls.UI.RadButton AceptarButton;
         private Telerik.WinControls.UI.RadButton CancelarButton;
-        private Telerik.WinControls.UI.RadTextBox NotasTextBox;
-        private Telerik.WinControls.UI.RadLabel radLabel1;
         private Telerik.WinControls.UI.MultiColumnComboGridView NestedRadGridView;
-        private Telerik.WinControls.UI.RadMultiColumnComboBox ClienteMultiColumnComboBox;
-        private Telerik.WinControls.UI.RadLabel radLabel3;
         private System.Windows.Forms.BindingSource clienteBindingSource;
         private Telerik.WinControls.UI.RadSpinEditor PagadoSpinEditor;
         private Telerik.WinControls.UI.RadLabel radLabel2;
@@ -687,5 +649,14 @@
         private Telerik.WinControls.RoundRectShape CobrarroundRectShape;
         private DevExpress.XtraEditors.LookUpEdit MonedaConversionLookUpEdit;
         private System.Windows.Forms.BindingSource tipoMonedaBindingSource;
+        private DevExpress.XtraEditors.MemoEdit Notas;
+        private DevExpress.XtraEditors.LabelControl labelControl4;
+        private DevExpress.XtraEditors.LabelControl labelControl3;
+        private DevExpress.XtraEditors.SearchLookUpEdit Cliente;
+        private DevExpress.XtraGrid.Views.Grid.GridView searchLookUpEdit1View;
+        private DevExpress.XtraGrid.Columns.GridColumn colIdentificacion;
+        private DevExpress.XtraGrid.Columns.GridColumn colNombre;
+        private DevExpress.XtraGrid.Columns.GridColumn colCantidadAcumulada;
+        private DevExpress.XtraEditors.PopupContainerEdit clientePopupContainerEdit;
     }
 }
