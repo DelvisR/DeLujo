@@ -124,6 +124,7 @@ namespace Caja.Interfaces
                     Telerik.WinControls.RadMessageBox.Show(this,
                         "Necesita seleccionar un Ciente para este tipo de Venta.", "Error", MessageBoxButtons.OK,
                         Telerik.WinControls.RadMessageIcon.Error);
+                    Cliente.Focus();
                     return;
                 }
 
@@ -133,6 +134,7 @@ namespace Caja.Interfaces
                     Telerik.WinControls.RadMessageBox.Show(this,
                         "Necesita especificar un Ciente y sus datos para este tipo de Venta.", "Error", MessageBoxButtons.OK,
                         Telerik.WinControls.RadMessageIcon.Error);
+                    clientePopupContainerEdit.Focus();
                     return;
                 }
             }
