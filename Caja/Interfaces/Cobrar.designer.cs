@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition10 = new Telerik.WinControls.UI.TableViewDefinition();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition1 = new Telerik.WinControls.UI.TableViewDefinition();
             this.CancelarButton = new Telerik.WinControls.UI.RadButton();
             this.AceptarButton = new Telerik.WinControls.UI.RadButton();
             this.NestedRadGridView = new Telerik.WinControls.UI.MultiColumnComboGridView();
@@ -148,7 +148,7 @@
             // 
             // 
             // 
-            this.NestedRadGridView.MasterTemplate.ViewDefinition = tableViewDefinition10;
+            this.NestedRadGridView.MasterTemplate.ViewDefinition = tableViewDefinition1;
             this.NestedRadGridView.Name = "NestedRadGridView";
             this.NestedRadGridView.ReadOnly = true;
             this.NestedRadGridView.ShowGroupPanel = false;
@@ -495,6 +495,7 @@
             // 
             // Cliente
             // 
+            this.Cliente.EnterMoveNextControl = true;
             this.Cliente.Location = new System.Drawing.Point(11, 45);
             this.Cliente.Name = "Cliente";
             this.Cliente.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 13F);
@@ -548,6 +549,7 @@
             // 
             // clientePopupContainerEdit
             // 
+            this.clientePopupContainerEdit.EnterMoveNextControl = true;
             this.clientePopupContainerEdit.Location = new System.Drawing.Point(11, 45);
             this.clientePopupContainerEdit.Name = "clientePopupContainerEdit";
             this.clientePopupContainerEdit.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 13F);

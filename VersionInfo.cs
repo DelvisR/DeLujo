@@ -12,7 +12,7 @@
 //      Minor Version 
 //      Build Number
 //      Revision
-[assembly: AssemblyVersion("8.9")]
-[assembly: AssemblyFileVersion("8.9")]
-[assembly: AssemblyInformationalVersion("8.9.0.250328")]
+[assembly: AssemblyVersion("8.10")]
+[assembly: AssemblyFileVersion("8.10")]
+[assembly: AssemblyInformationalVersion("8.10.0.250415")]
 

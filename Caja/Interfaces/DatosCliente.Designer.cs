@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition8 = new Telerik.WinControls.UI.TableViewDefinition();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition1 = new Telerik.WinControls.UI.TableViewDefinition();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DatosCliente));
             this.NestedRadGridView = new Telerik.WinControls.UI.MultiColumnComboGridView();
             this.clienteBindingSource = new System.Windows.Forms.BindingSource(this.components);
@@ -75,7 +75,7 @@
             // 
             // 
             // 
-            this.NestedRadGridView.MasterTemplate.ViewDefinition = tableViewDefinition8;
+            this.NestedRadGridView.MasterTemplate.ViewDefinition = tableViewDefinition1;
             this.NestedRadGridView.Name = "NestedRadGridView";
             this.NestedRadGridView.ReadOnly = true;
             this.NestedRadGridView.ShowGroupPanel = false;
@@ -114,6 +114,7 @@
             // 
             // clientePopupContainerEdit
             // 
+            this.clientePopupContainerEdit.EnterMoveNextControl = true;
             this.clientePopupContainerEdit.Location = new System.Drawing.Point(42, 198);
             this.clientePopupContainerEdit.Name = "clientePopupContainerEdit";
             this.clientePopupContainerEdit.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -134,6 +135,7 @@
             // Cliente
             // 
             this.Cliente.EditValue = "";
+            this.Cliente.EnterMoveNextControl = true;
             this.Cliente.Location = new System.Drawing.Point(42, 198);
             this.Cliente.Name = "Cliente";
             this.Cliente.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -187,6 +189,7 @@
             // 
             // TipoMovimiento
             // 
+            this.TipoMovimiento.EnterMoveNextControl = true;
             this.TipoMovimiento.Location = new System.Drawing.Point(42, 52);
             this.TipoMovimiento.Name = "TipoMovimiento";
             this.TipoMovimiento.Properties.Appearance.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -269,10 +272,10 @@
             this.AceptarButton.Appearance.Options.UseBackColor = true;
             this.AceptarButton.Appearance.Options.UseFont = true;
             this.AceptarButton.Appearance.Options.UseForeColor = true;
-            this.AceptarButton.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("simpleButton1.ImageOptions.Image")));
+            this.AceptarButton.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("AceptarButton.ImageOptions.Image")));
             this.AceptarButton.Location = new System.Drawing.Point(42, 396);
             this.AceptarButton.Name = "AceptarButton";
-            this.AceptarButton.Size = new System.Drawing.Size(101, 35);
+            this.AceptarButton.Size = new System.Drawing.Size(114, 35);
             this.AceptarButton.TabIndex = 4;
             this.AceptarButton.Text = "&Guardar";
             this.AceptarButton.ToolTip = "Guardar cambios y cerrar";
@@ -287,10 +290,10 @@
             this.CancelarButton.Appearance.Options.UseFont = true;
             this.CancelarButton.Appearance.Options.UseForeColor = true;
             this.CancelarButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.CancelarButton.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("simpleButton2.ImageOptions.Image")));
-            this.CancelarButton.Location = new System.Drawing.Point(328, 396);
+            this.CancelarButton.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("CancelarButton.ImageOptions.Image")));
+            this.CancelarButton.Location = new System.Drawing.Point(317, 396);
             this.CancelarButton.Name = "CancelarButton";
-            this.CancelarButton.Size = new System.Drawing.Size(101, 35);
+            this.CancelarButton.Size = new System.Drawing.Size(112, 35);
             this.CancelarButton.TabIndex = 5;
             this.CancelarButton.Text = "&Cancelar";
             this.CancelarButton.ToolTip = "Cancelar cambios";

@@ -75,7 +75,6 @@ namespace Caja.Controles
             _direccionFacturaLabel.Location = new System.Drawing.Point(11, 173);
             _direccionFacturaLabel.Name = "direccionFacturaLabel";
             _direccionFacturaLabel.Size = new System.Drawing.Size(102, 24);
-            _direccionFacturaLabel.TabIndex = 7;
             _direccionFacturaLabel.Text = "Dirección:";
 
             // 
@@ -91,7 +90,7 @@ namespace Caja.Controles
             Direccion.Properties.MaxLength = 500;
             Direccion.Properties.ScrollBars = System.Windows.Forms.ScrollBars.None;
             Direccion.Size = new System.Drawing.Size(360, 55);
-            Direccion.TabIndex = 5;
+            Direccion.TabIndex = 3;
 
             // 
             // telefonoFacturaLabel OK
@@ -101,7 +100,6 @@ namespace Caja.Controles
             _telefonoFacturaLabel.Location = new System.Drawing.Point(204, 88);
             _telefonoFacturaLabel.Name = "telefonoFacturaLabel";
             _telefonoFacturaLabel.Size = new System.Drawing.Size(94, 24);
-            _telefonoFacturaLabel.TabIndex = 5;
             _telefonoFacturaLabel.Text = "Teléfono:";
 
             // 
@@ -123,7 +121,7 @@ namespace Caja.Controles
             Telefono.Properties.MaxLength = 20;
             Telefono.Properties.ValidateOnEnterKey = true;
             Telefono.Size = new System.Drawing.Size(165, 30);
-            Telefono.TabIndex = 4;
+            Telefono.TabIndex = 2;
             Telefono.Tag = "";
 
             // 
@@ -134,7 +132,6 @@ namespace Caja.Controles
             _identificacionFacturaLabel.Location = new System.Drawing.Point(11, 88);
             _identificacionFacturaLabel.Name = "identificacionFacturaLabel";
             _identificacionFacturaLabel.Size = new System.Drawing.Size(107, 24);
-            _identificacionFacturaLabel.TabIndex = 3;
             _identificacionFacturaLabel.Text = "Identidad:";
 
             // 
@@ -156,7 +153,7 @@ namespace Caja.Controles
             Identificacion.Properties.MaxLength = 11;
             Identificacion.Properties.ValidateOnEnterKey = true;
             Identificacion.Size = new System.Drawing.Size(165, 30);
-            Identificacion.TabIndex = 2;
+            Identificacion.TabIndex = 1;
 
             // 
             // clienteFacturaLabel OK
@@ -166,7 +163,6 @@ namespace Caja.Controles
             _clienteFacturaLabel.Location = new System.Drawing.Point(11, 9);
             _clienteFacturaLabel.Name = "clienteFacturaLabel";
             _clienteFacturaLabel.Size = new System.Drawing.Size(87, 24);
-            _clienteFacturaLabel.TabIndex = 1;
             _clienteFacturaLabel.Text = "Nombre:";
 
             // 
