@@ -678,6 +678,7 @@ namespace CajaMenu.Services
             }
             return false;
         }
+
         public async Task<bool> ImprimirVale(int movimientoId)
         {
             using var scope = serviceProvider.CreateScope();
