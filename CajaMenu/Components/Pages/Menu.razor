@@ -286,7 +286,7 @@
                                         <MudText Typo="Typo.body2" Class="product-description">@product.Description</MudText>
                                         <MudSpacer />
                                         <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
-                                            <MudText Typo="Typo.body1" Class="mt-2" Style="font-weight: 600;">$@product.Price.ToString("N2", cultureInfo)</MudText>
+                                            <MudText Typo="Typo.body1" Class="mt-2" Style="font-weight: 600;">@product.Price.ToString("$#,##0.##")</MudText>
                                             @if (_showCart)
                                             {
                                                 <MudIconButton id="@($"add-to-cart-{product.Id}")"

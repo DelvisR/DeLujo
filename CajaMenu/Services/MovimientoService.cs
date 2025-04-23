@@ -26,8 +26,8 @@ namespace CajaMenu.Services
         Task<bool> RemoveMovementDetail(int movimientoDetalleId, int userId);
 
         Task<bool> ReImprimir(int caja, int turno);
-        Task<bool> ImprimirArea(int movimientoId);
-        Task<bool> ImprimirVale(int movimientoId);
+        Task<bool> ImprimirArea(int movimientoId, int cajaId);
+        Task<bool> ImprimirVale(int movimientoId, int cajaId);
 
         Task<bool> ProcesarVale(int movementId, int cajaId, int userId, bool Checked);
     }
@@ -656,7 +656,16 @@ namespace CajaMenu.Services
             return true;
         }
 
-        public async Task<bool> ImprimirArea(int movimientoId)
+        private decimal CalcularPropina(decimal TotalAPagar, Caja CajaInfo)
+        {
+
+            var propinaCaja = CajaInfo.PorcientoPropina;
+            var Propina = TotalAPagar * propinaCaja / 100;
+            //TotalAPagar = TotalAPagar + Propina;
+            return Propina;
+        }
+
+        public async Task<bool> ImprimirArea(int movimientoId, int cajaId)
         {
             using var scope = serviceProvider.CreateScope();
             var dc = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -667,9 +676,13 @@ namespace CajaMenu.Services
                 .Include(s => s.MovimientoDetalle).ThenInclude(md => md.Producto)
                 .Include(s => s.MovimientoDetalle).ThenInclude(md => md.ProductoDestino)
                 .FirstOrDefaultAsync(s => s.MovimientoId == movimientoId);
+            var caja = await dc.Caja.FirstOrDefaultAsync(s => s.CajaId == cajaId);
 
-            if (valeActual != null)
+
+            if (valeActual != null && caja != null)
             {
+                var propina = CalcularPropina(valeActual.MovimientoDetalle.Sum(s => s.CantidadProducto * s.Precio), caja);
+                valeActual.Propina = propina;
                 PrintHelper.ImprimirPorArea(dc, valeActual);
                 valeActual.Impreso = true;
                 await dc.SaveChangesAsync();
@@ -678,8 +691,7 @@ namespace CajaMenu.Services
             }
             return false;
         }
-
-        public async Task<bool> ImprimirVale(int movimientoId)
+        public async Task<bool> ImprimirVale(int movimientoId, int cajaId)
         {
             using var scope = serviceProvider.CreateScope();
             var dc = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -690,9 +702,11 @@ namespace CajaMenu.Services
                 .Include(s => s.MovimientoDetalle).ThenInclude(md => md.Producto)
                 .Include(s => s.MovimientoDetalle).ThenInclude(md => md.ProductoDestino)
                 .FirstOrDefaultAsync(s => s.MovimientoId == movimientoId);
-
+            var caja = await dc.Caja.FirstOrDefaultAsync(s => s.CajaId == cajaId);
             if (valeActual != null)
             {
+                var propina = CalcularPropina(valeActual.MovimientoDetalle.Sum(s => s.CantidadProducto * s.Precio), caja);
+                valeActual.Propina = propina;
                 //PrintHelper.ImprimirPorArea(dc, valeActual);
                 PrintHelper.ImprimirVale(dc, valeActual, valeActual.Propina);
                 valeActual.Impreso = true;
@@ -725,7 +739,7 @@ namespace CajaMenu.Services
             if (!movimiento.TipoMovimiento.IngresaEfectivo)
             {
                 if (Checked)
-                    await ImprimirVale(movementId);
+                    await ImprimirVale(movementId, cajaId);
 
                 procesar = true;
             }
@@ -738,7 +752,7 @@ namespace CajaMenu.Services
 
                 //Verifico si ha impreso o no los vales de solicitud
                 if (!cajaActual.ImprimirAntesDeCobrar) //si no se limita la impresión antes de cobrar
-                    return await ImprimirArea(movementId); //mando a imprimir los no impresos
+                    return await ImprimirArea(movementId, cajaId); //mando a imprimir los no impresos
             }
 
             return true;

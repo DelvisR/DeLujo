@@ -1,4 +1,5 @@
 ﻿@page "/cashier"
+@using CajaMenu.Helpers
 @using CajaMenu.States
 
 @inject ISnackbar Snackbar
@@ -143,7 +144,7 @@
 
                                                                 <MudItem xs="2"><MudText>@item.ProductoId</MudText></MudItem>
                                                                 <MudItem xs="4"><MudText>@item.ProductName</MudText></MudItem>
-                                                                <MudItem xs="3" Style="text-align: end;"><MudText>@item.Precio.ToString("C")</MudText></MudItem>
+                                                                <MudItem xs="3" Style="text-align: end;"><MudText>@item.Precio.ToString("$#,##0.##")</MudText></MudItem>
                                                                 <MudItem xs="2" Style="padding-top: 0.75rem; padding-left: 5px;">
                                                                     <CustomNumericField T="decimal" Value="item.CantidadProducto" Min="0" Max="999" Step="1"
                                                                                         ValueChanged="value => UpdateQuantity(item, movement.MovimientoId, value)"
@@ -171,14 +172,20 @@
                                                         <MudGrid Style="align-items: center">
                                                             <MudItem xs="12">
                                                                 <MudGrid Spacing="2">
+                                                                    @{
+                                                                        var TotalAPagar = @movement.MovimientoDetalle.Sum(s => s.CantidadProducto * s.Precio);
+                                                                        var propinaCaja = CascadingAdminLayoutValues.CajaInfo.PorcientoPropina;
+                                                                        var Propina = Round.Redondear((TotalAPagar * propinaCaja / 100), CascadingAdminLayoutValues.Config.RedondearPropina);
+                                                                        TotalAPagar = Round.Redondear((TotalAPagar + Propina), CascadingAdminLayoutValues.Config.RedondearEfectivo);
+                                                                    }
                                                                     <!-- Total -->
                                                                     <MudItem xs="6">
                                                                         <MudText Typo="Typo.h6" Align="Align.Start" Class="fw-bold">Total:</MudText>
                                                                     </MudItem>
                                                                     <MudItem xs="6" Style="text-align: right;">
-                                                                        <MudText Typo="Typo.h6" Class="fw-bold">@movement.MovimientoDetalle.Sum(s => s.CantidadProducto * s.Precio).ToString("C")</MudText>
-                                                                        </MudItem>
-                                                                    </MudGrid>
+                                                                        <MudText Typo="Typo.h6" Class="fw-bold">@((Propina > 0 ? $"(+{propinaCaja.ToString("0.##")}%) " : "") + TotalAPagar.ToString("$#,##0.##"))</MudText>
+                                                                    </MudItem>
+                                                                </MudGrid>
                                                                 </MudItem>
 
                                                                 <MudItem xs="2" Class="pt-1">
@@ -362,6 +369,9 @@
             if (result)
             {
                 await LoadMovements();
+                UserIndex = movements.Count() -1;
+                DynamicTabs.ActivatePanel(UserIndex);
+                StateHasChanged();
                 Snackbar.Add("Movimiento agregado exitosamente.", Severity.Success);
             }
             else
@@ -392,7 +402,7 @@
                 {
                     movements.Remove(movement);
                     StateHasChanged();
-                    Snackbar.Add("Movimiento eliminado exitosamente.", Severity.Success);
+                    Snackbar.Add("Vale de Venta eliminado exitosamente", Severity.Success);
                 }
                 else
                 {
@@ -475,9 +485,9 @@
     {
         var parameters = new DialogParameters
     {
-        { "ContentText", "¿Estás seguro de que deseas eliminar la solicitud?" },
-        { "ButtonConfirmText", "Eliminar" },
-        { "ButtonCancelText", "Cancelar" },
+        { "ContentText", "¿Confirma la eliminacion de este vale de Venta?" },
+        { "ButtonConfirmText", "Sí" },
+        { "ButtonCancelText", "No" },
         { "Color", Color.Primary }
     };
 
@@ -675,7 +685,7 @@
     {
         try
         {
-            var result = await MovimientoService.ImprimirArea(movementId);
+            var result = await MovimientoService.ImprimirArea(movementId,CascadingAdminLayoutValues.CajaId);
 
             if (result)
             {
@@ -707,7 +717,7 @@
     {
         try
         {
-            var result = await MovimientoService.ImprimirVale(movementId);
+            var result = await MovimientoService.ImprimirVale(movementId, CascadingAdminLayoutValues.CajaId);
 
             if (result)
             {
