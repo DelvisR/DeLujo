@@ -1,28 +1,26 @@
-﻿using CajaMenu.Models;
+﻿using CajaMenu.Data;
+using CajaMenu.Models;
 
 namespace CajaMenu.Services
 {
-    using CajaMenu.Data;
     using Microsoft.EntityFrameworkCore;
+    using Microsoft.Extensions.DependencyInjection;
 
     public interface ICajaMenuService
     {
         Task<IEnumerable<CajaDropdown>> GetCajasAsync();
         Task<IEnumerable<TurnoDropdown>> GetTurnosAsync();
+        Task<Caja?> GetCajaById(int cajaId);
 
     }
-    public class CajaMenuService : ICajaMenuService
+    public class CajaMenuService(IServiceProvider serviceProvider) : ICajaMenuService
     {
-        private readonly ApplicationDbContext _context;
-
-        public CajaMenuService(ApplicationDbContext context)
-        {
-            _context = context;
-        }
 
         public async Task<IEnumerable<CajaDropdown>> GetCajasAsync()
         {
-            return await _context.Caja
+            using var scope = serviceProvider.CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            return await context.Caja
                 .Where(c => c.EstadoRegistro == 1)
                 .Select(c => new CajaDropdown
                 {
@@ -33,9 +31,19 @@ namespace CajaMenu.Services
                 .ToListAsync();
         }
 
+        public async Task<Caja?> GetCajaById(int cajaId)
+        {
+            using var scope = serviceProvider.CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            return await context.Caja
+                .FirstOrDefaultAsync(c => c.CajaId == cajaId);
+        }
+
         public async Task<IEnumerable<TurnoDropdown>> GetTurnosAsync()
         {
-            return await _context.Turno
+            using var scope = serviceProvider.CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            return await context.Turno
                 .Where(t => !t.Cerrado)
                 .Select(t => new TurnoDropdown
                 {

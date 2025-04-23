@@ -2,6 +2,7 @@ using Blazored.LocalStorage;
 using CajaMenu.Components;
 using CajaMenu.Data;
 using CajaMenu.Services;
+using CajaMenu.Services.CajaMenu.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.DataProtection;
@@ -71,6 +72,9 @@ builder.Services.AddScoped<AuthenticationStateProvider, CustomAuthenticationStat
 builder.Services.AddScoped<ICajaMenuService, CajaMenuService>();
 builder.Services.AddScoped<IMovimientoService, MovimientoService>();
 builder.Services.AddScoped<IConfigService, ConfigService>();
+builder.Services.AddScoped<IDataPayByCardService, DataPayByCardService>();
+builder.Services.AddScoped<ITipoMovimientoService, TipoMovimientoService>();
+builder.Services.AddScoped<ITipoMonedaService, TipoMonedaService>();
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();

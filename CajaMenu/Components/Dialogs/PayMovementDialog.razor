@@ -1,0 +1,391 @@
+﻿@using System.Text.RegularExpressions
+@using CajaMenu.Helpers
+@using CajaMenu.Services.CajaMenu.Services
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+@inject IDataPayByCardService PayByCardService
+@inject ITipoMonedaService TipoMonedaService
+@inject IJSRuntime JSRuntime
+
+<style>
+    /* Estilos para girar el texto de los tabs */
+    .mytab {
+        writing-mode: vertical-lr; /* Orientación vertical de izquierda a derecha */
+        white-space: nowrap; /* Evita que el texto se divida en varias líneas */
+        transform: rotate(0.5turn);
+        text-align: center; /* Centra el texto dentro del tab */
+        width: auto;
+        height: 34vh;
+    }
+
+        .mytab .mud-icon-root {
+            transform: rotate(0.25turn);
+            margin-right: 2px;
+        }
+
+    .activeTab {
+        min-height: 68vh;
+        width: 100%;
+        overflow-y: auto;
+    }
+
+    .payment-details {
+        padding: 1rem;
+        padding-top: 0px;
+        border-radius: 8px;
+    }
+
+        .payment-details .mud-text-field,
+        .payment-details .mud-select {
+            width: 100%;
+        }
+
+        .payment-details .mud-image {
+            max-width: 100%;
+            height: auto;
+        }
+
+    .actions-justify {
+        justify-content: space-around !important;
+    }
+</style>
+<MudDialog Style="padding: 0; max-width: 450px;" ContentStyle="padding:0;" ActionsClass="actions-justify">
+    <DialogContent>
+        <!-- MudTabs con orientación vertical -->
+        <MudTabs @bind-ActiveTab="@activeTab" Position="Position.Start" Color="Color.Default" Elevation="2" TabPanelClass="mytab"
+                 Centered="true" MinimumTabWidth="20px">
+            <MudTabPanel Text="Cobrar" Icon="@Icons.Material.Sharp.AttachMoney">
+                <div class="payment-details activeTab">
+                    <MudGrid Spacing="2">
+                        <!-- Descuento -->
+                        <MudItem xs="12" sm="6">
+                            <MudNumericField T="decimal" Label="Descuento:" Variant="Variant.Outlined"
+                                             @bind-Value="model.Descuento" Adornment="Adornment.End"
+                                             ReadOnly="false" Max="model.TotalAPagar" Format="N2" />
+                        </MudItem>
+
+                        <!-- Total a pagar -->
+                        <MudItem xs="12" sm="6">
+                            <MudTextField Label="A Cobrar:" ReadOnly="true" Value="@((model.TotalAPagar - model.Descuento).ToString("N2"))"
+                                          Variant="Variant.Outlined" Adornment="Adornment.Start" AdornmentText="$" />
+                        </MudItem>
+
+                        <!-- Método de pago -->
+                        <MudItem xs="12">
+                            <MudSelect Label="Método de Pago" @bind-Value="model.MetodoPago" Variant="Variant.Outlined" FullWidth="true">
+                                <MudSelectItem T="string" Value="@("Efectivo")">Efectivo</MudSelectItem>
+                                <MudSelectItem T="string" Value="@("Transferencia")">Transferencia</MudSelectItem>
+                                <MudSelectItem T="string" Value="@("Tarjeta de Crédito")">Tarjeta de Crédito</MudSelectItem>
+                                <MudSelectItem T="string" Value="@("Otro")">Otro</MudSelectItem>
+                            </MudSelect>
+                        </MudItem>
+
+                        <!-- Detalles específicos del método de pago -->
+                        @if (model.MetodoPago != "Transferencia")
+                        {
+                            <!-- Convertido -->
+                            <MudItem xs="12">
+                                <MudGrid Spacing="1">
+                                    <MudItem xs="8">
+                                        <MudTextField Label="Convertido:" ReadOnly="true" Value="@model.TotalConvertido.ToString("N2")"
+                                                      Underline="false" Variant="Variant.Outlined" />
+                                    </MudItem>
+                                    <MudItem xs="4">
+                                        <MudSelect Value="model.MonedaConvertida" Label=" " Variant="Variant.Outlined" FullWidth="true" Underline="false"
+                                                   ValueChanged="(string value) => MonedaChanged(value)">
+                                            @foreach (var moneda in tipoMonedas)
+                                            {
+                                                <MudSelectItem T="string" Value="moneda.Abreviatura">@moneda.Abreviatura</MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    </MudItem>
+                                </MudGrid>
+                            </MudItem>
+
+                            <!-- Pagó con -->
+                            <MudItem xs="12">
+                                <MudNumericField T="decimal" Label="Pagó con:" Variant="Variant.Outlined" Format="N2"
+                                                 @bind-Value="model.TotalPagado" Adornment="Adornment.Start" AdornmentText="$" />
+                            </MudItem>
+
+                            <!-- Cambio -->
+                            <MudItem xs="12">
+                                <MudTextField Label="Cambio:" ReadOnly="true" Value="@changeDue.ToString("N2")"
+                                              Variant="Variant.Outlined" Adornment="Adornment.Start" AdornmentText="$" />
+                            </MudItem>
+                        }
+                        else
+                        {
+                            <!-- QR Code para transferencias -->
+                            <MudItem md="12" xs="12">
+                                <MudAutocomplete T="string"
+                                                 Label="Tarjeta"
+                                                 ReadOnly="false"
+                                                 Class="mt-2"
+                                                 @bind-Value="model.TarjetaCredito"
+                                                 SearchFunc="@SearchTarjetas"
+                                                 ToStringFunc="@(item => FormatCardNumberForDisplay(item))"
+                                                 TextChanged="AutoCompleteTarjetaModificado"
+                                                 MaxLength="19"
+                                                 InputMode="InputMode.numeric"
+                                                 OnKeyUp="ApplyCardMask"
+                                                 InputId="TarjetaInputId"
+                                                 SelectValueOnTab="true">
+                                    <!-- Personalización de cómo se muestran los elementos en la lista -->
+                                    <ItemTemplate>
+                                        @FormatCardNumberForDisplay(context)
+                                    </ItemTemplate>
+                                </MudAutocomplete>
+                            </MudItem>
+                            <MudItem md="12" xs="12">
+                                <MudAutocomplete T="string"
+                                                 Label="# Confirmación"
+                                                 ReadOnly="false"
+                                                 Class="mt-2"
+                                                 @bind-Value="model.TelefonoConfirmacion"
+                                                 SearchFunc="@SearchConfirmaciones"
+                                                 TextChanged="AutoCompleteTelefonoModificado"
+                                                 InputMode="InputMode.tel"
+                                                 InputId="TelefonoInputId"
+                                                 OnKeyUp="ApplyTelMask"
+                                                 SelectValueOnTab="true" />
+                            </MudItem>
+                            <MudItem xs="12" Class="text-center">
+                                @if (string.IsNullOrEmpty(model.TarjetaCredito) || model.TarjetaCredito.Length != 16)
+                                {
+                                    <MudText Color="Color.Error">
+                                        Para mostrar el QR es necesario entrar una Tarjeta Válida
+                                    </MudText>
+                                }
+                                else
+                                {
+                                    <MudImage Alt="QRCode" Height="200" Width="200" Src="@($"data:image/png;base64,{Convert.ToBase64String(QRCode)}")"
+                                              Style="margin: 0 auto;" />
+                                }
+                            </MudItem>
+                        }
+                    </MudGrid>
+                </div>
+            </MudTabPanel>
+
+            <!-- Notas -->
+            <MudTabPanel Text="Notas" Icon="@Icons.Material.Rounded.Message">
+                <div class="payment-details activeTab">
+                    <MudTextField Label="Comentario" @bind-Value="model.Comentarios" AutoGrow="true"
+                                  FullWidth="true" MaxLength="250" Variant="Variant.Outlined"
+                                  HelperText="Máximo 250 caracteres." Lines="3"/>
+                </div>
+
+            </MudTabPanel>
+        </MudTabs>
+    </DialogContent>
+
+    <!-- Acciones del diálogo -->
+    <DialogActions>
+        <MudButton Color="Color.Primary" OnClick="AcceptPayment" Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.Check">
+            Aceptar
+        </MudButton>
+        <MudButton Color="Color.Error" OnClick="CancelPayment" Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.Close">
+            Cancelar
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+
+
+@code {
+    [CascadingParameter]
+    private MudDialogInstance dialog { get; set; }
+
+    [Parameter]
+    public ClientMovimiento Movement { get; set; }
+
+    [Parameter]
+    public int CajaId { get; set; }
+    [Parameter]
+    public int UserId { get; set; }
+    [Parameter]
+    public Configuracion? Config { get; set; }
+    [Parameter]
+    public Caja? CajaInfo { get; set; }
+
+
+    private List<string> tarjetasGuardadas = new();
+    private List<string> confirmacionesGuardadas = new();
+    private List<TipoMoneda> tipoMonedas = new();
+
+    private CobroModel model = new CobroModel();
+    private string activeTab = "Cobrar";
+
+    private byte[] QRCode;
+
+    // Calcula el cambio debido
+    private decimal changeDue => Round.Redondear(model.TotalPagado - (model.TotalAPagar - model.Descuento),Config.RedondearVuelto);
+    
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDataFromServer();
+        
+    }
+
+
+    private async Task LoadDataFromServer()
+    {
+        var tel = Config.FacturaTelefono;
+        var cards = Config.FacturaOtros;
+
+        tipoMonedas = await TipoMonedaService.GEtTipoMoneda();
+
+        if (!string.IsNullOrEmpty(tel))
+        {
+            confirmacionesGuardadas.Add(tel);
+
+        }
+
+        if (!string.IsNullOrEmpty(cards))
+        {
+            ExtractCards(cards);
+        }
+
+        // Llamada al servicio para obtener los valores almacenados para esta CajaId
+        tarjetasGuardadas.AddRange(await PayByCardService.GetTarjetasByCajaId(CajaId));
+        confirmacionesGuardadas.AddRange(await PayByCardService.GetConfirmacionesByCajaId(CajaId));
+        model.TarjetaCredito = tarjetasGuardadas.LastOrDefault();
+        model.TelefonoConfirmacion = confirmacionesGuardadas.LastOrDefault();
+        model.TotalAPagar = Movement.MovimientoDetalle.Sum(s => s.Precio * s.CantidadProducto);
+        model.Propina = Round.Redondear((model.TotalAPagar * CajaInfo.PorcientoPropina / 100), Config.RedondearPropina);
+        model.TotalAPagar = Round.Redondear((model.TotalAPagar + model.Propina), Config.RedondearEfectivo);
+        model.Comentarios = Movement.Notas;
+        var moneda = tipoMonedas.FirstOrDefault(s => s.Abreviatura == model.MonedaConvertida);
+        if (moneda == null)
+        {
+            moneda = tipoMonedas.FirstOrDefault();
+            model.MonedaConvertida = moneda.Abreviatura;
+        }
+        
+        model.TasaConversion = moneda.IndiceConversion;
+        TotalConvertido();
+
+        QRCode = QRCodeHelper.GenerateQRCodeAsBytes(model.TarjetaCredito, model.TelefonoConfirmacion);
+    }
+
+    private void ExtractCards(string? cards)
+    {
+        // Expresión regular para encontrar números de tarjeta con separadores opcionales
+        string pattern = @"\b(?:\d[\-\s:]?){15}\d\b";
+
+        // Encontrar coincidencias
+        MatchCollection matches = Regex.Matches(cards, pattern);
+
+        // Procesar cada coincidencia para eliminar separadores y extraer solo los números
+        foreach (Match match in matches)
+        {
+            string cardNumber = match.Value.Replace("-", "").Replace(":", "").Replace(" ", "");
+            tarjetasGuardadas.Add(cardNumber);
+
+        }
+    }
+
+    private async Task<IEnumerable<string>> SearchTarjetas(string searchText, CancellationToken cancellationToken)
+    {
+        await Task.Delay(1, cancellationToken);
+        // Filtrar las tarjetas guardadas basadas en el texto de búsqueda
+        return string.IsNullOrWhiteSpace(searchText)
+            ? tarjetasGuardadas
+            : tarjetasGuardadas.Where(t => t.Contains(searchText.Replace("-", ""), StringComparison.OrdinalIgnoreCase));
+    }
+
+    private async Task<IEnumerable<string>> SearchConfirmaciones(string searchText, CancellationToken cancellationToken)
+    {
+        await Task.Delay(1, cancellationToken);
+
+        // Filtrar las confirmaciones guardadas basadas en el texto de búsqueda
+        return string.IsNullOrWhiteSpace(searchText)
+            ? confirmacionesGuardadas
+            : confirmacionesGuardadas.Where(c => c.Contains(searchText, StringComparison.OrdinalIgnoreCase));
+    }
+    public static string FormatCardNumberForDisplay(string cardNumber)
+    {
+        if (string.IsNullOrWhiteSpace(cardNumber) || cardNumber.Length != 16)
+        {
+            return cardNumber; // Devuelve el valor original si no es válido
+        }
+
+        // Divide el número en grupos de 4 dígitos y une con guiones
+        return string.Join("-",
+            cardNumber.Substring(0, 4),
+            cardNumber.Substring(4, 4),
+            cardNumber.Substring(8, 4),
+            cardNumber.Substring(12, 4));
+    }
+    // Confirma el pago
+    private async Task AcceptPayment()
+    {
+        if (model.TotalPagado < model.TotalAPagar && model.MetodoPago != "Transferencia")
+        {
+            Snackbar.Add("El monto pagado es insuficiente.", Severity.Error);
+            return;
+        }
+
+        if (model.MetodoPago == "Transferencia")
+        {
+            if (!tarjetasGuardadas.Contains(model.TarjetaCredito!))
+            {
+                await PayByCardService.AddTarjeta(CajaId, model.TarjetaCredito);
+            }
+            if (!tarjetasGuardadas.Contains(model.TelefonoConfirmacion!))
+            {
+                await PayByCardService.AddConfirmacion(CajaId, model.TelefonoConfirmacion);
+            }
+        }
+       
+        dialog.Close(model);
+    }
+
+    // Cancela el pago
+    private void CancelPayment()
+    {
+        dialog.Cancel();
+    }
+
+    private void AutoCompleteTarjetaModificado(string obj)
+    {
+        var str = obj?.Replace("-", "");
+        // Elimina cualquier guion antes de asignar el valor al modelo
+        model.TarjetaCredito = str.Trim();
+        QRCode = QRCodeHelper.GenerateQRCodeAsBytes(model.TarjetaCredito, model.TelefonoConfirmacion);
+    }
+    private void AutoCompleteTelefonoModificado(string obj)
+    {
+        model.TelefonoConfirmacion = obj;
+        QRCode = QRCodeHelper.GenerateQRCodeAsBytes(model.TarjetaCredito, model.TelefonoConfirmacion);
+
+    }
+
+    private async Task ApplyCardMask(Microsoft.AspNetCore.Components.Web.KeyboardEventArgs args)
+    {
+        // Llamar a la función JavaScript para aplicar la máscara
+        await JSRuntime.InvokeVoidAsync("applyCardMask", "TarjetaInputId");
+    }
+    private async Task ApplyTelMask(Microsoft.AspNetCore.Components.Web.KeyboardEventArgs args)
+    {
+        // Llamar a la función JavaScript para aplicar la máscara
+        await JSRuntime.InvokeVoidAsync("numericOnlyText", "TelefonoInputId");
+    }
+
+    private void MonedaChanged(string value)
+    {
+        var moneda = tipoMonedas.FirstOrDefault(s => s.Abreviatura == value);
+        model.TasaConversion = moneda.IndiceConversion;
+        model.MonedaConvertida = moneda.Abreviatura;
+        TotalConvertido();
+    }
+
+    private void TotalConvertido()
+    {
+        model.TotalConvertido = Round.Redondear((model.TotalAPagar - model.Descuento) / model.TasaConversion, Config.RedondearOtraMoneda);
+
+    }
+
+}

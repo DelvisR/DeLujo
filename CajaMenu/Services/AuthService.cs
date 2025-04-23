@@ -11,18 +11,14 @@ namespace CajaMenu.Services
         Task<LoginResponse> Login(string username, string password, int cajaId, int turnoId);
 
     }
-    public class AuthService : IAuthService
+    public class AuthService(IServiceProvider serviceProvider) : IAuthService
     {
-        private readonly ApplicationDbContext _context;
-
-        public AuthService(ApplicationDbContext context)
-        {
-            _context = context;
-        }
 
         public async Task<LoginResponse> Login(string username, string password, int cajaId, int turnoId)
         {
-            var user = _context.Usuario.Include(s => s.UsuarioRol).ThenInclude(s => s.Rol).FirstOrDefault(s => (s.EstadoRegistro == (byte)EstadoRegistro.Activo || s.EstadoRegistro == (byte)EstadoRegistro.NoVisible) && s.NombreUsuario.ToUpper() == username.ToUpper());
+            using var scope = serviceProvider.CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var user = context.Usuario.Include(s => s.UsuarioRol).ThenInclude(s => s.Rol).FirstOrDefault(s => (s.EstadoRegistro == (byte)EstadoRegistro.Activo || s.EstadoRegistro == (byte)EstadoRegistro.NoVisible) && s.NombreUsuario.ToUpper() == username.ToUpper());
 
             if (user != null)
             {

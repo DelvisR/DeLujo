@@ -3,6 +3,7 @@
 @inherits LayoutComponentBase
 @inject ILocalStorageService LocalStorage
 @inject IConfigService ConfigService
+@inject ICajaMenuService CajaMenuService
 <style type="text/css">
     .appBarStyle {
         display: flex;
@@ -51,6 +52,19 @@
         text-overflow: ellipsis; /* Muestra puntos suspensivos (...) cuando el texto no cabe */
         max-width: 38vw;
     }
+
+    .nombre-centro {
+        white-space: nowrap; /* Evita el salto de línea */
+        overflow: hidden; /* Oculta el texto que no cabe */
+        max-width: 350px;
+    }
+
+    /* Aplica max-width solo en dispositivos móviles */
+    @@media (max-width: 600px) {
+    .nombre-centro {
+        max-width: 0px;
+    }
+    }
 </style>
 
 
@@ -62,8 +76,34 @@
 
 <MudLayout Class="mainLayotStyle">
     <MudAppBar Elevation="1" Style="height: 65px;" Class="appBarStyle" ToolBarClass="appToolBarStyle">
-        <MudText Typo="Typo.h5" Class="ml-3">@(Config != null ? Config.NombreCentro : "Menu")</MudText>
+        <MudText Typo="Typo.h5" Class="ml-3 nombre-centro">@(_adminLayoutValues.Config != null ? _adminLayoutValues.Config.NombreCentro : "")</MudText>
+        @* @if (Config != null && Config.Logo != null && Config.Logo.Length > 0)
+        {
+            <MudImage Alt="Logo" Height="32" Width="32" Src="@($"data:image/png;base64,{Convert.ToBase64String(Config.Logo)}")"
+            Style="margin: 0 auto;" />
+        } *@
+        @{
+            var cashier = navigation.Uri.Replace(navigation.BaseUri, "/") == "/cashier";
+        }
+        
+        <div style="display: flex; flex-direction: row; justify-content: space-around; gap: 5px;" class="px-4">
+            
+            <MudIconButton Icon="@Icons.Material.Filled.PendingActions" OnClick="NavigateToOrders" Color="@(cashier ? Color.Default : Color.Secondary)"
+                           ></MudIconButton>
+            
+            <MudIconButton Icon="@Icons.Material.Filled.PointOfSale" OnClick="NavigateToCashier" Color="@(cashier ? Color.Secondary : Color.Default)"></MudIconButton>
+           
+        </div>
+
         <MudSpacer />
+        @if (cashier)
+        {
+            <MudToggleIconButton @bind-Toggled="@_adminLayoutValues.IsPrintActive"
+                                 Icon="@Icons.Material.Filled.PrintDisabled"
+                                 Color="@Color.Error"
+                                 ToggledIcon="@Icons.Material.Filled.Print"
+                                 ToggledColor="@Color.Default"/>
+        }
         <MudToggleIconButton @bind-Toggled="@_isDarkMode"
                              Icon="@Icons.Material.Filled.LightMode"
                              Color="@Color.Warning"
@@ -82,9 +122,11 @@
 
 
     </MudAppBar>
-    <MudMainContent Style="flex: 1; overflow-y: auto;">
-        @Body
-    </MudMainContent>
+    <CascadingValue Value="_adminLayoutValues" Name="CascadingAdminLayoutValues">
+        <MudMainContent Style="flex: 1; overflow-y: auto;">
+            @Body
+        </MudMainContent>
+    </CascadingValue>
     <footer class="footerStyle">
 
         <AuthorizeView Context="Auth">
@@ -99,6 +141,8 @@
                         <MudAvatar Size="Size.Small" Style="width: fit-content; min-width: 30px;" Color="Color.Primary">@userLogged.Username</MudAvatar>
                         <MudText Typo="Typo.body2" Class="footerText">@($"Caja: {userLogged.NombreCaja}")</MudText>
                         <MudText Typo="Typo.body2" Class="footerText">@($"Turno: {userLogged.NombreTurno}")</MudText>
+                       
+
                     }
                 </div>
             </Authorized>
@@ -114,20 +158,37 @@
     private bool _previousIsDarkMode;
     private LoginResponse _userLogin { get; set; }
 
-    private Configuracion? Config { get; set; }
+    private AdminLayoutValues _adminLayoutValues = new AdminLayoutValues();
 
     protected override async Task OnParametersSetAsync()
     {
-        Config = await ConfigService.GetConfig();
+        _adminLayoutValues.Config = await ConfigService.GetConfig();
     }
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
         _userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
         if (_userLogin == null || string.IsNullOrEmpty(_userLogin.Username))
         {
             _userSession.SetUserData("d", "d");
 
+        }
+        else
+        {
+            var user = LoginState.UserLogins.Values.FirstOrDefault(s => s.UserId == _userLogin.Id);
+            if (user != null)
+            {
+                _adminLayoutValues.UserId = user.UserId;
+                _adminLayoutValues.CajaId = int.Parse(user.Caja);
+                _adminLayoutValues.TurnoId = int.Parse(user.Turno);
+            }
+            _adminLayoutValues.CajaInfo = await CajaMenuService.GetCajaById(_userLogin.CajaId);
+
+        }
+
+        if (_adminLayoutValues.CajaInfo != null)
+        {
+            _adminLayoutValues.IsPrintActive = _adminLayoutValues.CajaInfo.ImprimeVale;
         }
     }
 
@@ -169,6 +230,14 @@
     private void NavigateToLogin()
     {
         navigation.NavigateTo("/login");
+    }
+    private void NavigateToOrders()
+    {
+        navigation.NavigateTo("/orders");
+    }
+    private void NavigateToCashier()
+    {
+        navigation.NavigateTo("/cashier");
     }
 
 }

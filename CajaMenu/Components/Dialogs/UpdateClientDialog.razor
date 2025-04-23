@@ -1,0 +1,101 @@
+﻿@using MudBlazor
+@inject ITipoMovimientoService TipoMovimientoService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <DialogContent>
+        <MudCard>
+            <MudTextField @bind-Value="ClientName" Label="Nombre del Cliente" Required="true" Variant="Variant.Outlined" MaxLength="50"/>
+        
+            <MudSelect @bind-Value="SelectedMovementTypeId" Required="true" Label="Tipo de Movimiento" Variant="Variant.Outlined">
+                @foreach (var movType in MovementTypeList)
+                {
+                    <MudSelectItem Value="movType.TipoMovimientoId">@movType.Nombre</MudSelectItem>
+                }
+            </MudSelect>
+
+            <MudTextField @bind-Value="ClientName" Label="Nombre del Cliente" Required="false" Variant="Variant.Outlined" AutoGrow="true" MaxLines="4" MaxLength="255" />
+        </MudCard>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancelar</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">Guardar</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private MudDialogInstance MudDialog { get; set; }
+    [Parameter]
+    public string ClientName { get; set; } = string.Empty;
+    [Parameter]
+    public string ClientNotes { get; set; } = string.Empty;
+    [Parameter]
+    public int SelectedMovementTypeId { get; set; }
+
+    [Parameter] 
+    public List<TipoMovimiento> MovementTypeList { get; set; }
+
+    [Parameter]
+    public List<string> RestrictedNames { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // if (MovementTypeList == null || !MovementTypeList.Any())
+        // {
+        //     try
+        //     {
+        //         var movementTypes = await TipoMovimientoService.GetTipoMovimientoCajaSalida();
+        //         if (movementTypes != null)
+        //         {
+        //             MovementTypeList = movementTypes;
+        //             StateHasChanged();
+        //         }
+        //         else
+        //         {
+        //             Snackbar.Add("No se pudieron cargar los tipos de movimientos.", Severity.Error);
+        //         }
+        //     }
+        //     catch (TurnoCerradoException ex)
+        //     {
+        //         Snackbar.Add(ex.Message, Severity.Error);
+        //         // navigation.NavigateTo("/login");
+        //     }
+        //     catch (Exception e)
+        //     {
+        //         Snackbar.Add("Ocurrió un error al cargar los tipos de movimientos", Severity.Error);
+        //     }
+        // }
+    }
+
+    private void Submit()
+    {
+        if (string.IsNullOrWhiteSpace(ClientName))
+        {
+            Snackbar.Add("El nombre del cliente es obligatorio.", Severity.Error);
+            return;
+        }
+
+        if (RestrictedNames.Contains(ClientName))
+        {
+            Snackbar.Add("Ya existe un Cliente con este nombre.", Severity.Error);
+            return;
+        }
+        if (SelectedMovementTypeId==0)
+        {
+            Snackbar.Add("Seleccione un tipo de movimiento.", Severity.Error);
+            return;
+        }
+        MudDialog.Close(DialogResult.Ok(new UpdateValeModel()
+        {
+            Document = ClientName,
+            Notes = ClientNotes,
+            MovementTypeId = SelectedMovementTypeId
+        }));
+    }
+
+    private void Cancel()
+    {
+        MudDialog.Cancel();
+    }
+}

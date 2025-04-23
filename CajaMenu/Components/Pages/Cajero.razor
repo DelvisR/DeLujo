@@ -1,7 +1,11 @@
 ﻿@page "/cashier"
+@using CajaMenu.States
 
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
+@inject IProductService ProductService
+@inject IMovimientoService MovimientoService
+@inject ITipoMovimientoService TipoMovimientoService
 
 <style>
     /* Estilo para la pestaña desplegable */
@@ -49,28 +53,27 @@
         height: calc(95vh - 120px - min(9px, 2vh));
         margin-top: 1rem;
     }
+
     .buttonsContainer {
-        /* display: flex;
-        gap: 15px;
-        justify-content: center; */
         display: grid
     }
+
     .scroll-container {
-        overflow-y: auto; 
-        overflow-x: hidden; 
-        scrollbar-width: thin; 
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
     }
+
     .buttonPrint {
         padding-right: 0px;
         min-width: fit-content;
-        
     }
+
     .mudbuttonPrint {
         padding: 0;
         min-width: fit-content;
         background-color: #5caf8894;
     }
-
 </style>
 
 <AuthorizeView Context="Auth">
@@ -78,93 +81,126 @@
         <div class="cashierContainer">
             <MudDynamicTabs @ref="@DynamicTabs" @bind-ActivePanelIndex="@UserIndex" Elevation="5" AlwaysShowScrollButtons="false" Style="height: 100%;"
                             AddTab="@AddTabCallback" CloseTab="@CloseTabCallback" ActiveTabClass="border-solid mudTab-border mud-border-primary"
-                            AddIconToolTip="Añadir Cliente" CloseIconToolTip="Opciones" CloseTabIcon="@Icons.Material.Filled.MoreVert"
+                            AddIconToolTip="Añadir Cliente" CloseIconToolTip="Opciones" CloseTabIcon="@Icons.Material.Filled.MoreVert" MinimumTabWidth="120px"
                             AddTabIcon="@Icons.Material.Filled.AddCircleOutline" PanelClass="mudTabPanelClass" TabHeaderClass="tabClass"
                             AddIconStyle="color:#0cad0f;" CloseIconStyle="font-size: 1.3rem;" Rounded ApplyEffectsToContainer>
-                @foreach (var tab in UserTabs)
+                @foreach (var movement in movements)
                 {
-                    <MudTabPanel ID="@tab.Id" Text="@tab.Name" ShowCloseIcon="true" Style="height: 100%;">
+                    <MudTabPanel ID="@movement.MovimientoId" Text="@movement.Documento" ShowCloseIcon="true" Style="height: 100%;">
                         <MudBreakpointProvider>
                             <MudGrid Spacing="1" Class="gridContainer">
                                 <!-- Left Column: Selected Products -->
                                 <MudItem xs="12" md="5" Style="height: 100%; overflow-y: auto; overflow-x: hidden;">
-                                    @if (tab.Products.Any())
+                                    @if (movement.MovimientoDetalle.Any())
                                     {
+                                        var movType = movementTypes.FirstOrDefault(s => s.TipoMovimientoId == movement.TipoMovimientoId);
+                                        var intColor = movType != null ? movType.Color : 0;
+                                        var color = System.Drawing.Color.FromArgb(intColor);
+                                        var style = $"background: linear-gradient(0deg, #{color.R:X2}{color.G:X2}{color.B:X2}, yellowgreen);";
                                         <MudPaper Style="padding: 5px; height: 100%; display: flex; flex-direction: column; min-height: 280px;" Elevation="0">
                                             <MudItem Style="flex: 4;" Class="scroll-container">
                                                 <!-- Sección de Productos (Ocupando 2 partes del espacio, con Scroll) -->
                                                 <MudPaper Style="padding: 1px;" Elevation="0">
                                                     <MudGrid>
                                                         <!-- Fila del encabezado -->
-                                                        <MudItem xs="2"><MudText Class="fw-bold">Código</MudText></MudItem>
-                                                        <MudItem xs="4"><MudText Class="fw-bold">Nombre</MudText></MudItem>
-                                                        <MudItem xs="3"><MudText Class="fw-bold">Precio</MudText></MudItem>
-                                                        <MudItem xs="2"><MudText Class="fw-bold">Cant.</MudText></MudItem>
-                                                        <MudItem xs="1" Style="padding-left: 0;"></MudItem>
+                                                        <MudItem xs="12" Style="@style">
+                                                            <MudGrid Style="padding: 0" Spacing="0">
+                                                                <MudItem xs="2"><MudText Class="fw-bold">Código</MudText></MudItem>
+                                                                <MudItem xs="4"><MudText Class="fw-bold">Nombre</MudText></MudItem>
+                                                                <MudItem xs="3"><MudText Class="fw-bold">Precio</MudText></MudItem>
+                                                                <MudItem xs="2"><MudText Class="fw-bold">Cant.</MudText></MudItem>
+                                                                <MudItem xs="1" Style="@("padding-left: 0; ")"></MudItem>
+                                                            </MudGrid>
+                                                        </MudItem>
 
                                                         <!-- Iteración de productos -->
-                                                        @foreach (var product in tab.Products)
+                                                        @foreach (var item in movement.MovimientoDetalle)
                                                         {
-                                                            <MudItem xs="2"><MudText>@product.Code</MudText></MudItem>
-                                                            <MudItem xs="4"><MudText>@product.Name</MudText></MudItem>
-                                                            <MudItem xs="3"><MudText>@product.Price.ToString("C")</MudText></MudItem>
+
+                                                            <MudItem xs="2"><MudText>@item.ProductoId</MudText></MudItem>
+                                                            <MudItem xs="4"><MudText>@item.ProductName</MudText></MudItem>
+                                                            <MudItem xs="3"><MudText>@item.Precio.ToString("C")</MudText></MudItem>
                                                             <MudItem xs="2" Style="padding-top: 0.75rem; padding-left: 5px;">
-                                                                <CustomNumericField @bind-Value="product.Amount" Min="0" Max="999" />
+                                                                <CustomNumericField T="decimal" Value="item.CantidadProducto" Min="0" Max="999" Step="1"
+                                                                                    ValueChanged="value => UpdateQuantity(item, movement.MovimientoId, value)"
+                                                                                    ReadOnly="item.EstadoRegistro == (byte)EstadoRegistro.Activo"/>
                                                             </MudItem>
-                                                            <MudItem xs="1" Style="padding-left: 0;">
-                                                                <MudIconButton Icon="@Icons.Material.Filled.Delete" OnClick="@(() => RemoveProduct(product, tab.Id))"
-                                                                               Color="Color.Error" Style="max-height: 30px; max-width: 30px;" />
-                                                            </MudItem>
+                                                            if (item.EstadoRegistro == (byte)EstadoRegistro.Activo)
+                                                            {
+                                                                <MudItem xs="1" Style="padding-left: 0;">
+                                                                </MudItem>
+                                                            }
+                                                            else
+                                                            {
+                                                                <MudItem xs="1" Style="padding-left: 0;">
+                                                                    <MudIconButton Icon="@Icons.Material.Filled.Delete" OnClick="@(() => RemoveProduct(item, movement.MovimientoId))"
+                                                                                   Color="Color.Error" Style="max-height: 30px; max-width: 30px;"/>
+                                                                </MudItem>
+                                                            }
                                                         }
                                                     </MudGrid>
                                                 </MudPaper>
                                             </MudItem>
-                                         <MudItem Style="flex: 0;" Class="pr-2 pl-1">
+                                            <MudItem Style="flex: 0;" Class="pr-2 pl-1">
                                                 <!-- Resumen de Factura (Ocupando 1 parte del espacio) -->
-                                                <MudPaper Elevation="3" Class="p-3 py-2" Style="background-color: inherit;backdrop-filter: contrast(0.85);">
+                                                <MudPaper Elevation="3" Class="p-3 py-2" Style="background-color: inherit; backdrop-filter: contrast(0.85);">
                                                     <MudGrid Style="align-items: center">
-                                                        <MudItem xs="12" >
+                                                        <MudItem xs="12">
                                                             <MudGrid Spacing="2">
                                                                 <!-- Total -->
                                                                 <MudItem xs="6">
-                                                                        <MudText Typo="Typo.h6" Align="Align.Start" Class="fw-bold">Total:</MudText>
+                                                                    <MudText Typo="Typo.h6" Align="Align.Start" Class="fw-bold">Total:</MudText>
                                                                 </MudItem>
                                                                 <MudItem xs="6" Style="text-align: right;">
-                                                                    <MudText Typo="Typo.h6" Class="fw-bold">@tab.Products.Sum(s => s.Amount * s.Price).ToString("C")</MudText>
+                                                                    <MudText Typo="Typo.h6" Class="fw-bold">@movement.MovimientoDetalle.Sum(s => s.CantidadProducto * s.Precio).ToString("C")</MudText>
                                                                 </MudItem>
                                                             </MudGrid>
                                                         </MudItem>
 
                                                         <MudItem xs="2" Class="pt-1">
-                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true">
-                                                                <img src="/png/print_connect_32dp_red.png" alt="Print Icon Red" class="buttonPrint" />
-                                                            </MudButton>
-                                        
-                                                        </MudItem>
-                                                        <MudItem xs="2" Class="pt-1">
-                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true">
-                                                                <img src="/png/print_connect_32dp_blue.png" alt="Print Icon Success" class="buttonPrint" />
-                                                            </MudButton>
-                                        
-                                                        </MudItem>
-                                                        <MudItem xs="2" Class="pt-1">
-                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true">
-                                                                <img src="/png/print_32dp.png" alt="Print Icon Success" class="buttonPrint" />
+                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true"
+                                                                       OnClick="ReImprimir">
+                                                                <img src="/png/print_connect_32dp_red.png" alt="Print Icon Red" class="buttonPrint"/>
                                                             </MudButton>
 
                                                         </MudItem>
-                                                        <MudItem xs="6" Class="pt-1">
-                                                            <MudButton Color="Color.Success" Variant="Variant.Filled" Size="Size.Medium" FullWidth 
-                                                                       Style="min-width: fit-content; font-family: 'Roboto', 'Helvetica', 'Arial', 'sans-serif'">
-                                                                Cobrar
+                                                        <MudItem xs="2" Class="pt-1">
+                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true"
+                                                                       Disabled="movement.Impreso" OnClick="@(async () => await ImprimirArea(movement.MovimientoId))">
+                                                                <img src="/png/print_connect_32dp_blue.png" alt="Print Icon Success" class="buttonPrint"/>
                                                             </MudButton>
+
+                                                        </MudItem>
+                                                        <MudItem xs="2" Class="pt-1">
+                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true"
+                                                                       OnClick="@(async () => await ImprimirVale(movement.MovimientoId))">
+                                                                <img src="/png/print_32dp.png" alt="Print Icon Success" class="buttonPrint"/>
+                                                            </MudButton>
+                                                        </MudItem>
+                                                        <MudItem xs="6" Class="pt-1">
+                                                            @if (movType.IngresaEfectivo)
+                                                            {
+                                                                <MudButton Color="Color.Success" Variant="Variant.Filled" Size="Size.Medium" FullWidth
+                                                                           Style="min-width: fit-content; font-family: 'Roboto', 'Helvetica', 'Arial', 'sans-serif'"
+                                                                           OnClick="@(() => GenerateVale(movement.MovimientoId))"
+                                                                            Disabled="@(CascadingAdminLayoutValues.CajaInfo != null && CascadingAdminLayoutValues.CajaInfo.ImprimirAntesDeCobrar && !movement.Impreso)">
+                                                                    Cobrar
+                                                                </MudButton>
+                                                            }
+                                                            else
+                                                            {
+                                                                <MudButton Color="Color.Success" Variant="Variant.Filled" Size="Size.Medium" FullWidth
+                                                                           Style="min-width: fit-content; font-family: 'Roboto', 'Helvetica', 'Arial', 'sans-serif'"
+                                                                           OnClick="@(() => ProcesarVale(movement.MovimientoId))"
+                                                                            Disabled="@(CascadingAdminLayoutValues.CajaInfo != null && CascadingAdminLayoutValues.CajaInfo.ImprimirAntesDeCobrar && !movement.Impreso)">
+                                                                    Procesar
+                                                                </MudButton>
+                                                            }
                                                         </MudItem>
                                                     </MudGrid>
                                                 </MudPaper>
                                             </MudItem>
                                         </MudPaper>
-
-
                                     }
                                     else
                                     {
@@ -191,14 +227,14 @@
                                                     <MudText Typo="Typo.h6" Style="text-align: center;">Productos por Categorías</MudText>
                                                     <MudIconButton Icon="@Icons.Material.Rounded.Close" Size="Size.Medium" OnClick="CloseDrawer"></MudIconButton>
                                                 </MudDrawerHeader>
-                                                <CategoryList Categories="Categories" OnProductAdded="AddProduct" UserId="tab.Id" />
+                                                <CategoryList Categories="categories" Products="products" OnProductAdded="AddProduct" MovementId="movement.MovimientoId"/>
                                             </MudDrawer>
                                         </div>
                                     </MudHidden>
 
                                     <MudHidden Breakpoint="Breakpoint.SmAndDown">
                                         <!-- Desktop View -->
-                                        <CategoryList Categories="Categories" OnProductAdded="AddProduct" UserId="tab.Id" />
+                                        <CategoryList Categories="categories" Products="products" OnProductAdded="AddProduct" MovementId="movement.MovimientoId"/>
                                     </MudHidden>
                                 </MudItem>
                             </MudGrid>
@@ -207,49 +243,182 @@
                 }
             </MudDynamicTabs>
         </div>
-
     </Authorized>
     <NotAuthorized>
         <RedirectToLogin />
     </NotAuthorized>
 </AuthorizeView>
+
 @code {
+    [CascadingParameter(Name = "CascadingAdminLayoutValues")]
+    public AdminLayoutValues CascadingAdminLayoutValues { get; set; }
+
     private bool IsDrawerOpen;
+    private List<Product> products;
+    private List<string> categories;
+    private List<ClientMovimiento> movements = new List<ClientMovimiento>();
+    public List<TipoMovimiento> movementTypes = new List<TipoMovimiento>();
+    private decimal ServicePercent;
+    private CultureInfo cultureInfo = new CultureInfo("en-US");
+
 
     public MudDynamicTabs DynamicTabs;
-    public List<TempClient> UserTabs = new();
     public int UserIndex;
-    bool _stateHasChanged;
+    
     bool _showCloseIcon = false;
 
-    public void AddTab(Guid id, string name)
+    protected override async Task OnInitializedAsync()
     {
-        UserTabs.Add(new TempClient() { Id = id, Name = name, Products = new List<TempProduct>() });
-        UserIndex = UserTabs.Count - 1; // Automatically switch to the new tab.
-        _stateHasChanged = true;
-        StateHasChanged();
+
+        categories = ProductService.GetCategories(CascadingAdminLayoutValues.CajaId); // Asume que hay un método para obtener categorías
+        products = ProductService.GetProducts(CascadingAdminLayoutValues.CajaId); // Asume que hay un método para obtener productos
+        ServicePercent = ProductService.GetServicePercent(CascadingAdminLayoutValues.CajaId); // Asume que hay un método para obtener el porcentaje de servicio
+
+        await LoadMovementTypes();
+
+        await LoadMovements();
+    }
+    private async Task LoadMovements()
+    {
+        try
+        {
+            var loadedMovements = await MovimientoService.GetPendingMovementWithDetails(CascadingAdminLayoutValues.CajaId);
+            if (loadedMovements != null)
+            {
+                movements = loadedMovements;
+                StateHasChanged();
+            }
+            else
+            {
+                Snackbar.Add("No se pudieron cargar los movimientos.", Severity.Error);
+            }
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+        }
+    }
+    private async Task LoadMovementTypes()
+    {
+        try
+        {
+            var movTypes = await TipoMovimientoService.GetTipoMovimientoCajaSalida();
+            if (movTypes != null)
+            {
+                movementTypes = movTypes;
+                StateHasChanged();
+            }
+            else
+            {
+                Snackbar.Add("No se pudieron cargar los tipos de movimientos.", Severity.Error);
+            }
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error al cargar los tipos de movimientos", Severity.Error);
+        }
     }
 
-    public void RemoveTab(Guid id)
+    public async Task AddTab(string name)
     {
-        var tabView = UserTabs.SingleOrDefault((t) => Equals(t.Id, id));
-        if (tabView is not null)
+        try
         {
-            UserTabs.Remove(tabView);
-            _stateHasChanged = true;
-            StateHasChanged();
+            var result = await MovimientoService.AddEmptyMovement(name, CascadingAdminLayoutValues.CajaId, CascadingAdminLayoutValues.UserId);
+            if (result)
+            {
+                await LoadMovements();
+                Snackbar.Add("Movimiento agregado exitosamente.", Severity.Success);
+            }
+            else
+            {
+                Snackbar.Add("Error al agregar el movimiento.", Severity.Error);
+            }
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
         }
     }
-    public void UpdateTab(Guid id, string name)
+
+    public async Task RemoveTab(int id)
     {
-        var tabView = UserTabs.SingleOrDefault((t) => Equals(t.Id, id));
-        if (tabView is not null)
+        try
         {
-            tabView.Name = name;
-            _stateHasChanged = true;
-            StateHasChanged();
+            var movement = movements.SingleOrDefault(m => m.MovimientoId == id);
+            if (movement != null)
+            {
+                var result = await MovimientoService.CancelPendingMovement(id, CascadingAdminLayoutValues.UserId);
+                if (result)
+                {
+                    movements.Remove(movement);
+                    StateHasChanged();
+                    Snackbar.Add("Movimiento eliminado exitosamente.", Severity.Success);
+                }
+                else
+                {
+                    Snackbar.Add("Error al eliminar el movimiento.", Severity.Error);
+                }
+            }
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
         }
     }
+
+    public async Task UpdateTab(int id, UpdateValeModel updateValeModel)
+    {
+        try
+        {
+            var movement = movements.SingleOrDefault(m => m.MovimientoId == id);
+            if (movement != null)
+            {
+                var result = await MovimientoService.UpdateMovementDocument(id, updateValeModel, CascadingAdminLayoutValues.UserId);
+                if (result)
+                {
+                    movement.Documento = updateValeModel.Document;
+                    movement.Notas = updateValeModel.Notes;
+                    movement.TipoMovimientoId = updateValeModel.MovementTypeId;
+                    StateHasChanged();
+                    Snackbar.Add("Vale actualizado exitosamente.", Severity.Success);
+                }
+                else
+                {
+                    Snackbar.Add("Error al actualizar el vale.", Severity.Error);
+                }
+            }
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+        }
+    }
+    
 
     private async Task AddTabCallback()
     {
@@ -263,25 +432,300 @@
         if (!result.Canceled)
         {
             var clientName = result.Data as string;
-            AddTab(Guid.NewGuid(), clientName);
+            await AddTab(clientName);
         }
     }
-    private async Task UpdateTabCallback(Guid id, string name)
+
+    private async Task UpdateTabCallback(int id)
     {
+        ClientMovimiento? movimiento = movements.FirstOrDefault(s => s.MovimientoId == id);
+        if (movimiento == null)
+        {
+            Snackbar.Add($"Movimiento no encontrado.", Severity.Error);
+            return;
+        }
         var parameters = new DialogParameters();
-        parameters.Add("ClientName", name);
+        parameters.Add("ClientName", movimiento.Documento);
+        parameters.Add("ClientNotes", movimiento.Notas);
+        parameters.Add("SelectedMovementTypeId", movimiento.TipoMovimientoId);
+        parameters.Add("MovementTypeList", movementTypes);
+        parameters.Add("RestrictedNames", movements.Where(s=>s.MovimientoId!=id).Select(s=>s.Documento).ToList());
 
         var options = new DialogOptions() { CloseButton = true, FullWidth = true, MaxWidth = MaxWidth.ExtraSmall, BackdropClick = false };
 
-        var dialog = await DialogService.ShowAsync<AddClientDialog>("Update Cliente", parameters, options);
+        var dialog = await DialogService.ShowAsync<UpdateClientDialog>("Modificar Vale", parameters, options);
         var result = await dialog.Result;
         if (!result.Canceled)
         {
-            var clientName = result.Data as string;
-            UpdateTab(id, clientName);
+            var updateValeModel = result.Data as UpdateValeModel;
+            await UpdateTab(id, updateValeModel);
         }
     }
-    private async Task ConfirmCancelMovement(Guid id)
+
+    private async Task ConfirmCancelMovement(int id)
+    {
+        var parameters = new DialogParameters
+    {
+        { "ContentText", "¿Estás seguro de que deseas eliminar la solicitud?" },
+        { "ButtonConfirmText", "Eliminar" },
+        { "ButtonCancelText", "Cancelar" },
+        { "Color", Color.Primary }
+    };
+
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
+
+        var dialog = await DialogService.ShowAsync<ConfirmationDialog>("Confirmar Cancelación", parameters, options);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+        {
+            await RemoveTab(id);
+        }
+    }
+
+    private async Task CloseTabCallback(MudTabPanel panel)
+    {
+        var parameters = new DialogParameters();
+        parameters.Add("ContentText", "¿Qué acción deseas realizar?");
+        parameters.Add("ButtonOptions", new List<string> { "Modificar Vale", "Eliminar" });
+
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
+
+        var dialog = await DialogService.ShowAsync<DecisionDialog>("Acción", parameters, options);
+        var result = await dialog.Result;
+        if (!result.Canceled)
+        {
+            var selectedOption = result.Data as string;
+
+            if (selectedOption == "Modificar Vale")
+            {
+                await UpdateTabCallback((int)panel.ID);
+            }
+            else if (selectedOption == "Eliminar")
+            {
+                await ConfirmCancelMovement((int)panel.ID);
+            }
+        }
+    }
+
+    private async Task AddProduct((Product product, int movementId) args)
+    {
+        try
+        {
+            var product = args.product;
+            var movementId = args.movementId;
+
+            var movement = movements.FirstOrDefault(m => m.MovimientoId == movementId);
+            if (movement != null)
+            {
+                var result = await MovimientoService.AddProductToMovementDetails(movementId, product, CascadingAdminLayoutValues.CajaId, CascadingAdminLayoutValues.UserId);
+                if (result)
+                {
+                    var updatedMovement = await MovimientoService.GetMovementWithDetailByIdAsync(movementId);
+                    if (updatedMovement != null)
+                    {
+                        movement.MovimientoDetalle = updatedMovement.MovimientoDetalle;
+                        movement.Impreso = updatedMovement.Impreso;
+                        StateHasChanged();
+                    }
+                    else
+                    {
+                        Snackbar.Add("Error al obtener los detalles del movimiento.", Severity.Error);
+                    }
+                }
+                else
+                {
+                    Snackbar.Add("Error al agregar el producto al movimiento.", Severity.Error);
+                }
+            }
+            else
+            {
+                Snackbar.Add($"Movimiento no encontrado.", Severity.Error);
+            }
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+        }
+    }
+
+    private async Task UpdateQuantity(ClientMovimientoDetalle item, int movementId, decimal value)
+    {
+        try
+        {
+            var movement = movements.FirstOrDefault(m => m.MovimientoId == movementId);
+            if (movement == null)
+            {
+                Snackbar.Add($"Movimiento no encontrado.", Severity.Error);
+                return;
+            }
+
+            item.CantidadProducto = value;
+
+            if (item.CantidadProducto <= 0)
+            {
+                await RemoveProduct(item, movementId);
+            }
+            else
+            {
+                var result = await MovimientoService.UpdateMovementDetailAmount(item.MovimientoDetalleId, item.CantidadProducto, CascadingAdminLayoutValues.UserId);
+                if (result)
+                {
+                    StateHasChanged();
+                }
+                else
+                {
+                    Snackbar.Add("Error al actualizar la cantidad del producto.", Severity.Error);
+                }
+            }
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+        }
+    }
+
+    private async Task RemoveProduct(ClientMovimientoDetalle item, int movementId)
+    {
+        try
+        {
+            var movement = movements.FirstOrDefault(m => m.MovimientoId == movementId);
+            if (movement == null)
+            {
+                Snackbar.Add($"Movimiento no encontrado.", Severity.Error);
+                return;
+            }
+
+            if (movement.MovimientoDetalle.Contains(item))
+            {
+                var result = await MovimientoService.RemoveMovementDetail(item.MovimientoDetalleId, CascadingAdminLayoutValues.UserId);
+                if (result)
+                {
+                    movement.MovimientoDetalle.Remove(item);
+                    StateHasChanged();
+                    Snackbar.Add("Producto eliminado exitosamente.", Severity.Success);
+                }
+                else
+                {
+                    Snackbar.Add("Error al eliminar el producto.", Severity.Error);
+                }
+            }
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+        }
+    }
+
+    private async Task ReImprimir(MouseEventArgs obj)
+    {
+        try
+        {
+            var result = await MovimientoService.ReImprimir(CascadingAdminLayoutValues.CajaId, CascadingAdminLayoutValues.TurnoId);
+
+            if (!result)
+            {
+
+                Snackbar.Add("Último Vale no encontrado", Severity.Warning);
+
+            }
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+            ConsoleColor originalColor = Console.ForegroundColor;
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.WriteLine("[ERROR] " + e.Message);
+            Console.ForegroundColor = originalColor;
+        }
+
+    }
+
+    private async Task ImprimirArea(int movementId)
+    {
+        try
+        {
+            var result = await MovimientoService.ImprimirArea(movementId);
+
+            if (result)
+            {
+                Snackbar.Add("Vale impreso por área", Severity.Success);
+                await LoadMovements();
+                StateHasChanged();
+            }
+            else
+            {
+                Snackbar.Add("Vale no encontrado", Severity.Warning);
+            }
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+            ConsoleColor originalColor = Console.ForegroundColor;
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.WriteLine("[ERROR] " + e.Message);
+            Console.ForegroundColor = originalColor;
+        }
+    }
+
+    private async Task ImprimirVale(int movementId)
+    {
+        try
+        {
+            var result = await MovimientoService.ImprimirVale(movementId);
+
+            if (result)
+            {
+                Snackbar.Add("Vale impreso", Severity.Success);
+                await LoadMovements();
+
+            }
+            else
+            {
+                Snackbar.Add("Vale no encontrado", Severity.Warning);
+            }
+        }
+        catch (TurnoCerradoException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+            ConsoleColor originalColor = Console.ForegroundColor;
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.WriteLine("[ERROR] " + e.Message);
+            Console.ForegroundColor = originalColor;
+        }
+    }
+
+    private async Task ProcesarVale(int movementId)
     {
         var parameters = new DialogParameters
         {
@@ -298,193 +742,107 @@
 
         if (!result.Canceled)
         {
-            RemoveTab(id);
+            await ProcessVale(movementId);
         }
     }
-    private async Task CloseTabCallback(MudTabPanel panel)
+
+    private async Task ProcessVale(int movementId)
     {
-        var parameters = new DialogParameters();
-        parameters.Add("ContentText", "¿Qué acción deseas realizar?");
-        parameters.Add("ButtonOptions", new List<string> { "Cambiar Nombre", "Eliminar" });
-
-        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
-
-        var dialog = await DialogService.ShowAsync<DecisionDialog>("Acción", parameters, options);
-        var result = await dialog.Result;
-        if (!result.Canceled)
+        try
         {
-            var selectedOption = result.Data as string;
+            var result = await MovimientoService.ProcesarVale(movementId, CascadingAdminLayoutValues.CajaId, CascadingAdminLayoutValues.UserId, CascadingAdminLayoutValues.IsPrintActive);
 
-            if (selectedOption == "Cambiar Nombre")
+            if (result)
             {
-                await UpdateTabCallback((Guid)panel.ID, panel.Text);
+                Snackbar.Add("Vale procesado", Severity.Success);
+                await LoadMovements();
+
             }
-            else if (selectedOption == "Eliminar")
+            else
             {
-                await ConfirmCancelMovement((Guid)panel.ID);
+                Snackbar.Add("Error al procesar vale", Severity.Warning);
             }
         }
-
-    }
-
-    private List<TempCategory> Categories = new()
-{
-    new TempCategory
-    {
-        Name = "Mesas",
-        Products = new()
+        catch (TurnoCerradoException ex)
         {
-           new TempProduct { Id = Guid.NewGuid(), Code = 1001, Name = "Mesa Redonda", Price = 1500.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 1002, Name = "Mesa Rectangular", Price = 2000.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 1003, Name = "Mesa Plegable", Price = 800.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 1004, Name = "Mesa DesPlegable", Price = 8000.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 1005, Name = "Mesa Dese", Price = 1000.00m, ImageUrl = "https://via.placeholder.com/150" }
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
         }
-    },
-    new TempCategory
-    {
-        Name = "Sillas",
-        Products = new()
+        catch (Exception e)
         {
-           new TempProduct { Id = Guid.NewGuid(), Code = 2001, Name = "Silla Oficina", Price = 5000.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2002, Name = "Silla Gaming", Price = 12000.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2003, Name = "Silla Ergonómica", Price = 10080.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2004, Name = "Silla fwer", Price = 11000.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2005, Name = "Silla Oficina", Price = 5000.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2006, Name = "Silla Gaming", Price = 12000.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2007, Name = "Silla Ergonómica", Price = 10080.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2008, Name = "Silla fwer", Price = 1100.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2009, Name = "Silla Oficina", Price = 500.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2010, Name = "Silla Gaming", Price = 1200.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2011, Name = "Silla Ergonómica", Price = 1800.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2012, Name = "Silla fwer", Price = 1100.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2013, Name = "Silla Oficina", Price = 500.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2014, Name = "Silla Gaming", Price = 1200.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2015, Name = "Silla Ergonómica", Price = 1080.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2016, Name = "Silla fwer", Price = 1100.00m, ImageUrl = "https://via.placeholder.com/150" },
-           new TempProduct { Id = Guid.NewGuid(), Code = 2017, Name = "Silla ergtre", Price = 800.00m, ImageUrl = "https://via.placeholder.com/150" }
-        }
-    },
-    new TempCategory()
-    {
-        Name = "otuyyu gygy guihiu",Products = new List<TempProduct>()
-    }
-    ,
-    new TempCategory()
-    {
-        Name = "Orto1",Products = new List<TempProduct>()
-    }
-    ,
-    new TempCategory()
-    {
-        Name = "Orto1",Products = new List<TempProduct>()
-    }
-    ,
-    new TempCategory()
-    {
-        Name = "Orto1",Products = new List<TempProduct>()
-    }
-    ,
-    new TempCategory()
-    {
-        Name = "Orto1",Products = new List<TempProduct>()
-    }
-    ,
-    new TempCategory()
-    {
-        Name = "Orto1",Products = new List<TempProduct>()
-    }
-    ,
-    new TempCategory()
-    {
-        Name = "Orto1",Products = new List<TempProduct>()
-    }
-    ,
-    new TempCategory()
-    {
-        Name = "Orto1",Products = new List<TempProduct>()
-    }
-    ,
-    new TempCategory()
-    {
-        Name = "Orto1",Products = new List<TempProduct>()
-    }
-
-};
-
-    private void AddProduct((TempProduct product, Guid tabClientId) args)
-    {
-        var product = args.product;
-        var tabClientId = args.tabClientId;
-
-        var newProductInstance = new TempProduct
-        {
-            Id = Guid.NewGuid(), // Generar un nuevo Id para esta instancia
-            Code = product.Code,
-            Name = product.Name,
-            Price = product.Price,
-            ImageUrl = product.ImageUrl,
-            Amount = 1 // Cantidad inicial
-        };
-
-        var user = UserTabs.FirstOrDefault(s => s.Id == tabClientId);
-        if (user != null)
-        {
-            user.Products.Add(newProductInstance);
-            // Snackbar.Add($"Producto '{product.Name}' agregado.", Severity.Success);
-        }
-        else
-        {
-            Snackbar.Add($"Usuario no encontrado.", Severity.Error);
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
+            ConsoleColor originalColor = Console.ForegroundColor;
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.WriteLine("[ERROR] " + e.Message);
+            Console.ForegroundColor = originalColor;
         }
     }
 
-    private void UpdateQuantity(TempProduct product, Guid tabClientId, int change)
+    private async Task GenerateVale(int movementId)
     {
-        var user = UserTabs.FirstOrDefault(s => s.Id == tabClientId);
-        if (user == null)
+        var movement = movements.FirstOrDefault(m => m.MovimientoId == movementId);
+        if (movement == null)
         {
-            Snackbar.Add($"Usuario no encontrado.", Severity.Error);
+            Snackbar.Add("Movimiento no encontrado", Severity.Error);
             return;
         }
-        var userProduct=user.Products.FirstOrDefault(s => s.Id==product.Id);
-        if (userProduct == null)
-        {
-            Snackbar.Add($"Producto no encontrado.", Severity.Error);
-            return;
-        }
-        userProduct.Amount += change;
-        if (userProduct.Amount <= 0)
-        {
-            RemoveProduct(product, tabClientId);
-        }
-        StateHasChanged();
-    }
 
+        try
+        {
 
-    private void RemoveProduct(TempProduct product, Guid tabClientId)
-    {
-        var user = UserTabs.FirstOrDefault(s => s.Id == tabClientId);
-        if (user == null)
-        {
-            Snackbar.Add($"Usuario no encontrado.", Severity.Error);
-            return;
+            var parameters = new DialogParameters();
+            parameters.Add("Movement", movement);
+            parameters.Add("CajaId", CascadingAdminLayoutValues.CajaId);
+            parameters.Add("UserId", CascadingAdminLayoutValues.UserId);
+            parameters.Add("Config", CascadingAdminLayoutValues.Config);
+            parameters.Add("CajaInfo", CascadingAdminLayoutValues.CajaInfo);
+
+            var options = new DialogOptions() { CloseButton = true, FullWidth = true, MaxWidth = MaxWidth.Medium, BackdropClick = false };
+
+            var dialog = DialogService.Show<PayMovementDialog>("Completar Cobro", parameters, options);
+
+            var dialogResult = await dialog.Result;
+            if (!dialogResult.Canceled)
+            {
+                var cobro = dialogResult.Data as CobroModel;
+                var result = await MovimientoService.PayMovement(movementId, CascadingAdminLayoutValues.UserId, CascadingAdminLayoutValues.CajaId, cobro, CascadingAdminLayoutValues.IsPrintActive);
+
+                if (result)
+                {
+                    Snackbar.Add("Movimiento pagado", Severity.Success);
+                    await LoadMovements();
+
+                }
+                else
+                {
+                    Snackbar.Add("Movimiento no encontrado", Severity.Warning);
+                }
+            }
+            
+
         }
-        if (user.Products.Contains(product))
+        catch (TurnoCerradoException ex)
         {
-            user.Products.Remove(product);
-            // Snackbar.Add($"Producto '{product.Name}' eliminado.", Severity.Info);
+            Snackbar.Add(ex.Message, Severity.Error);
+            // navigation.NavigateTo("/login");
+        }
+        catch (Exception e)
+        {
+            Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
         }
     }
 
     private void OpenDrawer()
     {
         IsDrawerOpen = true;
-
     }
+
     private void CloseDrawer()
     {
         IsDrawerOpen = false;
-
     }
+
+
+    
+
 }

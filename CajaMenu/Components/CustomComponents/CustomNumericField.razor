@@ -1,4 +1,7 @@
-﻿<style>
+﻿@using MudBlazor
+@typeparam T
+
+<style>
     .horizontal-spin-field {
         width: 100%;
         display: flex;
@@ -8,7 +11,7 @@
     }
 
         .horizontal-spin-field .mud-input {
-             /* Ancho fijo para el campo de entrada */
+            /* Ancho fijo para el campo de entrada */
             text-align: center;
         }
 
@@ -23,7 +26,6 @@
         padding: 0;
         margin: 0;
         border: 0;
-       
     }
 
         .customInput .mud-input-root {
@@ -38,60 +40,102 @@
 
 <div class="horizontal-spin-field">
     <!-- Campo de Entrada -->
-    <MudNumericField Value="Value" T="int" FullWidth="false" Underline="false" Min="Min" Max="Max"
+    <MudNumericField Value="Value" T="T" FullWidth="false" Underline="false" Min="Min" Max="Max" Format="N0"
                      HideSpinButtons="true" Class="customInput" ValueChanged="OnManualChange" />
 
-    <!-- Botones de Incremento y Decremento -->
-    <div style="display: flex; flex-direction: column;">
-        <MudIconButton Icon="@Icons.Material.Filled.KeyboardArrowUp" Class="buttonStyle"
-                       OnClick="Increment" Disabled="@IsMaxReached" />
-        <MudIconButton Icon="@Icons.Material.Filled.KeyboardArrowDown" Class="buttonStyle"
-                       OnClick="Decrement" Disabled="@IsMinReached" />
-    </div>
+    @if (!ReadOnly)
+    {
+        <!-- Botones de Incremento y Decremento -->
+        <div style="display: flex; flex-direction: column;">
+            <MudIconButton Icon="@Icons.Material.Filled.KeyboardArrowUp" Class="buttonStyle"
+                           OnClick="Increment" Disabled="@IsMaxReached" />
+            <MudIconButton Icon="@Icons.Material.Filled.KeyboardArrowDown" Class="buttonStyle"
+                           OnClick="Decrement" Disabled="@IsMinReached" />
+        </div>
+    }
 </div>
 
 @code {
     [Parameter]
-    public int Value { get; set; }
+    public T Value { get; set; }
 
     [Parameter]
-    public EventCallback<int> ValueChanged { get; set; }
+    public EventCallback<T> ValueChanged { get; set; }
 
     [Parameter]
-    public int Min { get; set; } = 0;
+    public T Min { get; set; }
 
     [Parameter]
-    public int Max { get; set; } = int.MaxValue;
+    public T Max { get; set; }
 
-    private bool IsMinReached => Value <= Min;
-    private bool IsMaxReached => Value >= Max;
+    [Parameter]
+    public T Step { get; set; }
+    [Parameter]
+    public bool ReadOnly{ get; set; }
+
+
+    private bool IsMinReached => Comparer<T>.Default.Compare(Value, Min) <= 0;
+    private bool IsMaxReached => Comparer<T>.Default.Compare(Value, Max) >= 0;
+
+    protected override void OnInitialized()
+    {
+        if (Min == null)
+        {
+            if (typeof(T) == typeof(int))
+                Min = (T)(object)0;
+            else if (typeof(T) == typeof(decimal))
+                Min = (T)(object)0m;
+            else if (typeof(T) == typeof(double))
+                Min = (T)(object)0.0;
+        }
+
+        if (Max == null)
+        {
+            if (typeof(T) == typeof(int))
+                Max = (T)(object)int.MaxValue;
+            else if (typeof(T) == typeof(decimal))
+                Max = (T)(object)decimal.MaxValue;
+            else if (typeof(T) == typeof(double))
+                Max = (T)(object)double.MaxValue;
+        }
+
+        if (Step == null)
+        {
+            if (typeof(T) == typeof(int))
+                Step = (T)(object)1;
+            else if (typeof(T) == typeof(decimal))
+                Step = (T)(object)1m;
+            else if (typeof(T) == typeof(double))
+                Step = (T)(object)1.0;
+        }
+    }
 
     private async Task Increment()
     {
-        if (Value < Max)
+        if (!IsMaxReached)
         {
-            Value++;
-            await UpdateValue(Value);
+            dynamic newValue = (dynamic)Value + (dynamic)Step;
+            await UpdateValue(newValue);
         }
     }
 
     private async Task Decrement()
     {
-        if (Value > Min)
+        if (!IsMinReached)
         {
-            Value--;
-            await UpdateValue(Value);
+            dynamic newValue = (dynamic)Value - (dynamic)Step;
+            await UpdateValue(newValue);
         }
     }
 
-    private async Task OnManualChange(int newValue)
+    private async Task OnManualChange(T newValue)
     {
         // Validar que el nuevo valor esté dentro del rango permitido
-        if (newValue < Min)
+        if (Comparer<T>.Default.Compare(newValue, Min) < 0)
         {
             newValue = Min; // Ajustar al mínimo si está fuera de rango
         }
-        else if (newValue > Max)
+        else if (Comparer<T>.Default.Compare(newValue, Max) > 0)
         {
             newValue = Max; // Ajustar al máximo si está fuera de rango
         }
@@ -100,7 +144,7 @@
         await UpdateValue(newValue);
     }
 
-    private async Task UpdateValue(int newValue)
+    private async Task UpdateValue(T newValue)
     {
         Value = newValue; // Actualizar el valor interno
         await ValueChanged.InvokeAsync(Value); // Notificar el cambio al componente padre

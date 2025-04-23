@@ -1,38 +1,57 @@
 ﻿@page "/login"
 @using CajaMenu.States
 
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@inject ICajaMenuService CajaMenuService
 @layout AuthLayout
 
-<MudContainer Class="d-flex justify-center align-center" Style="height: 90vh;">
-    <MudCard Class="p-4" Style="min-width: 200px; max-width: 400px; width: 350px;">
-        <h3 class="text-center">Login</h3>
-        <EditForm Model="@LoginModel" OnValidSubmit="@HandleLogin" >
-            <DataAnnotationsValidator/>
-            <MudCard>
-                <MudCardContent Style="display: flex;flex-direction: column;gap: 10px; padding: 10px!important;">
-                    <MudTextField @bind-Value="LoginModel.Username" Label="Usuario"  For="@(() => LoginModel.Username)" />
-                    <MudTextField @bind-Value="LoginModel.Password" Label="Contraseña" InputType="InputType.Password"  For="@(() => LoginModel.Password)" />
-                    <MudSelect ValueChanged="(string value) => CajaChanged(value)" Value="LoginModel.Caja" Label="Caja" Style="width: 100%"  For="@(() => LoginModel.Caja)">
-                        @foreach (var caja in Cajas)
-                        {
-                            <MudSelectItem Value="@caja.CajaId">@caja.Descripcion</MudSelectItem>
-                        }
-                    </MudSelect>
-                    <MudSelect ValueChanged="(string value) => TurnoChanged(value)" Value="LoginModel.Turno" Label="Turno" Style="width: 100%" For="@(() => LoginModel.Turno)">
-                        @foreach (var turno in Turnos)
-                        {
-                            <MudSelectItem Value="@turno.TurnoId">@turno.Descripcion</MudSelectItem>
-                        }
-                    </MudSelect>
-                </MudCardContent>
-                <MudCardActions Style="justify-content: end;">
-                    <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Class="mt-4">Iniciar Sesión</MudButton>
-                </MudCardActions>
+<AuthorizeView Context="AuthCtx">
+    <Authorizing>
+        <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="m-auto"  Size="Size.Medium"
+                           Style="position: fixed;top: 50vh;width: 50%;right: 25vw;"  Striped="true"/>
+    </Authorizing>
+
+    <Authorized>
+        <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="m-auto"  Size="Size.Medium"
+                           Style="position: fixed;top: 50vh;width: 50%;right: 25vw;"  Striped="true"/>
+
+        @{
+            // navigation.NavigateTo("/orders", true);
+        }
+    </Authorized>
+    <NotAuthorized>
+        <MudContainer Class="d-flex justify-center align-center" Style="height: 90vh;">
+            <MudCard Class="p-4" Style="min-width: 200px; max-width: 400px; width: 350px;">
+                <h3 class="text-center">Login</h3>
+                <EditForm Model="@LoginModel" OnValidSubmit="@HandleLogin" @onsubmit:preventDefault>
+                    <DataAnnotationsValidator/>
+                    <MudCard>
+                        <MudCardContent Style="display: flex; flex-direction: column; gap: 10px; padding: 10px !important;">
+                            <MudTextField @bind-Value="LoginModel.Username" Label="Usuario" For="@(() => LoginModel.Username)"/>
+                            <MudTextField @bind-Value="LoginModel.Password" Label="Contraseña" InputType="InputType.Password" For="@(() => LoginModel.Password)"/>
+                            <MudSelect ValueChanged="(string value) => CajaChanged(value)" Value="LoginModel.Caja" Label="Caja" Style="width: 100%" For="@(() => LoginModel.Caja)">
+                                @foreach (var caja in Cajas)
+                                {
+                                    <MudSelectItem Value="@caja.CajaId">@caja.Descripcion</MudSelectItem>
+                                }
+                            </MudSelect>
+                            <MudSelect ValueChanged="(string value) => TurnoChanged(value)" Value="LoginModel.Turno" Label="Turno" Style="width: 100%" For="@(() => LoginModel.Turno)">
+                                @foreach (var turno in Turnos)
+                                {
+                                    <MudSelectItem Value="@turno.TurnoId">@turno.Descripcion</MudSelectItem>
+                                }
+                            </MudSelect>
+                        </MudCardContent>
+                        <MudCardActions Style="justify-content: end;">
+                            <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Class="mt-4">Iniciar Sesión</MudButton>
+                        </MudCardActions>
+                    </MudCard>
+
+                </EditForm>
             </MudCard>
-           
-        </EditForm>
-    </MudCard>
-</MudContainer>
+        </MudContainer>
+    </NotAuthorized>
+</AuthorizeView>
 
 @code {
     
@@ -56,7 +75,7 @@
         if (user.Identity != null && user.Identity.IsAuthenticated)
         {
             // Redirige al usuario a la página de inicio o al panel de control, por ejemplo.
-            navigation.NavigateTo("/cashier", forceLoad: true);
+            navigation.NavigateTo("/orders", forceLoad: true);
         }
         Cajas = await CajaMenuService.GetCajasAsync();
         Turnos = await CajaMenuService.GetTurnosAsync();
@@ -71,7 +90,7 @@
             var customAuthStateProvider = authStateProvider;
             customAuthStateProvider.CheckStates();
             IsAuth = false;
-            navigation.NavigateTo("/cashier", true);
+            navigation.NavigateTo("/orders", true);
         }
     }
 
@@ -103,6 +122,9 @@
             };
 
             LoginState.UserLogins.AddOrUpdate(response.Id, userLogged, (key, oldValue) => userLogged);
+
+            _userSession.SetUserData("LoginResponse", Authresponse);
+            navigation.NavigateTo("/orders", true);
         }
         else
         {
