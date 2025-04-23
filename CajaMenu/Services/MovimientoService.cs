@@ -561,7 +561,7 @@ namespace CajaMenu.Services
                 return false;
             }
 
-            var vales = await context.Movimiento.Where(s => s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Pendiente && s.TipoMovimiento.EnCaja
+            var vales = await context.Movimiento.Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Pendiente && s.TipoMovimiento.EnCaja
                     && s.CajaId == cajaId
                     && s.TurnoId == turno
                     && (loggedUser.UserId == 0 || s.CreadoPorUsuarioId == loggedUser.UserId))
