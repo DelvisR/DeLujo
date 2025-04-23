@@ -14,10 +14,10 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Linq.Dynamic;
 using System.Windows.Forms;
-using Telerik.WinControls;
 using Globales = Caja.Herramientas.Globales;
 using Movimiento = CajaComun.Datos.Movimiento;
 using Producto = CajaComun.Datos.Producto;
@@ -26,6 +26,7 @@ namespace Caja.Interfaces
 {
     public partial class Movimientos : Form
     {
+
         private CajaDataContext dc = new CajaDataContext();
 
         private List<Producto> todosProductos;
@@ -33,6 +34,8 @@ namespace Caja.Interfaces
         private List<Area> areas;
         private List<ClienteSuministrador> entidades;
         private Configuracion configuracion;
+
+        private DatosFacturaPopupContainerControl _datosFactura;
 
         private struct ComboData
         {
@@ -84,6 +87,11 @@ namespace Caja.Interfaces
             MovGridView.MouseMove += MovGridViewOnMouseMove;
 
             MovimientoGridControl.ToolTipController.GetActiveObjectInfo += ToolTipControllerOnGetActiveObjectInfo;
+
+            //Datos cliente
+            _datosFactura = new DatosFacturaPopupContainerControl();
+            DetalleFacturaRepositoryItemPopupContainerEdit.PopupControl = _datosFactura;
+            _datosFactura.ClicBotonAceptar += AceptarDetFactBtn_Click;
         }
 
         private void ToolTipControllerOnGetActiveObjectInfo(object sender, ToolTipControllerGetActiveObjectInfoEventArgs e)
@@ -123,7 +131,10 @@ namespace Caja.Interfaces
 
         private void CargarMovimientos()
         {
-            movimientoBindingSource.DataSource = dc.Movimiento.Where(w => w.CajaId == null && w.TipoMovimientoId != -1 && (w.Turno.Cerrado || w.TurnoId == Globales.Turno.TurnoId) && w.EstadoRegistro == (byte)EstadoRegistro.Modificado);
+            movimientoBindingSource.DataSource = dc.Movimiento
+                .Where(w => w.CajaId == null && w.TipoMovimientoId != -1
+                                             && (w.Turno.Cerrado || w.TurnoId == Globales.Turno.TurnoId)
+                                             && w.EstadoRegistro == (byte)EstadoRegistro.Modificado);
         }
 
         void movimientoBindingSource_ListChanged(object sender, ListChangedEventArgs e)
@@ -145,11 +156,21 @@ namespace Caja.Interfaces
         {
             if ((e.Column.FieldName == "EnviaId" || e.Column.FieldName == "RecibeId") && e.Value != null)
             {
+                e.DisplayText = "";
+
                 var view = sender as GridView;
 
-                var tipoMovimiento = TipoMovimientoItemLookUpEdit.GetDataSourceRowByKeyValue(view.GetListSourceRowCellValue(e.ListSourceRowIndex, "TipoMovimientoId")) as TipoMovimiento;
+                var tipoMovimiento = view.GetListSourceRowCellValue(e.ListSourceRowIndex, "TipoMovimiento") as TipoMovimiento;
+                //var tipoMovimiento = TipoMovimientoItemLookUpEdit.GetDataSourceRowByKeyValue(view.GetListSourceRowCellValue(e.ListSourceRowIndex, "TipoMovimientoId")) as TipoMovimiento;
 
                 if (tipoMovimiento == null /*|| tipoMovimiento.Nomenclador == (byte)TipoNomenclador.Ninguno*/) return;
+
+                if (e.Column.FieldName == "RecibeId" && Movimiento.EsFacturaMinorista(tipoMovimiento))
+                {
+                    var facturaDetalle = view.GetListSourceRowCellValue(e.ListSourceRowIndex, "FacturaDetalle") as FacturaDetalle;
+                    e.DisplayText = facturaDetalle?.Cliente;
+                    return;
+                }
 
                 if (Movimiento.EsArea(tipoMovimiento, e.Column.FieldName))
                 {
@@ -164,6 +185,13 @@ namespace Caja.Interfaces
             }
         }
 
+        private TipoMovimiento ObtenerTipoMovimientoFilaEditada(GridView view)
+        {
+            return view.FocusedRowHandle == GridControl.NewItemRowHandle
+                ? TipoMovimientoItemLookUpEdit.GetDataSourceRowByKeyValue(view.GetRowCellValue(view.FocusedRowHandle, "TipoMovimientoId")) as TipoMovimiento
+                : ((Movimiento)view.GetRow(view.FocusedRowHandle)).TipoMovimiento;
+        }
+
         //Lleno el editor de Envia o Recibe en dependencia del Tipo de Movimiento
         private void MovGridView_ShownEditor(object sender, EventArgs e)
         {
@@ -171,16 +199,9 @@ namespace Caja.Interfaces
             {
                 var editor = (SearchLookUpEdit)view.ActiveEditor;
 
-                TipoMovimiento tipoMovimiento;
-
-                if (view.FocusedRowHandle == GridControl.NewItemRowHandle)
-                    tipoMovimiento = TipoMovimientoItemLookUpEdit.GetDataSourceRowByKeyValue(view.GetRowCellValue(view.FocusedRowHandle, "TipoMovimientoId")) as TipoMovimiento;
-                else
-                    tipoMovimiento = ((Movimiento)view.GetRow(view.FocusedRowHandle)).TipoMovimiento;
+                var tipoMovimiento = ObtenerTipoMovimientoFilaEditada(view);
 
                 if (tipoMovimiento == null) return;
-
-                editor.Properties.ShowAddNewButton = !Movimiento.EsArea(tipoMovimiento, view.FocusedColumn.FieldName);
 
                 editor.Properties.DataSource = Movimiento.EsArea(tipoMovimiento, view.FocusedColumn.FieldName)
                     ? new BindingSource(areas.Select(t => new ComboData { Id = t.AreaId, Codigo = t.Codigo, Nombre = t.NombreArea }).ToList(), "")
@@ -226,6 +247,8 @@ namespace Caja.Interfaces
             //Fuerzo a Refrezcar la relación con TipoMovimiento, de lo contrario da error (LINQ ERROR)
             movimiento.TipoMovimiento = tipoMovimiento;
 
+            movimiento.FacturaDetalle = null;
+
             //Si no hago esto no me salva el cambio cuando es un nuevo registro. Parece ERROR del DEVExpress
             //MovGridView.SetFocusedRowCellValue("TipoMovimientoId", tipoMovimiento.TipoMovimientoId);
             movimiento.LimpiarAreaEnviaRecibe();
@@ -258,21 +281,9 @@ namespace Caja.Interfaces
                                                        && tipoMovimiento.Nomenclador != (byte)TipoNomenclador.Ninguno);
                 colRecibe.OptionsColumn.AllowFocus = tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada
                                    || (tipoMovimiento.TipoOperacion == (byte)TipoOperacion.Salida
-                                       && tipoMovimiento.Nomenclador != (byte)TipoNomenclador.Ninguno);
+                                       && tipoMovimiento.Nomenclador != (byte)TipoNomenclador.Ninguno)
+                                   || Movimiento.EsFacturaMinorista(tipoMovimiento);
             }
-        }
-
-        private void EnviaRecibeItemSearchLookUpEditOnAddNewValue(object sender, AddNewValueEventArgs e)
-        {
-            var searchLookUpEdit = sender as SearchLookUpEdit;
-
-            var sForm = new ClienteSuministradores(dc) { Owner = this };
-            sForm.ShowDialog();
-            sForm.Dispose();
-            entidades = dc.ClienteSuministrador.Where(p => p.EstadoRegistro == (byte)EstadoRegistro.Activo).OrderByDescending(o => o.FechaCreado).ToList();
-            searchLookUpEdit.Properties.DataSource = null;
-            searchLookUpEdit.Properties.DataSource = new BindingSource(entidades.Select(t => new ComboData { Id = t.ClienteSuministradorId, Codigo = t.Codigo, Nombre = t.Nombre }).ToList(), "");
-
         }
 
         //Cuando se cambia el IdRecibe o Envía hay que cambiarle al detalle el area
@@ -291,12 +302,10 @@ namespace Caja.Interfaces
                 {
                     if (Movimiento.EsArea(movimiento.TipoMovimiento, MovGridView.FocusedColumn.FieldName))
                     {
-                        movimiento.LimpiarAreaEnviaRecibe();
                         movimiento.AreaEnvia = areas.SingleOrDefault(s => s.AreaId == (int)editor.EditValue);
                     }
                     else
                     {
-                        movimiento.LimpiarClienteSuministradorEnviaRecibe();
                         movimiento.ClienteSuministradorEnvia = entidades.SingleOrDefault(s => s.ClienteSuministradorId == (int)editor.EditValue);
                     }
                 }
@@ -304,12 +313,10 @@ namespace Caja.Interfaces
                 {
                     if (Movimiento.EsArea(movimiento.TipoMovimiento, MovGridView.FocusedColumn.FieldName))
                     {
-                        movimiento.LimpiarAreaEnviaRecibe();
                         movimiento.AreaRecibe = areas.SingleOrDefault(s => s.AreaId == (int)editor.EditValue);
                     }
                     else
                     {
-                        movimiento.LimpiarClienteSuministradorEnviaRecibe();
                         movimiento.ClienteSuministradorRecibe = entidades.SingleOrDefault(s => s.ClienteSuministradorId == (int)editor.EditValue);
                     }
                 }
@@ -341,6 +348,82 @@ namespace Caja.Interfaces
             }
         }
 
+        private void MovGridView_CustomRowCellEditForEditing(object sender, CustomRowCellEditEventArgs e)
+        {
+            var view = sender as GridView;
+
+            if (e.Column.FieldName == "RecibeId")
+            {
+                var tipoMovimiento = ObtenerTipoMovimientoFilaEditada(view);
+                if (tipoMovimiento != null && Movimiento.EsFacturaMinorista(tipoMovimiento))
+                {
+                    e.RepositoryItem = DetalleFacturaRepositoryItemPopupContainerEdit;
+                }
+                else
+                {
+                    e.RepositoryItem = EnviaRecibeItemSearchLookUpEdit;
+                }
+            }
+        }
+
+        #region Detalle de Factura
+
+        private void DetalleFacturaRepositoryItemPopupContainerEdit_BeforePopup(object sender, EventArgs e)
+        {
+            var movimiento = (Movimiento)MovGridView.GetFocusedRow();
+
+            _datosFactura.Cliente.EditValue = movimiento?.FacturaDetalle?.Cliente;
+            _datosFactura.Identificacion.EditValue = movimiento?.FacturaDetalle?.Identificacion;
+            _datosFactura.Telefono.EditValue = movimiento?.FacturaDetalle?.Telefono;
+            _datosFactura.Direccion.EditValue = movimiento?.FacturaDetalle?.Direccion;
+
+            _datosFactura.Cliente.Focus();
+        }
+
+        private void DetalleFacturaRepositoryItemPopupContainerEdit_QueryDisplayText(object sender, QueryDisplayTextEventArgs e)
+        {
+            var movimiento = (Movimiento)MovGridView.GetFocusedRow();
+
+            e.DisplayText = movimiento?.FacturaDetalle?.Cliente;
+        }
+
+        private void clienteFactura_EditValueChanged(object sender, EventArgs e)
+        {
+            if (!(sender is TextEdit textEdit) || textEdit.EditValue == null) return;
+
+            var value = textEdit.EditValue.ToString();
+            if (value == value.ToUpper()) return;
+            var ti = CultureInfo.GetCultureInfo("es-ES").TextInfo;
+            textEdit.EditValue = ti.ToTitleCase(value.ToLower());
+        }
+
+        private void AceptarDetFactBtn_Click(object sender, EventArgs e)
+        {
+            if (!_datosFactura.Cliente.DoValidate()) return;
+
+            // Guardar los valores en el registro actual
+            var movimiento = (Movimiento)MovGridView.GetFocusedRow();
+
+            if (movimiento != null)
+            {
+                if (movimiento.FacturaDetalle == null)
+                    movimiento.FacturaDetalle = new FacturaDetalle();
+
+                movimiento.FacturaDetalle.Cliente = _datosFactura.Cliente.EditValue?.ToString();
+                movimiento.FacturaDetalle.Identificacion = _datosFactura.Identificacion.EditValue?.ToString();
+                movimiento.FacturaDetalle.Telefono = _datosFactura.Telefono.EditValue?.ToString();
+                movimiento.FacturaDetalle.Direccion = _datosFactura.Direccion.EditValue?.ToString();
+
+                MovGridView.SetRowCellValue(MovGridView.FocusedRowHandle, "colFechaModificado", DateTime.Now);
+            }
+
+            // Cerrar el PopupContainerControl
+            var popupContainerEdit = MovGridView.ActiveEditor as PopupContainerEdit;
+            popupContainerEdit?.ClosePopup();
+        }
+
+        #endregion
+
         private void MovGridView_ValidateRow(object sender, ValidateRowEventArgs e)
         {
             var view = sender as GridView;
@@ -362,15 +445,30 @@ namespace Caja.Interfaces
                 view.SetColumnError(view.Columns["EnviaId"], "Tiene que seleccionar una Entidad que Envía");
             }
 
-            if (colRecibe.OptionsColumn.AllowFocus && (int)view.GetFocusedRowCellValue(colRecibe) == 0)
+            var mov = ((Movimiento)MovGridView.GetFocusedRow());
+
+            if (colRecibe.OptionsColumn.AllowFocus)
             {
-                e.Valid = false;
-                view.SetColumnError(view.Columns["RecibeId"], "Tiene que seleccionar una Entidad que Recibe");
+                var tipoMovimiento = ObtenerTipoMovimientoFilaEditada(view);
+
+                if (Movimiento.EsFacturaMinorista(tipoMovimiento))
+                {
+                    if (mov.FacturaDetalle?.Cliente == null)
+                    {
+                        e.Valid = false;
+                        view.SetColumnError(view.Columns["RecibeId"], "Tiene que llenar los datos del Cliente");
+                    }
+                }
+                else if ((int)view.GetFocusedRowCellValue(colRecibe) == 0)
+                {
+                    e.Valid = false;
+                    view.SetColumnError(view.Columns["RecibeId"], "Tiene que seleccionar una Entidad que Recibe");
+                }
             }
 
             //Esto es para que no me de error al salvar la modificación con la relación con Usuario (LINQ ERROR)
             if (e.Valid)
-                ((Movimiento)MovGridView.GetFocusedRow()).ModificadoPorUsuario = dc.Usuario.SingleOrDefault(s => s.UsuarioId == GlobalesComunes.UsuarioActual.UsuarioId);
+                mov.ModificadoPorUsuario = dc.Usuario.SingleOrDefault(s => s.UsuarioId == GlobalesComunes.UsuarioActual.UsuarioId);
 
         }
 
@@ -632,17 +730,6 @@ namespace Caja.Interfaces
         private void DetallegridView_RowUpdated(object sender, RowObjectEventArgs e)
         {
             (sender as GridView).BestFitColumns();
-        }
-
-        private void ConfirmarButton_ToolTipTextNeeded(object sender, ToolTipTextNeededEventArgs e)
-        {
-            e.ToolTipText = "Confirma los Movimientos Realizados Sin Procesar";
-            using (var graphics = this.CreateGraphics())
-            {
-                var rowSize = graphics.MeasureString(e.ToolTipText, this.Font).ToSize();
-                //e.Offset = new Size(-e.ToolTipText.Length, 0);
-                e.Offset = new Size(-rowSize.Width, 0);
-            }
         }
 
         private void ConfirmarButton_Click(object sender, EventArgs e)

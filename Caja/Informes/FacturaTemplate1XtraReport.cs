@@ -31,5 +31,13 @@ namespace Caja.Informes
         {
             DataSource = _movimiento.MovimientoDetalle;
         }
+
+        private void FacturaTemplate1XtraReport_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        {
+            Cliente.Text = _movimiento.FacturaDetalle?.Cliente ?? _movimiento.ClienteSuministradorRecibe?.Nombre;
+            ClienteCI.Text = _movimiento.FacturaDetalle?.Identificacion ?? _movimiento.ClienteSuministradorRecibe?.Identificacion;
+            ClienteTelefono.Text = _movimiento.FacturaDetalle?.Telefono ?? _movimiento.ClienteSuministradorRecibe?.Telefono;
+            ClienteDireccion.Text = _movimiento.FacturaDetalle?.Direccion ?? _movimiento.ClienteSuministradorRecibe?.Direccion;
+        }
     }
 }

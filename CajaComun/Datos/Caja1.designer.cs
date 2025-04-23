@@ -22,7 +22,7 @@ namespace CajaComun.Datos
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Waka")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="DeLujo")]
 	public partial class CajaDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -159,10 +159,13 @@ namespace CajaComun.Datos
     partial void InsertCartaMenuConfiguracion(CartaMenuConfiguracion instance);
     partial void UpdateCartaMenuConfiguracion(CartaMenuConfiguracion instance);
     partial void DeleteCartaMenuConfiguracion(CartaMenuConfiguracion instance);
+    partial void InsertFacturaDetalle(FacturaDetalle instance);
+    partial void UpdateFacturaDetalle(FacturaDetalle instance);
+    partial void DeleteFacturaDetalle(FacturaDetalle instance);
     #endregion
 		
 		public CajaDataContext() : 
-				base(global::CajaComun.Properties.Settings.Default.WakaConnectionString1, mappingSource)
+				base(global::CajaComun.Properties.Settings.Default.DeLujoConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -540,6 +543,14 @@ namespace CajaComun.Datos
 			get
 			{
 				return this.GetTable<CartaMenuConfiguracion>();
+			}
+		}
+		
+		public System.Data.Linq.Table<FacturaDetalle> FacturaDetalle
+		{
+			get
+			{
+				return this.GetTable<FacturaDetalle>();
 			}
 		}
 	}
@@ -12611,6 +12622,8 @@ namespace CajaComun.Datos
 		
 		private EntitySet<MovimientoDetalle> _MovimientoDetalle;
 		
+		private EntityRef<FacturaDetalle> _FacturaDetalle;
+		
 		private EntityRef<Caja> _Caja;
 		
 		private EntityRef<ClienteSuministrador> _ClienteSuministradorEnvia;
@@ -12684,6 +12697,7 @@ namespace CajaComun.Datos
 		public Movimiento()
 		{
 			this._MovimientoDetalle = new EntitySet<MovimientoDetalle>(new Action<MovimientoDetalle>(this.attach_MovimientoDetalle), new Action<MovimientoDetalle>(this.detach_MovimientoDetalle));
+			this._FacturaDetalle = default(EntityRef<FacturaDetalle>);
 			this._Caja = default(EntityRef<Caja>);
 			this._ClienteSuministradorEnvia = default(EntityRef<ClienteSuministrador>);
 			this._ClienteSuministradorRecibe = default(EntityRef<ClienteSuministrador>);
@@ -13194,6 +13208,35 @@ namespace CajaComun.Datos
 			set
 			{
 				this._MovimientoDetalle.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Movimiento_FacturaDetalle", Storage="_FacturaDetalle", ThisKey="MovimientoId", OtherKey="MovimientoId", IsUnique=true, IsForeignKey=false)]
+		public FacturaDetalle FacturaDetalle
+		{
+			get
+			{
+				return this._FacturaDetalle.Entity;
+			}
+			set
+			{
+				FacturaDetalle previousValue = this._FacturaDetalle.Entity;
+				if (((previousValue != value) 
+							|| (this._FacturaDetalle.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._FacturaDetalle.Entity = null;
+						previousValue.Movimiento = null;
+					}
+					this._FacturaDetalle.Entity = value;
+					if ((value != null))
+					{
+						value.Movimiento = this;
+					}
+					this.SendPropertyChanged("FacturaDetalle");
+				}
 			}
 		}
 		
@@ -21921,6 +21964,205 @@ namespace CajaComun.Datos
 						this._CajaId = default(int);
 					}
 					this.SendPropertyChanged("Caja");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.FacturaDetalle")]
+	public partial class FacturaDetalle : LINQEntityBase, INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _MovimientoId;
+		
+		private string _Cliente;
+		
+		private string _Identificacion;
+		
+		private string _Direccion;
+		
+		private string _Telefono;
+		
+		private EntityRef<Movimiento> _Movimiento;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnMovimientoIdChanging(int value);
+    partial void OnMovimientoIdChanged();
+    partial void OnClienteChanging(string value);
+    partial void OnClienteChanged();
+    partial void OnIdentificacionChanging(string value);
+    partial void OnIdentificacionChanged();
+    partial void OnDireccionChanging(string value);
+    partial void OnDireccionChanged();
+    partial void OnTelefonoChanging(string value);
+    partial void OnTelefonoChanged();
+    #endregion
+		
+		public FacturaDetalle()
+		{
+			this._Movimiento = default(EntityRef<Movimiento>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MovimientoId", DbType="Int NOT NULL", IsPrimaryKey=true)]
+		public int MovimientoId
+		{
+			get
+			{
+				return this._MovimientoId;
+			}
+			set
+			{
+				if ((this._MovimientoId != value))
+				{
+					if (this._Movimiento.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMovimientoIdChanging(value);
+					this.SendPropertyChanging();
+					this._MovimientoId = value;
+					this.SendPropertyChanged("MovimientoId");
+					this.OnMovimientoIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Cliente", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string Cliente
+		{
+			get
+			{
+				return this._Cliente;
+			}
+			set
+			{
+				if ((this._Cliente != value))
+				{
+					this.OnClienteChanging(value);
+					this.SendPropertyChanging();
+					this._Cliente = value;
+					this.SendPropertyChanged("Cliente");
+					this.OnClienteChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Identificacion", DbType="NVarChar(20)")]
+		public string Identificacion
+		{
+			get
+			{
+				return this._Identificacion;
+			}
+			set
+			{
+				if ((this._Identificacion != value))
+				{
+					this.OnIdentificacionChanging(value);
+					this.SendPropertyChanging();
+					this._Identificacion = value;
+					this.SendPropertyChanged("Identificacion");
+					this.OnIdentificacionChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Direccion", DbType="NVarChar(500)")]
+		public string Direccion
+		{
+			get
+			{
+				return this._Direccion;
+			}
+			set
+			{
+				if ((this._Direccion != value))
+				{
+					this.OnDireccionChanging(value);
+					this.SendPropertyChanging();
+					this._Direccion = value;
+					this.SendPropertyChanged("Direccion");
+					this.OnDireccionChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Telefono", DbType="NVarChar(15)")]
+		public string Telefono
+		{
+			get
+			{
+				return this._Telefono;
+			}
+			set
+			{
+				if ((this._Telefono != value))
+				{
+					this.OnTelefonoChanging(value);
+					this.SendPropertyChanging();
+					this._Telefono = value;
+					this.SendPropertyChanged("Telefono");
+					this.OnTelefonoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Movimiento_FacturaDetalle", Storage="_Movimiento", ThisKey="MovimientoId", OtherKey="MovimientoId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
+		public Movimiento Movimiento
+		{
+			get
+			{
+				return this._Movimiento.Entity;
+			}
+			set
+			{
+				Movimiento previousValue = this._Movimiento.Entity;
+				if (((previousValue != value) 
+							|| (this._Movimiento.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Movimiento.Entity = null;
+						previousValue.FacturaDetalle = null;
+					}
+					this._Movimiento.Entity = value;
+					if ((value != null))
+					{
+						value.FacturaDetalle = this;
+						this._MovimientoId = value.MovimientoId;
+					}
+					else
+					{
+						this._MovimientoId = default(int);
+					}
+					this.SendPropertyChanged("Movimiento");
 				}
 			}
 		}

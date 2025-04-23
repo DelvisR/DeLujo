@@ -947,7 +947,7 @@ namespace Caja.Interfaces
             if (datosCliente.ShowDialog() == DialogResult.OK)
             {
                 VentasPageView.SelectedPage.Text = valeActual.Documento;
-                VentasPageView.SelectedPage.ToolTipText = "<< " + valeActual.TipoMovimiento.Abreviatura + " >>" + Environment.NewLine + valeActual.NoVale + Environment.NewLine + (valeActual.RecibeId == 0 ? String.Empty : (valeActual.ClienteSuministradorRecibe.Nombre + Environment.NewLine)) + valeActual.Notas;
+                VentasPageView.SelectedPage.ToolTipText = "<< " + valeActual.TipoMovimiento.Abreviatura + " >>" + Environment.NewLine + valeActual.NoVale + Environment.NewLine + (valeActual.RecibeId == 0 ? string.Empty : (valeActual.ClienteSuministradorRecibe.Nombre + Environment.NewLine)) + valeActual.Notas;
                 ValeVtaGridControl.Refresh();
 
                 if (tipoMovIdAntes != valeActual.TipoMovimientoId)
