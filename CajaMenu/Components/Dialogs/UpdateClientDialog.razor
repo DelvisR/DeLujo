@@ -4,7 +4,7 @@
 
 <MudDialog>
     <DialogContent>
-        <MudCard>
+        <MudCard Elevation="0">
             <MudTextField @bind-Value="ClientName" Label="Nombre del Cliente" Required="true" Variant="Variant.Outlined" MaxLength="50"/>
         
             <MudSelect @bind-Value="SelectedMovementTypeId" Required="true" Label="Tipo de Movimiento" Variant="Variant.Outlined">
@@ -14,7 +14,8 @@
                 }
             </MudSelect>
 
-            <MudTextField @bind-Value="ClientNotes" Label="Notas" Required="false" Variant="Variant.Outlined" AutoGrow="true" MaxLines="4" MaxLength="255" />
+            <MudTextField @bind-Value="ClientNotes" Label="Notas" Required="false" Variant="Variant.Outlined" AutoGrow="true" 
+                          Lines="3" MaxLines="4" MaxLength="255" />
         </MudCard>
     </DialogContent>
     <DialogActions>

@@ -24,7 +24,7 @@
         }
 
     .activeTab {
-        min-height: 68vh;
+        min-height: 50vh;
         width: 100%;
         overflow-y: auto;
     }
@@ -59,15 +59,14 @@
                     <MudGrid Spacing="2">
                         <!-- Descuento -->
                         <MudItem xs="12" sm="6">
-                            <MudNumericField T="decimal" Label="Descuento:" Variant="Variant.Outlined"
-                                             @bind-Value="model.Descuento" Adornment="Adornment.End"
-                                             ReadOnly="false" Max="model.TotalAPagar" Format="N2" />
+                            <MudNumericField T="decimal" Label="Descuento:" Variant="Variant.Outlined" Format="$#,##0.##"
+                                             @bind-Value="model.Descuento" ReadOnly="false" Max="model.TotalAPagar+ model.Propina"  />
                         </MudItem>
 
                         <!-- Total a pagar -->
                         <MudItem xs="12" sm="6">
-                            <MudTextField Label="A Cobrar:" ReadOnly="true" Value="@((model.TotalAPagar - model.Descuento).ToString("N2"))"
-                                          Variant="Variant.Outlined" Adornment="Adornment.Start" AdornmentText="$" />
+                            <MudTextField Label="A Cobrar:" ReadOnly="true" Value="@(model.Propina>0? $"(+{CajaInfo.PorcientoPropina.ToString("0.##")}%) ":"" + (model.TotalAPagar + model.Propina - model.Descuento).ToString("$#,##0.##") )"
+                                          Variant="Variant.Outlined"  />
                         </MudItem>
 
                         <!-- Método de pago -->
@@ -75,8 +74,6 @@
                             <MudSelect Label="Método de Pago" @bind-Value="model.MetodoPago" Variant="Variant.Outlined" FullWidth="true">
                                 <MudSelectItem T="string" Value="@("Efectivo")">Efectivo</MudSelectItem>
                                 <MudSelectItem T="string" Value="@("Transferencia")">Transferencia</MudSelectItem>
-                                <MudSelectItem T="string" Value="@("Tarjeta de Crédito")">Tarjeta de Crédito</MudSelectItem>
-                                <MudSelectItem T="string" Value="@("Otro")">Otro</MudSelectItem>
                             </MudSelect>
                         </MudItem>
 
@@ -86,14 +83,14 @@
                             <!-- Convertido -->
                             <MudItem xs="12">
                                 <MudGrid Spacing="1">
-                                    <MudItem xs="8">
-                                        <MudTextField Label="Convertido:" ReadOnly="true" Value="@model.TotalConvertido.ToString("N2")"
+                                    <MudItem xs="7" sm="7">
+                                        <MudTextField Label="Convertido:" ReadOnly="true" Value="@model.TotalConvertido.ToString("$#,##0.##")"
                                                       Underline="false" Variant="Variant.Outlined" />
                                     </MudItem>
-                                    <MudItem xs="4">
+                                    <MudItem xs="5" sm="5">
                                         <MudSelect Value="model.MonedaConvertida" Label=" " Variant="Variant.Outlined" FullWidth="true" Underline="false"
                                                    ValueChanged="(string value) => MonedaChanged(value)">
-                                            @foreach (var moneda in tipoMonedas)
+                                            @foreach (var moneda in tipoMonedas.Where(s=>s.Abreviatura!= "CUP"))
                                             {
                                                 <MudSelectItem T="string" Value="moneda.Abreviatura">@moneda.Abreviatura</MudSelectItem>
                                             }
@@ -104,14 +101,14 @@
 
                             <!-- Pagó con -->
                             <MudItem xs="12">
-                                <MudNumericField T="decimal" Label="Pagó con:" Variant="Variant.Outlined" Format="N2"
-                                                 @bind-Value="model.TotalPagado" Adornment="Adornment.Start" AdornmentText="$" />
+                                <MudNumericField T="decimal" Label="Pagó con:" Variant="Variant.Outlined" Format="$#,##0.##"
+                                                 @bind-Value="model.TotalPagado" />
                             </MudItem>
 
                             <!-- Cambio -->
                             <MudItem xs="12">
-                                <MudTextField Label="Cambio:" ReadOnly="true" Value="@changeDue.ToString("N2")"
-                                              Variant="Variant.Outlined" Adornment="Adornment.Start" AdornmentText="$" />
+                                <MudTextField Label="Cambio:" ReadOnly="true" Value="@changeDue.ToString("$#,##0.##")"
+                                              Variant="Variant.Outlined" />
                             </MudItem>
                         }
                         else
@@ -171,7 +168,7 @@
             <!-- Notas -->
             <MudTabPanel Text="Notas" Icon="@Icons.Material.Rounded.Message">
                 <div class="payment-details activeTab">
-                    <MudTextField Label="Comentario" @bind-Value="model.Comentarios" AutoGrow="true"
+                    <MudTextField Label="Notas" @bind-Value="model.Comentarios" AutoGrow="true"
                                   FullWidth="true" MaxLength="250" Variant="Variant.Outlined"
                                   HelperText="Máximo 250 caracteres." Lines="3"/>
                 </div>
@@ -220,7 +217,7 @@
     private byte[] QRCode;
 
     // Calcula el cambio debido
-    private decimal changeDue => Round.Redondear(model.TotalPagado - (model.TotalAPagar - model.Descuento),Config.RedondearVuelto);
+    private decimal changeDue => Round.Redondear(model.TotalPagado - (model.TotalAPagar + model.Propina - model.Descuento),Config.RedondearVuelto);
     
 
     protected override async Task OnInitializedAsync()
@@ -255,7 +252,6 @@
         model.TelefonoConfirmacion = confirmacionesGuardadas.LastOrDefault();
         model.TotalAPagar = Movement.MovimientoDetalle.Sum(s => s.Precio * s.CantidadProducto);
         model.Propina = Round.Redondear((model.TotalAPagar * CajaInfo.PorcientoPropina / 100), Config.RedondearPropina);
-        model.TotalAPagar = Round.Redondear((model.TotalAPagar + model.Propina), Config.RedondearEfectivo);
         model.Comentarios = Movement.Notas;
         var moneda = tipoMonedas.FirstOrDefault(s => s.Abreviatura == model.MonedaConvertida);
         if (moneda == null)
@@ -322,7 +318,7 @@
     // Confirma el pago
     private async Task AcceptPayment()
     {
-        if (model.TotalPagado < model.TotalAPagar && model.MetodoPago != "Transferencia")
+        if (model.TotalPagado < model.TotalAPagar + model.Propina - model.Descuento && model.MetodoPago != "Transferencia")
         {
             Snackbar.Add("El monto pagado es insuficiente.", Severity.Error);
             return;
@@ -339,7 +335,8 @@
                 await PayByCardService.AddConfirmacion(CajaId, model.TelefonoConfirmacion);
             }
         }
-       
+
+        model.TotalVuelto = changeDue;
         dialog.Close(model);
     }
 
