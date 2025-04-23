@@ -38,7 +38,7 @@
     }
 </style>
 
-<div class="horizontal-spin-field">
+<div class="horizontal-spin-field" style="@(ReadOnly?"justify-content: flex-end; text-align: end;":"")">
     <!-- Campo de Entrada -->
     <MudNumericField Value="Value" T="T" FullWidth="false" Underline="false" Min="Min" Max="Max" Format="N0"
                      HideSpinButtons="true" Class="customInput" ValueChanged="OnManualChange" />
