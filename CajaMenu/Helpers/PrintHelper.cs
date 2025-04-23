@@ -1,5 +1,8 @@
 ﻿using CajaMenu.Data;
 using CajaMenu.Models;
+using System.Collections;
+using System.Drawing;
+using System.Drawing.Printing;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -8,6 +11,7 @@ namespace CajaMenu.Helpers
 {
     public static class PrintHelper
     {
+
         #region Imprimir Texto Plano
 
         #region Clase para generar ticket
@@ -538,7 +542,409 @@ namespace CajaMenu.Helpers
 
         #region Tickets usando impresión desde el Servidor. Clase System.Drawing.Printing.PrintDocument
 
+        public class Ticket
+        {
+            ArrayList headerLines = new ArrayList();
+            ArrayList subHeaderLines = new ArrayList();
+            ArrayList items = new ArrayList();
+            ArrayList totales = new ArrayList();
+            ArrayList footerLines = new ArrayList();
+            private Image headerImage = null;
 
+            int count = 0;
+
+            int maxChar = 40;
+            int maxCharDescription = 25;
+
+            int imageHeight = 0;
+
+            float leftMargin = 0;
+            float topMargin = 3;
+
+            string fontName = "Lucida Console";
+            int fontSize = 9;
+
+            Font printFont = null;
+            SolidBrush myBrush = new SolidBrush(Color.Black);
+
+            Graphics gfx = null;
+
+            string line;
+
+            string nombreDocumento = "Caja Documento";
+
+            private string _itemHeader = "CANT?DESCRIPCION?IMPORTE";
+
+            public Ticket()
+            {
+
+            }
+
+            public Image HeaderImage
+            {
+                get { return headerImage; }
+                set { if (headerImage != value) headerImage = value; }
+            }
+
+            public string ItemHeader
+            {
+                get { return _itemHeader; }
+                set { _itemHeader = value; }
+            }
+
+            public int MaxChar
+            {
+                get { return maxChar; }
+                set { if (value != maxChar) maxChar = value; }
+            }
+
+            public int MaxCharDescription
+            {
+                get { return maxCharDescription; }
+                set { if (value != maxCharDescription) maxCharDescription = value; }
+            }
+
+            public int FontSize
+            {
+                get { return fontSize; }
+                set { if (value != fontSize) fontSize = value; }
+            }
+
+            public string FontName
+            {
+                get { return fontName; }
+                set { if (value != fontName) fontName = value; }
+            }
+
+            public string NombreDocumento
+            {
+                get { return nombreDocumento; }
+                set { nombreDocumento = value; }
+            }
+
+            public string Impresora { get; set; }
+
+            public void AddHeaderLine(string line)
+            {
+                headerLines.Add(line);
+            }
+
+            public void AddSubHeaderLine(string line)
+            {
+                subHeaderLines.Add(line);
+            }
+
+            public void AddItem(string cantidad, string item, string price)
+            {
+                var newItem = new OrderItem('?');
+                items.Add(newItem.GenerateItem(cantidad, item, price));
+            }
+
+            public void AddTotal(string name, string price)
+            {
+                var newTotal = new OrderTotal('?');
+                totales.Add(newTotal.GenerateTotal(name, price));
+            }
+
+            public void AddFooterLine(string line)
+            {
+                footerLines.Add(line);
+            }
+
+            private string AlignRightText(int lenght)
+            {
+                var espacios = "";
+                var spaces = maxChar - lenght;
+                for (var x = 0; x < spaces; x++)
+                    espacios += " ";
+                return espacios;
+            }
+
+            private string DottedLine()
+            {
+                var dotted = "";
+                for (var x = 0; x < maxChar; x++)
+                    dotted += "-";
+                return dotted;
+            }
+
+            public bool PrinterExists(string impresora)
+            {
+                return PrinterSettings.InstalledPrinters.Cast<string>().Any(strPrinter => impresora == strPrinter);
+            }
+
+            public void PrintTicketEnHilo()
+            {
+                Task.Factory.StartNew(PrintTicket)
+                    .ContinueWith(t => throw new Exception(t.Exception?.InnerException?.Message ?? t.Exception?.Message), TaskContinuationOptions.OnlyOnFaulted);
+            }
+
+            public void PrintTicket()
+            {
+                printFont = new Font(fontName, fontSize, FontStyle.Regular);
+                var pr = new PrintDocument { DocumentName = NombreDocumento, PrinterSettings = { PrinterName = Impresora } };
+                pr.PrintPage += pr_PrintPage;
+                pr.Print();
+            }
+
+            public void PrintTicket(string impresora, string nombreDocumento = "Caja Documento")
+            {
+                printFont = new Font(fontName, fontSize, FontStyle.Regular);
+                var pr = new PrintDocument { DocumentName = nombreDocumento, PrinterSettings = { PrinterName = impresora } };
+                pr.PrintPage += pr_PrintPage;
+                pr.Print();
+
+
+            }
+
+            private void pr_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
+            {
+                e.Graphics.PageUnit = GraphicsUnit.Millimeter;
+                gfx = e.Graphics;
+
+                DrawImage();
+                DrawHeader();
+                DrawSubHeader();
+                DrawItemHeader();
+                DrawItems();
+                DrawTotales();
+                DrawFooter();
+
+                if (headerImage != null)
+                {
+                    HeaderImage.Dispose();
+                    headerImage.Dispose();
+                }
+            }
+
+            private float YPosition()
+            {
+                return topMargin + (count * printFont.GetHeight(gfx) + imageHeight);
+            }
+
+            private void DrawImage()
+            {
+                if (headerImage != null)
+                {
+                    try
+                    {
+                        gfx.DrawImage(headerImage, new Point((int)leftMargin, (int)YPosition()));
+                        double height = ((double)headerImage.Height / 58) * 15;
+                        imageHeight = (int)Math.Round(height) + 3;
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
+            }
+
+            private void DrawHeader()
+            {
+                foreach (string header in headerLines)
+                {
+                    if (header.Length > maxChar)
+                    {
+                        int currentChar = 0;
+                        int headerLenght = header.Length;
+
+                        while (headerLenght > maxChar)
+                        {
+                            line = header.Substring(currentChar, maxChar);
+                            gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                            count++;
+                            currentChar += maxChar;
+                            headerLenght -= maxChar;
+                        }
+                        line = header;
+                        gfx.DrawString(line.Substring(currentChar, line.Length - currentChar), printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+                        count++;
+                    }
+                    else
+                    {
+                        line = header;
+                        gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                        count++;
+                    }
+                }
+                //DrawEspacio();
+            }
+
+            private void DrawSubHeader()
+            {
+                foreach (string subHeader in subHeaderLines)
+                {
+                    if (subHeader.Length > maxChar)
+                    {
+                        int currentChar = 0;
+                        int subHeaderLenght = subHeader.Length;
+
+                        while (subHeaderLenght > maxChar)
+                        {
+                            line = subHeader;
+                            gfx.DrawString(line.Substring(currentChar, maxChar), printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                            count++;
+                            currentChar += maxChar;
+                            subHeaderLenght -= maxChar;
+                        }
+                        line = subHeader;
+                        gfx.DrawString(line.Substring(currentChar, line.Length - currentChar), printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+                        count++;
+                    }
+                    else
+                    {
+                        line = subHeader;
+
+                        gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                        count++;
+
+                        line = DottedLine();
+
+                        gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                        count++;
+                    }
+                }
+                //DrawEspacio();
+            }
+
+            private void DrawItemHeader()
+            {
+                var itemHeaders = ItemHeader.Split('?');
+                var line = itemHeaders[0].PadRight(6) + itemHeaders[1].PadRight(maxCharDescription) + itemHeaders[2].PadLeft(9);
+                gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                count++;
+                //DrawEspacio();
+            }
+
+            private void DrawItems()
+            {
+                var ordIt = new OrderItem('?');
+
+                //gfx.DrawString("CANT  DESCRIPCION           IMPORTE", printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                //count++;
+                //DrawEspacio();
+
+                foreach (string item in items)
+                {
+                    line = ordIt.GetItemCantidad(item);
+
+                    gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                    line = ordIt.GetItemPrice(item);
+                    line = AlignRightText(line.Length) + line;
+
+                    gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                    string name = ordIt.GetItemName(item);
+
+                    leftMargin = 0;
+                    if (name.Length > maxCharDescription)
+                    {
+                        int currentChar = 0;
+                        int itemLenght = name.Length;
+
+                        while (itemLenght > maxCharDescription)
+                        {
+                            line = ordIt.GetItemName(item);
+                            gfx.DrawString("      " + line.Substring(currentChar, maxCharDescription), printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                            count++;
+                            currentChar += maxCharDescription;
+                            itemLenght -= maxCharDescription;
+                        }
+
+                        line = ordIt.GetItemName(item);
+                        gfx.DrawString("      " + line.Substring(currentChar, line.Length - currentChar), printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+                        count++;
+                    }
+                    else
+                    {
+                        gfx.DrawString("      " + ordIt.GetItemName(item), printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                        count++;
+                    }
+                }
+
+                leftMargin = 0;
+                //DrawEspacio();
+                line = DottedLine();
+
+                gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                count++;
+                //DrawEspacio();
+            }
+
+            private void DrawTotales()
+            {
+                var ordTot = new OrderTotal('?');
+
+                foreach (string total in totales)
+                {
+                    line = ordTot.GetTotalCantidad(total);
+                    line = AlignRightText(line.Length) + line;
+
+                    gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+                    leftMargin = 0;
+
+                    line = "      " + ordTot.GetTotalName(total);
+                    gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+                    count++;
+                }
+                leftMargin = 0;
+                if (totales.Count > 0) DrawEspacio();
+                //DrawEspacio();
+            }
+
+            private void DrawFooter()
+            {
+                foreach (string footer in footerLines)
+                {
+                    if (footer.Length > maxChar)
+                    {
+                        int currentChar = 0;
+                        int footerLenght = footer.Length;
+
+                        while (footerLenght > maxChar)
+                        {
+                            line = footer;
+                            gfx.DrawString(line.Substring(currentChar, maxChar).Trim(), printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                            count++;
+                            currentChar += maxChar;
+                            footerLenght -= maxChar;
+                        }
+                        line = footer;
+                        gfx.DrawString(line.Substring(currentChar, line.Length - currentChar), printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+                        count++;
+                    }
+                    else
+                    {
+                        line = footer;
+                        gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                        count++;
+                    }
+                }
+                leftMargin = 0;
+                if (footerLines.Count > 0) DrawEspacio();
+            }
+
+            private void DrawEspacio()
+            {
+                line = "";
+
+                gfx.DrawString(line, printFont, myBrush, leftMargin, YPosition(), new StringFormat());
+
+                count++;
+            }
+        }
 
         public class OrderItem
         {
@@ -604,20 +1010,21 @@ namespace CajaMenu.Helpers
 
         #region Otras opciones de Impresion
 
-        public static void ImprimirVale(Movimiento vale, decimal propina, bool reImprimir = false, bool cobrando = false, decimal pagado = 0m, decimal vuelto = 0m, decimal tasaConversion = 0, string monedaConversion = "")
+        public static void ImprimirVale(ApplicationDbContext dc, Movimiento vale, decimal propina,
+            bool reImprimir = false, bool cobrando = false, decimal pagado = 0m, decimal vuelto = 0m,
+            decimal tasaConversion = 0, string monedaConversion = "")
         {
-            using (var dc = new ApplicationDbContext())
-            {
-                var configuracion = dc.Configuracion.FirstOrDefault();
-                var cajero = dc.Usuario.FirstOrDefault(s => s.UsuarioId == vale.ModificadoPorUsuarioId);
 
-                if (configuracion == null || cajero == null) return;
+            var configuracion = dc.Configuracion.FirstOrDefault();
+            var cajero = dc.Usuario.FirstOrDefault(s => s.UsuarioId == vale.ModificadoPorUsuarioId);
 
-                if (configuracion.UsarImpresoraEnServer)
-                    ImprimirValeServer(configuracion, vale.Caja.ImpresoraVale, cajero.NombreUsuario, vale, propina, reImprimir, cobrando, pagado, vuelto, tasaConversion, monedaConversion);
-                else
-                    ImprimirValeRAW(configuracion, vale.Caja.ImpresoraVale, cajero.NombreUsuario, vale, propina, reImprimir, cobrando, pagado, vuelto, tasaConversion, monedaConversion);
-            }
+            if (configuracion == null || cajero == null) return;
+
+            if (configuracion.UsarImpresoraEnServer)
+                ImprimirValeServer(configuracion, vale.Caja.ImpresoraVale, cajero.NombreUsuario, vale, propina, reImprimir, cobrando, pagado, vuelto, tasaConversion, monedaConversion);
+            else
+                ImprimirValeRAW(configuracion, vale.Caja.ImpresoraVale, cajero.NombreUsuario, vale, propina, reImprimir, cobrando, pagado, vuelto, tasaConversion, monedaConversion);
+
         }
 
         public static void ImprimirResumenVales(int turnoId, string fromVale, string toVale, string impresora, int[] tiposMovimientos, int userId)
@@ -745,7 +1152,7 @@ namespace CajaMenu.Helpers
 
         private static void ImprimirValeServer(Configuracion configuracion, string tipoImpresora, string nombreCajero, Movimiento vale, decimal propina, bool reImprimir, bool cobrando, decimal pagado, decimal vuelto, decimal tasaConversion, string monedaConversion)
         {
-            var ticket = new CajaComun.PrintHelper.Ticket
+            var ticket = new Ticket
             {
                 Impresora = tipoImpresora,
                 NombreDocumento = string.Format("Caja: {0} - Vale: {1} - Cajero: {2} - {3}",
@@ -1004,7 +1411,7 @@ namespace CajaMenu.Helpers
 
         private static void ImprimirPorAreaServer(Configuracion configuracion, Area area, Movimiento vale, IEnumerable<ProductoAImprimir> productos, bool cancelando = false, bool reimprimiendo = false)
         {
-            var ticket = new CajaComun.PrintHelper.Ticket
+            var ticket = new Ticket
             {
                 Impresora = area.NombreImpresora,
                 NombreDocumento = string.Format("Caja: {0} - Vale: {1} - Area: {2} - Entregar a: {3}",
@@ -1052,5 +1459,6 @@ namespace CajaMenu.Helpers
         }
 
         #endregion
+
     }
 }

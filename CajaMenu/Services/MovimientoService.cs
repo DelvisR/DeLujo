@@ -405,7 +405,7 @@ namespace CajaMenu.Services
                 ticket.AbreCajon(); //abre el cajon
             }
             if (Checked)
-                PrintHelper.ImprimirVale(movimiento, model.Propina, false, true, model.TotalPagado, model.TotalVuelto, model.TasaConversion, model.MonedaConvertida);
+                PrintHelper.ImprimirVale(context, movimiento, model.Propina, reImprimir: false, cobrando: true, pagado: model.TotalPagado, vuelto: model.TotalVuelto, tasaConversion: model.TasaConversion, monedaConversion: model.MonedaConvertida);
 
             movimiento.EstadoRegistro = (byte)EstadoRegistro.Modificado;
             movimiento.ModificadoPorUsuarioId = userId;
@@ -605,12 +605,12 @@ namespace CajaMenu.Services
             await context.SaveChangesAsync();
             return true;
         }
-        private async Task<Movimiento?> ObtenerUltimoMovimientoVenta(int cajaActual, int turnoActual)
-        {
-            using var scope = serviceProvider.CreateScope();
-            var dc = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-            return await dc.Movimiento.Where(s => (s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo || s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado)
+        private async Task<Movimiento?> ObtenerUltimoMovimientoVenta(ApplicationDbContext dc,
+            int cajaActual, int turnoActual)
+        {
+
+            return await dc.Movimiento.Where(s => (s.EstadoRegistro == (byte)EstadoRegistro.Activo || s.EstadoRegistro == (byte)EstadoRegistro.Modificado)
                                             && s.TipoMovimiento.EnCaja
                                             && s.CajaId == cajaActual
                                             && s.TurnoId == turnoActual)
@@ -624,13 +624,15 @@ namespace CajaMenu.Services
 
         public async Task<bool> ReImprimir(int caja, int turno)
         {
-
-            var vale = await ObtenerUltimoMovimientoVenta(caja, turno);
+            using var scope = serviceProvider.CreateScope();
+            var dc = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var vale = await ObtenerUltimoMovimientoVenta(dc, caja, turno);
             if (vale == null)
                 return false;
-            PrintHelper.ImprimirVale(vale, vale.Propina, true);
+            PrintHelper.ImprimirVale(dc, vale, vale.Propina, true);
             return true;
         }
+
         public async Task<bool> ImprimirArea(int movimientoId)
         {
             using var scope = serviceProvider.CreateScope();
@@ -668,7 +670,7 @@ namespace CajaMenu.Services
             if (valeActual != null)
             {
                 //PrintHelper.ImprimirPorArea(dc, valeActual);
-                PrintHelper.ImprimirVale(valeActual, valeActual.Propina);
+                PrintHelper.ImprimirVale(dc, valeActual, valeActual.Propina);
                 valeActual.Impreso = true;
                 await dc.SaveChangesAsync();
                 return true;
