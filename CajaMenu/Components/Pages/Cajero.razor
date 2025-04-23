@@ -88,7 +88,7 @@
     <Authorized>
         <div class="cashierContainer">
             <MudDynamicTabs @ref="@DynamicTabs" @bind-ActivePanelIndex="@UserIndex" Elevation="5" AlwaysShowScrollButtons="false" Style="height: 100%;"
-                            AddTab="@AddTabCallback" ActiveTabClass="border-solid mudTab-border mud-border-primary"
+                            AddTab="@AddTab" ActiveTabClass="border-solid mudTab-border mud-border-primary"
                             AddIconToolTip="Añadir Cliente" CloseIconToolTip="Opciones" CloseTabIcon="@Icons.Material.Filled.MoreVert" MinimumTabWidth="120px"
                             AddTabIcon="@Icons.Material.Filled.AddCircleOutline" PanelClass="mudTabPanelClass" TabHeaderClass="tabClass"
                             AddIconStyle="color:#0cad0f;" CloseIconStyle="font-size: 1.3rem;" Rounded ApplyEffectsToContainer>
@@ -354,11 +354,11 @@
         }
     }
 
-    public async Task AddTab(string name)
+    public async Task AddTab()
     {
         try
         {
-            var result = await MovimientoService.AddEmptyMovement(name, CascadingAdminLayoutValues.CajaId, CascadingAdminLayoutValues.UserId);
+            var result = await MovimientoService.AddEmptyMovement(CascadingAdminLayoutValues.CajaId, CascadingAdminLayoutValues.UserId);
             if (result)
             {
                 await LoadMovements();
@@ -443,23 +443,7 @@
             Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
         }
     }
-    
 
-    private async Task AddTabCallback()
-    {
-        var parameters = new DialogParameters();
-        parameters.Add("ClientName", "");
-
-        var options = new DialogOptions() { CloseButton = true, FullWidth = true, MaxWidth = MaxWidth.ExtraSmall, BackdropClick = false };
-
-        var dialog = await DialogService.ShowAsync<AddClientDialog>("Agregar Cliente", parameters, options);
-        var result = await dialog.Result;
-        if (!result.Canceled)
-        {
-            var clientName = result.Data as string;
-            await AddTab(clientName);
-        }
-    }
 
     private async Task UpdateTabCallback(int id)
     {

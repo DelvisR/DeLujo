@@ -22,7 +22,7 @@ namespace CajaMenu.Services
         Task<bool> CancelMovement(int movimientoId);
         Task<bool> CancelPendingMovement(int movimientoId, int userId);
         Task<bool> UpdateMovementDocument(int movimientoId, UpdateValeModel updateValeModel, int userId);
-        Task<bool> AddEmptyMovement(string docName, int cajaId, int userId);
+        Task<bool> AddEmptyMovement(int cajaId, int userId);
         Task<bool> RemoveMovementDetail(int movimientoDetalleId, int userId);
 
         Task<bool> ReImprimir(int caja, int turno);
@@ -522,7 +522,7 @@ namespace CajaMenu.Services
 
         }
 
-        public async Task<bool> AddEmptyMovement(string docName, int cajaId, int userId)
+        public async Task<bool> AddEmptyMovement(int cajaId, int userId)
         {
             using var scope = serviceProvider.CreateScope();
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -534,7 +534,7 @@ namespace CajaMenu.Services
             }
 
             // Obtener el usuario logueado de manera segura
-            var loggedUser = LoginState.UserLogins.Values.FirstOrDefault(s => s.Caja == cajaId.ToString());
+            var loggedUser = LoginState.UserLogins.Values.FirstOrDefault(s => s.Caja == cajaId.ToString() && s.UserId == userId);
             if (loggedUser == null)
             {
                 loggedUser = LoginState.UserLogins.Values.FirstOrDefault();
@@ -545,7 +545,7 @@ namespace CajaMenu.Services
                 return false;
             }
 
-            var turno = loggedUser.Turno;
+            var turno = int.Parse(loggedUser.Turno);
 
             var clientMovementDetail = new List<MovimientoDetalle>();
 
@@ -555,22 +555,45 @@ namespace CajaMenu.Services
                 cajaId = int.Parse(loggedUser.Caja);
             }
 
-            var fechaHora = context.Turno.FirstOrDefault(s => s.TurnoId == int.Parse(turno))?.FechaInicio ?? DateTime.Today;
+            var caja = await context.Caja.FirstOrDefaultAsync(s => s.CajaId == cajaId);
+            if (caja == null)
+            {
+                return false;
+            }
+
+            var vales = await context.Movimiento.Where(s => s.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Pendiente && s.TipoMovimiento.EnCaja
+                    && s.CajaId == cajaId
+                    && s.TurnoId == turno
+                    && (loggedUser.UserId == 0 || s.CreadoPorUsuarioId == loggedUser.UserId))
+                .OrderBy(s => s.Documento).ToListAsync();
+
+            var nroVale = vales.Count + 1;
+
+            var nombreVale = (!string.IsNullOrEmpty(caja.NombreVale) ? caja.NombreVale : "Vale") + " ";
+
+            while (vales.Exists(v => v.Documento == (nombreVale + nroVale)))
+            {
+                nroVale++;
+            }
+
+            var fechaHora = context.Turno.FirstOrDefault(s => s.TurnoId == turno)?.FechaInicio ?? DateTime.Today;
             var sqlDateTime = context.Database.SqlQuery<DateTime>($"SELECT GETDATE();").AsEnumerable().FirstOrDefault();
             fechaHora = new DateTime(fechaHora.Year, fechaHora.Month, fechaHora.Day, sqlDateTime.Hour, sqlDateTime.Minute, sqlDateTime.Second);
 
             var movement = new Movimiento
             {
-                Documento = docName,
+                Documento = nombreVale + nroVale,
                 Notas = "",
                 CajaId = cajaId,
                 EnviaId = productService.GetAreaFromCaja(cajaId),
                 MovimientoDetalle = clientMovementDetail,
-                TurnoId = int.Parse(turno),
+                TurnoId = turno,
                 TipoMovimientoId = config.MovimientoVentaId,
                 CreadoPorUsuarioId = userId,
                 ModificadoPorUsuarioId = userId,
-                EstadoRegistro = (byte)EstadoRegistro.Pendiente
+                EstadoRegistro = (byte)EstadoRegistro.Pendiente,
+                FechaCreado = fechaHora,
+                FechaModificado = fechaHora
             };
 
             context.Movimiento.Add(movement);
