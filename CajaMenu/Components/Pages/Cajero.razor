@@ -74,173 +74,198 @@
         min-width: fit-content;
         background-color: #5caf8894;
     }
+    .mudMenuItemClass {
+        min-width: 30px !important;
+    }
+
+        .mudMenuItemClass .mud-list-item-icon{
+            min-width: 30px !important;
+        }
+
 </style>
 
 <AuthorizeView Context="Auth">
     <Authorized>
         <div class="cashierContainer">
             <MudDynamicTabs @ref="@DynamicTabs" @bind-ActivePanelIndex="@UserIndex" Elevation="5" AlwaysShowScrollButtons="false" Style="height: 100%;"
-                            AddTab="@AddTabCallback" CloseTab="@CloseTabCallback" ActiveTabClass="border-solid mudTab-border mud-border-primary"
+                            AddTab="@AddTab" ActiveTabClass="border-solid mudTab-border mud-border-primary"
                             AddIconToolTip="Añadir Cliente" CloseIconToolTip="Opciones" CloseTabIcon="@Icons.Material.Filled.MoreVert" MinimumTabWidth="120px"
                             AddTabIcon="@Icons.Material.Filled.AddCircleOutline" PanelClass="mudTabPanelClass" TabHeaderClass="tabClass"
                             AddIconStyle="color:#0cad0f;" CloseIconStyle="font-size: 1.3rem;" Rounded ApplyEffectsToContainer>
-                @foreach (var movement in movements)
-                {
-                    <MudTabPanel ID="@movement.MovimientoId" Text="@movement.Documento" ShowCloseIcon="true" Style="height: 100%;">
-                        <MudBreakpointProvider>
-                            <MudGrid Spacing="1" Class="gridContainer">
-                                <!-- Left Column: Selected Products -->
-                                <MudItem xs="12" md="5" Style="height: 100%; overflow-y: auto; overflow-x: hidden;">
-                                    @if (movement.MovimientoDetalle.Any())
-                                    {
-                                        var movType = movementTypes.FirstOrDefault(s => s.TipoMovimientoId == movement.TipoMovimientoId);
-                                        var intColor = movType != null ? movType.Color : 0;
-                                        var color = System.Drawing.Color.FromArgb(intColor);
-                                        var style = $"background: linear-gradient(0deg, #{color.R:X2}{color.G:X2}{color.B:X2}, yellowgreen);";
-                                        <MudPaper Style="padding: 5px; height: 100%; display: flex; flex-direction: column; min-height: 280px;" Elevation="0">
-                                            <MudItem Style="flex: 4;" Class="scroll-container">
-                                                <!-- Sección de Productos (Ocupando 2 partes del espacio, con Scroll) -->
-                                                <MudPaper Style="padding: 1px;" Elevation="0">
-                                                    <MudGrid>
-                                                        <!-- Fila del encabezado -->
-                                                        <MudItem xs="12" Style="@style">
-                                                            <MudGrid Style="padding: 0" Spacing="0">
-                                                                <MudItem xs="2"><MudText Class="fw-bold">Código</MudText></MudItem>
-                                                                <MudItem xs="4"><MudText Class="fw-bold">Nombre</MudText></MudItem>
-                                                                <MudItem xs="3"><MudText Class="fw-bold">Precio</MudText></MudItem>
-                                                                <MudItem xs="2"><MudText Class="fw-bold">Cant.</MudText></MudItem>
-                                                                <MudItem xs="1" Style="@("padding-left: 0; ")"></MudItem>
-                                                            </MudGrid>
-                                                        </MudItem>
-
-                                                        <!-- Iteración de productos -->
-                                                        @foreach (var item in movement.MovimientoDetalle)
-                                                        {
-
-                                                            <MudItem xs="2"><MudText>@item.ProductoId</MudText></MudItem>
-                                                            <MudItem xs="4"><MudText>@item.ProductName</MudText></MudItem>
-                                                            <MudItem xs="3"><MudText>@item.Precio.ToString("C")</MudText></MudItem>
-                                                            <MudItem xs="2" Style="padding-top: 0.75rem; padding-left: 5px;">
-                                                                <CustomNumericField T="decimal" Value="item.CantidadProducto" Min="0" Max="999" Step="1"
-                                                                                    ValueChanged="value => UpdateQuantity(item, movement.MovimientoId, value)"
-                                                                                    ReadOnly="item.EstadoRegistro == (byte)EstadoRegistro.Activo"/>
+                <TabPanelHeader Context="cxt">
+                    <MudMenu Icon="@Icons.Material.Filled.MoreVert" AriaLabel="Open user menu" TransformOrigin="Origin.TopCenter" AnchorOrigin="Origin.BottomCenter"
+                             Dense="true" ActivationEvent="MouseEvent.MouseOver">
+                        <MudMenuItem Icon="@Icons.Material.Outlined.Edit" IconSize="Size.Small" OnClick="()=>UpdateTabCallback((int)(cxt.ID))" Class="mudMenuItemClass">
+                            <MudText Typo="Typo.button">
+                                Modificar
+                            </MudText>
+                        </MudMenuItem>
+                        <MudMenuItem Icon="@Icons.Material.Outlined.Cancel" IconSize="Size.Small" OnClick="()=>ConfirmCancelMovement((int)(cxt.ID))" Class="mudMenuItemClass">
+                            <MudText Typo="Typo.button">
+                                Eliminar
+                            </MudText>
+                        </MudMenuItem>
+                    </MudMenu>
+                </TabPanelHeader>
+                <ChildContent>
+                    @foreach (var movement in movements)
+                    {
+                        <MudTabPanel ID="@movement.MovimientoId" Text="@movement.Documento" ShowCloseIcon="true" Style="height: 100%;">
+                            <MudBreakpointProvider>
+                                <MudGrid Spacing="1" Class="gridContainer">
+                                    <!-- Left Column: Selected Products -->
+                                    <MudItem xs="12" md="5" Style="height: 100%; overflow-y: auto; overflow-x: hidden;">
+                                        @if (movement.MovimientoDetalle.Any())
+                                        {
+                                            var movType = movementTypes.FirstOrDefault(s => s.TipoMovimientoId == movement.TipoMovimientoId);
+                                            var intColor = movType != null ? movType.Color : 0;
+                                            var color = System.Drawing.Color.FromArgb(intColor);
+                                            var style = $"background: linear-gradient(0deg, #{color.R:X2}{color.G:X2}{color.B:X2}, yellowgreen);";
+                                            <MudPaper Style="padding: 5px; height: 100%; display: flex; flex-direction: column; min-height: 280px;" Elevation="0">
+                                                <MudItem Style="flex: 4;" Class="scroll-container">
+                                                    <!-- Sección de Productos (Ocupando 2 partes del espacio, con Scroll) -->
+                                                    <MudPaper Style="padding: 1px;" Elevation="0">
+                                                        <MudGrid>
+                                                            <!-- Fila del encabezado -->
+                                                            <MudItem xs="12" Style="@style">
+                                                                <MudGrid Style="padding: 0" Spacing="0">
+                                                                    <MudItem xs="2"><MudText Class="fw-bold" Style="text-align: start;">Código</MudText></MudItem>
+                                                                    <MudItem xs="4"><MudText Class="fw-bold" Style="text-align: start;">Nombre</MudText></MudItem>
+                                                                    <MudItem xs="3"><MudText Class="fw-bold" Style="text-align: end;">Precio</MudText></MudItem>
+                                                                    <MudItem xs="2"><MudText Class="fw-bold" Style="text-align: end;">Cant.</MudText></MudItem>
+                                                                    <MudItem xs="1" Style="@("padding-left: 0; ")"></MudItem>
+                                                                </MudGrid>
                                                             </MudItem>
-                                                            if (item.EstadoRegistro == (byte)EstadoRegistro.Activo)
+
+                                                            <!-- Iteración de productos -->
+                                                            @foreach (var item in movement.MovimientoDetalle)
                                                             {
-                                                                <MudItem xs="1" Style="padding-left: 0;">
+
+                                                                <MudItem xs="2"><MudText>@item.ProductoId</MudText></MudItem>
+                                                                <MudItem xs="4"><MudText>@item.ProductName</MudText></MudItem>
+                                                                <MudItem xs="3" Style="text-align: end;"><MudText>@item.Precio.ToString("C")</MudText></MudItem>
+                                                                <MudItem xs="2" Style="padding-top: 0.75rem; padding-left: 5px;">
+                                                                    <CustomNumericField T="decimal" Value="item.CantidadProducto" Min="0" Max="999" Step="1"
+                                                                                        ValueChanged="value => UpdateQuantity(item, movement.MovimientoId, value)"
+                                                                                        ReadOnly="item.EstadoRegistro == (byte)EstadoRegistro.Activo" />
                                                                 </MudItem>
+                                                                if (item.EstadoRegistro == (byte)EstadoRegistro.Activo)
+                                                                {
+                                                                    <MudItem xs="1" Style="padding-left: 0;">
+                                                                    </MudItem>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <MudItem xs="1" Style="padding-left: 0;">
+                                                                        <MudIconButton Icon="@Icons.Material.Filled.Delete" OnClick="@(() => RemoveProduct(item, movement.MovimientoId))"
+                                                                                       Color="Color.Error" Style="max-height: 30px; max-width: 30px;" />
+                                                                    </MudItem>
+                                                                }
                                                             }
-                                                            else
-                                                            {
-                                                                <MudItem xs="1" Style="padding-left: 0;">
-                                                                    <MudIconButton Icon="@Icons.Material.Filled.Delete" OnClick="@(() => RemoveProduct(item, movement.MovimientoId))"
-                                                                                   Color="Color.Error" Style="max-height: 30px; max-width: 30px;"/>
+                                                        </MudGrid>
+                                                    </MudPaper>
+                                                </MudItem>
+                                                <MudItem Style="flex: 0;" Class="pr-2 pl-1">
+                                                    <!-- Resumen de Factura (Ocupando 1 parte del espacio) -->
+                                                    <MudPaper Elevation="3" Class="p-3 py-2" Style="background-color: inherit; backdrop-filter: contrast(0.85);">
+                                                        <MudGrid Style="align-items: center">
+                                                            <MudItem xs="12">
+                                                                <MudGrid Spacing="2">
+                                                                    <!-- Total -->
+                                                                    <MudItem xs="6">
+                                                                        <MudText Typo="Typo.h6" Align="Align.Start" Class="fw-bold">Total:</MudText>
+                                                                    </MudItem>
+                                                                    <MudItem xs="6" Style="text-align: right;">
+                                                                        <MudText Typo="Typo.h6" Class="fw-bold">@movement.MovimientoDetalle.Sum(s => s.CantidadProducto * s.Precio).ToString("C")</MudText>
+                                                                        </MudItem>
+                                                                    </MudGrid>
                                                                 </MudItem>
-                                                            }
-                                                        }
-                                                    </MudGrid>
-                                                </MudPaper>
-                                            </MudItem>
-                                            <MudItem Style="flex: 0;" Class="pr-2 pl-1">
-                                                <!-- Resumen de Factura (Ocupando 1 parte del espacio) -->
-                                                <MudPaper Elevation="3" Class="p-3 py-2" Style="background-color: inherit; backdrop-filter: contrast(0.85);">
-                                                    <MudGrid Style="align-items: center">
-                                                        <MudItem xs="12">
-                                                            <MudGrid Spacing="2">
-                                                                <!-- Total -->
-                                                                <MudItem xs="6">
-                                                                    <MudText Typo="Typo.h6" Align="Align.Start" Class="fw-bold">Total:</MudText>
+
+                                                                <MudItem xs="2" Class="pt-1">
+                                                                    <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true"
+                                                                               OnClick="ReImprimir">
+                                                                        <img src="/png/print_connect_32dp_red.png" alt="Print Icon Red" class="buttonPrint" />
+                                                                    </MudButton>
+
                                                                 </MudItem>
-                                                                <MudItem xs="6" Style="text-align: right;">
-                                                                    <MudText Typo="Typo.h6" Class="fw-bold">@movement.MovimientoDetalle.Sum(s => s.CantidadProducto * s.Precio).ToString("C")</MudText>
+                                                                <MudItem xs="2" Class="pt-1">
+                                                                    <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true"
+                                                                               Disabled="movement.Impreso" OnClick="@(async () => await ImprimirArea(movement.MovimientoId))">
+                                                                        <img src="/png/print_connect_32dp_blue.png" alt="Print Icon Success" class="buttonPrint" />
+                                                                    </MudButton>
+
                                                                 </MudItem>
-                                                            </MudGrid>
-                                                        </MudItem>
+                                                                <MudItem xs="2" Class="pt-1">
+                                                                    <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true"
+                                                                               OnClick="@(async () => await ImprimirVale(movement.MovimientoId))">
+                                                                        <img src="/png/print_32dp.png" alt="Print Icon Success" class="buttonPrint" />
+                                                                    </MudButton>
+                                                                </MudItem>
+                                                                <MudItem xs="6" Class="pt-1">
+                                                                    @if (movType.IngresaEfectivo)
+                                                                {
+                                                                    <MudButton Color="Color.Success" Variant="Variant.Filled" Size="Size.Medium" FullWidth
+                                                                                Style="min-width: fit-content; font-family: 'Roboto', 'Helvetica', 'Arial', 'sans-serif'"
+                                                                                OnClick="@(() => GenerateVale(movement.MovimientoId))"
+                                                                                Disabled="@(CascadingAdminLayoutValues.CajaInfo != null && CascadingAdminLayoutValues.CajaInfo.ImprimirAntesDeCobrar && !movement.Impreso)">
+                                                                         Cobrar
+                                                                     </MudButton>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <MudButton Color="Color.Success" Variant="Variant.Filled" Size="Size.Medium" FullWidth
+                                                                                Style="min-width: fit-content; font-family: 'Roboto', 'Helvetica', 'Arial', 'sans-serif'"
+                                                                                OnClick="@(() => ProcesarVale(movement.MovimientoId))"
+                                                                                Disabled="@(CascadingAdminLayoutValues.CajaInfo != null && CascadingAdminLayoutValues.CajaInfo.ImprimirAntesDeCobrar && !movement.Impreso)">
+                                                                         Procesar
+                                                                     </MudButton>
+                                                                }
+                                                            </MudItem>
+                                                        </MudGrid>
+                                                    </MudPaper>
+                                                </MudItem>
+                                            </MudPaper>
+                                        }
+                                        else
+                                        {
+                                            <h2 style="padding: 4rem; text-align: center;">
+                                                No Hay Productos Agregados
+                                            </h2>
+                                        }
+                                    </MudItem>
 
-                                                        <MudItem xs="2" Class="pt-1">
-                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true"
-                                                                       OnClick="ReImprimir">
-                                                                <img src="/png/print_connect_32dp_red.png" alt="Print Icon Red" class="buttonPrint"/>
-                                                            </MudButton>
+                                    <!-- Right Column: Categories and Products -->
+                                    <MudItem xs="0" md="7" Style="height: 100%;">
+                                        <MudHidden Breakpoint="Breakpoint.MdAndUp">
+                                            <!-- Mobile View: Drawer -->
+                                            <div style="position: relative; height: 100%;">
+                                                <!-- Drawer Toggle Button (Pestaña) -->
+                                                <MudButton Class="drawer-toggle-btn" Color="Color.Primary" Variant="Variant.Filled"
+                                                           OnClick="OpenDrawer" StartIcon="@Icons.Material.Filled.Add">
+                                                </MudButton>
 
-                                                        </MudItem>
-                                                        <MudItem xs="2" Class="pt-1">
-                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true"
-                                                                       Disabled="movement.Impreso" OnClick="@(async () => await ImprimirArea(movement.MovimientoId))">
-                                                                <img src="/png/print_connect_32dp_blue.png" alt="Print Icon Success" class="buttonPrint"/>
-                                                            </MudButton>
+                                                <!-- Drawer -->
+                                                <MudDrawer Anchor="Anchor.Right" @bind-Open="IsDrawerOpen" Elevation="3" Variant="DrawerVariant.Temporary" OverlayAutoClose="true"
+                                                           Style="border-radius: 20px 0px 0px 20px;" Width="90%">
+                                                    <MudDrawerHeader Dense="true" Class="d-flex align-center justify-space-between">
+                                                        <MudText Typo="Typo.h6" Style="text-align: center;">Productos por Categorías</MudText>
+                                                        <MudIconButton Icon="@Icons.Material.Rounded.Close" Size="Size.Medium" OnClick="CloseDrawer"></MudIconButton>
+                                                    </MudDrawerHeader>
+                                                    <CategoryList Categories="categories" Products="products" OnProductAdded="AddProduct" MovementId="movement.MovimientoId" />
+                                                </MudDrawer>
+                                            </div>
+                                        </MudHidden>
 
-                                                        </MudItem>
-                                                        <MudItem xs="2" Class="pt-1">
-                                                            <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true"
-                                                                       OnClick="@(async () => await ImprimirVale(movement.MovimientoId))">
-                                                                <img src="/png/print_32dp.png" alt="Print Icon Success" class="buttonPrint"/>
-                                                            </MudButton>
-                                                        </MudItem>
-                                                        <MudItem xs="6" Class="pt-1">
-                                                            @if (movType.IngresaEfectivo)
-                                                            {
-                                                                <MudButton Color="Color.Success" Variant="Variant.Filled" Size="Size.Medium" FullWidth
-                                                                           Style="min-width: fit-content; font-family: 'Roboto', 'Helvetica', 'Arial', 'sans-serif'"
-                                                                           OnClick="@(() => GenerateVale(movement.MovimientoId))"
-                                                                            Disabled="@(CascadingAdminLayoutValues.CajaInfo != null && CascadingAdminLayoutValues.CajaInfo.ImprimirAntesDeCobrar && !movement.Impreso)">
-                                                                    Cobrar
-                                                                </MudButton>
-                                                            }
-                                                            else
-                                                            {
-                                                                <MudButton Color="Color.Success" Variant="Variant.Filled" Size="Size.Medium" FullWidth
-                                                                           Style="min-width: fit-content; font-family: 'Roboto', 'Helvetica', 'Arial', 'sans-serif'"
-                                                                           OnClick="@(() => ProcesarVale(movement.MovimientoId))"
-                                                                            Disabled="@(CascadingAdminLayoutValues.CajaInfo != null && CascadingAdminLayoutValues.CajaInfo.ImprimirAntesDeCobrar && !movement.Impreso)">
-                                                                    Procesar
-                                                                </MudButton>
-                                                            }
-                                                        </MudItem>
-                                                    </MudGrid>
-                                                </MudPaper>
-                                            </MudItem>
-                                        </MudPaper>
-                                    }
-                                    else
-                                    {
-                                        <h2 style="padding: 4rem; text-align: center;">
-                                            No Hay Productos Agregados
-                                        </h2>
-                                    }
-                                </MudItem>
-
-                                <!-- Right Column: Categories and Products -->
-                                <MudItem xs="0" md="7" Style="height: 100%;">
-                                    <MudHidden Breakpoint="Breakpoint.MdAndUp">
-                                        <!-- Mobile View: Drawer -->
-                                        <div style="position: relative; height: 100%;">
-                                            <!-- Drawer Toggle Button (Pestaña) -->
-                                            <MudButton Class="drawer-toggle-btn" Color="Color.Primary" Variant="Variant.Filled"
-                                                       OnClick="OpenDrawer" StartIcon="@Icons.Material.Filled.Add">
-                                            </MudButton>
-
-                                            <!-- Drawer -->
-                                            <MudDrawer Anchor="Anchor.Right" @bind-Open="IsDrawerOpen" Elevation="3" Variant="DrawerVariant.Temporary" OverlayAutoClose="true"
-                                                       Style="border-radius: 20px 0px 0px 20px;" Width="90%">
-                                                <MudDrawerHeader Dense="true" Class="d-flex align-center justify-space-between">
-                                                    <MudText Typo="Typo.h6" Style="text-align: center;">Productos por Categorías</MudText>
-                                                    <MudIconButton Icon="@Icons.Material.Rounded.Close" Size="Size.Medium" OnClick="CloseDrawer"></MudIconButton>
-                                                </MudDrawerHeader>
-                                                <CategoryList Categories="categories" Products="products" OnProductAdded="AddProduct" MovementId="movement.MovimientoId"/>
-                                            </MudDrawer>
-                                        </div>
-                                    </MudHidden>
-
-                                    <MudHidden Breakpoint="Breakpoint.SmAndDown">
-                                        <!-- Desktop View -->
-                                        <CategoryList Categories="categories" Products="products" OnProductAdded="AddProduct" MovementId="movement.MovimientoId"/>
-                                    </MudHidden>
-                                </MudItem>
-                            </MudGrid>
-                        </MudBreakpointProvider>
-                    </MudTabPanel>
-                }
+                                        <MudHidden Breakpoint="Breakpoint.SmAndDown">
+                                            <!-- Desktop View -->
+                                            <CategoryList Categories="categories" Products="products" OnProductAdded="AddProduct" MovementId="movement.MovimientoId" />
+                                        </MudHidden>
+                                    </MudItem>
+                                </MudGrid>
+                            </MudBreakpointProvider>
+                        </MudTabPanel>
+                    }
+                </ChildContent>
             </MudDynamicTabs>
         </div>
     </Authorized>
@@ -329,11 +354,11 @@
         }
     }
 
-    public async Task AddTab(string name)
+    public async Task AddTab()
     {
         try
         {
-            var result = await MovimientoService.AddEmptyMovement(name, CascadingAdminLayoutValues.CajaId, CascadingAdminLayoutValues.UserId);
+            var result = await MovimientoService.AddEmptyMovement(CascadingAdminLayoutValues.CajaId, CascadingAdminLayoutValues.UserId);
             if (result)
             {
                 await LoadMovements();
@@ -418,23 +443,7 @@
             Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
         }
     }
-    
 
-    private async Task AddTabCallback()
-    {
-        var parameters = new DialogParameters();
-        parameters.Add("ClientName", "");
-
-        var options = new DialogOptions() { CloseButton = true, FullWidth = true, MaxWidth = MaxWidth.ExtraSmall, BackdropClick = false };
-
-        var dialog = await DialogService.ShowAsync<AddClientDialog>("Agregar Cliente", parameters, options);
-        var result = await dialog.Result;
-        if (!result.Canceled)
-        {
-            var clientName = result.Data as string;
-            await AddTab(clientName);
-        }
-    }
 
     private async Task UpdateTabCallback(int id)
     {
@@ -485,6 +494,7 @@
 
     private async Task CloseTabCallback(MudTabPanel panel)
     {
+        
         var parameters = new DialogParameters();
         parameters.Add("ContentText", "¿Qué acción deseas realizar?");
         parameters.Add("ButtonOptions", new List<string> { "Modificar Vale", "Eliminar" });
