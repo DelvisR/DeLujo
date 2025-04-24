@@ -144,7 +144,7 @@
 
                                                                 <MudItem xs="2"><MudText>@item.ProductoId</MudText></MudItem>
                                                                 <MudItem xs="4"><MudText>@item.ProductName</MudText></MudItem>
-                                                                <MudItem xs="3" Style="text-align: end;"><MudText>@item.Precio.ToString("$#,##0.##")</MudText></MudItem>
+                                                                <MudItem xs="3" Style="text-align: end;"><MudText>@item.Precio.ToString("$#,##0.00")</MudText></MudItem>
                                                                 <MudItem xs="2" Style="padding-top: 0.75rem; padding-left: 5px;">
                                                                     <CustomNumericField T="decimal" Value="item.CantidadProducto" Min="0" Max="999" Step="1"
                                                                                         ValueChanged="value => UpdateQuantity(item, movement.MovimientoId, value)"
@@ -179,11 +179,11 @@
                                                                         TotalAPagar = Round.Redondear((TotalAPagar + Propina), CascadingAdminLayoutValues.Config.RedondearEfectivo);
                                                                     }
                                                                     <!-- Total -->
-                                                                    <MudItem xs="6">
+                                                                    <MudItem xs="3">
                                                                         <MudText Typo="Typo.h6" Align="Align.Start" Class="fw-bold">Total:</MudText>
                                                                     </MudItem>
-                                                                    <MudItem xs="6" Style="text-align: right;">
-                                                                        <MudText Typo="Typo.h6" Class="fw-bold">@((Propina > 0 ? $"(+{propinaCaja.ToString("0.##")}%) " : "") + TotalAPagar.ToString("$#,##0.##"))</MudText>
+                                                                    <MudItem xs="9" Style="text-align: right;">
+                                                                        <MudText Typo="Typo.h6" Class="fw-bold">@((Propina > 0 ? $"(+{propinaCaja.ToString("0.##")}%) " : "") + TotalAPagar.ToString("$#,##0.00"))</MudText>
                                                                     </MudItem>
                                                                 </MudGrid>
                                                                 </MudItem>
@@ -310,6 +310,7 @@
 
         await LoadMovements();
     }
+
     private async Task LoadMovements()
     {
         try
@@ -322,7 +323,7 @@
             }
             else
             {
-                Snackbar.Add("No se pudieron cargar los movimientos.", Severity.Error);
+                Snackbar.Add("No se pudieron cargar los vales de ventas.", Severity.Error);
             }
         }
         catch (TurnoCerradoException ex)
@@ -335,6 +336,7 @@
             Snackbar.Add("Ocurrió un error no identificado en el sistema", Severity.Error);
         }
     }
+
     private async Task LoadMovementTypes()
     {
         try
@@ -372,11 +374,11 @@
                 UserIndex = movements.Count() -1;
                 DynamicTabs.ActivatePanel(UserIndex);
                 StateHasChanged();
-                Snackbar.Add("Movimiento agregado exitosamente.", Severity.Success);
+                Snackbar.Add("Nuevo vale de venta agregado.", Severity.Success);
             }
             else
             {
-                Snackbar.Add("Error al agregar el movimiento.", Severity.Error);
+                Snackbar.Add("Error al agregar el vale de venta.", Severity.Error);
             }
         }
         catch (TurnoCerradoException ex)
@@ -406,7 +408,7 @@
                 }
                 else
                 {
-                    Snackbar.Add("Error al eliminar el movimiento.", Severity.Error);
+                    Snackbar.Add("Error al eliminar el vale de venta.", Severity.Error);
                 }
             }
         }
@@ -460,7 +462,7 @@
         ClientMovimiento? movimiento = movements.FirstOrDefault(s => s.MovimientoId == id);
         if (movimiento == null)
         {
-            Snackbar.Add($"Movimiento no encontrado.", Severity.Error);
+            Snackbar.Add($"Vale de venta no encontrado.", Severity.Error);
             return;
         }
         var parameters = new DialogParameters();
@@ -485,7 +487,7 @@
     {
         var parameters = new DialogParameters
     {
-        { "ContentText", "¿Confirma la eliminacion de este vale de Venta?" },
+        { "ContentText", "¿Confirma la eliminacion de este vale de venta?" },
         { "ButtonConfirmText", "Sí" },
         { "ButtonCancelText", "No" },
         { "Color", Color.Primary }
@@ -550,17 +552,17 @@
                     }
                     else
                     {
-                        Snackbar.Add("Error al obtener los detalles del movimiento.", Severity.Error);
+                        Snackbar.Add("Error al obtener los detalles del vale de venta.", Severity.Error);
                     }
                 }
                 else
                 {
-                    Snackbar.Add("Error al agregar el producto al movimiento.", Severity.Error);
+                    Snackbar.Add("Error al agregar el producto al vale de venta.", Severity.Error);
                 }
             }
             else
             {
-                Snackbar.Add($"Movimiento no encontrado.", Severity.Error);
+                Snackbar.Add($"Vale de venta no encontrado.", Severity.Error);
             }
         }
         catch (TurnoCerradoException ex)
@@ -581,7 +583,7 @@
             var movement = movements.FirstOrDefault(m => m.MovimientoId == movementId);
             if (movement == null)
             {
-                Snackbar.Add($"Movimiento no encontrado.", Severity.Error);
+                Snackbar.Add($"Vale de venta no encontrado.", Severity.Error);
                 return;
             }
 
@@ -622,7 +624,7 @@
             var movement = movements.FirstOrDefault(m => m.MovimientoId == movementId);
             if (movement == null)
             {
-                Snackbar.Add($"Movimiento no encontrado.", Severity.Error);
+                Snackbar.Add($"Vale de venta no encontrado.", Severity.Error);
                 return;
             }
 
@@ -803,7 +805,7 @@
         var movement = movements.FirstOrDefault(m => m.MovimientoId == movementId);
         if (movement == null)
         {
-            Snackbar.Add("Movimiento no encontrado", Severity.Error);
+            Snackbar.Add("Vale no encontrado", Severity.Error);
             return;
         }
 
@@ -829,13 +831,13 @@
 
                 if (result)
                 {
-                    Snackbar.Add("Movimiento pagado", Severity.Success);
+                    Snackbar.Add("Vale pagado", Severity.Success);
                     await LoadMovements();
 
                 }
                 else
                 {
-                    Snackbar.Add("Movimiento no encontrado", Severity.Warning);
+                    Snackbar.Add("Vale no encontrado", Severity.Warning);
                 }
             }
             

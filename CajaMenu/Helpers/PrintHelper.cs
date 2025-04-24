@@ -224,7 +224,7 @@ namespace CajaMenu.Helpers
                     parte1 = par1;
                 } // **********
                 ticket = parte1;
-                parte2 = total.ToString("$#,##0.##");
+                parte2 = total.ToString("$#,##0.00");
                 max = 40 - (parte1.Length + parte2.Length);
                 for (int i = 0; i < max; i++) // **********
                 {
@@ -237,8 +237,8 @@ namespace CajaMenu.Helpers
             public void AgregaArticulo(string par1, double cant, double precio, double total)
             {
                 int nombreprod = 11;
-                //if (cant.ToString("$#,##0.##").Trim().Length <= 6 && precio.ToString("$#,##0.##").Trim().Length <= 10 && total.ToString("$#,##0.##").Trim().Length <= 11) // valida que cant precio y total esten dentro de rango
-                if (cant.ToString().Trim().Length <= 8 && precio.ToString("#,##0.##").Trim().Length <= 10)
+                //if (cant.ToString("$#,##0.00").Trim().Length <= 6 && precio.ToString("$#,##0.00").Trim().Length <= 10 && total.ToString("$#,##0.00").Trim().Length <= 11) // valida que cant precio y total esten dentro de rango
+                if (cant.ToString().Trim().Length <= 8 && precio.ToString("#,##0.00").Trim().Length <= 10)
                 {
                     max = par1.Length;
                     if (max > nombreprod) // **********
@@ -257,18 +257,18 @@ namespace CajaMenu.Helpers
                         ticket += " "; // Agrega espacios para poner el valor de cantidad
                     }
                     ticket += cant.ToString(); // agrega cantidad
-                    max = 10 - (precio.ToString("#,##0.##").Length);
+                    max = 10 - (precio.ToString("#,##0.00").Length);
                     for (int i = 0; i < max; i++) // **********
                     {
                         ticket += " "; // Agrega espacios
                     } // **********
-                    ticket += precio.ToString("#,##0.##"); // agrega precio
-                    max = 11 - (total.ToString("#,##0.##").Length);
+                    ticket += precio.ToString("#,##0.00"); // agrega precio
+                    max = 11 - (total.ToString("#,##0.00").Length);
                     for (int i = 0; i < max; i++) // **********
                     {
                         ticket += " "; // Agrega espacios
                     } // **********
-                    ticket += total.ToString("#,##0.##") + "\n"; // agrega precio
+                    ticket += total.ToString("#,##0.00") + "\n"; // agrega precio
                     SendStringToPrinter(ticket); // imprime texto
                 }
                 else
@@ -315,7 +315,7 @@ namespace CajaMenu.Helpers
             {
 
                 int nombreprod = 30;
-                //if (cant.ToString("$#,##0.##").Trim().Length <= 6 && precio.ToString("$#,##0.##").Trim().Length <= 10 && total.ToString("$#,##0.##").Trim().Length <= 11) // valida que cant precio y total esten dentro de rango
+                //if (cant.ToString("$#,##0.00").Trim().Length <= 6 && precio.ToString("$#,##0.00").Trim().Length <= 10 && total.ToString("$#,##0.00").Trim().Length <= 11) // valida que cant precio y total esten dentro de rango
                 if (cant1.ToString().Trim().Length <= 5 && cant2.ToString().Trim().Length <= 5)
                 {
                     max = par1.Length;
@@ -346,7 +346,7 @@ namespace CajaMenu.Helpers
                     //{
                     //    ticket += " ";                           // Agrega espacios
                     //}                                            // **********
-                    //ticket += total.ToString("$#,##0.##") + "\n"; // agrega precio
+                    //ticket += total.ToString("$#,##0.00") + "\n"; // agrega precio
 
                     SendStringToPrinter(ticket); // imprime texto
                 }
@@ -1109,7 +1109,7 @@ namespace CajaMenu.Helpers
             if (propina > 0)
             {
                 //Ticket1.AgregaArticulo("--- Propina ---", 1, propina, propina); //imprime propina
-                ticket.TextoExtremos(configuracion.NombreRecargo + " (" + vale.Caja.PorcientoPropina.ToString("##0.##") + "%) ---", propina.ToString("#,##0.##"));
+                ticket.TextoExtremos(configuracion.NombreRecargo + " (" + vale.Caja.PorcientoPropina.ToString("##0.##") + "%) ---", propina.ToString("#,##0.00"));
                 total += Convert.ToDouble(propina);
             }
 
@@ -1203,34 +1203,34 @@ namespace CajaMenu.Helpers
             decimal total = 0;
             foreach (var prod in prodParaImprimir)
             {
-                ticket.AddItem(prod.CantidadProducto.ToString("0"), prod.Producto.Abreviatura, (prod.CantidadProducto * prod.Precio).ToString("#,##0.##")); //imprime una linea de descripcion
+                ticket.AddItem(prod.CantidadProducto.ToString("0"), prod.Producto.Abreviatura, (prod.CantidadProducto * prod.Precio).ToString("#,##0.00")); //imprime una linea de descripcion
                 total += prod.CantidadProducto * prod.Precio;
             }
 
             if (propina > 0)
             {
-                ticket.AddItem("", configuracion.NombreRecargo + " (" + vale.Caja.PorcientoPropina.ToString("##0.##") + "%)", propina.ToString("#,##0.##"));
+                ticket.AddItem("", configuracion.NombreRecargo + " (" + vale.Caja.PorcientoPropina.ToString("##0.##") + "%)", propina.ToString("#,##0.00"));
                 total += propina;
             }
 
-            ticket.AddTotal("A Pagar", total.ToString("#,##0.##")); // imprime linea con total
+            ticket.AddTotal("A Pagar", total.ToString("#,##0.00")); // imprime linea con total
 
             if (vale.Caja.ImporteCobrarMultimonedaEnVale && tasaConversion != 0)
             {
                 var totalConvertido = ((total - vale.Descuento) / tasaConversion).Redondear(configuracion.RedondearOtraMoneda);
-                ticket.AddTotal("  En " + monedaConversion, totalConvertido.ToString("#,##0.##")); // imprime linea con total
+                ticket.AddTotal("  En " + monedaConversion, totalConvertido.ToString("#,##0.00")); // imprime linea con total
             }
 
             if (vale.Descuento != 0)
             {
-                ticket.AddTotal("Descuento", vale.Descuento.ToString("#,##0.##"));
-                ticket.AddTotal("Total", (total - vale.Descuento).ToString("#,##0.##")); // imprime linea con total
+                ticket.AddTotal("Descuento", vale.Descuento.ToString("#,##0.00"));
+                ticket.AddTotal("Total", (total - vale.Descuento).ToString("#,##0.00")); // imprime linea con total
             }
 
             if (cobrando)
             {
-                ticket.AddTotal("Pagado", pagado.ToString("#,##0.##")); // imprime linea con total
-                ticket.AddTotal("Vuelto", vuelto.ToString("#,##0.##")); // imprime linea con total
+                ticket.AddTotal("Pagado", pagado.ToString("#,##0.00")); // imprime linea con total
+                ticket.AddTotal("Vuelto", vuelto.ToString("#,##0.00")); // imprime linea con total
             }
 
             if (!string.IsNullOrEmpty(configuracion.PieVale))

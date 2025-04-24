@@ -15,7 +15,7 @@
         transform: rotate(0.5turn);
         text-align: center; /* Centra el texto dentro del tab */
         width: auto;
-        height: 34vh;
+        min-height: 18vh;
     }
 
         .mytab .mud-icon-root {
@@ -24,7 +24,7 @@
         }
 
     .activeTab {
-        min-height: 50vh;
+        min-height: 38vh;
         width: 100%;
         overflow-y: auto;
     }
@@ -48,6 +48,17 @@
     .actions-justify {
         justify-content: space-around !important;
     }
+
+    .numericClass input {
+        text-align:end;
+        font-weight: 900 !important;
+        font-size: larger !important;
+    }
+
+    .dropClass div.mud-input-slot{
+        
+        font-size: larger !important;
+    }
 </style>
 <MudDialog Style="padding: 0; max-width: 450px;" ContentStyle="padding:0;" ActionsClass="actions-justify">
     <DialogContent>
@@ -59,19 +70,20 @@
                     <MudGrid Spacing="2">
                         <!-- Descuento -->
                         <MudItem xs="12" sm="6">
-                            <MudNumericField T="decimal" Label="Descuento:" Variant="Variant.Outlined" Format="$#,##0.##"
-                                             @bind-Value="model.Descuento" ReadOnly="false" Max="model.TotalAPagar+ model.Propina"  />
+                            <MudNumericField T="decimal" Label="Descuento:" Variant="Variant.Outlined" Format="#,##0.00" Class="numericClass"
+                                             @bind-Value="model.Descuento" ReadOnly="false" Max="model.TotalAPagar+ model.Propina" InputMode="@(InputMode.@decimal)" />
                         </MudItem>
 
                         <!-- Total a pagar -->
                         <MudItem xs="12" sm="6">
-                            <MudTextField Label="A Cobrar:" ReadOnly="true" Value="@(model.Propina>0? $"(+{CajaInfo.PorcientoPropina.ToString("0.##")}%) ":"" + (model.TotalAPagar + model.Propina - model.Descuento).ToString("$#,##0.##") )"
-                                          Variant="Variant.Outlined"  />
+                            <MudTextField Label="A Cobrar:" ReadOnly="true" Value="@((model.TotalAPagar + model.Propina - model.Descuento).ToString("#,##0.00"))"
+                                          Variant="Variant.Outlined"  Class="numericClass"/>
                         </MudItem>
 
                         <!-- Método de pago -->
                         <MudItem xs="12">
-                            <MudSelect Label="Método de Pago" @bind-Value="model.MetodoPago" Variant="Variant.Outlined" FullWidth="true">
+                            <MudSelect Label="Método de Pago" @bind-Value="model.MetodoPago" Variant="Variant.Outlined" 
+                                       FullWidth="true" Class="dropClass">
                                 <MudSelectItem T="string" Value="@("Efectivo")">Efectivo</MudSelectItem>
                                 <MudSelectItem T="string" Value="@("Transferencia")">Transferencia</MudSelectItem>
                             </MudSelect>
@@ -82,15 +94,15 @@
                         {
                             <!-- Convertido -->
                             <MudItem xs="12">
-                                <MudGrid Spacing="1">
-                                    <MudItem xs="7" sm="7">
-                                        <MudTextField Label="Convertido:" ReadOnly="true" Value="@model.TotalConvertido.ToString("$#,##0.##")"
-                                                      Underline="false" Variant="Variant.Outlined" />
+                                <MudGrid Spacing="2">
+                                    <MudItem xs="6" sm="6">
+                                        <MudTextField Label="Convertido:" ReadOnly="true" Value="@model.TotalConvertido.ToString("#,##0.00")"
+                                                      Underline="false" Variant="Variant.Outlined" Class="numericClass" />
                                     </MudItem>
-                                    <MudItem xs="5" sm="5">
+                                    <MudItem xs="6" sm="6">
                                         <MudSelect Value="model.MonedaConvertida" Label=" " Variant="Variant.Outlined" FullWidth="true" Underline="false"
-                                                   ValueChanged="(string value) => MonedaChanged(value)">
-                                            @foreach (var moneda in tipoMonedas.Where(s=>s.Abreviatura!= "CUP"))
+                                                   ValueChanged="(string value) => MonedaChanged(value)" Style="text-align: center;" Class="dropClass">
+                                            @foreach (var moneda in tipoMonedas.Where(s=>s.Foranea))
                                             {
                                                 <MudSelectItem T="string" Value="moneda.Abreviatura">@moneda.Abreviatura</MudSelectItem>
                                             }
@@ -100,15 +112,15 @@
                             </MudItem>
 
                             <!-- Pagó con -->
-                            <MudItem xs="12">
-                                <MudNumericField T="decimal" Label="Pagó con:" Variant="Variant.Outlined" Format="$#,##0.##"
-                                                 @bind-Value="model.TotalPagado" />
+                            <MudItem xs="12" md="6">
+                                <MudNumericField InputId="PagoCon" T="decimal" Label="Pagó con:" Variant="Variant.Outlined" Format="#,##0.00"
+                                                 @bind-Value="model.TotalPagado" Class="numericClass" InputMode="@(InputMode.@decimal)" />
                             </MudItem>
 
                             <!-- Cambio -->
-                            <MudItem xs="12">
-                                <MudTextField Label="Cambio:" ReadOnly="true" Value="@changeDue.ToString("$#,##0.##")"
-                                              Variant="Variant.Outlined" />
+                            <MudItem xs="12" md="6">
+                                <MudTextField Label="Cambio:" ReadOnly="true" Value="@changeDue.ToString("#,##0.00")"
+                                              Variant="Variant.Outlined" Class="numericClass" />
                             </MudItem>
                         }
                         else
@@ -188,7 +200,15 @@
     </DialogActions>
 </MudDialog>
 
-
+<script>
+    setTimeout(() => {
+        const el = document.getElementById("PagoCon");
+        if (el) {
+            el.focus();
+            el.select(); // opcional
+        }
+    }, 300);
+</script>
 
 @code {
     [CascadingParameter]
@@ -223,9 +243,7 @@
     protected override async Task OnInitializedAsync()
     {
         await LoadDataFromServer();
-        
     }
-
 
     private async Task LoadDataFromServer()
     {
@@ -334,9 +352,16 @@
             {
                 await PayByCardService.AddConfirmacion(CajaId, model.TelefonoConfirmacion);
             }
+
+            model.TotalPagado = model.TotalAPagar + model.Propina - model.Descuento;
+        }
+        else
+        {
+            model.TotalVuelto = changeDue;
         }
 
-        model.TotalVuelto = changeDue;
+
+        
         dialog.Close(model);
     }
 

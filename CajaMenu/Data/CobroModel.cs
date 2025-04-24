@@ -10,7 +10,7 @@
         public decimal TasaConversion { get; set; } = 0;
 
         public string Comentarios { get; set; } = "";
-        public string MetodoPago { get; set; } = "Cash";
+        public string MetodoPago { get; set; } = "Efectivo";
         public string MonedaConvertida { get; set; } = "USD";
 
         public decimal TotalConvertido { get; set; } = 0m;
