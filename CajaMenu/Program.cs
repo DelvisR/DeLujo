@@ -45,11 +45,18 @@ builder.Services.AddDataProtection()
     .SetApplicationName("CartaMenu")
     .SetDefaultKeyLifetime(TimeSpan.FromDays(90));
 
+builder.Services.Configure<AuthenticationSettings>(
+    builder.Configuration.GetSection("Authentication"));
+
+var authSettings = builder.Configuration
+    .GetSection("Authentication")
+    .Get<AuthenticationSettings>();
+
 // Configuración de sesión con protección adicional
 builder.Services.AddSession(options =>
 {
     options.Cookie.Name = "CartaMenu.Session";
-    options.IdleTimeout = TimeSpan.FromMinutes(1);
+    options.IdleTimeout = TimeSpan.FromMinutes(authSettings?.CookieExpirationMinutes ?? 15);
     options.Cookie.HttpOnly = true;
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     options.Cookie.IsEssential = true;
@@ -61,16 +68,26 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IUserSession, UserSession>();
 builder.Services.AddAuthorizationCore();
 
-builder.Services.Configure<AuthenticationSettings>(
-    builder.Configuration.GetSection("Authentication"));
 
-var authSettings = builder.Configuration
-    .GetSection("Authentication")
-    .Get<AuthenticationSettings>();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
+        options.Events = new CookieAuthenticationEvents
+        {
+            OnRedirectToLogin = context =>
+            {
+                if (context.Request.Path.StartsWithSegments("/_blazor"))
+                {
+                    context.Response.StatusCode = 401; // Asegúrate de que las solicitudes Blazor reciban un 401
+                }
+                else
+                {
+                    context.Response.Redirect("/login");
+                }
+                return Task.CompletedTask;
+            }
+        };
         options.ExpireTimeSpan = TimeSpan.FromMinutes(authSettings?.CookieExpirationMinutes ?? 15); // o lo que necesites
         options.SlidingExpiration = true; // renueva con cada actividad
         //options.LoginPath = "/login"; // redirige si no está autenticado
@@ -79,7 +96,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 // builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme); //14 min defecto
 
-builder.Services.AddScoped<AuthenticationMonitorService>();
+//builder.Services.AddScoped<AuthenticationMonitorService>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

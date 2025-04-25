@@ -4,7 +4,7 @@
 @inject ILocalStorageService LocalStorage
 @inject IConfigService ConfigService
 @inject ICajaMenuService CajaMenuService
-@inject AuthenticationMonitorService AuthMonitor
+
 <style type="text/css">
     .appBarStyle {
         display: flex;
@@ -229,15 +229,15 @@
 
     private void NavigateToLogin()
     {
-        navigation.NavigateTo("/login");
+        navigation.NavigateTo("/login", forceLoad: true);
     }
     private void NavigateToOrders()
     {
-        navigation.NavigateTo("/orders");
+        navigation.NavigateTo("/orders", forceLoad: true);
     }
     private void NavigateToCashier()
     {
-        navigation.NavigateTo("/cashier");
+        navigation.NavigateTo("/cashier", forceLoad: true);
     }
 
 }
