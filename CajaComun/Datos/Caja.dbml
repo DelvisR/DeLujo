@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="DeLujo" Class="CajaDataContext" EntityBase="LINQEntityBase" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=DeLujo;User ID=delujo;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False" SettingsObjectName="CajaComun.Properties.Settings" SettingsPropertyName="DeLujoConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=DeLujo;Persist Security Info=True;User ID=delujo" SettingsObjectName="CajaComun.Properties.Settings" SettingsPropertyName="DeLujoConnectionString" Provider="System.Data.SqlClient" />
   <Table Name="dbo.UsuarioRol" Member="UsuarioRol">
     <Type Name="UsuarioRol">
       <Column Name="UsuarioRolId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
@@ -385,6 +385,7 @@
       <Association Name="Producto_MovimientoDetalleFijo1" Member="MovimientoDetalleFijo1" ThisKey="ProductoId" OtherKey="ProductoDestinoId" Type="MovimientoDetalleFijo" />
       <Association Name="Producto_Provision" Member="Provision" ThisKey="ProductoId" OtherKey="ProductoId" Type="Provision" />
       <Association Name="Producto_CartaMenu" Member="CartaMenu" ThisKey="ProductoId" OtherKey="ProductoId" Type="CartaMenu" />
+      <Association Name="Producto_MovimientoDetalleReal" Member="MovimientoDetalleReal" ThisKey="ProductoId" OtherKey="ProductoId" Type="MovimientoDetalleReal" />
       <Association Name="Categoria_Producto" Member="Categoria" ThisKey="CategoriaId" OtherKey="CategoriaId" Type="Categoria" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
       <Association Name="UnidadMedida_Producto" Member="UnidadMedida" ThisKey="UnidadMedidaId" OtherKey="UnidadMedidaId" Type="UnidadMedida" IsForeignKey="true" />
     </Type>
@@ -492,6 +493,8 @@
       <Association Name="MovimientoDetalleReal_MovimientoDetalleReal" Member="Hijos" ThisKey="Id" OtherKey="PadreId" Type="MovimientoDetalleReal" />
       <Association Name="MovimientoDetalleReal_MovimientoDetalleReal" Member="Padre" Storage="_Paadre" ThisKey="PadreId" OtherKey="Id" Type="MovimientoDetalleReal" IsForeignKey="true" />
       <Association Name="Turno_MovimientoDetalleReal" Member="Turno1" ThisKey="TurnoId" OtherKey="TurnoId" Type="Turno" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+      <Association Name="Producto_MovimientoDetalleReal" Member="NomencladorProducto" ThisKey="ProductoId" OtherKey="ProductoId" Type="Producto" IsForeignKey="true" />
+      <Association Name="Movimiento_MovimientoDetalleReal" Member="Movimiento" ThisKey="MovimientoId" OtherKey="MovimientoId" Type="Movimiento" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.TipoArea" Member="TipoArea">
@@ -558,6 +561,7 @@
       <Column Name="Version" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
       <Association Name="Movimiento_MovimientoDetalle" Member="MovimientoDetalle" ThisKey="MovimientoId" OtherKey="MovimientoId" Type="MovimientoDetalle" />
       <Association Name="Movimiento_FacturaDetalle" Member="FacturaDetalle" ThisKey="MovimientoId" OtherKey="MovimientoId" Type="FacturaDetalle" Cardinality="One" />
+      <Association Name="Movimiento_MovimientoDetalleReal" Member="MovimientoDetalleReal" ThisKey="MovimientoId" OtherKey="MovimientoId" Type="MovimientoDetalleReal" />
       <Association Name="Caja_Movimiento" Member="Caja" ThisKey="CajaId" OtherKey="CajaId" Type="Caja" IsForeignKey="true" />
       <Association Name="ClienteSuministrador_Movimiento" Member="ClienteSuministradorEnvia" ThisKey="EnviaId" OtherKey="ClienteSuministradorId" Type="ClienteSuministrador" IsForeignKey="true" />
       <Association Name="ClienteSuministrador_Movimiento1" Member="ClienteSuministradorRecibe" ThisKey="RecibeId" OtherKey="ClienteSuministradorId" Type="ClienteSuministrador" IsForeignKey="true" />

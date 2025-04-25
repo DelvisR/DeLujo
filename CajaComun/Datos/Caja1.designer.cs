@@ -8567,6 +8567,8 @@ namespace CajaComun.Datos
 		
 		private EntitySet<CartaMenu> _CartaMenu;
 		
+		private EntitySet<MovimientoDetalleReal> _MovimientoDetalleReal;
+		
 		private EntityRef<Categoria> _Categoria;
 		
 		private EntityRef<UnidadMedida> _UnidadMedida;
@@ -8631,6 +8633,7 @@ namespace CajaComun.Datos
 			this._MovimientoDetalleFijo1 = new EntitySet<MovimientoDetalleFijo>(new Action<MovimientoDetalleFijo>(this.attach_MovimientoDetalleFijo1), new Action<MovimientoDetalleFijo>(this.detach_MovimientoDetalleFijo1));
 			this._Provision = new EntitySet<Provision>(new Action<Provision>(this.attach_Provision), new Action<Provision>(this.detach_Provision));
 			this._CartaMenu = new EntitySet<CartaMenu>(new Action<CartaMenu>(this.attach_CartaMenu), new Action<CartaMenu>(this.detach_CartaMenu));
+			this._MovimientoDetalleReal = new EntitySet<MovimientoDetalleReal>(new Action<MovimientoDetalleReal>(this.attach_MovimientoDetalleReal), new Action<MovimientoDetalleReal>(this.detach_MovimientoDetalleReal));
 			this._Categoria = default(EntityRef<Categoria>);
 			this._UnidadMedida = default(EntityRef<UnidadMedida>);
 			OnCreated();
@@ -9200,6 +9203,19 @@ namespace CajaComun.Datos
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Producto_MovimientoDetalleReal", Storage="_MovimientoDetalleReal", ThisKey="ProductoId", OtherKey="ProductoId")]
+		public EntitySet<MovimientoDetalleReal> MovimientoDetalleReal
+		{
+			get
+			{
+				return this._MovimientoDetalleReal;
+			}
+			set
+			{
+				this._MovimientoDetalleReal.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Categoria_Producto", Storage="_Categoria", ThisKey="CategoriaId", OtherKey="CategoriaId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public Categoria Categoria
 		{
@@ -9430,6 +9446,18 @@ namespace CajaComun.Datos
 		{
 			this.SendPropertyChanging();
 			entity.Producto = null;
+		}
+		
+		private void attach_MovimientoDetalleReal(MovimientoDetalleReal entity)
+		{
+			this.SendPropertyChanging();
+			entity.NomencladorProducto = this;
+		}
+		
+		private void detach_MovimientoDetalleReal(MovimientoDetalleReal entity)
+		{
+			this.SendPropertyChanging();
+			entity.NomencladorProducto = null;
 		}
 	}
 	
@@ -10835,6 +10863,10 @@ namespace CajaComun.Datos
 		
 		private EntityRef<Turno> _Turno1;
 		
+		private EntityRef<Producto> _NomencladorProducto;
+		
+		private EntityRef<Movimiento> _Movimiento;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -10918,6 +10950,8 @@ namespace CajaComun.Datos
 			this._Hijos = new EntitySet<MovimientoDetalleReal>(new Action<MovimientoDetalleReal>(this.attach_Hijos), new Action<MovimientoDetalleReal>(this.detach_Hijos));
 			this._Paadre = default(EntityRef<MovimientoDetalleReal>);
 			this._Turno1 = default(EntityRef<Turno>);
+			this._NomencladorProducto = default(EntityRef<Producto>);
+			this._Movimiento = default(EntityRef<Movimiento>);
 			OnCreated();
 		}
 		
@@ -11120,6 +11154,10 @@ namespace CajaComun.Datos
 			{
 				if ((this._MovimientoId != value))
 				{
+					if (this._Movimiento.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnMovimientoIdChanging(value);
 					this.SendPropertyChanging();
 					this._MovimientoId = value;
@@ -11360,6 +11398,10 @@ namespace CajaComun.Datos
 			{
 				if ((this._ProductoId != value))
 				{
+					if (this._NomencladorProducto.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnProductoIdChanging(value);
 					this.SendPropertyChanging();
 					this._ProductoId = value;
@@ -11726,6 +11768,74 @@ namespace CajaComun.Datos
 						this._TurnoId = default(int);
 					}
 					this.SendPropertyChanged("Turno1");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Producto_MovimientoDetalleReal", Storage="_NomencladorProducto", ThisKey="ProductoId", OtherKey="ProductoId", IsForeignKey=true)]
+		public Producto NomencladorProducto
+		{
+			get
+			{
+				return this._NomencladorProducto.Entity;
+			}
+			set
+			{
+				Producto previousValue = this._NomencladorProducto.Entity;
+				if (((previousValue != value) 
+							|| (this._NomencladorProducto.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._NomencladorProducto.Entity = null;
+						previousValue.MovimientoDetalleReal.Remove(this);
+					}
+					this._NomencladorProducto.Entity = value;
+					if ((value != null))
+					{
+						value.MovimientoDetalleReal.Add(this);
+						this._ProductoId = value.ProductoId;
+					}
+					else
+					{
+						this._ProductoId = default(int);
+					}
+					this.SendPropertyChanged("NomencladorProducto");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Movimiento_MovimientoDetalleReal", Storage="_Movimiento", ThisKey="MovimientoId", OtherKey="MovimientoId", IsForeignKey=true)]
+		public Movimiento Movimiento
+		{
+			get
+			{
+				return this._Movimiento.Entity;
+			}
+			set
+			{
+				Movimiento previousValue = this._Movimiento.Entity;
+				if (((previousValue != value) 
+							|| (this._Movimiento.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Movimiento.Entity = null;
+						previousValue.MovimientoDetalleReal.Remove(this);
+					}
+					this._Movimiento.Entity = value;
+					if ((value != null))
+					{
+						value.MovimientoDetalleReal.Add(this);
+						this._MovimientoId = value.MovimientoId;
+					}
+					else
+					{
+						this._MovimientoId = default(int);
+					}
+					this.SendPropertyChanged("Movimiento");
 				}
 			}
 		}
@@ -12624,6 +12734,8 @@ namespace CajaComun.Datos
 		
 		private EntityRef<FacturaDetalle> _FacturaDetalle;
 		
+		private EntitySet<MovimientoDetalleReal> _MovimientoDetalleReal;
+		
 		private EntityRef<Caja> _Caja;
 		
 		private EntityRef<ClienteSuministrador> _ClienteSuministradorEnvia;
@@ -12698,6 +12810,7 @@ namespace CajaComun.Datos
 		{
 			this._MovimientoDetalle = new EntitySet<MovimientoDetalle>(new Action<MovimientoDetalle>(this.attach_MovimientoDetalle), new Action<MovimientoDetalle>(this.detach_MovimientoDetalle));
 			this._FacturaDetalle = default(EntityRef<FacturaDetalle>);
+			this._MovimientoDetalleReal = new EntitySet<MovimientoDetalleReal>(new Action<MovimientoDetalleReal>(this.attach_MovimientoDetalleReal), new Action<MovimientoDetalleReal>(this.detach_MovimientoDetalleReal));
 			this._Caja = default(EntityRef<Caja>);
 			this._ClienteSuministradorEnvia = default(EntityRef<ClienteSuministrador>);
 			this._ClienteSuministradorRecibe = default(EntityRef<ClienteSuministrador>);
@@ -13240,6 +13353,19 @@ namespace CajaComun.Datos
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Movimiento_MovimientoDetalleReal", Storage="_MovimientoDetalleReal", ThisKey="MovimientoId", OtherKey="MovimientoId")]
+		public EntitySet<MovimientoDetalleReal> MovimientoDetalleReal
+		{
+			get
+			{
+				return this._MovimientoDetalleReal;
+			}
+			set
+			{
+				this._MovimientoDetalleReal.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Caja_Movimiento", Storage="_Caja", ThisKey="CajaId", OtherKey="CajaId", IsForeignKey=true)]
 		public Caja Caja
 		{
@@ -13573,6 +13699,18 @@ namespace CajaComun.Datos
 		}
 		
 		private void detach_MovimientoDetalle(MovimientoDetalle entity)
+		{
+			this.SendPropertyChanging();
+			entity.Movimiento = null;
+		}
+		
+		private void attach_MovimientoDetalleReal(MovimientoDetalleReal entity)
+		{
+			this.SendPropertyChanging();
+			entity.Movimiento = this;
+		}
+		
+		private void detach_MovimientoDetalleReal(MovimientoDetalleReal entity)
 		{
 			this.SendPropertyChanging();
 			entity.Movimiento = null;

@@ -41,8 +41,6 @@ namespace CajaMenu.Services
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
             return await context.Movimiento
-                //.Include(s => s.MovimientoDetalle).ThenInclude(s => s.Producto)
-                //.Include(s => s.MovimientoDetalle).ThenInclude(s => s.Area)
                 .Where(w => w.CajaId == cajaId && w.EstadoRegistro == (byte)EstadoRegistro.Pendiente)
                 .Select(m => new ClientMovimiento
                 {
@@ -388,13 +386,11 @@ namespace CajaMenu.Services
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
             var movimiento = await context.Movimiento
-                .Include(s => s.Caja).Include(s => s.TipoMovimiento)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.Area)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.AreaSolicitud)
-
+                .Include(s => s.Caja)
+                .Include(s => s.TipoMovimiento)
                 .Include(s => s.MovimientoDetalle).ThenInclude(md => md.Producto)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.ProductoDestino)
                 .FirstOrDefaultAsync(m => m.MovimientoId == movimientoId);
+
             var cajaActual = await context.Caja.FirstOrDefaultAsync(s => s.CajaId == cajaId);
 
             if (movimiento == null)

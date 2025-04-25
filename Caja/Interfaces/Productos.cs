@@ -24,9 +24,9 @@ namespace Caja.Interfaces
     {
         private CajaDataContext dc = new CajaDataContext();
 
-        private FlashedCellsHelper _Helper;
+        private FlashedCellsHelper _helper;
 
-        AutoScrollHelper autoScrollHelper;
+        AutoScrollHelper _autoScrollHelper;
 
         public Productos()
         {
@@ -55,7 +55,7 @@ namespace Caja.Interfaces
             if (conf != null)
                 ProductogridView.Columns["Codigo"].OptionsColumn.ReadOnly = conf.GenerarCodigoProducto;
 
-            autoScrollHelper = new AutoScrollHelper(CategoriagridView);
+            _autoScrollHelper = new AutoScrollHelper(CategoriagridView);
 
             //Fuerzo inicialización del grid para que se incriba al evento RowUpdate antes que YO
             //porque me hace falta usar este evento una vez que ya se salve a la BD
@@ -125,8 +125,7 @@ namespace Caja.Interfaces
 
             for (var i = 0; i < CategoriagridView.RowCount; i++)
             {
-                var view = CategoriagridView.GetDetailView(i, 0) as GridView;
-                if (view != null)
+                if (CategoriagridView.GetDetailView(i, 0) is GridView view)
                 {
                     view.ActiveFilterCriteria = CriteriaOperator.Parse("Contains([Codigo], '" + valor + "') OR Contains([Nombre], '" + valor + "')");
                     view.RefreshData();
@@ -193,13 +192,30 @@ namespace Caja.Interfaces
         {
             var view = sender as GridView;
 
-            if (view.FocusedColumn.FieldName == "Codigo")
+            if (view.FocusedColumn.FieldName == "Codigo" || view.FocusedColumn.FieldName == "Nombre")
             {
                 var edit = view.ActiveEditor;
-                if (e.Value != null && !e.Value.Equals(edit.OldEditValue) && dc.Producto.Any(s => s.Codigo.Equals(e.Value)))
+                if (e.Value != null && !e.Value.Equals(edit.OldEditValue)) //Modificando
                 {
-                    e.ErrorText = "Ya existe ese Código de Producto";
-                    e.Valid = false;
+                    var prod = view.GetFocusedRow() as Producto;
+                    if (prod.MovimientoDetalleReal.Any(p => !p.Movimiento.Turno.Cerrado))
+                    {
+                        e.ErrorText = "No puede cambiar este elemento a un producto que tiene movimientos Confirmados en un Turno Abierto";
+                        e.Valid = false;
+                    }
+                }
+            }
+
+            if (view.FocusedColumn.FieldName == "Codigo" && e.Valid)
+            {
+                var edit = view.ActiveEditor;
+                if (e.Value != null && !e.Value.Equals(edit.OldEditValue) &&
+                    dc.Producto.Any(s => s.Codigo.Equals(e.Value))) // Modificando
+                {
+                    {
+                        e.ErrorText = "Ya existe ese Código de Producto";
+                        e.Valid = false;
+                    }
                 }
             }
 
@@ -351,8 +367,8 @@ namespace Caja.Interfaces
                 if (!view.IsFocusedView)
                 {
                     //CellPaintHelper.CreateCellPaintHelper((GridView)sender, e.RowHandle, e.Column);
-                    _Helper = new FlashedCellsHelper((GridView)sender);
-                    _Helper.SetFlashSpeed(e.RowHandle, e.Column, 1000);
+                    _helper = new FlashedCellsHelper((GridView)sender);
+                    _helper.SetFlashSpeed(e.RowHandle, e.Column, 1000);
                 }
                 else //Se hizo una modificación directamente
                 {
@@ -581,7 +597,7 @@ namespace Caja.Interfaces
         private void gridControl_DragOver(object sender, DragEventArgs e)
         {
             e.Effect = e.Data.GetDataPresent(typeof(GridHitInfo)) ? DragDropEffects.Move : DragDropEffects.None;
-            autoScrollHelper.ScrollIfNeeded();
+            _autoScrollHelper.ScrollIfNeeded();
         }
 
         private void gridControl_DragDrop(object sender, System.Windows.Forms.DragEventArgs e)
