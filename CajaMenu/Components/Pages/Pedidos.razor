@@ -2,6 +2,7 @@
 @using MudBlazor
 @using System.Globalization
 @using CajaMenu.States
+@layout AdminLayout
 
 @inject IMovimientoService MovimientoService
 @inject IDialogService DialogService
@@ -148,28 +149,25 @@
 
 
 @code {
+    [CascadingParameter(Name = "CascadingAdminLayoutValues")]
+    public AdminLayoutValues CascadingAdminLayoutValues { get; set; }
+
     private List<ClientMovimiento> movements { get; set; } = new List<ClientMovimiento>();
 
     private CultureInfo cultureInfo = new CultureInfo("en-US");
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        await LoadMovements();
+        if (firstRender)
+        {
+            await LoadMovements();
+        }
     }
 
     private async Task LoadMovements()
     {
-        var userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
-        if (userLogin != null)
-        {
-            var user = LoginState.UserLogins.Values.FirstOrDefault(s => s.UserId == userLogin.Id);
-            if (user != null)
-            {
-
-                movements = await MovimientoService.GetMovementWithDetails(int.Parse(user.Caja));
-            }
-        }
-
+        movements = await MovimientoService.GetMovementWithDetails(CascadingAdminLayoutValues.CajaId);
+        StateHasChanged();
     }
 
     private async Task ShowOrderDetails(int orderId)

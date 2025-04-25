@@ -4,6 +4,7 @@
 @inject ILocalStorageService LocalStorage
 @inject IConfigService ConfigService
 @inject ICajaMenuService CajaMenuService
+@inject AuthenticationMonitorService AuthMonitor
 <style type="text/css">
     .appBarStyle {
         display: flex;
@@ -160,14 +161,13 @@
 
     private AdminLayoutValues _adminLayoutValues = new AdminLayoutValues();
 
-    protected override async Task OnParametersSetAsync()
-    {
-        _adminLayoutValues.Config = await ConfigService.GetConfig();
-    }
-
     protected override async Task OnInitializedAsync()
     {
+
+        _adminLayoutValues.Config = await ConfigService.GetConfig();
+
         _userLogin = _userSession.GetUserData<LoginResponse>("LoginResponse");
+
         if (_userLogin == null || string.IsNullOrEmpty(_userLogin.Username))
         {
             _userSession.SetUserData("d", "d");

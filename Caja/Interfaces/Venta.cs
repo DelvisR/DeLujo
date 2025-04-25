@@ -423,103 +423,12 @@ namespace Caja.Interfaces
             }
         }
 
-        //public void ImprimirVale(Movimiento vale, bool cobrando = false, decimal pagado = 0m, decimal vuelto = 0m, LookUpEdit monedaConversionLookUpEdit = null)
-        //{
-        //    var ticket = new PrintHelper.CreaTicket
-        //                     {
-        //                         TipoImpresora = Globales.NoCaja.ImpresoraVale, 
-        //                         EnLote = true,
-        //                         NombreDocumento = string.Format("Caja: {0} - Vale: {1} - Cajero: {2} - {3}",
-        //                                                            vale.Caja.Descripcion,
-        //                                                            vale.NoVale,
-        //                                                            vale.ModificadoPorUsuario.NombreUsuario,
-        //                                                            vale.Documento.Trim())
-        //                     };
-
-        //    //Ticket1.AbreCajon();  //abre el cajon
-        //    var prodParaImprmir = vale.MovimientoDetalle
-        //        .Where(m => m.EstadoRegistro != (byte)EstadoRegistro.Borrado)
-        //        .OrderBy(o => o.FechaModificado)
-        //        .Select(s => new
-        //        {
-        //            s.Producto,
-        //            s.CantidadProducto,
-        //        }).ToArray();
-
-        //    ticket.TextoCentro(configuracion.NombreCentro);
-        //    ticket.TextoCentro(configuracion.Lema); // imprime en el centro "Venta mostrador"
-        //    ticket.TextoExtremos(vale.Documento.Trim(), "Cajero: " + GlobalesComunes.UsuarioActual.NombreUsuario);
-
-        //    if (vale.TipoMovimiento.AlCosto)
-        //        ticket.TextoCentro("<< " + vale.TipoMovimiento.Abreviatura + " >>");
-
-        //    //Ticket1.TextoCentro(configuracion.Direccion); // imprime en el centro "Venta mostrador"
-
-        //    ticket.LineasGuion(); // imprime una linea de guiones
-        //    ticket.EncabezadoVenta(); // imprime encabezados
-        //    double total = 0;
-        //    foreach (var prod in prodParaImprmir)
-        //    {
-        //        ticket.AgregaArticulo(/*prod.Producto.Codigo + ' ' + */prod.Producto.Abreviatura, Convert.ToDouble(prod.CantidadProducto), Convert.ToDouble(prod.Producto.PrecioVenta), Convert.ToDouble(prod.CantidadProducto * prod.Producto.PrecioVenta)); //imprime una linea de descripcion
-        //        total += Convert.ToDouble(prod.CantidadProducto * prod.Producto.PrecioVenta);
-        //    }
-
-        //    if (Propina > 0)
-        //    {
-        //        //Ticket1.AgregaArticulo("--- Propina ---", 1, propina, propina); //imprime propina
-        //        ticket.TextoExtremos(configuracion.NombreRecargo + " (" + Globales.NoCaja.PorcientoPropina + "%) ---", Propina.ToString("#,##0.00"));
-        //        total += Convert.ToDouble(Propina);
-        //    }
-
-        //    ticket.LineasTotales(); // imprime linea 
-        //    ticket.AgregaTotales("A Pagar", total); // imprime linea con total
-
-        //    if (monedaConversionLookUpEdit != null && Globales.NoCaja.ImporteCobrarMultimonedaEnVale)
-        //    {
-        //        var totalConvertido = ((decimal)total / (decimal)monedaConversionLookUpEdit.EditValue).Redondear(configuracion.RedondearOtraMoneda);
-        //        ticket.AgregaTotales("  En " + monedaConversionLookUpEdit.Text, Convert.ToDouble(totalConvertido)); // imprime linea con total
-        //    }
-
-        //    if (vale.Descuento > 0)
-        //    {
-        //        ticket.AgregaTotales("Descuento", Convert.ToDouble(vale.Descuento));
-        //        ticket.AgregaTotales("Total", total - Convert.ToDouble(vale.Descuento)); // imprime linea con total
-        //    }
-
-        //    if (cobrando)
-        //    {
-
-        //        ticket.AgregaTotales("Pagado", Convert.ToDouble(pagado)); // imprime linea con total
-        //        ticket.AgregaTotales("Vuelto", Convert.ToDouble(vuelto)); // imprime linea con total
-        //    }
-        //    ticket.LineasGuion(); // imprime una linea de guiones
-        //    ticket.TextoCentro(configuracion.PieVale); // imprime en el centro "Venta mostrador"
-        //    //Ticket1.TextoCentro(" ");
-        //    ticket.TextoExtremos(configuracion.ImprimirNoValeEnTicket ? "Vale: " + vale.NoVale : string.Empty, vale.FechaModificado.ToString("d/MM/yyyy h:mm t"));
-
-        //    ticket.CortaTicket(); // corta el ticket
-
-        //    ticket.ImprimirLote();
-        //}
-
-
         private void ImprimirPorArea(bool cancelando = false)
         {
             PrintHelper.ImprimirPorArea(dc, valeActual, cancelando);
 
             movimientoDetalleBindingSource.DataSource = null;
             movimientoDetalleBindingSource.DataSource = valeActual.MovimientoDetalle;
-
-            //DevExpress.Data.CurrencyDataController.DisableThreadingProblemsDetection = true;
-            //Task.Factory.StartNew(()=>
-            //{
-            //    PrintHelper.ImprimirPorArea(dc, valeActual, cancelando);
-            //    movimientoDetalleBindingSource.DataSource = null;
-            //    movimientoDetalleBindingSource.DataSource = valeActual.MovimientoDetalle;
-            //}).ContinueWith(t =>
-            //{
-            //    XtraMessageBox.Show(CajaComunWin.Herramientas.Globales.MsBoxLook(), t.Exception.InnerException.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //}, TaskContinuationOptions.OnlyOnFaulted);
         }
 
         private void PropinaCheckEdit_CheckedChanged(object sender, EventArgs e)
@@ -627,21 +536,6 @@ namespace Caja.Interfaces
 
             var detalle = valeActual.MovimientoDetalle.FirstOrDefault(s => s.ProductoId == (int)ProductoMultiColumnComboBox.SelectedValue && s.CantidadProducto > 0 && ((s.Area.ImprimeVale && s.EstadoRegistro == (byte)EstadoRegistro.Pendiente) || !s.Area.ImprimeVale));
 
-            //if (CantidadSpinEditor.Value < 0)
-            //{
-            //    //Chequeo existencias si estoy Devolviendo
-            //    //var existencia = VentaGridView.Rows.Where(s => (int)s.Cells["ProductoId"].Value == (int)ProductoMultiColumnComboBox.SelectedValue).Sum(s => (decimal)s.Cells["CantidadProducto"].Value);
-            //    var existencia = valeActual.MovimientoDetalle.Where(s => s.ProductoId == (int)ProductoMultiColumnComboBox.SelectedValue).Sum(s => s.CantidadProducto);
-
-            //    if (existencia < Math.Abs(CantidadSpinEditor.Value))
-            //    //No hay existencias a devolver
-            //    {
-            //        var msg = String.Format("<size=18>  No se puede devolver <color=Red><b>{0:0}</b><color=Black> del producto <br><b><i>  {1} - {2}</i></b><br>  Solo tiene en vale <color=Red><b>{3:0}</b>", CantidadSpinEditor.Value, ProductoMultiColumnComboBox.Text, ((GridViewDataRowInfo)ProductoMultiColumnComboBox.SelectedItem).Cells["Nombre"].Value, existencia);
-            //        Globales.PantallaPrincipal.MostraNotificacion(msg, "<color=Red><size=15>Error", TipoNotificacion.Error, 5);
-            //        return false;
-            //    }
-            //}
-
             if (detalle != null && !Globales.NoCaja.ValeDetallado && CantidadSpinEditor.Value > 0)
                 // el producto existe, se imprime y se permite resumen de productos,  
                 detalle.CantidadProducto += CantidadSpinEditor.Value;
@@ -727,7 +621,7 @@ namespace Caja.Interfaces
             if (valeActual != null)
             {
                 //valeActual.Propina = propina;
-                ImprimirAreaButton.Enabled = valeActual.MovimientoDetalle.Any(s => s.Area.ImprimeVale && s.EstadoRegistro == (byte)EstadoRegistro.Pendiente);
+                ImprimirAreaButton.Enabled = valeActual.MovimientoDetalle.Any(s => s.AreaSolicitud.ImprimeVale && s.EstadoRegistro == (byte)EstadoRegistro.Pendiente);
                 ImprimirValeButton.Enabled = valeActual.MovimientoDetalle.Any();
                 CobrarButton.Enabled = ImprimirValeButton.Enabled && (!Globales.NoCaja.ImprimirAntesDeCobrar || (Globales.NoCaja.ImprimirAntesDeCobrar && !ImprimirAreaButton.Enabled));
                 //CobrarButton.Text = valeActual.TipoMovimiento.AlCosto ? "Procesar" : "Cobrar";

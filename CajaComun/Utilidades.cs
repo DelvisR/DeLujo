@@ -3034,6 +3034,7 @@ namespace CajaComun
             if (configuracion == null) return;
 
             var prodParaImprimir = vale.MovimientoDetalle
+                .Where(m => m.AreaSolicitud.ImprimeVale)
                 .Where(m => (cancelando && (m.EstadoRegistro == (byte)EstadoRegistro.Activo || m.EstadoRegistro == (byte)EstadoRegistro.Modificado))
                              || (!cancelando && m.EstadoRegistro == (byte)EstadoRegistro.Pendiente))
                 .OrderBy(o => o.FechaModificado)
@@ -3153,7 +3154,7 @@ namespace CajaComun
             ticket.TextoExtremos("Entregar a:", vale.Documento.ToUpper());
             if (cancelando)
                 ticket.TextoCentro("<<< CANCELADO >>>");
-            if (cancelando) //Se está reimprimiendo
+            if (reimprimiendo) //Se está reimprimiendo
                 ticket.TextoCentro("<<< REIMPRESO >>>");
             ticket.LineasGuion();
             if (vale.Caja.PermiteLlevar)

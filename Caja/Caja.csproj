@@ -342,7 +342,9 @@
     <Compile Include="Informes\MenuXtraReport.Designer.cs">
       <DependentUpon>MenuXtraReport.cs</DependentUpon>
     </Compile>
-    <Compile Include="Informes\MovimientosXtraReport.cs" />
+    <Compile Include="Informes\MovimientosXtraReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Informes\MovimientosXtraReport.Designer.cs">
       <DependentUpon>MovimientosXtraReport.cs</DependentUpon>
     </Compile>

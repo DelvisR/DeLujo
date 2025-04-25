@@ -197,7 +197,10 @@
                                                                 </MudItem>
                                                                 <MudItem xs="2" Class="pt-1">
                                                                     <MudButton Variant="Variant.Filled" Size="Size.Medium" Class="mudbuttonPrint" FullWidth="true"
-                                                                               Disabled="movement.Impreso" OnClick="@(async () => await ImprimirArea(movement.MovimientoId))">
+                                                                               OnClick="@(async () => await ImprimirArea(movement.MovimientoId))"
+                                                                               Disabled="(!movement.MovimientoDetalle.Any() || 
+                                                                                          CascadingAdminLayoutValues.CajaInfo is { ImprimirAntesDeCobrar: true } 
+                                                                                          && movement.MovimientoDetalle.All(s => s .ElAreaImprimeVale && s.EstadoRegistro != (byte)EstadoRegistro.Pendiente))" >
                                                                         <img src="/png/print_connect_32dp_blue.png" alt="Print Icon Success" class="buttonPrint" />
                                                                     </MudButton>
 
@@ -213,8 +216,10 @@
                                                                 {
                                                                     <MudButton Color="Color.Success" Variant="Variant.Filled" Size="Size.Medium" FullWidth
                                                                                 Style="min-width: fit-content; font-family: 'Roboto', 'Helvetica', 'Arial', 'sans-serif'"
-                                                                                OnClick="@(() => GenerateVale(movement.MovimientoId))"
-                                                                                Disabled="@(CascadingAdminLayoutValues.CajaInfo != null && CascadingAdminLayoutValues.CajaInfo.ImprimirAntesDeCobrar && !movement.Impreso)">
+                                                                                OnClick="@(() => Cobrar(movement.MovimientoId))"
+                                                                                Disabled="@(!movement.MovimientoDetalle.Any() || 
+                                                                                            CascadingAdminLayoutValues.CajaInfo is { ImprimirAntesDeCobrar: true } 
+                                                                                            && movement.MovimientoDetalle.Any(s => s is { ElAreaImprimeVale: true, EstadoRegistro: (byte)EstadoRegistro.Pendiente }))">
                                                                          Cobrar
                                                                      </MudButton>
                                                                 }
@@ -223,7 +228,9 @@
                                                                     <MudButton Color="Color.Success" Variant="Variant.Filled" Size="Size.Medium" FullWidth
                                                                                 Style="min-width: fit-content; font-family: 'Roboto', 'Helvetica', 'Arial', 'sans-serif'"
                                                                                 OnClick="@(() => ProcesarVale(movement.MovimientoId))"
-                                                                                Disabled="@(CascadingAdminLayoutValues.CajaInfo != null && CascadingAdminLayoutValues.CajaInfo.ImprimirAntesDeCobrar && !movement.Impreso)">
+                                                                                Disabled="@(!movement.MovimientoDetalle.Any() ||
+                                                                                            CascadingAdminLayoutValues.CajaInfo is { ImprimirAntesDeCobrar: true }
+                                                                                            && movement.MovimientoDetalle.Any(s => s is { ElAreaImprimeVale: true, EstadoRegistro: (byte)EstadoRegistro.Pendiente }))">
                                                                          Procesar
                                                                      </MudButton>
                                                                 }
@@ -290,8 +297,6 @@
     private List<string> categories;
     private List<ClientMovimiento> movements = new List<ClientMovimiento>();
     public List<TipoMovimiento> movementTypes = new List<TipoMovimiento>();
-    private decimal ServicePercent;
-    private CultureInfo cultureInfo = new CultureInfo("en-US");
 
 
     public MudDynamicTabs DynamicTabs;
@@ -299,16 +304,20 @@
     
     bool _showCloseIcon = false;
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (firstRender)
+        {
+            categories = ProductService.GetCategories(CascadingAdminLayoutValues.CajaId); // Asume que hay un método para obtener categorías
+            products = ProductService.GetProducts(CascadingAdminLayoutValues.CajaId); // Asume que hay un método para obtener productos
 
-        categories = ProductService.GetCategories(CascadingAdminLayoutValues.CajaId); // Asume que hay un método para obtener categorías
-        products = ProductService.GetProducts(CascadingAdminLayoutValues.CajaId); // Asume que hay un método para obtener productos
-        ServicePercent = ProductService.GetServicePercent(CascadingAdminLayoutValues.CajaId); // Asume que hay un método para obtener el porcentaje de servicio
+            await LoadMovementTypes();
 
-        await LoadMovementTypes();
+            await LoadMovements();
 
-        await LoadMovements();
+            if (!movements.Any())
+                await AddTab();
+        }
     }
 
     private async Task LoadMovements()
@@ -405,6 +414,8 @@
                     movements.Remove(movement);
                     StateHasChanged();
                     Snackbar.Add("Vale de Venta eliminado exitosamente", Severity.Success);
+                    if (!movements.Any())
+                        await AddTab();
                 }
                 else
                 {
@@ -501,32 +512,6 @@
         if (!result.Canceled)
         {
             await RemoveTab(id);
-        }
-    }
-
-    private async Task CloseTabCallback(MudTabPanel panel)
-    {
-        
-        var parameters = new DialogParameters();
-        parameters.Add("ContentText", "¿Qué acción deseas realizar?");
-        parameters.Add("ButtonOptions", new List<string> { "Modificar Vale", "Eliminar" });
-
-        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
-
-        var dialog = await DialogService.ShowAsync<DecisionDialog>("Acción", parameters, options);
-        var result = await dialog.Result;
-        if (!result.Canceled)
-        {
-            var selectedOption = result.Data as string;
-
-            if (selectedOption == "Modificar Vale")
-            {
-                await UpdateTabCallback((int)panel.ID);
-            }
-            else if (selectedOption == "Eliminar")
-            {
-                await ConfirmCancelMovement((int)panel.ID);
-            }
         }
     }
 
@@ -687,7 +672,7 @@
     {
         try
         {
-            var result = await MovimientoService.ImprimirArea(movementId,CascadingAdminLayoutValues.CajaId);
+            var result = await MovimientoService.ImprimirArea(movementId);
 
             if (result)
             {
@@ -778,7 +763,8 @@
             {
                 Snackbar.Add("Vale procesado", Severity.Success);
                 await LoadMovements();
-
+                if (!movements.Any())
+                    await AddTab();
             }
             else
             {
@@ -800,7 +786,7 @@
         }
     }
 
-    private async Task GenerateVale(int movementId)
+    private async Task Cobrar(int movementId)
     {
         var movement = movements.FirstOrDefault(m => m.MovimientoId == movementId);
         if (movement == null)
@@ -833,15 +819,14 @@
                 {
                     Snackbar.Add("Vale pagado", Severity.Success);
                     await LoadMovements();
-
+                    if (!movements.Any())
+                        await AddTab();
                 }
                 else
                 {
                     Snackbar.Add("Vale no encontrado", Severity.Warning);
                 }
             }
-            
-
         }
         catch (TurnoCerradoException ex)
         {

@@ -75,7 +75,7 @@
         if (user.Identity != null && user.Identity.IsAuthenticated)
         {
             // Redirige al usuario a la página de inicio o al panel de control, por ejemplo.
-            navigation.NavigateTo("/orders", forceLoad: true);
+            navigation.NavigateTo("/orders", true);
         }
         Cajas = await CajaMenuService.GetCajasAsync();
         Turnos = await CajaMenuService.GetTurnosAsync();

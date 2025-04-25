@@ -11,7 +11,7 @@ namespace CajaMenu.Services
     {
         Task<List<ClientMovimiento>> GetPendingMovementWithDetails(int cajaId);
         Task<List<ClientMovimiento>> GetMovementWithDetails(int cajaId);
-        Task<ClientMovimiento> GetMovementWithDetailByIdAsync(int movId);
+        Task<ClientMovimiento?> GetMovementWithDetailByIdAsync(int movId);
 
         Task<bool> SetMovementWithDetails(SendCartModel cartModel, List<CartItem> cartItems, int cajaId);
         Task<bool> UpdateMovementDetails(int movimientoId, List<ClientMovimientoDetalle> clientMovimientoDetalles);
@@ -26,10 +26,10 @@ namespace CajaMenu.Services
         Task<bool> RemoveMovementDetail(int movimientoDetalleId, int userId);
 
         Task<bool> ReImprimir(int caja, int turno);
-        Task<bool> ImprimirArea(int movimientoId, int cajaId);
+        Task<bool> ImprimirArea(int movimientoId);
         Task<bool> ImprimirVale(int movimientoId, int cajaId);
 
-        Task<bool> ProcesarVale(int movementId, int cajaId, int userId, bool Checked);
+        Task<bool> ProcesarVale(int movementId, int cajaId, int userId, bool @checked);
     }
 
     public class MovimientoService(IServiceProvider serviceProvider, IProductService productService) : IMovimientoService
@@ -40,7 +40,9 @@ namespace CajaMenu.Services
 
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-            return await context.Movimiento.Include(s => s.MovimientoDetalle).ThenInclude(s => s.Producto)
+            return await context.Movimiento
+                //.Include(s => s.MovimientoDetalle).ThenInclude(s => s.Producto)
+                //.Include(s => s.MovimientoDetalle).ThenInclude(s => s.Area)
                 .Where(w => w.CajaId == cajaId && w.EstadoRegistro == (byte)EstadoRegistro.Pendiente)
                 .Select(m => new ClientMovimiento
                 {
@@ -54,6 +56,7 @@ namespace CajaMenu.Services
                         ProductoId = md.ProductoId,
                         ProductName = md.Producto.Nombre,
                         AreaId = md.AreaId,
+                        ElAreaImprimeVale = md.AreaSolicitud.ImprimeVale,
                         AreaSolicitudId = md.AreaSolicitudId,
                         EstadoRegistro = md.EstadoRegistro
 
@@ -74,7 +77,9 @@ namespace CajaMenu.Services
 
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-            return await context.Movimiento.Include(s => s.MovimientoDetalle).ThenInclude(s => s.Producto)
+            return await context.Movimiento
+                .Include(s => s.MovimientoDetalle).ThenInclude(s => s.Producto)
+                .Include(s => s.MovimientoDetalle).ThenInclude(s => s.Area)
                 .Where(w => w.CajaId == cajaId && w.EstadoRegistro == (byte)EstadoRegistro.Borrado && w.CreadoPorUsuarioId == -1)
                 .Select(m => new ClientMovimiento
                 {
@@ -88,6 +93,7 @@ namespace CajaMenu.Services
                         ProductoId = md.ProductoId,
                         ProductName = md.Producto.Nombre,
                         AreaId = md.AreaId,
+                        ElAreaImprimeVale = md.AreaSolicitud.ImprimeVale,
                         AreaSolicitudId = md.AreaSolicitudId,
                         EstadoRegistro = md.EstadoRegistro
                     }).ToList(),
@@ -129,6 +135,7 @@ namespace CajaMenu.Services
                         ProductoId = md.ProductoId,
                         ProductName = md.Producto.Nombre,
                         AreaId = md.AreaId,
+                        ElAreaImprimeVale = md.AreaSolicitud.ImprimeVale,
                         AreaSolicitudId = md.AreaSolicitudId,
                         EstadoRegistro = md.EstadoRegistro
                     }).ToList()
@@ -438,7 +445,10 @@ namespace CajaMenu.Services
 
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-            var movimiento = await context.Movimiento.Where(s => s.EstadoRegistro == (byte)EstadoRegistro.Pendiente).Include(s => s.MovimientoDetalle)
+            var movimiento = await context.Movimiento
+                .Include(s => s.Caja)
+                .Include(s => s.MovimientoDetalle).ThenInclude(d => d.AreaSolicitud)
+                .Include(s => s.MovimientoDetalle).ThenInclude(d => d.Producto)
                 .FirstOrDefaultAsync(m => m.MovimientoId == movimientoId);
 
             if (movimiento == null)
@@ -447,9 +457,11 @@ namespace CajaMenu.Services
                 return false;
             }
 
-            if (movimiento.MovimientoDetalle.Any(s => s.EstadoRegistro == (byte)EstadoRegistro.Activo))
+            PrintHelper.ImprimirPorArea(context, movimiento, true);
+
+            if (movimiento.MovimientoDetalle.Any())
             {
-                movimiento.EstadoRegistro = (byte)EstadoRegistro.Inactivo;
+                movimiento.EstadoRegistro = (byte)EstadoRegistro.Borrado;
                 movimiento.ModificadoPorUsuarioId = userId;
             }
             else
@@ -457,7 +469,6 @@ namespace CajaMenu.Services
                 context.Movimiento.Remove(movimiento);
             }
 
-            //context.Movimiento.Remove(movimiento);
             await context.SaveChangesAsync();
             return true;
         }
@@ -637,11 +648,9 @@ namespace CajaMenu.Services
                                             && s.TipoMovimiento.EnCaja
                                             && s.CajaId == cajaActual
                                             && s.TurnoId == turnoActual)
-                .Include(s => s.Caja).Include(s => s.TipoMovimiento)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.Area)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.AreaSolicitud)
+                .Include(s => s.Caja)
+                .Include(s => s.TipoMovimiento)
                 .Include(s => s.MovimientoDetalle).ThenInclude(md => md.Producto)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.ProductoDestino)
                 .OrderByDescending(s => s.FechaModificado).FirstOrDefaultAsync();
         }
 
@@ -656,58 +665,50 @@ namespace CajaMenu.Services
             return true;
         }
 
-        private decimal CalcularPropina(decimal TotalAPagar, Caja CajaInfo)
+        private static decimal CalcularPropina(decimal totalAPagar, Caja cajaInfo)
         {
 
-            var propinaCaja = CajaInfo.PorcientoPropina;
-            var Propina = TotalAPagar * propinaCaja / 100;
+            var propinaCaja = cajaInfo.PorcientoPropina;
+            var propina = totalAPagar * propinaCaja / 100;
             //TotalAPagar = TotalAPagar + Propina;
-            return Propina;
+            return propina;
         }
 
-        public async Task<bool> ImprimirArea(int movimientoId, int cajaId)
+        public async Task<bool> ImprimirArea(int movimientoId)
         {
             using var scope = serviceProvider.CreateScope();
             var dc = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-            var valeActual = await dc.Movimiento.Include(s => s.Caja).Include(s => s.TipoMovimiento)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.Area)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.AreaSolicitud)
-
+            var valeActual = await dc.Movimiento
+                .Include(s => s.Caja)
+                .Include(m => m.MovimientoDetalle).ThenInclude(d => d.AreaSolicitud)
                 .Include(s => s.MovimientoDetalle).ThenInclude(md => md.Producto)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.ProductoDestino)
                 .FirstOrDefaultAsync(s => s.MovimientoId == movimientoId);
-            var caja = await dc.Caja.FirstOrDefaultAsync(s => s.CajaId == cajaId);
 
-
-            if (valeActual != null && caja != null)
+            if (valeActual != null && valeActual.MovimientoDetalle.Any(s => s.AreaSolicitud.ImprimeVale))
             {
-                var propina = CalcularPropina(valeActual.MovimientoDetalle.Sum(s => s.CantidadProducto * s.Precio), caja);
-                valeActual.Propina = propina;
                 PrintHelper.ImprimirPorArea(dc, valeActual);
-                valeActual.Impreso = true;
-                await dc.SaveChangesAsync();
                 return true;
 
             }
             return false;
         }
+
         public async Task<bool> ImprimirVale(int movimientoId, int cajaId)
         {
             using var scope = serviceProvider.CreateScope();
             var dc = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-            var valeActual = await dc.Movimiento.Include(s => s.Caja).Include(s => s.TipoMovimiento)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.Area)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.AreaSolicitud)
-
+            var valeActual = await dc.Movimiento
+                .Include(s => s.Caja)
+                .Include(s => s.TipoMovimiento)
                 .Include(s => s.MovimientoDetalle).ThenInclude(md => md.Producto)
-                .Include(s => s.MovimientoDetalle).ThenInclude(md => md.ProductoDestino)
                 .FirstOrDefaultAsync(s => s.MovimientoId == movimientoId);
+
             var caja = await dc.Caja.FirstOrDefaultAsync(s => s.CajaId == cajaId);
+
             if (valeActual != null)
             {
                 var propina = CalcularPropina(valeActual.MovimientoDetalle.Sum(s => s.CantidadProducto * s.Precio), caja);
                 valeActual.Propina = propina;
-                //PrintHelper.ImprimirPorArea(dc, valeActual);
                 PrintHelper.ImprimirVale(dc, valeActual, valeActual.Propina);
                 valeActual.Impreso = true;
                 await dc.SaveChangesAsync();
@@ -717,7 +718,7 @@ namespace CajaMenu.Services
             return false;
         }
 
-        public async Task<bool> ProcesarVale(int movementId, int cajaId, int userId, bool Checked)
+        public async Task<bool> ProcesarVale(int movementId, int cajaId, int userId, bool @checked)
         {
             using var scope = serviceProvider.CreateScope();
 
@@ -727,18 +728,18 @@ namespace CajaMenu.Services
                 .Include(s => s.Caja)
                 .Include(s => s.TipoMovimiento)
                 .FirstOrDefaultAsync(m => m.MovimientoId == movementId);
-            var cajaActual = await context.Caja.FirstOrDefaultAsync(s => s.CajaId == cajaId);
 
             if (movimiento == null)
             {
                 // El Movimiento no se encontró
                 return false;
             }
-            bool procesar = false;
+
+            var procesar = false;
 
             if (!movimiento.TipoMovimiento.IngresaEfectivo)
             {
-                if (Checked)
+                if (@checked)
                     await ImprimirVale(movementId, cajaId);
 
                 procesar = true;
@@ -751,8 +752,8 @@ namespace CajaMenu.Services
                 await context.SaveChangesAsync();
 
                 //Verifico si ha impreso o no los vales de solicitud
-                if (!cajaActual.ImprimirAntesDeCobrar) //si no se limita la impresión antes de cobrar
-                    return await ImprimirArea(movementId, cajaId); //mando a imprimir los no impresos
+                if (movimiento.Caja is { ImprimirAntesDeCobrar: false }) //si no se limita la impresión antes de cobrar
+                    return await ImprimirArea(movementId); //mando a imprimir los no impresos
             }
 
             return true;
@@ -782,6 +783,7 @@ namespace CajaMenu.Services
         public int MovimientoDetalleId { get; set; }
         public int ProductoId { get; set; }
         public int AreaId { get; set; }
+        public bool ElAreaImprimeVale { get; set; }
         public int AreaSolicitudId { get; set; }
         public string ProductName { get; set; }
         public decimal PrecioCosto { get; set; }

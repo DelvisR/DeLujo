@@ -3,6 +3,7 @@ using CajaMenu.Components;
 using CajaMenu.Data;
 using CajaMenu.Services;
 using CajaMenu.Services.CajaMenu.Services;
+using CajaMenu.States;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.DataProtection;
@@ -48,7 +49,7 @@ builder.Services.AddDataProtection()
 builder.Services.AddSession(options =>
 {
     options.Cookie.Name = "CartaMenu.Session";
-    options.IdleTimeout = TimeSpan.FromMinutes(20);
+    options.IdleTimeout = TimeSpan.FromMinutes(1);
     options.Cookie.HttpOnly = true;
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     options.Cookie.IsEssential = true;
@@ -59,7 +60,26 @@ builder.Services.AddSession(options =>
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IUserSession, UserSession>();
 builder.Services.AddAuthorizationCore();
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme);
+
+builder.Services.Configure<AuthenticationSettings>(
+    builder.Configuration.GetSection("Authentication"));
+
+var authSettings = builder.Configuration
+    .GetSection("Authentication")
+    .Get<AuthenticationSettings>();
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(authSettings?.CookieExpirationMinutes ?? 15); // o lo que necesites
+        options.SlidingExpiration = true; // renueva con cada actividad
+        //options.LoginPath = "/login"; // redirige si no está autenticado
+        //options.AccessDeniedPath = "/no-autorizado"; // opcional
+    });
+
+// builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme); //14 min defecto
+
+builder.Services.AddScoped<AuthenticationMonitorService>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

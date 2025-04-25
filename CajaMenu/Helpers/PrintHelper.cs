@@ -6,7 +6,6 @@ using System.Drawing.Printing;
 using System.Runtime.InteropServices;
 using System.Text;
 
-
 namespace CajaMenu.Helpers
 {
     public static class PrintHelper
@@ -1027,35 +1026,6 @@ namespace CajaMenu.Helpers
 
         }
 
-        public static void ImprimirResumenVales(int turnoId, string fromVale, string toVale, string impresora, int[] tiposMovimientos, int userId)
-        {
-            using (var dc = new ApplicationDbContext())
-            {
-                var configuracion = dc.Configuracion.FirstOrDefault();
-
-                if (configuracion == null) throw new Exception("No está definida la configuración");
-
-                var user = dc.Usuario.FirstOrDefault(s => s.UsuarioId == userId);
-                if (user == null) throw new Exception("Usuario no encontrado");
-
-
-                var vales = dc.Movimiento.Where(s => s.TurnoId == turnoId && s.CajaId != null && s.EstadoRegistro != (byte)EstadoRegistro.Pendiente
-                                                     && tiposMovimientos.Contains(s.TipoMovimientoId)).ToList()
-                                         .Where(s => string.CompareOrdinal(s.NoVale, fromVale) >= 0 && string.CompareOrdinal(s.NoVale, toVale) <= 0)
-                    .Where(s => s.MovimientoDetalle.GroupBy(q => q.ProductoId)
-                                                   .Select(r => new { CantidadProducto = r.Sum(p => p.CantidadProducto) })
-                                                   .Any(p => p.CantidadProducto > 0));
-
-                foreach (var vale in vales)
-                {
-                    if (configuracion.UsarImpresoraEnServer)
-                        ImprimirValeServer(configuracion, impresora, user.NombreUsuario, vale, vale.Propina, false, false, 0m, 0m, 0, "");
-                    else
-                        ImprimirValeRAW(configuracion, impresora, user.NombreUsuario, vale, vale.Propina, false, false, 0m, 0m, 0, "", false, false, false);
-                }
-            }
-        }
-
         private static void ImprimirValeRAW(Configuracion configuracion, string tipoImpresora, string nombreCajero, Movimiento vale, decimal propina = 0m,
                                             bool reImprimir = false, bool cobrando = false, decimal pagado = 0m, decimal vuelto = 0m, decimal tasaConversion = 0,
                                             string monedaConversion = "", bool cortePapel = true, bool imprimirHora = true, bool imprimirNegativos = true)
@@ -1255,13 +1225,12 @@ namespace CajaMenu.Helpers
 
         public static void ImprimirPorArea(ApplicationDbContext dc, Movimiento vale, bool cancelando = false)
         {
-            //var ticket = new PrintHelper.CreaTicket{EnLote = true};
-
             var configuracion = dc.Configuracion.FirstOrDefault();
 
             if (configuracion == null) return;
 
             var prodParaImprimir = vale.MovimientoDetalle
+                .Where(d => d.AreaSolicitud.ImprimeVale)
                 .Where(m => (cancelando && (m.EstadoRegistro == (byte)EstadoRegistro.Activo || m.EstadoRegistro == (byte)EstadoRegistro.Modificado))
                              || (!cancelando && m.EstadoRegistro == (byte)EstadoRegistro.Pendiente))
                 .OrderBy(o => o.FechaModificado)
@@ -1292,76 +1261,12 @@ namespace CajaMenu.Helpers
                     ImprimirPorAreaRAW(configuracion, area, vale, productos, cancelando);
             }
 
-            foreach (var prod in vale.MovimientoDetalle.Where(m => m.Area.ImprimeVale && m.EstadoRegistro == (byte)EstadoRegistro.Pendiente))
+            foreach (var prod in vale.MovimientoDetalle.Where(m => m.AreaSolicitud.ImprimeVale && m.EstadoRegistro == (byte)EstadoRegistro.Pendiente))
             {
                 prod.EstadoRegistro = (byte)EstadoRegistro.Activo;
             }
 
             dc.SaveChanges();
-        }
-
-        public static void ImprimirProductoEnArea(ApplicationDbContext dc, MovimientoDetalle movimientoDetalle)
-        {
-            var configuracion = dc.Configuracion.FirstOrDefault();
-
-            if (configuracion == null) return;
-
-            var productos = new List<ProductoAImprimir>
-            {
-                new ProductoAImprimir
-                {
-                    Cantidad = movimientoDetalle.CantidadProducto,
-                    CantidadEmpaque = movimientoDetalle.CantidadEmpaque,
-                    Producto = movimientoDetalle.Producto
-                }
-            };
-
-            if (configuracion.UsarImpresoraEnServer)
-                ImprimirPorAreaServer(configuracion, movimientoDetalle.AreaSolicitud, movimientoDetalle.Movimiento, productos, false, movimientoDetalle.EstadoRegistro == (byte)EstadoRegistro.Modificado);
-            else
-                ImprimirPorAreaRAW(configuracion, movimientoDetalle.AreaSolicitud, movimientoDetalle.Movimiento, productos, false, movimientoDetalle.EstadoRegistro == (byte)EstadoRegistro.Modificado);
-
-            //var ticket = new PrintHelper.CreaTicket
-            //{
-            //    TipoImpresora = movimientoDetalle.AreaSolicitud.NombreImpresora,
-            //    EnLote = true,
-            //    NombreDocumento = string.Format("Caja: {0} - Vale: {1} - Area: {2} - Entregar a: {3}",
-            //                                          movimientoDetalle.Movimiento.Caja.Descripcion,
-            //                                          valeActual.NoVale,
-            //                                          movimientoDetalle.AreaSolicitud.NombreArea,
-            //                                          valeActual.Documento)
-            //};
-
-            //ticket.TextoDerecha("Caja # " + Globales.NoCaja.NoCaja + " (" + Globales.NoCaja.Descripcion + " )");
-            //ticket.TextoCentro(movimientoDetalle.AreaSolicitud.NombreArea.ToUpper());
-            //ticket.TextoExtremos("Entregar a:", valeActual.Documento.ToUpper());
-            //if (movimientoDetalle.EstadoRegistro == (byte)EstadoRegistro.Modificado) //Se está reimprimiendo
-            //    ticket.TextoCentro("<<< REIMPRESO >>>");
-            //ticket.LineasGuion();
-            //if (movimientoDetalle.Movimiento.Caja.PermiteLlevar)
-            ////Si permite llevar imprimo una columna con la cantidad a llevar
-            //{
-            //    ticket.EncabezadoAreaLlevar(); // imprime encabezados
-            //    ticket.AgregaArticulo(movimientoDetalle.Producto.Codigo + ' ' + movimientoDetalle.Producto.Abreviatura,
-            //                            Convert.ToDouble(movimientoDetalle.CantidadProducto),
-            //                            Convert.ToDouble(movimientoDetalle.CantidadEmpaque)); //imprime una linea de descripcion
-            //}
-            //else
-            //{
-            //    ticket.EncabezadoArea(); // imprime encabezados
-            //    ticket.AgregaArticulo(movimientoDetalle.Producto.Codigo + ' ' + movimientoDetalle.Producto.Abreviatura,
-            //                            Convert.ToDouble(movimientoDetalle.CantidadProducto)); //imprime una linea de descripcion
-            //}
-            //if (!String.IsNullOrEmpty(valeActual.Notas))
-            //{
-            //    ticket.TextoIzquierda(" ");
-            //    ticket.TextoIzquierda("Nota: " + valeActual.Notas.Trim());
-            //}
-            //ticket.LineasGuion();
-            //ticket.TextoExtremos(configuracion.ImprimirNoValeEnTicket ? "Vale: " + valeActual.NoVale : string.Empty, valeActual.FechaModificado.ToString("d/MM/yyyy h:mm t"));
-            //ticket.CortaTicket(); // corta el ticket
-
-            //ticket.ImprimirLote();
         }
 
         private static void ImprimirPorAreaRAW(Configuracion configuracion, Area area, Movimiento vale, IEnumerable<ProductoAImprimir> productos, bool cancelando = false, bool reimprimiendo = false)
@@ -1381,7 +1286,7 @@ namespace CajaMenu.Helpers
             ticket.TextoExtremos("Entregar a:", vale.Documento.ToUpper());
             if (cancelando)
                 ticket.TextoCentro("<<< CANCELADO >>>");
-            if (cancelando) //Se está reimprimiendo
+            if (reimprimiendo) //Se está reimprimiendo
                 ticket.TextoCentro("<<< REIMPRESO >>>");
             ticket.LineasGuion();
             if (vale.Caja.PermiteLlevar)
