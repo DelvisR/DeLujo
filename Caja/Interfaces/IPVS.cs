@@ -73,7 +73,9 @@ namespace Caja.Interfaces
 
                 //var areasIpv = areas.Where(s => !s.Comun || s.Comun == _areasComun).Select(s => s.AreaId).ToArray();
 
-                var areasIpv = dc.Area.Where(s => s.EsInterna && (!s.Comun || s.Comun == _areasComun)).Select(s => s.AreaId).ToArray();
+                areas = dc.Area.Where(s => s.EsInterna);
+
+                var areasIpv = areas.Where(s => !s.Comun || s.Comun == _areasComun).Select(s => s.AreaId).ToArray();
 
                 ipv = Inventario.ObtenerIPV(_turno.TurnoId, areasIpv);
 
