@@ -70,7 +70,7 @@ namespace Caja.Interfaces
                             ImportarExportar.ExportarTransferencias(caminoExporta, transferencias);
                             break;
                         case TipoFichero.Teléfono:
-                            ImportarExportar.ExportarTelefono(caminoExporta, (int)CajaLookUpEdit.EditValue, CajaLookUpEdit.Text);
+                            ImportarExportar.ExportarTelefono(caminoExporta, (int)CajaLookUpEdit.EditValue, CajaLookUpEdit.Text, ConInventarioTelefonoCheckEdit.Checked);
                             break;
                         default:
                             throw new ArgumentOutOfRangeException();
@@ -102,10 +102,12 @@ namespace Caja.Interfaces
             var seleccion = Enum.Parse(typeof(TipoFichero), TipoComboBoxEdit.SelectedItem.ToString());
 
             VentaATelefonoCheckEdit.Checked = false;
+            ConInventarioTelefonoCheckEdit.Checked = false;
 
             OpcionLabel.Visible = OpcionCheckedComboBoxEdit.Visible = seleccion.Equals(TipoFichero.Ventas) || seleccion.Equals(TipoFichero.Transferencias);
 
             VentaATelefonoCheckEdit.Visible = seleccion.Equals(TipoFichero.Ventas);
+            ConInventarioTelefonoCheckEdit.Visible = seleccion.Equals(TipoFichero.Teléfono);
 
             cajaLabel.Visible = CajaLookUpEdit.Visible = seleccion.Equals(TipoFichero.Teléfono);
 

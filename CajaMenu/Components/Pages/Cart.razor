@@ -88,7 +88,7 @@
         }
         <div class="d-flex flex-wrap justify-content-evenly gap-2">
             <MudButton Variant="Variant.Outlined" Color="Color.Error" OnClick="ClearCart">Vaciar Carrito</MudButton>
-            <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="SendCart">Enviar Cuenta</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="SendCart">Enviar Pedido</MudButton>
         </div>
     }
 </MudContainer>
@@ -150,7 +150,7 @@
     private async Task SendCart()
     {
         var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true };
-        var dialog = await DialogService.ShowAsync<SendCartDialog>("Enviar Cuenta", options);
+        var dialog = await DialogService.ShowAsync<SendCartDialog>("Enviar Pedido", options);
         var result = await dialog.Result;
         if (!result.Canceled)
         {

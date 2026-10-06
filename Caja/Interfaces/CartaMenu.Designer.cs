@@ -429,7 +429,7 @@ namespace Caja.Interfaces
             this.ConfiguracionButton.Size = new System.Drawing.Size(190, 50);
             this.ConfiguracionButton.TabIndex = 4;
             this.ConfiguracionButton.Text = "Configuración";
-            this.ConfiguracionButton.ToolTip = "Refresca la lista de productos para la Caja Seleccionada";
+            this.ConfiguracionButton.ToolTip = "Configurar los datos para esta caja en la web";
             this.ConfiguracionButton.Click += new System.EventHandler(this.ConfiguracionButton_Click);
             // 
             // MenuSimpleButton

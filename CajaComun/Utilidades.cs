@@ -175,7 +175,7 @@ namespace CajaComun
                 archive.Save(destinationPathFile);
             }
         }
-        public static void ArchiveDirectorysSinEncripta(string destinationPathFile, string[] pathFoldes, EncryptCompressType encryptCompressType = EncryptCompressType.Aes128)
+        public static void ArchiveDirectorysSinEncripta(string destinationPathFile, string[] pathFoldes /*, EncryptCompressType encryptCompressType = EncryptCompressType.Aes128*/)
         {
             using (var archive = new ZipArchive())
             {
@@ -236,12 +236,8 @@ namespace CajaComun
 
         public static Image LoadImage(Type type, string name)
         {
-            Stream stream = Assembly.GetAssembly(type).GetManifestResourceStream(name);
-
-            if (stream == null)
-            {
-                throw new NullReferenceException("Cannot find " + name);
-            }
+            Stream stream = Assembly.GetAssembly(type).GetManifestResourceStream(name)
+                ?? throw new NullReferenceException("Cannot find " + name);
 
             return new Bitmap(stream);
         }
@@ -291,10 +287,7 @@ namespace CajaComun
             }
             finally
             {
-                if (stream != null)
-                {
-                    stream.Close();
-                }
+                stream?.Close();
             }
             return result;
         }
@@ -862,13 +855,12 @@ namespace CajaComun
 
         private static bool EventTypeFilter(System.Reflection.PropertyInfo p)
         {
-            var attribute = Attribute.GetCustomAttribute(p,
-                typeof(AssociationAttribute)) as AssociationAttribute;
+            if (Attribute.GetCustomAttribute(p, typeof(AssociationAttribute)) is AssociationAttribute attribute)
+            {
+                return !attribute.IsForeignKey;
+            }
 
-            if (attribute == null) return true;
-            if (attribute.IsForeignKey == false) return true;
-
-            return false;
+            return true;
         }
 
         private static object GetPropertyValue(object o)
@@ -1033,20 +1025,29 @@ namespace CajaComun
             return result;
         }
 
+        /// <summary>
+        /// Obtiene los últimos 'cantidad' caracteres de la cadena desde la derecha.
+        /// </summary>
         public static string Right(this string cadena, int cantidad)
         {
-            //return Microsoft.VisualBasic.Strings.Right(cadena, cantidad);
+            if (string.IsNullOrEmpty(cadena) || cantidad <= 0) return string.Empty;
 
-            try
-            {
-                var i = cadena.Length - cantidad < 0 ? 0 : cadena.Length - cantidad;
-                return cadena.Substring(i, cantidad > cadena.Length ? cadena.Length : cantidad);
-            }
-            catch (Exception exception)
-            {
+            int inicio = Math.Max(0, cadena.Length - cantidad);
+            int longitud = Math.Min(cantidad, cadena.Length);
 
-                throw new ArgumentException(exception.Message, exception);
-            }
+            return cadena.Substring(inicio, longitud);
+        }
+
+        /// <summary>
+        /// Obtiene los primeros 'cantidad' caracteres de la cadena desde la izquierda.
+        /// </summary>
+        public static string Left(this string cadena, int cantidad)
+        {
+            if (string.IsNullOrEmpty(cadena) || cantidad <= 0) return string.Empty;
+
+            int longitud = Math.Min(cantidad, cadena.Length);
+
+            return cadena.Substring(0, longitud);
         }
 
         public static string[] GetStringRows(string str)
@@ -1313,35 +1314,35 @@ namespace CajaComun
         public static void BloquearTabla(params string[] tablas)
         {
             return;
-            using (var dc = new CajaDataContext())
-            {
-                try
-                {
-                    dc.Connection.Open();
-                    dc.Transaction = dc.Connection.BeginTransaction(); //Inicio una transacción del tipo IsolationLevel.ReadCommitted
-                    //Por defecto DataContext la crea IsolationLevel.ReadUncommitted (Sin bloqueos)
-                    var filtro = tablas.Contains("*")
-                        ? string.Empty
-                        : " WHERE Tabla in (" + string.Join(",", tablas.Select(t => string.Format("'{0}'", t))) + ")";
+            //using (var dc = new CajaDataContext())
+            //{
+            //    try
+            //    {
+            //        dc.Connection.Open();
+            //        dc.Transaction = dc.Connection.BeginTransaction(); //Inicio una transacción del tipo IsolationLevel.ReadCommitted
+            //        //Por defecto DataContext la crea IsolationLevel.ReadUncommitted (Sin bloqueos)
+            //        var filtro = tablas.Contains("*")
+            //            ? string.Empty
+            //            : " WHERE Tabla in (" + string.Join(",", tablas.Select(t => string.Format("'{0}'", t))) + ")";
 
-                    dc.ExecuteCommand("UPDATE TablaSistema SET EnUso = EnUso + 1" + filtro); //escribo y bloqueo
+            //        dc.ExecuteCommand("UPDATE TablaSistema SET EnUso = EnUso + 1" + filtro); //escribo y bloqueo
 
-                    EscribirSeguridadNomenclador(dc); //Como ya está bloqueado los demas tienen que esperar
+            //        EscribirSeguridadNomenclador(dc); //Como ya está bloqueado los demas tienen que esperar
 
-                    dc.Transaction.Commit();
+            //        dc.Transaction.Commit();
 
-                }
-                catch (Exception ex)
-                {
-                    dc.Transaction.Rollback();
-                    throw new Exception(ex.Message, ex);
-                }
-                finally
-                {
-                    if (dc.Connection.State != ConnectionState.Closed)
-                        dc.Connection.Close();
-                }
-            }
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        dc.Transaction.Rollback();
+            //        throw new Exception(ex.Message, ex);
+            //    }
+            //    finally
+            //    {
+            //        if (dc.Connection.State != ConnectionState.Closed)
+            //            dc.Connection.Close();
+            //    }
+            //}
         }
 
         /*FIN MÉTODO BLOQUEAR TABLA CENTRALIZADO*/
@@ -1350,47 +1351,47 @@ namespace CajaComun
         public static void DesbloquearTabla(params string[] tablas)
         {
             return;
-            using (var dc = new CajaDataContext())
-            {
-                try
-                {
-                    dc.Connection.Open();
-                    dc.Transaction = dc.Connection.BeginTransaction(); //Inicio una transacción del tipo IsolationLevel.ReadCommitted
-                    //Por defecto DataContext la crea IsolationLevel.ReadUncommitted (Sin bloqueos)
-                    var filtro = tablas.Contains("*")
-                        ? string.Empty
-                        : " AND Tabla in (" + string.Join(",", tablas.Select(t => string.Format("'{0}'", t))) + ")";
+            //using (var dc = new CajaDataContext())
+            //{
+            //    try
+            //    {
+            //        dc.Connection.Open();
+            //        dc.Transaction = dc.Connection.BeginTransaction(); //Inicio una transacción del tipo IsolationLevel.ReadCommitted
+            //        //Por defecto DataContext la crea IsolationLevel.ReadUncommitted (Sin bloqueos)
+            //        var filtro = tablas.Contains("*")
+            //            ? string.Empty
+            //            : " AND Tabla in (" + string.Join(",", tablas.Select(t => string.Format("'{0}'", t))) + ")";
 
-                    //Obtengo las tablas que puedo desbloquear, para esto bloqueo para que nadie las toque (WITH (XLOCK)
-                    var tablasAfectadas = dc.ExecuteQuery<string>("SELECT Tabla FROM TablaSistema WITH (XLOCK) WHERE EnUso-1 >=0" + filtro).ToList();
-                    //Como ya está bloqueado los demas tienen que esperar
-                    if (tablasAfectadas.Any())
-                    {
-                        foreach (var tabla in dc.TablaSistema.Where(s => tablasAfectadas.Contains(s.Tabla) && (s.EnUso - 1) == 0))
-                        {
-                            var seguridad = ObtenerSeguridad(dc, tabla).Split('|');
-                            dc.ExecuteCommand("UPDATE TablaSistema SET Campo1 = '" + seguridad[0] + "', Campo2 = '" + seguridad[1] + "' WHERE Tabla = '" + tabla.Tabla + "'");
-                        }
+            //        //Obtengo las tablas que puedo desbloquear, para esto bloqueo para que nadie las toque (WITH (XLOCK)
+            //        var tablasAfectadas = dc.ExecuteQuery<string>("SELECT Tabla FROM TablaSistema WITH (XLOCK) WHERE EnUso-1 >=0" + filtro).ToList();
+            //        //Como ya está bloqueado los demas tienen que esperar
+            //        if (tablasAfectadas.Any())
+            //        {
+            //            foreach (var tabla in dc.TablaSistema.Where(s => tablasAfectadas.Contains(s.Tabla) && (s.EnUso - 1) == 0))
+            //            {
+            //                var seguridad = ObtenerSeguridad(dc, tabla).Split('|');
+            //                dc.ExecuteCommand("UPDATE TablaSistema SET Campo1 = '" + seguridad[0] + "', Campo2 = '" + seguridad[1] + "' WHERE Tabla = '" + tabla.Tabla + "'");
+            //            }
 
-                        filtro = " AND Tabla in (" + string.Join(",", tablasAfectadas.Select(t => string.Format("'{0}'", t))) + ")";
+            //            filtro = " AND Tabla in (" + string.Join(",", tablasAfectadas.Select(t => string.Format("'{0}'", t))) + ")";
 
-                        dc.ExecuteCommand("UPDATE TablaSistema SET EnUso = EnUso - 1 WHERE EnUso-1 >=0" + filtro);
+            //            dc.ExecuteCommand("UPDATE TablaSistema SET EnUso = EnUso - 1 WHERE EnUso-1 >=0" + filtro);
 
-                        EscribirSeguridadNomenclador(dc);
-                    }
-                    dc.Transaction.Commit(); //Aunque no tenga nada que hacer debo completar la transacción para que desbloquee la tabla si es que estaba bloqueada
-                }
-                catch (Exception ex)
-                {
-                    dc.Transaction.Rollback();
-                    throw new Exception(ex.Message, ex);
-                }
-                finally
-                {
-                    if (dc.Connection.State != ConnectionState.Closed)
-                        dc.Connection.Close();
-                }
-            }
+            //            EscribirSeguridadNomenclador(dc);
+            //        }
+            //        dc.Transaction.Commit(); //Aunque no tenga nada que hacer debo completar la transacción para que desbloquee la tabla si es que estaba bloqueada
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        dc.Transaction.Rollback();
+            //        throw new Exception(ex.Message, ex);
+            //    }
+            //    finally
+            //    {
+            //        if (dc.Connection.State != ConnectionState.Closed)
+            //            dc.Connection.Close();
+            //    }
+            //}
         }
 
         /* FIN MÉTODO DESBLOQUEAR TABLA CENTRALIZADO */
@@ -1750,7 +1751,7 @@ namespace CajaComun
             private string impresora = ""; // nombre exacto de la impresora como esta en el panel de control
             private int max, cort;
 
-            private StringBuilder cadenaImpresion = new StringBuilder();
+            private readonly StringBuilder cadenaImpresion = new StringBuilder();
 
             public string TipoImpresora
             {
@@ -2174,8 +2175,6 @@ namespace CajaComun
             // Returns true on success, false on failure.
             public static bool SendBytesToPrinter(string szPrinterName, IntPtr pBytes, Int32 dwCount, string docName = "Caja RAW Documento")
             {
-                Int32 dwWritten;
-                var hPrinter = new IntPtr(0);
                 var di = new DOCINFOA();
                 var bSuccess = false; // Assume failure unless you specifically succeed.
 
@@ -2183,7 +2182,7 @@ namespace CajaComun
                 di.pDataType = "RAW";
 
                 // Open the printer.
-                if (OpenPrinter(szPrinterName.Normalize(), out hPrinter, IntPtr.Zero))
+                if (OpenPrinter(szPrinterName.Normalize(), out IntPtr hPrinter, IntPtr.Zero))
                 {
                     // Start a document.
                     if (StartDocPrinter(hPrinter, 1, di))
@@ -2192,7 +2191,7 @@ namespace CajaComun
                         if (StartPagePrinter(hPrinter))
                         {
                             // Write your bytes.
-                            bSuccess = WritePrinter(hPrinter, pBytes, dwCount, out dwWritten);
+                            bSuccess = WritePrinter(hPrinter, pBytes, dwCount, out _);
                             EndPagePrinter(hPrinter);
                         }
                         EndDocPrinter(hPrinter);
@@ -2250,11 +2249,11 @@ namespace CajaComun
 
         public class Ticket
         {
-            ArrayList headerLines = new ArrayList();
-            ArrayList subHeaderLines = new ArrayList();
-            ArrayList items = new ArrayList();
-            ArrayList totales = new ArrayList();
-            ArrayList footerLines = new ArrayList();
+            readonly ArrayList headerLines = new ArrayList();
+            readonly ArrayList subHeaderLines = new ArrayList();
+            readonly ArrayList items = new ArrayList();
+            readonly ArrayList totales = new ArrayList();
+            readonly ArrayList footerLines = new ArrayList();
             private Image headerImage = null;
 
             int count = 0;
@@ -2265,13 +2264,13 @@ namespace CajaComun
             int imageHeight = 0;
 
             float leftMargin = 0;
-            float topMargin = 3;
+            readonly float topMargin = 3;
 
             string fontName = "Lucida Console";
             int fontSize = 9;
 
             Font printFont = null;
-            SolidBrush myBrush = new SolidBrush(Color.Black);
+            readonly SolidBrush myBrush = new SolidBrush(Color.Black);
 
             Graphics gfx = null;
 
@@ -2392,7 +2391,7 @@ namespace CajaComun
             {
                 printFont = new Font(fontName, fontSize, FontStyle.Regular);
                 var pr = new PrintDocument { DocumentName = NombreDocumento, PrinterSettings = { PrinterName = Impresora } };
-                pr.PrintPage += pr_PrintPage;
+                pr.PrintPage += Pr_PrintPage;
                 pr.Print();
             }
 
@@ -2400,13 +2399,13 @@ namespace CajaComun
             {
                 printFont = new Font(fontName, fontSize, FontStyle.Regular);
                 var pr = new PrintDocument { DocumentName = nombreDocumento, PrinterSettings = { PrinterName = impresora } };
-                pr.PrintPage += pr_PrintPage;
+                pr.PrintPage += Pr_PrintPage;
                 pr.Print();
 
 
             }
 
-            private void pr_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
+            private void Pr_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
             {
                 e.Graphics.PageUnit = GraphicsUnit.Millimeter;
                 gfx = e.Graphics;
@@ -2657,7 +2656,7 @@ namespace CajaComun
 
         public class OrderItem
         {
-            char[] delimitador = new char[] { '?' };
+            readonly char[] delimitador = new char[] { '?' };
 
             public OrderItem(char delimit)
             {
@@ -2690,7 +2689,7 @@ namespace CajaComun
 
         public class OrderTotal
         {
-            char[] delimitador = new char[] { '?' };
+            readonly char[] delimitador = new char[] { '?' };
 
             public OrderTotal(char delimit)
             {
@@ -2739,9 +2738,8 @@ namespace CajaComun
         {
             using (var dc = new CajaDataContext())
             {
-                var configuracion = dc.Configuracion.FirstOrDefault();
-
-                if (configuracion == null) throw new Exception("No está definida la configuración");
+                var configuracion = dc.Configuracion.FirstOrDefault()
+                    ?? throw new Exception("No está definida la configuración");
 
                 var vales = dc.Movimiento.Where(s => s.TurnoId == turnoId && s.CajaId != null && s.EstadoRegistro != (byte)EstadoRegistro.Pendiente
                                                      && tiposMovimientos.Contains(s.TipoMovimientoId)).ToList()
@@ -2901,7 +2899,7 @@ namespace CajaComun
                 ticket.AddHeaderLine("<<< REIMPRESO >>>".PadLeft((configuracion.CaracteresPorRenglon + 17) / 2)); //centrado
 
             var valeCajero = vale.Documento.Trim();
-            valeCajero = valeCajero + ("Cajero: " + nombreCajero).PadLeft(configuracion.CaracteresPorRenglon - valeCajero.Length);
+            valeCajero += ("Cajero: " + nombreCajero).PadLeft(configuracion.CaracteresPorRenglon - valeCajero.Length);
             ticket.AddSubHeaderLine(valeCajero); //extremos
 
             decimal total = 0;
@@ -2943,7 +2941,7 @@ namespace CajaComun
             //ticket.AddFooterLine("".PadRight(configuracion.CaracteresPorRenglon, '-')); //agrego una linea
 
             var valeFecha = configuracion.ImprimirNoValeEnTicket ? "Vale: " + vale.NoVale : string.Empty;
-            valeFecha = valeFecha + vale.FechaModificado.ToString("d/MM/yyyy h:mm t").PadLeft(configuracion.CaracteresPorRenglon - valeFecha.Length);
+            valeFecha += vale.FechaModificado.ToString("d/MM/yyyy h:mm t").PadLeft(configuracion.CaracteresPorRenglon - valeFecha.Length);
             ticket.AddFooterLine(valeFecha);
 
             ticket.PrintTicketEnHilo();
@@ -3200,7 +3198,7 @@ namespace CajaComun
             ticket.AddHeaderLine(area.NombreArea.ToUpper().PadLeft((configuracion.CaracteresPorRenglon + area.NombreArea.Length) / 2)); //centrado
 
             var line = "Entregar a: ";
-            line = line + vale.Documento.ToUpper().PadLeft(configuracion.CaracteresPorRenglon - line.Length);
+            line += vale.Documento.ToUpper().PadLeft(configuracion.CaracteresPorRenglon - line.Length);
             ticket.AddSubHeaderLine(line); //en los extremos
 
             if (cancelando)
@@ -3224,7 +3222,7 @@ namespace CajaComun
 
             //ticket.AddFooterLine("".PadRight(configuracion.CaracteresPorRenglon, '-')); //agrego una linea
             line = configuracion.ImprimirNoValeEnTicket ? "Vale: " + vale.NoVale : string.Empty;
-            line = line + vale.FechaModificado.ToString("d/MM/yyyy h:mm t").PadLeft(configuracion.CaracteresPorRenglon - line.Length);
+            line += vale.FechaModificado.ToString("d/MM/yyyy h:mm t").PadLeft(configuracion.CaracteresPorRenglon - line.Length);
             ticket.AddFooterLine(line);
             //ticket.CortaTicket(); // corta el ticket
 
@@ -3258,9 +3256,9 @@ namespace CajaComun
             }
 
             // Don't serialize a null object, simply return the default for that object
-            if (Object.ReferenceEquals(source, null))
+            if (source == null)
             {
-                return default(T);
+                return default;
             }
 
             IFormatter formatter = new BinaryFormatter();

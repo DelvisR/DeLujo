@@ -26,7 +26,7 @@ namespace CajaTools
             //Verifico que la aplicación no este ejecutandose, si está le pongo el foco
             if (WinApi.IsProcessOpen())
             {
-                Application.ExitThread();
+                Application.Exit();
                 return;
             }
 

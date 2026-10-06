@@ -256,10 +256,10 @@ namespace Caja.Interfaces
             this.MovimientoTreeList.OptionsBehavior.AllowIncrementalSearch = true;
             this.MovimientoTreeList.OptionsBehavior.Editable = false;
             this.MovimientoTreeList.OptionsBehavior.EnableFiltering = true;
-            this.MovimientoTreeList.OptionsBehavior.EnterMovesNextColumn = true;
+            this.MovimientoTreeList.OptionsNavigation.EnterMovesNextColumn = true;
             this.MovimientoTreeList.OptionsBehavior.ExpandNodesOnIncrementalSearch = true;
             this.MovimientoTreeList.OptionsBehavior.PopulateServiceColumns = true;
-            this.MovimientoTreeList.OptionsBehavior.UseTabKey = true;
+            this.MovimientoTreeList.OptionsNavigation.UseTabKey = true;
             this.MovimientoTreeList.OptionsFilter.FilterMode = DevExpress.XtraTreeList.FilterMode.Smart;
             this.MovimientoTreeList.OptionsFilter.ShowAllValuesInFilterPopup = true;
             this.MovimientoTreeList.OptionsFind.AllowFindPanel = true;

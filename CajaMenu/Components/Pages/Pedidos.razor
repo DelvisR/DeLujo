@@ -111,12 +111,12 @@
                                                     <MudMenu Icon="@Icons.Material.Filled.MoreVert" ActivationEvent="@MouseEvent.MouseOver" AnchorOrigin="Origin.BottomCenter" TransformOrigin="Origin.TopLeft"
                                                              AriaLabel="Open user menu">
                                                         <MudMenuItem>
-                                                            <MudTooltip Text="Aprobar Movimiento">
+                                                            <MudTooltip Text="Aprobar Pedido">
                                                                 <MudButton EndIcon="@Icons.Material.Filled.Check" Color="Color.Primary" Size="Size.Medium" OnClick="() => ConfirmSendMovement(mov.MovimientoId)">Aprobar</MudButton>
                                                             </MudTooltip>
                                                         </MudMenuItem>
                                                         <MudMenuItem>
-                                                            <MudTooltip Text="Cancelar Movimiento">
+                                                            <MudTooltip Text="Eliminar Pedido">
                                                                 <MudButton EndIcon="@Icons.Material.Filled.DeleteForever" Color="Color.Error" Size="Size.Medium" OnClick="() => ConfirmCancelMovement(mov.MovimientoId)">Eliminar</MudButton>
                                                             </MudTooltip>
                                                         </MudMenuItem>
@@ -242,12 +242,12 @@
             var result = await MovimientoService.AproveMovement(movementId, userLogin.Id);
             if (result)
             {
-                Snackbar.Add("Movimiento enviado", Severity.Success);
+                Snackbar.Add("Pedido enviado", Severity.Success);
                 await LoadMovements();
             }
             else
             {
-                Snackbar.Add("Movimiento no encontrado en los Pedidos", Severity.Warning);
+                Snackbar.Add("Pedido no encontrado", Severity.Warning);
             }
         }
         catch (TurnoCerradoException ex)

@@ -76,22 +76,22 @@ namespace Caja.Herramientas
         public static bool ExisteViolacionSistemaCompleto()
         {
             return false;
-            using (var dc = new CajaDataContext())
-            {
-                var listaTablasVioladas = (from n in dc.TablaSistema.Where(s => !(s.EnUso > 0)).AsParallel().WithMergeOptions(ParallelMergeOptions.FullyBuffered)
-                                           where EstaViolada(n.Tabla) != null
-                                           select n.Tabla).ToArray();
+            //using (var dc = new CajaDataContext())
+            //{
+            //    var listaTablasVioladas = (from n in dc.TablaSistema.Where(s => !(s.EnUso > 0)).AsParallel().WithMergeOptions(ParallelMergeOptions.FullyBuffered)
+            //                               where EstaViolada(n.Tabla) != null
+            //                               select n.Tabla).ToArray();
 
-                if (listaTablasVioladas.Length > 0)
-                {
-                    ViolacionDatos(listaTablasVioladas);
-                    return true;
-                }
+            //    if (listaTablasVioladas.Length > 0)
+            //    {
+            //        ViolacionDatos(listaTablasVioladas);
+            //        return true;
+            //    }
 
-                //if (EstaVioladaNomenclador()) return true;
+            //    //if (EstaVioladaNomenclador()) return true;
 
-                return false;
-            }
+            //    return false;
+            //}
         }
 
         public static bool EstaVioladaNomenclador()

@@ -604,7 +604,7 @@ namespace Caja.Herramientas
         /// <param name="caminoExporta"></param>
         /// <param name="cajaId"></param>
         /// <param name="cajaDescripcion"></param>
-        public static void ExportarTelefono(string caminoExporta, int cajaId, string cajaDescripcion)
+        public static void ExportarTelefono(string caminoExporta, int cajaId, string cajaDescripcion, bool conInventario)
         {
             var nombreFichero = $"Productos_{cajaDescripcion.Replace(" ", "-")}_{DateTime.Now:yyyy-MM-dd}.json";
             var ficheroDestino = Path.Combine(caminoExporta, nombreFichero);
@@ -616,9 +616,9 @@ namespace Caja.Herramientas
                 s.Producto.CategoriaId,
                 s.Producto.Categoria.Nombre,
                 s.Producto.ProductoId,
-                NomProducto = s.Producto.Nombre,
+                NomProducto = s.Producto.Abreviatura.Left(12),
                 PrecioVenta = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
-                s.Cantidad
+                Cantidad = conInventario ? s.Cantidad : 500000
             }).ToList();
 
             var json = JsonConvert.SerializeObject(exportar, Formatting.Indented);
