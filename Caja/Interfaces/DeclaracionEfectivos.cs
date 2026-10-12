@@ -1,26 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 using Caja.Herramientas;
 using CajaComun;
 using CajaComun.Datos;
-using Telerik.WinControls;
 using FondoCambio = CajaComun.Datos.FondoCambio;
 
 namespace Caja.Interfaces
 {
     public partial class DeclaracionEfectivos : Telerik.WinControls.UI.ShapedForm
     {
-        private CajaDataContext dc = new CajaDataContext();
+        private readonly CajaDataContext dc = new CajaDataContext();
 
-        private Configuracion configuracion;
+        private readonly Configuracion configuracion;
 
-        private IEnumerable<DeclaracionEfectivo> declaracionEfectivo;
+        private readonly IEnumerable<DeclaracionEfectivo> declaracionEfectivo;
         
-        private List<FondoCambio> fondosCambio;
+        private readonly List<FondoCambio> fondosCambio;
 
         public DeclaracionEfectivos()
         {
@@ -75,6 +71,11 @@ namespace Caja.Interfaces
             DecEfectGridControl.ForceInitialize();
 
             ActualizarDiferencia();
+
+            if (string.IsNullOrEmpty(Globales.NoCaja.ImpresoraVale))
+            {
+                AceptarButton.Enabled = false;
+            }
         }
 
         private void AceptarButton_Click(object sender, EventArgs e)
@@ -276,7 +277,7 @@ namespace Caja.Interfaces
 
         private void DeclaracionEfectivos_Load(object sender, EventArgs e)
         {
-            if (Globales.NoCaja.AbrirCajonAutomatico)
+            if (!string.IsNullOrEmpty(Globales.NoCaja.ImpresoraVale) && Globales.NoCaja.AbrirCajonAutomatico)
             {
                 var ticket = new PrintHelper.CreaTicket();
                 ticket.AbreCajon(); //abre el cajon

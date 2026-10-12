@@ -77,6 +77,8 @@ namespace Caja.Interfaces
                               Propina = (md.Precio * cantidad) * m.porcPropina / 100,
                               Area = md.Area.NombreArea,
                               AreaSolicitud = md.AreaSolicitud.NombreArea,
+                              Categoria = md.Producto.Categoria.Nombre,
+                              OrdenCategoria = md.Producto.Categoria.OrdenMenu,
                               Producto = md.Producto.Codigo,
                               md.Producto.Nombre,
                               md.Precio,

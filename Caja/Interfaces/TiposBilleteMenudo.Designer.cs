@@ -319,13 +319,13 @@ namespace Caja.Interfaces
             this.repositoryItemSpinEdit1.EditFormat.FormatString = "0.00";
             this.repositoryItemSpinEdit1.EditFormat.FormatType = DevExpress.Utils.FormatType.Custom;
             this.repositoryItemSpinEdit1.Mask.BeepOnError = true;
-            this.repositoryItemSpinEdit1.Mask.EditMask = "(\\d{1,4})?(\\.\\d{0,2})?";
+            this.repositoryItemSpinEdit1.Mask.EditMask = "(\\d{1,6})?(\\.\\d{0,2})?";
             this.repositoryItemSpinEdit1.Mask.IgnoreMaskBlank = false;
             this.repositoryItemSpinEdit1.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.RegEx;
             this.repositoryItemSpinEdit1.Mask.ShowPlaceHolders = false;
             this.repositoryItemSpinEdit1.MaxLength = 7;
             this.repositoryItemSpinEdit1.MaxValue = new decimal(new int[] {
-            1000,
+            100000,
             0,
             0,
             0});

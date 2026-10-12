@@ -2,7 +2,7 @@
 
 [assembly: AssemblyCompany("DᵉLujo")]
 [assembly: AssemblyProduct("Punto de Venta e Inventarios")]
-[assembly: AssemblyCopyright("Copyright ©  2014-2025 Todos los derechos reservados.")]
+[assembly: AssemblyCopyright("Copyright ©  2014-2026 Todos los derechos reservados.")]
 [assembly: AssemblyTrademark("DᵉLujo. No reg. XX-XXXX")]
 [assembly: AssemblyDescription("Sistema para el Control de las Ventas e Inventarios en los Puntos de Ventas")]
 // Versión del sistema
@@ -12,7 +12,7 @@
 //      Minor Version 
 //      Build Number
 //      Revision
-[assembly: AssemblyVersion("8.11")]
-[assembly: AssemblyFileVersion("8.11")]
-[assembly: AssemblyInformationalVersion("8.11.0.250425")]
+[assembly: AssemblyVersion("8.12")]
+[assembly: AssemblyFileVersion("8.12")]
+[assembly: AssemblyInformationalVersion("8.12.0.261008")]
 

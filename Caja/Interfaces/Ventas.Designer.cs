@@ -42,6 +42,8 @@
             this.fieldArea = new DevExpress.XtraPivotGrid.PivotGridField();
             this.fieldAreasolicitud = new DevExpress.XtraPivotGrid.PivotGridField();
             this.fieldProducto = new DevExpress.XtraPivotGrid.PivotGridField();
+            this.fieldOrdenCategoria = new DevExpress.XtraPivotGrid.PivotGridField();
+            this.fieldCategoria = new DevExpress.XtraPivotGrid.PivotGridField();
             this.fieldNombre = new DevExpress.XtraPivotGrid.PivotGridField();
             this.fieldUm = new DevExpress.XtraPivotGrid.PivotGridField();
             this.fieldCosto = new DevExpress.XtraPivotGrid.PivotGridField();
@@ -192,6 +194,8 @@
             this.fieldArea,
             this.fieldAreasolicitud,
             this.fieldProducto,
+            this.fieldOrdenCategoria,
+            this.fieldCategoria,
             this.fieldNombre,
             this.fieldUm,
             this.fieldCosto,
@@ -286,11 +290,26 @@
             this.fieldAreasolicitud.FieldName = "AreaSolicitud";
             this.fieldAreasolicitud.Name = "fieldAreasolicitud";
             this.fieldAreasolicitud.Width = 118;
+            //
+            // fieldOrdenCategoria
+            //
+            fieldOrdenCategoria.FieldName = "OrdenCategoria"; // El nombre de la columna en la base de datos
+            fieldOrdenCategoria.Visible = false;     // Lo ocultamos para que el usuario no lo vea
+            fieldOrdenCategoria.SummaryType = DevExpress.Data.PivotGrid.PivotSummaryType.Min; // Usamos Min o Max para obtener el número de orden
+            // 
+            // fieldCategoria
+            // 
+            this.fieldCategoria.Area = DevExpress.XtraPivotGrid.PivotArea.RowArea;
+            this.fieldCategoria.AreaIndex = 2;
+            this.fieldCategoria.Caption = "Categoría";
+            this.fieldCategoria.FieldName = "Categoria";
+            this.fieldCategoria.Name = "fieldCategoria";
+            fieldCategoria.SortBySummaryInfo.Field = fieldOrdenCategoria;
             // 
             // fieldProducto
             // 
             this.fieldProducto.Area = DevExpress.XtraPivotGrid.PivotArea.RowArea;
-            this.fieldProducto.AreaIndex = 2;
+            this.fieldProducto.AreaIndex = 3;
             this.fieldProducto.Caption = "Producto";
             this.fieldProducto.FieldName = "Producto";
             this.fieldProducto.Name = "fieldProducto";
@@ -298,7 +317,7 @@
             // fieldNombre
             // 
             this.fieldNombre.Area = DevExpress.XtraPivotGrid.PivotArea.RowArea;
-            this.fieldNombre.AreaIndex = 3;
+            this.fieldNombre.AreaIndex = 4;
             this.fieldNombre.Caption = "Nombre";
             this.fieldNombre.FieldName = "Nombre";
             this.fieldNombre.Name = "fieldNombre";
@@ -310,7 +329,7 @@
             this.fieldUm.Appearance.Value.Options.UseTextOptions = true;
             this.fieldUm.Appearance.Value.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.fieldUm.Area = DevExpress.XtraPivotGrid.PivotArea.RowArea;
-            this.fieldUm.AreaIndex = 4;
+            this.fieldUm.AreaIndex = 5;
             this.fieldUm.Caption = "U/M";
             this.fieldUm.FieldName = "Um";
             this.fieldUm.Name = "fieldUm";
@@ -322,7 +341,7 @@
             this.fieldCosto.Appearance.Value.Options.UseTextOptions = true;
             this.fieldCosto.Appearance.Value.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
             this.fieldCosto.Area = DevExpress.XtraPivotGrid.PivotArea.RowArea;
-            this.fieldCosto.AreaIndex = 5;
+            this.fieldCosto.AreaIndex = 6;
             this.fieldCosto.Caption = "Costo";
             this.fieldCosto.FieldName = "Costo";
             this.fieldCosto.Name = "fieldCosto";
@@ -341,7 +360,7 @@
             this.fieldPrecio.Appearance.ValueTotal.Options.UseTextOptions = true;
             this.fieldPrecio.Appearance.ValueTotal.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
             this.fieldPrecio.Area = DevExpress.XtraPivotGrid.PivotArea.RowArea;
-            this.fieldPrecio.AreaIndex = 6;
+            this.fieldPrecio.AreaIndex = 7;
             this.fieldPrecio.Caption = "Precio";
             this.fieldPrecio.FieldName = "Precio";
             this.fieldPrecio.Name = "fieldPrecio";
@@ -666,6 +685,8 @@
         private DevExpress.XtraPivotGrid.PivotGridField fieldDescuento;
         private DevExpress.XtraPivotGrid.PivotGridField fieldPropina;
         private DevExpress.XtraPivotGrid.PivotGridField fieldProducto;
+        private DevExpress.XtraPivotGrid.PivotGridField fieldOrdenCategoria;
+        private DevExpress.XtraPivotGrid.PivotGridField fieldCategoria;
         private DevExpress.XtraPivotGrid.PivotGridField fieldNombre;
         private DevExpress.XtraPivotGrid.PivotGridField fieldUm;
         private DevExpress.XtraPivotGrid.PivotGridField fieldCosto;
