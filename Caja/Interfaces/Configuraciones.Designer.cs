@@ -92,6 +92,8 @@
             this.rowFacturaNIT = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowFacturaOtros = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowFacturaModeloBasico = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
+            this.rowAutoFiltradoEnVentas = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
+            this.rowHabilitarCodigoEAN = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoTipoRedondeoBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ConfiguracionVGridControl)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.configuracionBindingSource)).BeginInit();
@@ -638,6 +640,8 @@
             this.rowGenerarCodigo,
             this.rowTiempoReposicionInventario,
             this.rowMovimientoProvision,
+            this.rowAutoFiltradoEnVentas,
+            this.rowHabilitarCodigoEAN,
             this.rowCaminoSalva});
             this.Otras.Name = "Otras";
             this.Otras.Properties.Caption = "Otras";
@@ -759,6 +763,21 @@
             this.rowFacturaModeloBasico.Properties.FieldName = "FacturaModeloBasico";
             this.rowFacturaModeloBasico.Properties.ToolTip = "Si se usa el modelo estandar de factura o el informal";
             // 
+            // rowAutoFiltradoEnVentas
+            // 
+            this.rowAutoFiltradoEnVentas.Name = "rowAutoFiltradoEnVentas";
+            this.rowAutoFiltradoEnVentas.Properties.Caption = "Auto Filtrado Prod. en Ventas";
+            this.rowAutoFiltradoEnVentas.Properties.FieldName = "AutoFiltradoEnVentas";
+            this.rowAutoFiltradoEnVentas.Properties.ToolTip = "Al comenzar a teclear el producto se abre de forma automática la autobúsqueda de " +
+    "productos";
+            // 
+            // rowHabilitarCodigoEAN
+            // 
+            this.rowHabilitarCodigoEAN.Name = "rowHabilitarCodigoEAN";
+            this.rowHabilitarCodigoEAN.Properties.Caption = "Habilitar uso de Código EAN";
+            this.rowHabilitarCodigoEAN.Properties.FieldName = "UsarEAN";
+            this.rowHabilitarCodigoEAN.Properties.ToolTip = "Si desea habilitar el trabajo con el código EAN";
+            // 
             // Configuraciones
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -859,5 +878,7 @@
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowFacturaOtros;
         private DevExpress.XtraEditors.Repository.RepositoryItemMemoEdit repositoryItemMemoEdit150;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowFacturaModeloBasico;
+        private DevExpress.XtraVerticalGrid.Rows.EditorRow rowAutoFiltradoEnVentas;
+        private DevExpress.XtraVerticalGrid.Rows.EditorRow rowHabilitarCodigoEAN;
     }
 }

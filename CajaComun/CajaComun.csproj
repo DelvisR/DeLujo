@@ -86,10 +86,10 @@
     <Compile Include="Datos\Caja.cs">
       <DependentUpon>Caja.dbml</DependentUpon>
     </Compile>
-    <Compile Include="Datos\Caja1.designer.cs">
-      <DependentUpon>Caja.dbml</DependentUpon>
+    <Compile Include="Datos\Caja.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
+      <DependentUpon>Caja.dbml</DependentUpon>
     </Compile>
     <Compile Include="Datos\CajaDataContext.cs" />
     <Compile Include="Datos\DataContextChangeSet.cs" />
@@ -129,8 +129,8 @@
     <None Include="app.config" />
     <None Include="Datos\Caja.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>Caja1.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Caja.designer.cs</LastGenOutput>
     </None>
     <Content Include="NLog.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

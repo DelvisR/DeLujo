@@ -8509,6 +8509,8 @@ namespace CajaComun.Datos
 		
 		private string _Codigo;
 		
+		private string _CodigoEAN;
+		
 		private string _Nombre;
 		
 		private string _Abreviatura;
@@ -8555,6 +8557,8 @@ namespace CajaComun.Datos
 		
 		private EntitySet<MovimientoDetalle> _MovimientoDetalle1;
 		
+		private EntitySet<MovimientoDetalleReal> _MovimientoDetalleReal;
+		
 		private EntitySet<ProductoProceso> _ProductoProceso;
 		
 		private EntitySet<ProductoProceso> _ProductoProceso1;
@@ -8566,8 +8570,6 @@ namespace CajaComun.Datos
 		private EntitySet<Provision> _Provision;
 		
 		private EntitySet<CartaMenu> _CartaMenu;
-		
-		private EntitySet<MovimientoDetalleReal> _MovimientoDetalleReal;
 		
 		private EntityRef<Categoria> _Categoria;
 		
@@ -8583,6 +8585,8 @@ namespace CajaComun.Datos
     partial void OnCategoriaIdChanged();
     partial void OnCodigoChanging(string value);
     partial void OnCodigoChanged();
+    partial void OnCodigoEANChanging(string value);
+    partial void OnCodigoEANChanged();
     partial void OnNombreChanging(string value);
     partial void OnNombreChanged();
     partial void OnAbreviaturaChanging(string value);
@@ -8627,13 +8631,13 @@ namespace CajaComun.Datos
 			this._ProductoArea = new EntitySet<ProductoArea>(new Action<ProductoArea>(this.attach_ProductoArea), new Action<ProductoArea>(this.detach_ProductoArea));
 			this._MovimientoDetalle = new EntitySet<MovimientoDetalle>(new Action<MovimientoDetalle>(this.attach_MovimientoDetalle), new Action<MovimientoDetalle>(this.detach_MovimientoDetalle));
 			this._MovimientoDetalle1 = new EntitySet<MovimientoDetalle>(new Action<MovimientoDetalle>(this.attach_MovimientoDetalle1), new Action<MovimientoDetalle>(this.detach_MovimientoDetalle1));
+			this._MovimientoDetalleReal = new EntitySet<MovimientoDetalleReal>(new Action<MovimientoDetalleReal>(this.attach_MovimientoDetalleReal), new Action<MovimientoDetalleReal>(this.detach_MovimientoDetalleReal));
 			this._ProductoProceso = new EntitySet<ProductoProceso>(new Action<ProductoProceso>(this.attach_ProductoProceso), new Action<ProductoProceso>(this.detach_ProductoProceso));
 			this._ProductoProceso1 = new EntitySet<ProductoProceso>(new Action<ProductoProceso>(this.attach_ProductoProceso1), new Action<ProductoProceso>(this.detach_ProductoProceso1));
 			this._MovimientoDetalleFijo = new EntitySet<MovimientoDetalleFijo>(new Action<MovimientoDetalleFijo>(this.attach_MovimientoDetalleFijo), new Action<MovimientoDetalleFijo>(this.detach_MovimientoDetalleFijo));
 			this._MovimientoDetalleFijo1 = new EntitySet<MovimientoDetalleFijo>(new Action<MovimientoDetalleFijo>(this.attach_MovimientoDetalleFijo1), new Action<MovimientoDetalleFijo>(this.detach_MovimientoDetalleFijo1));
 			this._Provision = new EntitySet<Provision>(new Action<Provision>(this.attach_Provision), new Action<Provision>(this.detach_Provision));
 			this._CartaMenu = new EntitySet<CartaMenu>(new Action<CartaMenu>(this.attach_CartaMenu), new Action<CartaMenu>(this.detach_CartaMenu));
-			this._MovimientoDetalleReal = new EntitySet<MovimientoDetalleReal>(new Action<MovimientoDetalleReal>(this.attach_MovimientoDetalleReal), new Action<MovimientoDetalleReal>(this.detach_MovimientoDetalleReal));
 			this._Categoria = default(EntityRef<Categoria>);
 			this._UnidadMedida = default(EntityRef<UnidadMedida>);
 			OnCreated();
@@ -8699,6 +8703,26 @@ namespace CajaComun.Datos
 					this._Codigo = value;
 					this.SendPropertyChanged("Codigo");
 					this.OnCodigoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CodigoEAN", DbType="NVarChar(25)", UpdateCheck=UpdateCheck.Never)]
+		public string CodigoEAN
+		{
+			get
+			{
+				return this._CodigoEAN;
+			}
+			set
+			{
+				if ((this._CodigoEAN != value))
+				{
+					this.OnCodigoEANChanging(value);
+					this.SendPropertyChanging();
+					this._CodigoEAN = value;
+					this.SendPropertyChanged("CodigoEAN");
+					this.OnCodigoEANChanged();
 				}
 			}
 		}
@@ -9125,6 +9149,19 @@ namespace CajaComun.Datos
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Producto_MovimientoDetalleReal", Storage="_MovimientoDetalleReal", ThisKey="ProductoId", OtherKey="ProductoId")]
+		public EntitySet<MovimientoDetalleReal> MovimientoDetalleReal
+		{
+			get
+			{
+				return this._MovimientoDetalleReal;
+			}
+			set
+			{
+				this._MovimientoDetalleReal.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Producto_ProductoProceso", Storage="_ProductoProceso", ThisKey="ProductoId", OtherKey="ProductoId")]
 		public EntitySet<ProductoProceso> ProductoProceso
 		{
@@ -9200,19 +9237,6 @@ namespace CajaComun.Datos
 			set
 			{
 				this._CartaMenu.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Producto_MovimientoDetalleReal", Storage="_MovimientoDetalleReal", ThisKey="ProductoId", OtherKey="ProductoId")]
-		public EntitySet<MovimientoDetalleReal> MovimientoDetalleReal
-		{
-			get
-			{
-				return this._MovimientoDetalleReal;
-			}
-			set
-			{
-				this._MovimientoDetalleReal.Assign(value);
 			}
 		}
 		
@@ -9376,6 +9400,18 @@ namespace CajaComun.Datos
 			entity.ProductoDestino = null;
 		}
 		
+		private void attach_MovimientoDetalleReal(MovimientoDetalleReal entity)
+		{
+			this.SendPropertyChanging();
+			entity.NomencladorProducto = this;
+		}
+		
+		private void detach_MovimientoDetalleReal(MovimientoDetalleReal entity)
+		{
+			this.SendPropertyChanging();
+			entity.NomencladorProducto = null;
+		}
+		
 		private void attach_ProductoProceso(ProductoProceso entity)
 		{
 			this.SendPropertyChanging();
@@ -9446,18 +9482,6 @@ namespace CajaComun.Datos
 		{
 			this.SendPropertyChanging();
 			entity.Producto = null;
-		}
-		
-		private void attach_MovimientoDetalleReal(MovimientoDetalleReal entity)
-		{
-			this.SendPropertyChanging();
-			entity.NomencladorProducto = this;
-		}
-		
-		private void detach_MovimientoDetalleReal(MovimientoDetalleReal entity)
-		{
-			this.SendPropertyChanging();
-			entity.NomencladorProducto = null;
 		}
 	}
 	
@@ -12732,9 +12756,9 @@ namespace CajaComun.Datos
 		
 		private EntitySet<MovimientoDetalle> _MovimientoDetalle;
 		
-		private EntityRef<FacturaDetalle> _FacturaDetalle;
-		
 		private EntitySet<MovimientoDetalleReal> _MovimientoDetalleReal;
+		
+		private EntityRef<FacturaDetalle> _FacturaDetalle;
 		
 		private EntityRef<Caja> _Caja;
 		
@@ -12809,8 +12833,8 @@ namespace CajaComun.Datos
 		public Movimiento()
 		{
 			this._MovimientoDetalle = new EntitySet<MovimientoDetalle>(new Action<MovimientoDetalle>(this.attach_MovimientoDetalle), new Action<MovimientoDetalle>(this.detach_MovimientoDetalle));
-			this._FacturaDetalle = default(EntityRef<FacturaDetalle>);
 			this._MovimientoDetalleReal = new EntitySet<MovimientoDetalleReal>(new Action<MovimientoDetalleReal>(this.attach_MovimientoDetalleReal), new Action<MovimientoDetalleReal>(this.detach_MovimientoDetalleReal));
+			this._FacturaDetalle = default(EntityRef<FacturaDetalle>);
 			this._Caja = default(EntityRef<Caja>);
 			this._ClienteSuministradorEnvia = default(EntityRef<ClienteSuministrador>);
 			this._ClienteSuministradorRecibe = default(EntityRef<ClienteSuministrador>);
@@ -13324,6 +13348,19 @@ namespace CajaComun.Datos
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Movimiento_MovimientoDetalleReal", Storage="_MovimientoDetalleReal", ThisKey="MovimientoId", OtherKey="MovimientoId")]
+		public EntitySet<MovimientoDetalleReal> MovimientoDetalleReal
+		{
+			get
+			{
+				return this._MovimientoDetalleReal;
+			}
+			set
+			{
+				this._MovimientoDetalleReal.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Movimiento_FacturaDetalle", Storage="_FacturaDetalle", ThisKey="MovimientoId", OtherKey="MovimientoId", IsUnique=true, IsForeignKey=false)]
 		public FacturaDetalle FacturaDetalle
 		{
@@ -13350,19 +13387,6 @@ namespace CajaComun.Datos
 					}
 					this.SendPropertyChanged("FacturaDetalle");
 				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Movimiento_MovimientoDetalleReal", Storage="_MovimientoDetalleReal", ThisKey="MovimientoId", OtherKey="MovimientoId")]
-		public EntitySet<MovimientoDetalleReal> MovimientoDetalleReal
-		{
-			get
-			{
-				return this._MovimientoDetalleReal;
-			}
-			set
-			{
-				this._MovimientoDetalleReal.Assign(value);
 			}
 		}
 		
@@ -18342,6 +18366,10 @@ namespace CajaComun.Datos
 		
 		private bool _FacturaModeloBasico;
 		
+		private bool _UsarEAN;
+		
+		private bool _AutoFiltradoEnVentas;
+		
 		private byte _EstadoRegistro;
 		
 		private System.DateTime _FechaCreado;
@@ -18442,6 +18470,10 @@ namespace CajaComun.Datos
     partial void OnFacturaOtrosChanged();
     partial void OnFacturaModeloBasicoChanging(bool value);
     partial void OnFacturaModeloBasicoChanged();
+    partial void OnUsarEANChanging(bool value);
+    partial void OnUsarEANChanged();
+    partial void OnAutoFiltradoEnVentasChanging(bool value);
+    partial void OnAutoFiltradoEnVentasChanged();
     partial void OnEstadoRegistroChanging(byte value);
     partial void OnEstadoRegistroChanged();
     partial void OnFechaCreadoChanging(System.DateTime value);
@@ -19237,6 +19269,46 @@ namespace CajaComun.Datos
 					this._FacturaModeloBasico = value;
 					this.SendPropertyChanged("FacturaModeloBasico");
 					this.OnFacturaModeloBasicoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsarEAN", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool UsarEAN
+		{
+			get
+			{
+				return this._UsarEAN;
+			}
+			set
+			{
+				if ((this._UsarEAN != value))
+				{
+					this.OnUsarEANChanging(value);
+					this.SendPropertyChanging();
+					this._UsarEAN = value;
+					this.SendPropertyChanged("UsarEAN");
+					this.OnUsarEANChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AutoFiltradoEnVentas", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool AutoFiltradoEnVentas
+		{
+			get
+			{
+				return this._AutoFiltradoEnVentas;
+			}
+			set
+			{
+				if ((this._AutoFiltradoEnVentas != value))
+				{
+					this.OnAutoFiltradoEnVentasChanging(value);
+					this.SendPropertyChanging();
+					this._AutoFiltradoEnVentas = value;
+					this.SendPropertyChanged("AutoFiltradoEnVentas");
+					this.OnAutoFiltradoEnVentasChanged();
 				}
 			}
 		}

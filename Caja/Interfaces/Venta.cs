@@ -71,6 +71,45 @@ namespace Caja.Interfaces
             //Me escribo al evento de edición del nombre del vale
             VentasPageView.ViewElement.AllowEdit = true;
             VentasPageView.ViewElement.EditorInitialized += ViewElement_EditorInitialized;
+
+            ProductoMultiColumnComboBox.MultiColumnComboBoxElement.Columns["CodigoEAN"].IsVisible = configuracion.UsarEAN;
+
+            if (configuracion.UsarEAN)
+            {
+                ProductoMultiColumnComboBox.MultiColumnComboBoxElement.TextBoxElement.TextChanging += TextBoxElement_TextChanging;
+            }
+
+            ProductoMultiColumnComboBox.AutoFilter = configuracion.AutoFiltradoEnVentas;
+
+            if (!configuracion.AutoFiltradoEnVentas)
+            {
+                ProductoMultiColumnComboBox.DropDownClosed += ProductoMultiColumnComboBox_DropDownClosed;
+                ProductoMultiColumnComboBox.DropDownOpening += ProductoMultiColumnComboBox_DropDownOpening;
+            }
+        }
+
+        private void TextBoxElement_TextChanging(object sender, TextChangingEventArgs e)
+        {
+            // 'e.NewValue' contiene el texto resultante después de la acción (ya sea tipeo o pegado)
+            // Puedes verificar si la longitud del cambio es mayor a 1 para inferir un pegado masivo
+            if (!string.IsNullOrEmpty(e.NewValue) && e.NewValue.Length - ProductoMultiColumnComboBox.Text.Length > 1)
+            {
+                // Buscar la fila que coincida exactamente en la columna "Filtro"
+                var filaEncontrada = ProductoMultiColumnComboBox.EditorControl.Rows
+                    .OfType<GridViewDataRowInfo>()
+                    .FirstOrDefault(r => r.Cells["CodigoEAN"].Value != null &&
+                                 r.Cells["CodigoEAN"].Value.ToString().Equals(e.NewValue, StringComparison.OrdinalIgnoreCase));
+
+                if (filaEncontrada != null)
+                {
+                    // Asignar el Item seleccionado automáticamente
+                    // Esto actualiza de inmediato el SelectedValue y DataBoundItem
+                    ProductoMultiColumnComboBox.SelectedItem = filaEncontrada;
+                    SendKeys.Send("{ENTER}");
+                    e.Cancel = true;
+                }
+
+            }
         }
 
         protected override void OnKeyPress(KeyPressEventArgs e)
@@ -320,11 +359,12 @@ namespace Caja.Interfaces
                     s.AreaSolicitud,
                     s.Producto.ProductoId,
                     s.Producto.Codigo,
+                    s.Producto.CodigoEAN,
                     s.Producto.Nombre,
                     s.Costo,
                     //s.Producto.PrecioVenta,
                     PrecioVenta = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
-                    Filtro = s.Producto.Codigo + s.Producto.Nombre,
+                    Filtro = s.Producto.Codigo + s.Producto.Nombre + (s.Producto.CodigoEAN ?? ""),
                     NoInventariado = s.Producto.NoInventariado ||
                                      (s.Producto.ProductoConformador.Any() && s.Producto.ProductoArea.Any(pa => pa.AreaId == s.Area.AreaId))
                 }).OrderBy(s => s.Codigo);
@@ -635,6 +675,7 @@ namespace Caja.Interfaces
             //mccbScreenLocation.X = mccbScreenLocation.X + ProductoMultiColumnComboBox.Width;
             ////mccbScreenLocation.Y = mccbScreenLocation.Y - ProductoMultiColumnComboBox.MultiColumnComboBoxElement.MultiColumnPopupForm.Height;
             //((RadPopupOpeningEventArgs)args).CustomLocation = mccbScreenLocation;
+
             ProductoMultiColumnComboBox.AutoFilter = true;
         }
 

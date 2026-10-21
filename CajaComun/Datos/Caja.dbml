@@ -354,7 +354,8 @@
     <Type Name="Producto">
       <Column Name="ProductoId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
       <Column Name="CategoriaId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Codigo" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
+	   <Column Name="Codigo" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
+	  <Column Name="CodigoEAN" Type="System.String" DbType="NVarChar(25)" CanBeNull="true" />
       <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="Abreviatura" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
       <Column Name="Descripcion" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
@@ -817,6 +818,8 @@
       <Column Name="FacturaNIT" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="FacturaOtros" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
       <Column Name="FacturaModeloBasico" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+		<Column Name="UsarEAN" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+		<Column Name="AutoFiltradoEnVentas" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
       <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
       <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />

@@ -37,6 +37,10 @@ namespace Caja.Interfaces
             FlashedCellsHelper.FlashedCellAppearance.Font = new System.Drawing.Font("Tahoma", 12F);
             FlashedCellsHelper.FlashedCellAppearance.TextOptions.HAlignment = HorzAlignment.Far;
             FlashedCellsHelper.FlashedCellAppearance.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
+
+            var configuracion = dc.Configuracion.FirstOrDefault() ?? throw new CajaException("No está definida la Configuración.");
+
+            colCodigoEAN.Visible = configuracion.UsarEAN;
         }
 
         private void Productos_Load(object sender, EventArgs e)

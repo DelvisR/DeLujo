@@ -618,7 +618,7 @@ namespace Caja.Herramientas
                 s.Producto.ProductoId,
                 NomProducto = s.Producto.Abreviatura.Left(12),
                 PrecioVenta = s.Producto.Topado ? s.Producto.PrecioVenta : s.Producto.PrecioVenta + Convert.ToDecimal(s.Producto.PrecioVenta * s.Area.PorcientoPagar / 100).Redondear((int)TipoRedondeo.Superior),
-                Cantidad = conInventario ? s.Cantidad : 500000
+                Cantidad = conInventario ? s.Cantidad : 500
             }).ToList();
 
             var json = JsonConvert.SerializeObject(exportar, Formatting.Indented);

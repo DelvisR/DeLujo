@@ -17,7 +17,6 @@
 @using CajaMenu.Services
 @using CajaMenu.Components.Pages
 @using CajaMenu.Components.Layout
-@using CajaMenu.Components.CustomComponents
 @using CajaMenu.Components.Dialogs
 @using CajaMenu.Models
 @using System.Globalization
@@ -33,11 +32,3 @@
 @inject ILocalStorageService LocalStorage
 @inject IJSRuntime JSRuntime
 @inject ISnackbar snackbar
-
-@code
-{
-    protected override void OnInitialized()
-    {
-        _userSession.SetUserData("d", "d");
-    }
-}
