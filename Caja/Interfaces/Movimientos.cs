@@ -639,6 +639,17 @@ namespace Caja.Interfaces
         {
             var view = sender as GridView;
 
+            var gMov = (Movimiento)view.SourceRow; //Obtengo los datos del Padre (Movimiento)
+
+            if (gMov.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada
+                && view.FocusedColumn.Name == "colPrecioCosto"
+                && Convert.ToDecimal(e.Value) == 0
+                && !configuracion.PermitirCostoCero)
+            {
+                e.Valid = false;
+                e.ErrorText = "El Costo debe ser mayor que 0";
+            }
+
             if (view.FocusedColumn.Name == "colCantidad")
             {
                 if (Convert.ToDecimal(e.Value) == 0)
@@ -648,8 +659,6 @@ namespace Caja.Interfaces
                 }
                 else
                 {
-                    var gMov = (Movimiento)view.SourceRow; //Obtengo los datos del Padre (Movimiento)
-
                     var prod = todosProductos.FirstOrDefault(s => s.ProductoId == (int)view.GetFocusedRowCellValue(view.Columns["ProductoId"]));
 
                     if (prod == null)
@@ -708,6 +717,21 @@ namespace Caja.Interfaces
                 view.SetColumnError(view.Columns["Precio"], $"El producto tiene precio Topado a {prod.PrecioVenta:#,##0.00}");
             }
 
+            var gMov = (Movimiento)view.SourceRow; //Obtengo los datos del Padre (Movimiento)
+
+            if (gMov.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada && !configuracion.PermitirCostoCero
+                && (decimal)view.GetFocusedRowCellValue("PrecioCosto") == 0)
+            {
+                e.Valid = false;
+                view.SetColumnError(view.Columns["PrecioCosto"], "El Costo debe ser mayor que 0");
+            }
+
+            if ((decimal)view.GetFocusedRowCellValue("PrecioCosto") < 0)
+            {
+                e.Valid = false;
+                view.SetColumnError(view.Columns["PrecioCosto"], "Precio Costo debe de ser mayor o igual a cero (0)");
+            }
+
             if ((decimal)view.GetFocusedRowCellValue("CantidadProducto") == 0)
             {
                 e.Valid = false;
@@ -718,12 +742,6 @@ namespace Caja.Interfaces
             {
                 e.Valid = false;
                 view.SetColumnError(view.Columns["CantidadProducto"], "La Cantidad debe de ser mayor que cero (0)");
-            }
-
-            if ((decimal)view.GetFocusedRowCellValue("PrecioCosto") < 0)
-            {
-                e.Valid = false;
-                view.SetColumnError(view.Columns["PrecioCosto"], "Precio Costo debe de ser mayor o igual a cero (0)");
             }
         }
 

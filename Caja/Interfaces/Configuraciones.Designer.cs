@@ -82,6 +82,8 @@
             this.rowGenerarCodigo = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowTiempoReposicionInventario = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowMovimientoProvision = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
+            this.rowAutoFiltradoEnVentas = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
+            this.rowHabilitarCodigoEAN = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowCaminoSalva = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.Factura = new DevExpress.XtraVerticalGrid.Rows.CategoryRow();
             this.rowFacturaEncabezado = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
@@ -92,8 +94,7 @@
             this.rowFacturaNIT = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowFacturaOtros = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             this.rowFacturaModeloBasico = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
-            this.rowAutoFiltradoEnVentas = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
-            this.rowHabilitarCodigoEAN = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
+            this.rowPermitirCostoCero = new DevExpress.XtraVerticalGrid.Rows.EditorRow();
             ((System.ComponentModel.ISupportInitialize)(this.EnumeradoTipoRedondeoBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ConfiguracionVGridControl)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.configuracionBindingSource)).BeginInit();
@@ -578,6 +579,7 @@
             this.rowCambioFondo,
             this.rowProcesarMovimientoAlMomento,
             this.rowSobreGirarInventario,
+            this.rowPermitirCostoCero,
             this.rowModificarFechaMovimiento,
             this.rowConsecutivoMovimientoPendiente});
             this.Movimientos.Height = 28;
@@ -681,6 +683,21 @@
             this.rowMovimientoProvision.Properties.RowEdit = this.TipoMovimientoLookUpEdit;
             this.rowMovimientoProvision.Properties.ToolTip = "Tipo de Movimiento usado para autogenerar la Provisión de Mercancías";
             // 
+            // rowAutoFiltradoEnVentas
+            // 
+            this.rowAutoFiltradoEnVentas.Name = "rowAutoFiltradoEnVentas";
+            this.rowAutoFiltradoEnVentas.Properties.Caption = "Auto Filtrado Prod. en Ventas";
+            this.rowAutoFiltradoEnVentas.Properties.FieldName = "AutoFiltradoEnVentas";
+            this.rowAutoFiltradoEnVentas.Properties.ToolTip = "Al comenzar a teclear el producto se abre de forma automática la autobúsqueda de " +
+    "productos";
+            // 
+            // rowHabilitarCodigoEAN
+            // 
+            this.rowHabilitarCodigoEAN.Name = "rowHabilitarCodigoEAN";
+            this.rowHabilitarCodigoEAN.Properties.Caption = "Habilitar uso de Código EAN";
+            this.rowHabilitarCodigoEAN.Properties.FieldName = "UsarEAN";
+            this.rowHabilitarCodigoEAN.Properties.ToolTip = "Si desea habilitar el trabajo con el código EAN";
+            // 
             // rowCaminoSalva
             // 
             this.rowCaminoSalva.Name = "rowCaminoSalva";
@@ -763,20 +780,12 @@
             this.rowFacturaModeloBasico.Properties.FieldName = "FacturaModeloBasico";
             this.rowFacturaModeloBasico.Properties.ToolTip = "Si se usa el modelo estandar de factura o el informal";
             // 
-            // rowAutoFiltradoEnVentas
+            // rowPermitirCostoCero
             // 
-            this.rowAutoFiltradoEnVentas.Name = "rowAutoFiltradoEnVentas";
-            this.rowAutoFiltradoEnVentas.Properties.Caption = "Auto Filtrado Prod. en Ventas";
-            this.rowAutoFiltradoEnVentas.Properties.FieldName = "AutoFiltradoEnVentas";
-            this.rowAutoFiltradoEnVentas.Properties.ToolTip = "Al comenzar a teclear el producto se abre de forma automática la autobúsqueda de " +
-    "productos";
-            // 
-            // rowHabilitarCodigoEAN
-            // 
-            this.rowHabilitarCodigoEAN.Name = "rowHabilitarCodigoEAN";
-            this.rowHabilitarCodigoEAN.Properties.Caption = "Habilitar uso de Código EAN";
-            this.rowHabilitarCodigoEAN.Properties.FieldName = "UsarEAN";
-            this.rowHabilitarCodigoEAN.Properties.ToolTip = "Si desea habilitar el trabajo con el código EAN";
+            this.rowPermitirCostoCero.Name = "rowPermitirCostoCero";
+            this.rowPermitirCostoCero.Properties.Caption = "Permitir Costo Cero en Entradas";
+            this.rowPermitirCostoCero.Properties.FieldName = "PermitirCostoCero";
+            this.rowPermitirCostoCero.Properties.ToolTip = "Marcar si desea permitir costo 0 en las entradas";
             // 
             // Configuraciones
             // 
@@ -880,5 +889,6 @@
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowFacturaModeloBasico;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowAutoFiltradoEnVentas;
         private DevExpress.XtraVerticalGrid.Rows.EditorRow rowHabilitarCodigoEAN;
+        private DevExpress.XtraVerticalGrid.Rows.EditorRow rowPermitirCostoCero;
     }
 }

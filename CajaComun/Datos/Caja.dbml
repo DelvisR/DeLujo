@@ -820,6 +820,7 @@
       <Column Name="FacturaModeloBasico" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
 		<Column Name="UsarEAN" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
 		<Column Name="AutoFiltradoEnVentas" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+		<Column Name="PermitirCostoCero" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="EstadoRegistro" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
       <Column Name="FechaCreado" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
       <Column Name="CreadoPorUsuarioId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />

@@ -18370,6 +18370,8 @@ namespace CajaComun.Datos
 		
 		private bool _AutoFiltradoEnVentas;
 		
+		private bool _PermitirCostoCero;
+		
 		private byte _EstadoRegistro;
 		
 		private System.DateTime _FechaCreado;
@@ -18474,6 +18476,8 @@ namespace CajaComun.Datos
     partial void OnUsarEANChanged();
     partial void OnAutoFiltradoEnVentasChanging(bool value);
     partial void OnAutoFiltradoEnVentasChanged();
+    partial void OnPermitirCostoCeroChanging(bool value);
+    partial void OnPermitirCostoCeroChanged();
     partial void OnEstadoRegistroChanging(byte value);
     partial void OnEstadoRegistroChanged();
     partial void OnFechaCreadoChanging(System.DateTime value);
@@ -19309,6 +19313,26 @@ namespace CajaComun.Datos
 					this._AutoFiltradoEnVentas = value;
 					this.SendPropertyChanged("AutoFiltradoEnVentas");
 					this.OnAutoFiltradoEnVentasChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PermitirCostoCero", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool PermitirCostoCero
+		{
+			get
+			{
+				return this._PermitirCostoCero;
+			}
+			set
+			{
+				if ((this._PermitirCostoCero != value))
+				{
+					this.OnPermitirCostoCeroChanging(value);
+					this.SendPropertyChanging();
+					this._PermitirCostoCero = value;
+					this.SendPropertyChanged("PermitirCostoCero");
+					this.OnPermitirCostoCeroChanged();
 				}
 			}
 		}
