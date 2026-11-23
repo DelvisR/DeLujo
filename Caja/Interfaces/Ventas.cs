@@ -91,7 +91,10 @@ namespace Caja.Interfaces
                               Um = md.Producto.UnidadMedida.Abreviatura,
                               m.porcDescuento,
                               m.porcPropina,
-                              CosPeso = md.Precio == 0 ? 0 : (md.PrecioCosto * cantidad) / (md.Precio * cantidad + ((md.Precio * cantidad) * m.porcPropina / 100) - ((md.Precio * cantidad) * m.porcDescuento / 100))
+                              CosPeso = md.Precio == 0 ||
+                                        (md.Precio * cantidad + ((md.Precio * cantidad) * m.porcPropina / 100) - ((md.Precio * cantidad) * m.porcDescuento / 100)) == 0
+                                        ? 0
+                                        : (md.PrecioCosto * cantidad) / (md.Precio * cantidad + ((md.Precio * cantidad) * m.porcPropina / 100) - ((md.Precio * cantidad) * m.porcDescuento / 100))
                           }).ToList();
 
             MovimientoDetalleBindingSource.DataSource = ventas;

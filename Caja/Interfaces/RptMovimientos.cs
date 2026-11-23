@@ -61,7 +61,8 @@ namespace Caja.Interfaces
                     s.Producto.UnidadMedida.Abreviatura,
                     Categoria = s.Producto.Categoria.Nombre,
                     s.Movimiento.Documento,
-                    s.Movimiento.EstadoRegistro
+                    s.Movimiento.EstadoRegistro,
+                    SePuedeBorrar = !s.Movimiento.Turno.Cerrado && s.Movimiento.EstadoRegistro == (byte)EstadoRegistro.Modificado
                 }).ToList();
             //Movimientos de entradas cuando las salidas son internas
             //Tomo el área del RecibeId, pues es en Movimiento detalle tengo el área del EnviaId
@@ -96,7 +97,8 @@ namespace Caja.Interfaces
                     s.ProductoDestino.UnidadMedida.Abreviatura,
                     Categoria = s.ProductoDestino.Categoria.Nombre,
                     s.Movimiento.Documento,
-                    s.Movimiento.EstadoRegistro
+                    s.Movimiento.EstadoRegistro,
+                    SePuedeBorrar = !s.Movimiento.Turno.Cerrado && s.Movimiento.EstadoRegistro == (byte)EstadoRegistro.Modificado
                 }).ToList();
 
             listaMov.AddRange(listaMovEntrada);
@@ -125,7 +127,8 @@ namespace Caja.Interfaces
                 g.Abreviatura,
                 g.Categoria,
                 g.Documento,
-                g.EstadoRegistro
+                g.EstadoRegistro,
+                g.SePuedeBorrar
             })
                 .Select(s => new
                 {
@@ -151,7 +154,8 @@ namespace Caja.Interfaces
                     s.Key.Abreviatura,
                     s.Key.Categoria,
                     s.Key.Documento,
-                    Estado = Estado[s.Key.EstadoRegistro]
+                    Estado = Estado[s.Key.EstadoRegistro],
+                    s.Key.SePuedeBorrar
                 }).OrderBy(o => o.Area).ToList();
 
             MovimientoPivotGridControl.DataSource = listaFinal;
@@ -204,17 +208,75 @@ namespace Caja.Interfaces
         {
             if (e.MenuType == PivotGridMenuType.FieldValue)
             {
-                //var value = e.HitInfo.ValueInfo.GetFieldValue(fieldMovimientoId, e.HitInfo.ValueInfo.MaxIndex);
-                var value = e.HitInfo.ValueInfo.GetFieldValue(NoMovField, e.HitInfo.ValueInfo.MaxIndex);
-                if (value != null)
-                    e.Menu.Items.Add(new DXMenuItem("Imprimir Movimiento", ImprimirMovimiento_ItemClick) { Tag = value, BeginGroup = true, Image = Properties.Resources.print_24x24 });
+                var valueInfo = e.HitInfo.ValueInfo;
+                var campoClic = valueInfo.Field;
 
-                value = e.HitInfo.ValueInfo.GetFieldValue(FacturaGridField, e.HitInfo.ValueInfo.MaxIndex);
-                if (value != null)
-                    e.Menu.Items.Add(new DXMenuItem("Imprimir Factura", ImprimirFactura_ItemClick) { Tag = value, BeginGroup = false, Image = Properties.Resources.print_24x24 });
+                if (campoClic != null && campoClic.Name == NoMovField.Name)
+                {
+                    var value = valueInfo.GetFieldValue(NoMovField, valueInfo.MaxIndex);
+                    if (value != null)
+                    {
+                        e.Menu.Items.Add(new DXMenuItem("Imprimir Movimiento", ImprimirMovimiento_ItemClick) { Tag = value, BeginGroup = true, Image = Properties.Resources.print_24x24 });
+
+                        var ds = valueInfo.CreateDrillDownDataSource();
+                        if (ds.RowCount > 0)
+                        {
+                            var fila = ds[0];
+                            var sePuedeBorrar = fila[SePuedeBorrarField];
+                            if (sePuedeBorrar != null && (bool)sePuedeBorrar)
+                            {
+                                var movimientoId = fila[fieldMovimientoId];
+                                if (movimientoId != null)
+                                    e.Menu.Items.Add(new DXMenuItem("Borrar Movimiento", BorrarMovimiento_ItemClick) { Tag = movimientoId, BeginGroup = true, Image = Properties.Resources.Salir });
+                            }
+                        }
+                    }
+                }
+                else if (campoClic != null && campoClic.Name == FacturaGridField.Name)
+                {
+                    var value = valueInfo.GetFieldValue(FacturaGridField, valueInfo.MaxIndex);
+                    if (value != null)
+                        e.Menu.Items.Add(new DXMenuItem("Imprimir Factura", ImprimirFactura_ItemClick) { Tag = value, BeginGroup = true, Image = Properties.Resources.print_24x24 });
+                }
             }
 
             e.Menu.Items.Add(new DXMenuItem("Ajustar Columnas al Contenido", BestFit_ItemClick) { BeginGroup = true, Image = Properties.Resources.fit });
+        }
+
+        private void BorrarMovimiento_ItemClick(object sender, EventArgs e)
+        {
+            var usuarioActualId = GlobalesComunes.UsuarioActual.UsuarioId;
+            var puedeBorrar = usuarioActualId == 0 || dc.Rol
+                .Where(r => r.UsuarioRol.Any(ur => ur.UsuarioId == usuarioActualId))
+                .SelectMany(r => r.Permiso)
+                .Any(p => p.MenuItem.Pantalla == "Movimientos" && p.TipoPermiso == (byte)TipoPermiso.Modificacion);
+
+            if (!puedeBorrar)
+            {
+                MessageBox.Show("No tiene permiso para borrar movimientos.", "Acceso denegado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var item = sender as DXMenuItem;
+            var movimientoId = (int)item.Tag;
+            var mov = dc.Movimiento.FirstOrDefault(s => s.MovimientoId == movimientoId);
+            if (mov != null)
+            {
+                if (MessageBox.Show("¿Está seguro que desea borrar el movimiento " + mov.NoMovimiento + "?", "Borrar Movimiento", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    try
+                    {
+                        mov.EstadoRegistro = (byte)EstadoRegistro.Borrado;
+                        dc.SubmitChanges();
+                        ActualizarDatosGridMovs();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error al borrar el movimiento: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+
         }
 
         private void BestFit_ItemClick(object sender, EventArgs e)

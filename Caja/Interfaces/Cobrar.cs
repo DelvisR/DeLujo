@@ -19,6 +19,8 @@ namespace Caja.Interfaces
 
         private decimal _porCobrar = 0;
 
+        private decimal _descuento;
+
         private Configuracion _configuracion;
 
         private DatosFacturaPopupContainerControl _datosFactura;
@@ -36,6 +38,7 @@ namespace Caja.Interfaces
 
             _porCobrar = ((Venta)this.Owner).PorCobrar;
             _configuracion = ((Venta)this.Owner).configuracion;
+            TipoDescuentoToggleSwitch.Value = true;
 
             //PagadoSpinEditor.Value = PagadoSpinEditor.Minimum = ((Principal) this.Owner).PorCobrar;
 
@@ -121,7 +124,9 @@ namespace Caja.Interfaces
 
         private void ActualizarCobrar()
         {
-            _porCobrar = (((Venta)this.Owner).PorCobrar - DescuentoSpinEditor.Value).Redondear(_configuracion.RedondearEfectivo);
+            var total = ((Venta)this.Owner).PorCobrar;
+            _descuento = TipoDescuentoToggleSwitch.Value ? total * DescuentoSpinEditor.Value / 100 : DescuentoSpinEditor.Value;
+            _porCobrar = (total - _descuento).Redondear(_configuracion.RedondearEfectivo);
             CobrarLabel.Text = _porCobrar.ToString("#,###,##0.00");
             ActualizarCobrarConvertido();
             CambioLabel.Text = (PagadoSpinEditor.Value - _porCobrar).Redondear(_configuracion.RedondearVuelto).ToString("#,###,##0.00");
@@ -164,7 +169,7 @@ namespace Caja.Interfaces
 
                 _valeActual.Notas = Notas.EditValue?.ToString();
                 _valeActual.Propina = ((Venta)this.Owner).Propina;
-                _valeActual.Descuento = DescuentoSpinEditor.Value;
+                _valeActual.Descuento = _descuento;
 
                 _dc.SubmitChanges();
 
@@ -275,6 +280,20 @@ namespace Caja.Interfaces
         private void Cobrar_Shown(object sender, EventArgs e)
         {
             PagadoSpinEditor.Focus();
+        }
+
+        private void TipoDescuentoToggleSwitch_ValueChanged(object sender, EventArgs e)
+        {
+            switch (TipoDescuentoToggleSwitch.Value)
+            {
+                case true: // %
+                    DescuentoSpinEditor.Maximum = 100;
+                    break;
+                case false: // Monto
+                    DescuentoSpinEditor.Maximum = _porCobrar.Redondear(_configuracion.RedondearEfectivo);
+                    break;
+            }
+            DescuentoSpinEditor.Value = 0;
         }
     }
 }

@@ -49,6 +49,7 @@
             this.TipoMovGridField = new DevExpress.XtraPivotGrid.PivotGridField();
             this.EnCajaGridField = new DevExpress.XtraPivotGrid.PivotGridField();
             this.NoMovField = new DevExpress.XtraPivotGrid.PivotGridField();
+            this.SePuedeBorrarField = new DevExpress.XtraPivotGrid.PivotGridField();
             this.pivotGridFieldNoVale = new DevExpress.XtraPivotGrid.PivotGridField();
             this.DocGridField = new DevExpress.XtraPivotGrid.PivotGridField();
             this.FechaField = new DevExpress.XtraPivotGrid.PivotGridField();
@@ -328,6 +329,7 @@
             this.TipoMovGridField,
             this.EnCajaGridField,
             this.NoMovField,
+            this.SePuedeBorrarField,
             this.pivotGridFieldNoVale,
             this.DocGridField,
             this.FacturaGridField,
@@ -435,6 +437,13 @@
             this.NoMovField.Caption = "No Mov.";
             this.NoMovField.FieldName = "NoMovimiento";
             this.NoMovField.Name = "NoMovField";
+            // 
+            // SePuedeBorrarField
+            // 
+            this.SePuedeBorrarField.Area = DevExpress.XtraPivotGrid.PivotArea.RowArea;
+            this.SePuedeBorrarField.FieldName = "SePuedeBorrar";
+            this.SePuedeBorrarField.Name = "SePuedeBorrarField";
+            this.SePuedeBorrarField.Visible = false;
             // 
             // pivotGridFieldNoVale
             // 
@@ -669,6 +678,7 @@
         private DevExpress.XtraPivotGrid.PivotGridField pivotGridField6;
         private DevExpress.XtraPivotGrid.PivotGridField pivotGridField2;
         private DevExpress.XtraPivotGrid.PivotGridField NoMovField;
+        private DevExpress.XtraPivotGrid.PivotGridField SePuedeBorrarField;
         private DevExpress.XtraPivotGrid.PivotGridField TipoMovGridField;
         private DevExpress.XtraPivotGrid.PivotGridField operacionField;
         private DevExpress.XtraPivotGrid.PivotGridField FechaField;
