@@ -26,13 +26,35 @@ namespace CajaComun.Datos
         {
             using (var dc = new CajaDataContext())
             {
+                var producto = dc.Producto.FirstOrDefault(s => s.ProductoId == productoId);
+                if (producto != null
+                    && producto.Componentes.Any(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo)
+                    && dc.ProductoArea.Any(s => s.ProductoId == productoId && s.AreaId == areaId))
+                {
+                    var componentes = producto.Componentes
+                        .Where(s => s.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo && !s.ProductoPrimario.NoInventariado)
+                        .ObtenerComponentes(dc, dc.Area.First(s => s.AreaId == areaId))
+                        .GroupBy(s => s.Key.ProductoId)
+                        .Select(s => new { ProductoId = s.Key, Cantidad = s.Sum(componente => componente.Value) })
+                        .ToList();
+
+                    return componentes
+                        .Select(componente =>
+                        {
+                            var inventario = dc.Inventario.FirstOrDefault(s => s.ProductoId == componente.ProductoId && s.AreaId == areaId);
+                            var cantidadDisponible = (inventario?.Cantidad ?? 0)
+                                + CantidadEnValesPendientes(dc, componente.ProductoId, areaId, excluirMovimientoId);
+
+                            return componente.Cantidad > 0 ? cantidadDisponible / componente.Cantidad : 0;
+                        })
+                        .DefaultIfEmpty(0)
+                        .Min();
+                }
+
                 var inv = dc.Inventario.FirstOrDefault(s => s.ProductoId == productoId && s.AreaId == areaId);
                 var cantInv = inv?.Cantidad ?? 0;
 
                 var enValesPendientes = CantidadEnValesPendientes(dc, productoId, areaId, excluirMovimientoId);
-
-                //var prodCompuesto = ProductoArea.FirstOrDefault(s => s.AreaId == areaId);
-                //var cantCompuesto = prodCompuesto != null ? prodCompuesto.Cantidad : 0
 
                 return cantInv + enValesPendientes;
             }
@@ -44,11 +66,13 @@ namespace CajaComun.Datos
                 .Where(s => (excluirMovimientoId == null || s.MovimientoId != excluirMovimientoId)
                             && (s.Movimiento.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Pendiente
                                 || s.Movimiento.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Modificado)
-                            && !s.Producto.NoInventariado && s.ProductoId == productoId && s.AreaId == areaId);
+                            && !s.Producto.NoInventariado)
+                .ToList()
+                .ObtenerComponentes(dc)
+                .Where(s => s.ProductoId == productoId && s.AreaId == areaId);
 
-            var cantEnMovimientosPendientes = movimientosPendientes.Any()
-                    ? movimientosPendientes.Sum(s => s.CantidadProducto * (s.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? 1 : -1))
-                    : 0;
+            var cantEnMovimientosPendientes = movimientosPendientes.Sum(s =>
+                s.CantidadProducto * (s.Movimiento.TipoMovimiento.TipoOperacion == (byte)TipoOperacion.Entrada ? 1 : -1));
 
             //cojo los movimientos internos al área q recibe pues es una entrada
             //Si es un mov de doble anota se toman las salidas hacia areas internas, el area que recibe está en la cabeza del mov
@@ -63,11 +87,23 @@ namespace CajaComun.Datos
                             && s.Movimiento.TipoMovimiento.Nomenclador == (byte)TipoNomenclador.Area
                             && s.Movimiento.AreaRecibe != null && s.Movimiento.AreaRecibe.EsInterna
                             && s.Movimiento.TipoMovimiento.GrupoEstadoResultado != (byte)GrupoEstadoResultado.Gastos
-                            && s.ProductoId == productoId && s.Movimiento.RecibeId == areaId);
+                            && s.Movimiento.RecibeId == areaId)
+                .ToList();
 
-            var cantEnMovimientosPendienteEntradas = movimientosPendienteEntradas.Any()
-                    ? movimientosPendienteEntradas.Sum(s => s.CantidadProducto)
-                    : 0;
+            var cantEnMovimientosPendienteEntradas = movimientosPendienteEntradas.Sum(s =>
+            {
+                var cantidad = s.Movimiento.TipoMovimientoId == -1 ? s.CantidadProductoDestino : s.CantidadProducto;
+                var componentes = s.ProductoDestino.Componentes
+                    .Where(componente => componente.ProductoPrimario.EstadoRegistro == (byte)CajaComun.EstadoRegistro.Activo
+                                         && !componente.ProductoPrimario.NoInventariado);
+
+                if (componentes.Any() && dc.ProductoArea.Any(area => area.ProductoId == s.ProductoDestinoId && area.AreaId == areaId))
+                    return componentes.ObtenerComponentes(dc, s.Movimiento.AreaRecibe, cantidad)
+                        .Where(componente => componente.Key.ProductoId == productoId)
+                        .Sum(componente => componente.Value);
+
+                return s.ProductoDestinoId == productoId ? cantidad : 0;
+            });
 
             //var movimientosFijoPendientes = dc.MovimientoDetalleFijo
             //    .Where(s => (excluirMovimientoId == null || s.MovimientoFijoId != excluirMovimientoId)
